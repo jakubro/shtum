@@ -1,0 +1,15 @@
+*.egg-info/
+*.pyc
+.coverage
+.coverage.*
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv-*/
+__pycache__/
+build/
+dist/
+htmlcov/
+.astro/
+node_modules/
+site/dist/

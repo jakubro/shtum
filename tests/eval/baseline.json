@@ -1,0 +1,2847 @@
+{
+  "column-labels:person-names": {
+    "person_name": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 77,
+      "support": 0
+    }
+  },
+  "comma-names:person-names": {
+    "person_name": {
+      "exact": 29054,
+      "overlap": 29054,
+      "predicted": 29066,
+      "support": 39746
+    }
+  },
+  "creddata": {
+    "API": {
+      "correct": 98,
+      "predicted": 129,
+      "support": 253
+    },
+    "AWS Client ID": {
+      "correct": 110,
+      "predicted": 110,
+      "support": 213
+    },
+    "AWS S3 Bucket": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 92
+    },
+    "Auth": {
+      "correct": 876,
+      "predicted": 930,
+      "support": 1280
+    },
+    "Basic Authorization": {
+      "correct": 692,
+      "predicted": 692,
+      "support": 692
+    },
+    "Bearer Authorization": {
+      "correct": 181,
+      "predicted": 181,
+      "support": 289
+    },
+    "Credential": {
+      "correct": 64,
+      "predicted": 71,
+      "support": 96
+    },
+    "Dropbox App secret": {
+      "correct": 42,
+      "predicted": 43,
+      "support": 74
+    },
+    "JSON Web Token": {
+      "correct": 181,
+      "predicted": 209,
+      "support": 182
+    },
+    "JWK": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 80
+    },
+    "Key": {
+      "correct": 3729,
+      "predicted": 4571,
+      "support": 4328
+    },
+    "NKEY Seed": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 60
+    },
+    "NTLM Token": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 126
+    },
+    "Nonce": {
+      "correct": 12,
+      "predicted": 12,
+      "support": 178
+    },
+    "OTP / 2FA Secret": {
+      "correct": 20,
+      "predicted": 20,
+      "support": 64
+    },
+    "PASERK Keys": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 72
+    },
+    "PASETO Token": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 63
+    },
+    "PEM Private Key": {
+      "correct": 1191,
+      "predicted": 1216,
+      "support": 1193
+    },
+    "Password": {
+      "correct": 2162,
+      "predicted": 5494,
+      "support": 2778
+    },
+    "Salt": {
+      "correct": 2,
+      "predicted": 4,
+      "support": 90
+    },
+    "Secret": {
+      "correct": 1303,
+      "predicted": 1375,
+      "support": 1595
+    },
+    "Token": {
+      "correct": 651,
+      "predicted": 776,
+      "support": 1208
+    },
+    "URL Credentials": {
+      "correct": 226,
+      "predicted": 655,
+      "support": 228
+    },
+    "UUID": {
+      "correct": 200,
+      "predicted": 204,
+      "support": 2539
+    },
+    "categories with fewer than 50 true rows": {
+      "correct": 167,
+      "predicted": 244,
+      "support": 449
+    }
+  },
+  "disputed-fields": {
+    "api_key": {
+      "correct": 43,
+      "predicted": 43,
+      "support": 43
+    },
+    "bank_account_number": {
+      "correct": 39,
+      "predicted": 39,
+      "support": 39
+    },
+    "contact": {
+      "correct": 36,
+      "predicted": 36,
+      "support": 36
+    },
+    "credential": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "device_id": {
+      "correct": 35,
+      "predicted": 35,
+      "support": 35
+    },
+    "email_address": {
+      "correct": 41,
+      "predicted": 41,
+      "support": 80
+    },
+    "financial": {
+      "correct": 29,
+      "predicted": 29,
+      "support": 29
+    },
+    "geo_coordinates": {
+      "correct": 33,
+      "predicted": 33,
+      "support": 33
+    },
+    "iban": {
+      "correct": 37,
+      "predicted": 37,
+      "support": 37
+    },
+    "ip_address": {
+      "correct": 36,
+      "predicted": 36,
+      "support": 36
+    },
+    "jwt": {
+      "correct": 0,
+      "predicted": 30,
+      "support": 0
+    },
+    "mac_address": {
+      "correct": 42,
+      "predicted": 42,
+      "support": 42
+    },
+    "online_identifier": {
+      "correct": 32,
+      "predicted": 32,
+      "support": 32
+    },
+    "password": {
+      "correct": 32,
+      "predicted": 32,
+      "support": 32
+    },
+    "payment_card_number": {
+      "correct": 39,
+      "predicted": 39,
+      "support": 39
+    },
+    "person_name": {
+      "correct": 72,
+      "predicted": 72,
+      "support": 72
+    },
+    "phone_number": {
+      "correct": 66,
+      "predicted": 105,
+      "support": 66
+    },
+    "us_ssn": {
+      "correct": 39,
+      "predicted": 39,
+      "support": 39
+    }
+  },
+  "disputed-fields:qwen3-4b": {
+    "api_key": {
+      "correct": 43,
+      "predicted": 44,
+      "support": 43
+    },
+    "bank_account_number": {
+      "correct": 39,
+      "predicted": 39,
+      "support": 39
+    },
+    "contact": {
+      "correct": 36,
+      "predicted": 36,
+      "support": 36
+    },
+    "credential": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 30
+    },
+    "device_id": {
+      "correct": 35,
+      "predicted": 35,
+      "support": 35
+    },
+    "email_address": {
+      "correct": 80,
+      "predicted": 80,
+      "support": 80
+    },
+    "financial": {
+      "correct": 29,
+      "predicted": 29,
+      "support": 29
+    },
+    "geo_coordinates": {
+      "correct": 33,
+      "predicted": 33,
+      "support": 33
+    },
+    "iban": {
+      "correct": 37,
+      "predicted": 37,
+      "support": 37
+    },
+    "ip_address": {
+      "correct": 36,
+      "predicted": 36,
+      "support": 36
+    },
+    "jwt": {
+      "correct": 0,
+      "predicted": 5,
+      "support": 0
+    },
+    "mac_address": {
+      "correct": 42,
+      "predicted": 42,
+      "support": 42
+    },
+    "online_identifier": {
+      "correct": 32,
+      "predicted": 32,
+      "support": 32
+    },
+    "password": {
+      "correct": 32,
+      "predicted": 32,
+      "support": 32
+    },
+    "payment_card_number": {
+      "correct": 39,
+      "predicted": 39,
+      "support": 39
+    },
+    "person_name": {
+      "correct": 72,
+      "predicted": 72,
+      "support": 72
+    },
+    "phone_number": {
+      "correct": 66,
+      "predicted": 66,
+      "support": 66
+    },
+    "us_ssn": {
+      "correct": 39,
+      "predicted": 39,
+      "support": 39
+    }
+  },
+  "nemotron-pii": {
+    "access_token": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 489,
+      "support": 0
+    },
+    "advertising_id": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 21,
+      "support": 0
+    },
+    "age": {
+      "exact": 1556,
+      "overlap": 1562,
+      "predicted": 1802,
+      "support": 7167
+    },
+    "api_key": {
+      "exact": 901,
+      "overlap": 1151,
+      "predicted": 1325,
+      "support": 4667
+    },
+    "bank_account_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 35,
+      "support": 0
+    },
+    "biometric_data": {
+      "exact": 1975,
+      "overlap": 2097,
+      "predicted": 2119,
+      "support": 11379
+    },
+    "card_security_code": {
+      "exact": 1444,
+      "overlap": 1583,
+      "predicted": 1614,
+      "support": 4843
+    },
+    "compensation": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 99,
+      "support": 0
+    },
+    "date_of_birth": {
+      "exact": 7294,
+      "overlap": 7303,
+      "predicted": 7360,
+      "support": 18079
+    },
+    "device_id": {
+      "exact": 231,
+      "overlap": 232,
+      "predicted": 237,
+      "support": 2507
+    },
+    "driver_license_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "education_level": {
+      "exact": 976,
+      "overlap": 1039,
+      "predicted": 1096,
+      "support": 9378
+    },
+    "email_address": {
+      "exact": 53598,
+      "overlap": 53640,
+      "predicted": 53776,
+      "support": 53930
+    },
+    "employment_status": {
+      "exact": 1891,
+      "overlap": 1935,
+      "predicted": 1991,
+      "support": 11018
+    },
+    "ethnicity": {
+      "exact": 1029,
+      "overlap": 1098,
+      "predicted": 1126,
+      "support": 9248
+    },
+    "gender": {
+      "exact": 2143,
+      "overlap": 2163,
+      "predicted": 2336,
+      "support": 7645
+    },
+    "gender_identity": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "geo_coordinates": {
+      "exact": 5450,
+      "overlap": 6918,
+      "predicted": 7546,
+      "support": 7659
+    },
+    "health": {
+      "exact": 1370,
+      "overlap": 1400,
+      "predicted": 2268,
+      "support": 5539
+    },
+    "health_insurance_number": {
+      "exact": 2618,
+      "overlap": 2652,
+      "predicted": 2658,
+      "support": 10558
+    },
+    "iban": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 6,
+      "support": 0
+    },
+    "ip_address": {
+      "exact": 8988,
+      "overlap": 8997,
+      "predicted": 12257,
+      "support": 9217
+    },
+    "jwt": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 1264,
+      "support": 0
+    },
+    "mac_address": {
+      "exact": 4243,
+      "overlap": 4243,
+      "predicted": 4253,
+      "support": 4250
+    },
+    "medical_record_number": {
+      "exact": 1600,
+      "overlap": 1617,
+      "predicted": 1622,
+      "support": 11098
+    },
+    "national_id_number": {
+      "exact": 636,
+      "overlap": 664,
+      "predicted": 739,
+      "support": 2847
+    },
+    "nationality": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 41,
+      "support": 0
+    },
+    "occupation": {
+      "exact": 2464,
+      "overlap": 2698,
+      "predicted": 2746,
+      "support": 36888
+    },
+    "passport_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 44,
+      "support": 0
+    },
+    "password": {
+      "exact": 1424,
+      "overlap": 1699,
+      "predicted": 1750,
+      "support": 6985
+    },
+    "password_hash": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 23,
+      "support": 0
+    },
+    "payment_card_number": {
+      "exact": 2496,
+      "overlap": 2506,
+      "predicted": 2582,
+      "support": 12867
+    },
+    "person_name": {
+      "exact": 21989,
+      "overlap": 22016,
+      "predicted": 22179,
+      "support": 97043
+    },
+    "phone_number": {
+      "exact": 28111,
+      "overlap": 28160,
+      "predicted": 32060,
+      "support": 30353
+    },
+    "pin": {
+      "exact": 1478,
+      "overlap": 1478,
+      "predicted": 1494,
+      "support": 6456
+    },
+    "political_opinion": {
+      "exact": 618,
+      "overlap": 651,
+      "predicted": 718,
+      "support": 6402
+    },
+    "postal_address": {
+      "exact": 6751,
+      "overlap": 13126,
+      "predicted": 13182,
+      "support": 16879
+    },
+    "postal_code": {
+      "exact": 1387,
+      "overlap": 1411,
+      "predicted": 1420,
+      "support": 6279
+    },
+    "professional_license_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 3002
+    },
+    "religion": {
+      "exact": 583,
+      "overlap": 655,
+      "predicted": 680,
+      "support": 6257
+    },
+    "secret": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 3735,
+      "support": 0
+    },
+    "session_id": {
+      "exact": 5,
+      "overlap": 5,
+      "predicted": 16,
+      "support": 4892
+    },
+    "sexual_orientation": {
+      "exact": 226,
+      "overlap": 264,
+      "predicted": 268,
+      "support": 3312
+    },
+    "tax_id": {
+      "exact": 312,
+      "overlap": 314,
+      "predicted": 316,
+      "support": 1302
+    },
+    "us_ssn": {
+      "exact": 6029,
+      "overlap": 6029,
+      "predicted": 7253,
+      "support": 6062
+    },
+    "username": {
+      "exact": 2045,
+      "overlap": 2061,
+      "predicted": 2190,
+      "support": 15800
+    },
+    "vehicle_identifier": {
+      "exact": 1331,
+      "overlap": 1355,
+      "predicted": 1376,
+      "support": 8639
+    }
+  },
+  "nemotron-pii:fields": {
+    "access_token": {
+      "correct": 0,
+      "predicted": 3,
+      "support": 0
+    },
+    "advertising_id": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "age": {
+      "correct": 48,
+      "predicted": 53,
+      "support": 48
+    },
+    "api_key": {
+      "correct": 10,
+      "predicted": 12,
+      "support": 15
+    },
+    "bank_account_number": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "biometric_data": {
+      "correct": 100,
+      "predicted": 101,
+      "support": 100
+    },
+    "card_security_code": {
+      "correct": 40,
+      "predicted": 40,
+      "support": 40
+    },
+    "compensation": {
+      "correct": 0,
+      "predicted": 7,
+      "support": 0
+    },
+    "date_of_birth": {
+      "correct": 142,
+      "predicted": 144,
+      "support": 142
+    },
+    "device_id": {
+      "correct": 8,
+      "predicted": 8,
+      "support": 9
+    },
+    "education_level": {
+      "correct": 43,
+      "predicted": 46,
+      "support": 43
+    },
+    "email_address": {
+      "correct": 355,
+      "predicted": 361,
+      "support": 355
+    },
+    "employment_status": {
+      "correct": 75,
+      "predicted": 75,
+      "support": 75
+    },
+    "ethnicity": {
+      "correct": 56,
+      "predicted": 57,
+      "support": 56
+    },
+    "gender": {
+      "correct": 52,
+      "predicted": 55,
+      "support": 52
+    },
+    "gender_identity": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "geo_coordinates": {
+      "correct": 16,
+      "predicted": 16,
+      "support": 16
+    },
+    "government_id": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "health": {
+      "correct": 41,
+      "predicted": 85,
+      "support": 41
+    },
+    "health_insurance_number": {
+      "correct": 83,
+      "predicted": 83,
+      "support": 87
+    },
+    "ip_address": {
+      "correct": 42,
+      "predicted": 53,
+      "support": 42
+    },
+    "jwt": {
+      "correct": 0,
+      "predicted": 18,
+      "support": 0
+    },
+    "mac_address": {
+      "correct": 14,
+      "predicted": 16,
+      "support": 14
+    },
+    "medical_record_number": {
+      "correct": 50,
+      "predicted": 50,
+      "support": 53
+    },
+    "national_id_number": {
+      "correct": 25,
+      "predicted": 28,
+      "support": 47
+    },
+    "nationality": {
+      "correct": 0,
+      "predicted": 3,
+      "support": 0
+    },
+    "occupation": {
+      "correct": 118,
+      "predicted": 119,
+      "support": 129
+    },
+    "passport_number": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "password": {
+      "correct": 21,
+      "predicted": 22,
+      "support": 21
+    },
+    "payment_card_number": {
+      "correct": 144,
+      "predicted": 147,
+      "support": 144
+    },
+    "person_name": {
+      "correct": 465,
+      "predicted": 571,
+      "support": 472
+    },
+    "personal": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "phone_number": {
+      "correct": 305,
+      "predicted": 367,
+      "support": 305
+    },
+    "pin": {
+      "correct": 55,
+      "predicted": 55,
+      "support": 56
+    },
+    "political_opinion": {
+      "correct": 26,
+      "predicted": 26,
+      "support": 26
+    },
+    "postal_address": {
+      "correct": 137,
+      "predicted": 149,
+      "support": 137
+    },
+    "postal_code": {
+      "correct": 70,
+      "predicted": 70,
+      "support": 70
+    },
+    "professional_license_number": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 19
+    },
+    "religion": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 24
+    },
+    "session_id": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 26
+    },
+    "sexual_orientation": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 4
+    },
+    "tax_id": {
+      "correct": 12,
+      "predicted": 12,
+      "support": 19
+    },
+    "us_ssn": {
+      "correct": 74,
+      "predicted": 84,
+      "support": 74
+    },
+    "username": {
+      "correct": 60,
+      "predicted": 61,
+      "support": 75
+    },
+    "vehicle_identifier": {
+      "correct": 36,
+      "predicted": 36,
+      "support": 55
+    }
+  },
+  "nemotron-pii:person-names": {
+    "age": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 7167
+    },
+    "api_key": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 4667
+    },
+    "biometric_data": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 11379
+    },
+    "card_security_code": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 4843
+    },
+    "date_of_birth": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 18079
+    },
+    "device_id": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 2507
+    },
+    "education_level": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 9378
+    },
+    "email_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 53930
+    },
+    "employment_status": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 11018
+    },
+    "ethnicity": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 9248
+    },
+    "gender": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 7645
+    },
+    "geo_coordinates": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 7659
+    },
+    "health": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 5539
+    },
+    "health_insurance_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 10558
+    },
+    "ip_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 9217
+    },
+    "mac_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 4250
+    },
+    "medical_record_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 11098
+    },
+    "national_id_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 2847
+    },
+    "occupation": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 36888
+    },
+    "password": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 6985
+    },
+    "payment_card_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 12867
+    },
+    "person_name": {
+      "exact": 32988,
+      "overlap": 33491,
+      "predicted": 37369,
+      "support": 97043
+    },
+    "phone_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 30353
+    },
+    "pin": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 6456
+    },
+    "political_opinion": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 6402
+    },
+    "postal_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 16879
+    },
+    "postal_code": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 6279
+    },
+    "professional_license_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 3002
+    },
+    "religion": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 6257
+    },
+    "session_id": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 4892
+    },
+    "sexual_orientation": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 3312
+    },
+    "tax_id": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 1302
+    },
+    "us_ssn": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 6062
+    },
+    "username": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15800
+    },
+    "vehicle_identifier": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 8639
+    }
+  },
+  "opendata-languages-nl:dev": {
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 4,
+      "support": 0
+    },
+    "phone_number": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "postal_address": {
+      "correct": 5,
+      "predicted": 13,
+      "support": 5
+    },
+    "postal_code": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 5
+    }
+  },
+  "opendata-languages-pl:dev": {
+    "email_address": {
+      "correct": 3,
+      "predicted": 6,
+      "support": 3
+    },
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    },
+    "person_name": {
+      "correct": 2,
+      "predicted": 10,
+      "support": 2
+    },
+    "phone_number": {
+      "correct": 9,
+      "predicted": 10,
+      "support": 9
+    },
+    "postal_address": {
+      "correct": 9,
+      "predicted": 23,
+      "support": 11
+    },
+    "postal_code": {
+      "correct": 6,
+      "predicted": 6,
+      "support": 10
+    },
+    "tax_id": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 2
+    }
+  },
+  "piimb:ai4privacy-en": {
+    "pii": {
+      "correct": 98079,
+      "predicted": 102614,
+      "support": 394457,
+      "text": 1774805
+    }
+  },
+  "piimb:ai4privacy-multi": {
+    "pii": {
+      "correct": 58813,
+      "predicted": 59491,
+      "support": 362682,
+      "text": 1640283
+    }
+  },
+  "piimb:gretel": {
+    "pii": {
+      "correct": 105293,
+      "predicted": 109473,
+      "support": 284533,
+      "text": 1069851
+    }
+  },
+  "piimb:mapa-eur-lex": {
+    "pii": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2957,
+      "text": 98519
+    }
+  },
+  "piimb:nemotron-pii": {
+    "pii": {
+      "correct": 170895,
+      "predicted": 176834,
+      "support": 620958,
+      "text": 4737260
+    }
+  },
+  "piimb:privy": {
+    "pii": {
+      "correct": 29842,
+      "predicted": 31126,
+      "support": 103065,
+      "text": 1511343
+    }
+  },
+  "schemapile": {
+    "access_token": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 3
+    },
+    "api_key": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "bank_account_number": {
+      "correct": 19,
+      "predicted": 20,
+      "support": 60
+    },
+    "card_security_code": {
+      "correct": 28,
+      "predicted": 28,
+      "support": 31
+    },
+    "compensation": {
+      "correct": 128,
+      "predicted": 219,
+      "support": 160
+    },
+    "crypto_wallet_address": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 9
+    },
+    "date_of_birth": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 4
+    },
+    "email_address": {
+      "correct": 7,
+      "predicted": 7,
+      "support": 7
+    },
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "health": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 3
+    },
+    "iban": {
+      "correct": 32,
+      "predicted": 32,
+      "support": 32
+    },
+    "ip_address": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 4
+    },
+    "mac_address": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "medical_record_number": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "occupation": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "online_identifier": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    },
+    "password": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 5
+    },
+    "payment_card_number": {
+      "correct": 61,
+      "predicted": 70,
+      "support": 72
+    },
+    "person_name": {
+      "correct": 7,
+      "predicted": 8,
+      "support": 11
+    },
+    "phone_number": {
+      "correct": 6,
+      "predicted": 6,
+      "support": 6
+    },
+    "postal_address": {
+      "correct": 9,
+      "predicted": 12,
+      "support": 9
+    },
+    "postal_code": {
+      "correct": 3,
+      "predicted": 4,
+      "support": 3
+    },
+    "private_key": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "session_id": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "username": {
+      "correct": 8,
+      "predicted": 8,
+      "support": 16
+    }
+  },
+  "schemapile-cs:dev": {
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    }
+  },
+  "schemapile-de:dev": {
+    "bank_account_number": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "date_of_birth": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "email_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "iban": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "ip_address": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    },
+    "password": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "person_name": {
+      "correct": 5,
+      "predicted": 5,
+      "support": 8
+    },
+    "phone_number": {
+      "correct": 5,
+      "predicted": 5,
+      "support": 5
+    },
+    "postal_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "postal_code": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "session_id": {
+      "correct": 5,
+      "predicted": 5,
+      "support": 5
+    },
+    "username": {
+      "correct": 5,
+      "predicted": 5,
+      "support": 8
+    }
+  },
+  "schemapile-es:dev": {
+    "health": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 3
+    },
+    "national_id_number": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "password": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "person_name": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 4
+    },
+    "postal_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "username": {
+      "correct": 21,
+      "predicted": 21,
+      "support": 21
+    }
+  },
+  "schemapile-fr:dev": {
+    "bank_account_number": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "email_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "ip_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "password": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "person_name": {
+      "correct": 10,
+      "predicted": 10,
+      "support": 10
+    },
+    "postal_address": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 4
+    },
+    "session_id": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    },
+    "username": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    }
+  },
+  "schemapile-it:dev": {
+    "compensation": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "email_address": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    },
+    "username": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    }
+  },
+  "schemapile-pt:dev": {
+    "date_of_birth": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "email_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "occupation": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "password": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 5
+    },
+    "phone_number": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "postal_address": {
+      "correct": 1,
+      "predicted": 2,
+      "support": 1
+    },
+    "postal_code": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "tax_id": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "username": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    }
+  },
+  "schemapile:dev": {
+    "access_token": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 1
+    },
+    "api_key": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "bank_account_number": {
+      "correct": 9,
+      "predicted": 9,
+      "support": 30
+    },
+    "card_security_code": {
+      "correct": 12,
+      "predicted": 12,
+      "support": 13
+    },
+    "compensation": {
+      "correct": 73,
+      "predicted": 100,
+      "support": 89
+    },
+    "credential": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "crypto_wallet_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "date_of_birth": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "email_address": {
+      "correct": 6,
+      "predicted": 6,
+      "support": 8
+    },
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "geo_coordinates": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "health": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 7
+    },
+    "iban": {
+      "correct": 6,
+      "predicted": 6,
+      "support": 6
+    },
+    "ip_address": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    },
+    "medical_record_number": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "online_identifier": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    },
+    "password": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "payment_card_number": {
+      "correct": 42,
+      "predicted": 50,
+      "support": 43
+    },
+    "person_name": {
+      "correct": 9,
+      "predicted": 11,
+      "support": 14
+    },
+    "phone_number": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "pin": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "session_id": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "username": {
+      "correct": 8,
+      "predicted": 8,
+      "support": 9
+    }
+  },
+  "secrets-bench": {
+    "context/env/negative": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 96
+    },
+    "context/env/positive": {
+      "correct": 180,
+      "predicted": 180,
+      "support": 180
+    },
+    "context/json/negative": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 96
+    },
+    "context/json/positive": {
+      "correct": 179,
+      "predicted": 179,
+      "support": 180
+    },
+    "context/log/negative": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 96
+    },
+    "context/log/positive": {
+      "correct": 138,
+      "predicted": 138,
+      "support": 180
+    },
+    "context/python/negative": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 96
+    },
+    "context/python/positive": {
+      "correct": 180,
+      "predicted": 180,
+      "support": 180
+    },
+    "context/yaml/negative": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 96
+    },
+    "context/yaml/positive": {
+      "correct": 180,
+      "predicted": 180,
+      "support": 180
+    },
+    "negative/aws_doc_example": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/base64_text": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/camel_identifier": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/env_reference": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/file_path": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/git_sha": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/go_sum": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/npm_integrity": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/objectid": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/placeholder": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/public_key_ssh": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/semver_ua": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/sha256_digest": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/ulid": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/url_no_creds": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "negative/uuid4": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 30
+    },
+    "positive/anthropic_key": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/aws_access_key_id": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/aws_secret_key": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 30
+    },
+    "positive/azure_storage_conn": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/basic_auth_header": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/bearer_header": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/databricks_token": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/digitalocean_token": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/generic_hex_32": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 30
+    },
+    "positive/generic_hex_64": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 30
+    },
+    "positive/generic_password_symbols": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 30
+    },
+    "positive/generic_password_words": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 30
+    },
+    "positive/generic_random_b62_40": {
+      "correct": 24,
+      "predicted": 24,
+      "support": 30
+    },
+    "positive/generic_random_b64_44": {
+      "correct": 23,
+      "predicted": 23,
+      "support": 30
+    },
+    "positive/github_pat_classic": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/github_pat_fine": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/gitlab_pat": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/google_api_key": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/huggingface_token": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/jwt": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/live_secret_key": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/npm_token": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/openai_key": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/postgres_uri_password": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/private_key_pem": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/pypi_token": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/sendgrid_key": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/shopify_token": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/slack_bot_token": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    },
+    "positive/slack_webhook": {
+      "correct": 30,
+      "predicted": 30,
+      "support": 30
+    }
+  },
+  "sotab": {
+    "contact": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "email_address": {
+      "correct": 6,
+      "predicted": 6,
+      "support": 10
+    },
+    "gender": {
+      "correct": 7,
+      "predicted": 7,
+      "support": 10
+    },
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 23
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 24
+    },
+    "phone_number": {
+      "correct": 11,
+      "predicted": 17,
+      "support": 13
+    },
+    "postal_address": {
+      "correct": 19,
+      "predicted": 28,
+      "support": 32
+    },
+    "postal_code": {
+      "correct": 6,
+      "predicted": 9,
+      "support": 17
+    }
+  },
+  "sotab-languages-de": {
+    "email_address": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 7
+    },
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 7
+    },
+    "phone_number": {
+      "correct": 6,
+      "predicted": 7,
+      "support": 11
+    },
+    "postal_address": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 2
+    },
+    "postal_code": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    }
+  },
+  "sotab-languages-de:dev": {
+    "email_address": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 3
+    },
+    "gender": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    },
+    "password": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "phone_number": {
+      "correct": 8,
+      "predicted": 9,
+      "support": 9
+    },
+    "postal_address": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 4
+    },
+    "postal_code": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 5
+    }
+  },
+  "sotab-languages-nl": {
+    "email_address": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 3
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "phone_number": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 5
+    },
+    "postal_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "postal_code": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    }
+  },
+  "sotab-languages-nl:dev": {
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    },
+    "phone_number": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "postal_address": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    }
+  },
+  "sotab-languages-pl": {
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "postal_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    }
+  },
+  "sotab-languages-pl:dev": {
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 2
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "phone_number": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    }
+  },
+  "sotab-markup": {
+    "email_address": {
+      "correct": 156,
+      "predicted": 160,
+      "support": 353
+    },
+    "gender": {
+      "correct": 42,
+      "predicted": 42,
+      "support": 47
+    },
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 489
+    },
+    "location": {
+      "correct": 0,
+      "predicted": 10,
+      "support": 0
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1020
+    },
+    "phone_number": {
+      "correct": 732,
+      "predicted": 753,
+      "support": 890
+    },
+    "pin": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "postal_address": {
+      "correct": 431,
+      "predicted": 478,
+      "support": 736
+    },
+    "postal_code": {
+      "correct": 77,
+      "predicted": 116,
+      "support": 446
+    }
+  },
+  "sotab-markup:dev": {
+    "contact": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "date_of_birth": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "email_address": {
+      "correct": 133,
+      "predicted": 137,
+      "support": 340
+    },
+    "gender": {
+      "correct": 35,
+      "predicted": 35,
+      "support": 42
+    },
+    "geo_coordinates": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 517
+    },
+    "location": {
+      "correct": 0,
+      "predicted": 4,
+      "support": 0
+    },
+    "person_name": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 939
+    },
+    "phone_number": {
+      "correct": 772,
+      "predicted": 800,
+      "support": 929
+    },
+    "postal_address": {
+      "correct": 472,
+      "predicted": 532,
+      "support": 764
+    },
+    "postal_code": {
+      "correct": 90,
+      "predicted": 133,
+      "support": 505
+    }
+  },
+  "synthetic-fields": {
+    "access_token": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "age": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "api_key": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "date_of_birth": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "email_address": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "gender": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "geo_coordinates": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "iban": {
+      "correct": 2,
+      "predicted": 2,
+      "support": 2
+    },
+    "ip_address": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "jwt": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "mac_address": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "password": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "password_hash": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "payment_card_number": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "person_name": {
+      "correct": 1,
+      "predicted": 2,
+      "support": 1
+    },
+    "phone_number": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 2
+    },
+    "postal_address": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "postal_code": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "private_key": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "session_id": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "us_ssn": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "username": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    }
+  },
+  "synthetic-strings": {
+    "access_token": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "api_key": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 30,
+      "support": 15
+    },
+    "date_of_birth": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "email_address": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "geo_coordinates": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "iban": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "ip_address": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "jwt": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "mac_address": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "password": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "password_hash": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "payment_card_number": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "person_name": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 45
+    },
+    "phone_number": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "postal_address": {
+      "exact": 14,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "postal_code": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "private_key": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "secret": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 15,
+      "support": 15
+    },
+    "us_ssn": {
+      "exact": 15,
+      "overlap": 15,
+      "predicted": 15,
+      "support": 15
+    },
+    "username": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    }
+  },
+  "synthetic-strings:person-names": {
+    "access_token": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "api_key": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "date_of_birth": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "email_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "geo_coordinates": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "iban": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "ip_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "jwt": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "mac_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "password": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "password_hash": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "payment_card_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "person_name": {
+      "exact": 43,
+      "overlap": 43,
+      "predicted": 46,
+      "support": 45
+    },
+    "phone_number": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "postal_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "postal_code": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "private_key": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "secret": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "us_ssn": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    },
+    "username": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 15
+    }
+  },
+  "tab": {
+    "person_name": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 0,
+      "support": 1063
+    },
+    "postal_address": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 6,
+      "support": 0
+    },
+    "secret": {
+      "exact": 0,
+      "overlap": 0,
+      "predicted": 1,
+      "support": 0
+    }
+  },
+  "tab:person-names": {
+    "person_name": {
+      "exact": 49,
+      "overlap": 213,
+      "predicted": 230,
+      "support": 1063
+    }
+  },
+  "trl-gittables": {
+    "age": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 1
+    },
+    "date_of_birth": {
+      "correct": 8,
+      "predicted": 8,
+      "support": 8
+    },
+    "device_id": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "education_level": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "email_address": {
+      "correct": 9,
+      "predicted": 9,
+      "support": 9
+    },
+    "ethnicity": {
+      "correct": 10,
+      "predicted": 10,
+      "support": 10
+    },
+    "gender": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 4
+    },
+    "geo_coordinates": {
+      "correct": 5,
+      "predicted": 5,
+      "support": 5
+    },
+    "ip_address": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    },
+    "mac_address": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "nationality": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "occupation": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 1
+    },
+    "password": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "payment_card_number": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "person_name": {
+      "correct": 24,
+      "predicted": 29,
+      "support": 31
+    },
+    "phone_number": {
+      "correct": 6,
+      "predicted": 6,
+      "support": 8
+    },
+    "pin": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "postal_address": {
+      "correct": 12,
+      "predicted": 15,
+      "support": 12
+    },
+    "postal_code": {
+      "correct": 11,
+      "predicted": 11,
+      "support": 12
+    },
+    "username": {
+      "correct": 0,
+      "predicted": 3,
+      "support": 0
+    }
+  },
+  "trl-gittables:dev": {
+    "age": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 1
+    },
+    "compensation": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "date_of_birth": {
+      "correct": 12,
+      "predicted": 13,
+      "support": 13
+    },
+    "education_level": {
+      "correct": 0,
+      "predicted": 4,
+      "support": 0
+    },
+    "email_address": {
+      "correct": 16,
+      "predicted": 17,
+      "support": 16
+    },
+    "ethnicity": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    },
+    "gender": {
+      "correct": 6,
+      "predicted": 6,
+      "support": 6
+    },
+    "geo_coordinates": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 4
+    },
+    "health": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "national_id_number": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "occupation": {
+      "correct": 0,
+      "predicted": 2,
+      "support": 0
+    },
+    "password": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "person_name": {
+      "correct": 48,
+      "predicted": 55,
+      "support": 52
+    },
+    "phone_number": {
+      "correct": 15,
+      "predicted": 16,
+      "support": 15
+    },
+    "postal_address": {
+      "correct": 14,
+      "predicted": 18,
+      "support": 16
+    },
+    "postal_code": {
+      "correct": 5,
+      "predicted": 5,
+      "support": 5
+    },
+    "username": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    }
+  },
+  "uci": {
+    "age": {
+      "correct": 22,
+      "predicted": 22,
+      "support": 27
+    },
+    "education_level": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 8
+    },
+    "ethnicity": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 3
+    },
+    "gender": {
+      "correct": 14,
+      "predicted": 14,
+      "support": 15
+    },
+    "nationality": {
+      "correct": 0,
+      "predicted": 0,
+      "support": 4
+    },
+    "occupation": {
+      "correct": 1,
+      "predicted": 1,
+      "support": 6
+    }
+  },
+  "uci:dev": {
+    "age": {
+      "correct": 21,
+      "predicted": 21,
+      "support": 25
+    },
+    "education_level": {
+      "correct": 7,
+      "predicted": 7,
+      "support": 9
+    },
+    "ethnicity": {
+      "correct": 4,
+      "predicted": 4,
+      "support": 4
+    },
+    "gender": {
+      "correct": 12,
+      "predicted": 12,
+      "support": 14
+    },
+    "health": {
+      "correct": 0,
+      "predicted": 1,
+      "support": 0
+    },
+    "occupation": {
+      "correct": 3,
+      "predicted": 3,
+      "support": 5
+    }
+  }
+}

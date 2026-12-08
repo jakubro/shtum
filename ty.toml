@@ -1,0 +1,12 @@
+[environment]
+python-version = "3.11"
+
+[src]
+respect-ignore-files = true
+
+[terminal]
+error-on-warning = true
+
+[analysis]
+# The tools the comparison measures are installed only where `scripts/compare.py` runs them
+allowed-unresolved-imports = ["presidio_structured", "presidio_structured.**"]

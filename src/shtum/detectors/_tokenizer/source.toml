@@ -1,0 +1,10 @@
+# The vendored tokenizer ranks and their licence; written by scripts/fetch_tokenizer.py.
+
+name = "tiktoken cl100k_base"
+url = "https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken"
+sha256 = "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7"
+license = "MIT"
+license_url = "https://raw.githubusercontent.com/openai/tiktoken/4e71bbe0c078468e00fefbf94b39849389f346e5/LICENSE"
+license_sha256 = "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86"
+license_scope = "https://github.com/openai/tiktoken/issues/92#issuecomment-1497875652"
+tokens = 100256

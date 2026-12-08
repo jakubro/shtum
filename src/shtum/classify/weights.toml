@@ -1,0 +1,53 @@
+# Fitted evidence weights; written by scripts/fit_weights.py, do not edit.
+
+version = 1
+all = {name = 0.7995, sibling = 0.7878, words = 0.9828, backs = 1.032, values = 1.2938, lowers = -1.0}
+
+[groups]
+credential = {name = 0.8619, sibling = 0.7878, words = 0.9828, backs = 1.032, values = 0.9224, lowers = -1.0}
+financial = {name = 0.7828, sibling = 0.7878, words = 0.9828, backs = 1.032, values = 1.2901, lowers = -1.0}
+location = {name = 0.788, sibling = 0.7878, words = 0.9828, backs = 1.0327, values = 1.2926, lowers = -1.0}
+personal = {name = 0.7605, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.3803, lowers = -1.0}
+
+[entities]
+biometric_data = {name = 0.7615, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.3803, lowers = -1.0}
+card_security_code = {name = 0.7832, sibling = 0.7878, words = 0.9828, backs = 1.032, values = 1.2901, lowers = -1.0}
+email_address = {name = 0.7003, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.2316, lowers = -1.0}
+employment_status = {name = 0.7613, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.3803, lowers = -1.0}
+gender = {name = 0.7761, sibling = 0.6691, words = 0.9896, backs = 1.0654, values = 1.38, lowers = -1.0}
+health_insurance_number = {name = 0.7614, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.3803, lowers = -1.0}
+mac_address = {name = 0.7582, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.3783, lowers = -1.0}
+person_name = {name = 0.699, sibling = 0.6213, words = 0.9764, backs = 1.0647, values = 1.3797, lowers = -1.0}
+phone_number = {name = 0.7475, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.4632, lowers = -1.0}
+pin = {name = 0.8624, sibling = 0.7878, words = 0.9828, backs = 1.032, values = 0.9224, lowers = -1.0}
+political_opinion = {name = 0.7606, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.3803, lowers = -1.0}
+postal_address = {name = 0.7454, sibling = 0.7878, words = 0.9828, backs = 1.0327, values = 1.3387, lowers = -1.0}
+postal_code = {name = 0.8224, sibling = 0.7878, words = 0.9828, backs = 1.0327, values = 1.1817, lowers = -1.0}
+religion = {name = 0.7605, sibling = 0.6691, words = 0.9762, backs = 1.0647, values = 1.3803, lowers = -1.0}
+us_ssn = {name = 0.7584, sibling = 0.6691, words = 0.9764, backs = 1.0647, values = 1.3783, lowers = -1.0}
+
+[fitted_on]
+all = ["nemotron-pii:fields-train", "schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "synthetic-fields:train", "trl-gittables:fields-dev", "uci:fields-dev"]
+
+[fitted_on.groups]
+credential = ["nemotron-pii:fields-train", "schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "synthetic-fields:train", "trl-gittables:fields-dev"]
+financial = ["nemotron-pii:fields-train", "schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "synthetic-fields:train", "trl-gittables:fields-dev"]
+location = ["schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "trl-gittables:fields-dev"]
+personal = ["nemotron-pii:fields-train", "schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "synthetic-fields:train", "trl-gittables:fields-dev", "uci:fields-dev"]
+
+[fitted_on.entities]
+biometric_data = ["nemotron-pii:fields-train"]
+card_security_code = ["nemotron-pii:fields-train"]
+email_address = ["schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "trl-gittables:fields-dev"]
+employment_status = ["nemotron-pii:fields-train"]
+gender = ["schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "trl-gittables:fields-dev", "uci:fields-dev"]
+health_insurance_number = ["nemotron-pii:fields-train"]
+mac_address = ["nemotron-pii:fields-train", "synthetic-fields:train"]
+person_name = ["schemapile:fields-train", "trl-gittables:fields-dev"]
+phone_number = ["schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "trl-gittables:fields-dev"]
+pin = ["nemotron-pii:fields-train"]
+political_opinion = ["nemotron-pii:fields-train"]
+postal_address = ["schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "trl-gittables:fields-dev"]
+postal_code = ["schemapile:fields-train", "sotab-markup:fields-dev", "sotab:fields-train", "trl-gittables:fields-dev"]
+religion = ["nemotron-pii:fields-train", "sotab-markup:fields-dev"]
+us_ssn = ["nemotron-pii:fields-train", "sotab-markup:fields-dev", "synthetic-fields:train"]

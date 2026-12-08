@@ -1,0 +1,14 @@
+# Where the person-name lists come from; written by scripts/fetch_names.py.
+
+name = "Wikidata"
+url = "https://www.wikidata.org"
+license = "CC0-1.0"
+license_url = "https://creativecommons.org/publicdomain/zero/1.0/"
+endpoint = "https://qlever.dev/api/wikidata"
+index = "Complete Wikidata, TTL from https://dumps.wikimedia.org/wikidatawiki/entities (latest-all.ttl.bz2 from 10.08.2026 munged, latest-lexemes.ttl.bz2 from 07.08.2026), updated LIVE"
+retrieved = "2026-10-25"
+min_carriers = 10
+given_query_sha256 = "d39f4afde7fd0549b1807f55ba054abb873cbc2e5fb55201162e22dba384d783"
+family_query_sha256 = "e22e86be4fef0759b3c17fdadc01fbff5e2fab9825d285957da087e381085432"
+given_names = 31263
+family_names = 84912

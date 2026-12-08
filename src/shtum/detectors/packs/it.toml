@@ -1,0 +1,220 @@
+# Italian pack: field-name vocabulary, value words, and the addresses of Italy and Switzerland.
+# The format is documented in docs/PACKS.md.
+language = "it"
+strip_accents = true
+head_first = true
+holders = [
+  "cliente", "clienti", "utente", "dipendente", "paziente", "membro", "contatto", "persona",
+  "beneficiario", "destinatario", "mittente", "alunno", "studente", "candidato", "socio",
+  "titolare", "genitore", "coniuge", "responsabile", "fornitore",
+]
+qualifiers = ["num", "numero", "nr", "n", "primo", "secondo", "1", "2"]
+fillers = [
+  "-", "?", "n/a", "na", "non noto", "non nota", "sconosciuto", "sconosciuta", "non specificato",
+  "non indicato", "altro", "altri", "nessuno", "null",
+]
+
+[abbreviations]
+num = "numero"
+nr = "numero"
+tel = "telefono"
+cell = "cellulare"
+ind = "indirizzo"
+
+[heads]
+things = [
+  "azienda", "societa", "ditta", "file", "prodotto", "articolo", "progetto", "servizio",
+  "categoria", "gruppo", "paese", "citta", "negozio", "marca", "banca", "corso", "evento",
+  "documento", "conto", "ruolo", "tabella", "campo", "immagine", "modello", "tipo", "stato",
+  "ente", "scuola", "applicazione", "dominio", "regione", "dipartimento", "sito", "agenzia",
+  "piatto", "libro", "film", "gioco", "squadra", "sala", "luogo", "via", "catalogo",
+  "collezione", "form", "tipologia", "id", "cod", "codice", "num", "numero",
+]
+organisations = ["azienda", "societa", "ditta", "fornitore", "associazione", "ente", "banca"]
+not_postal = ["email", "mail", "ip", "mac", "web", "elettronica"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "cognome", "nome_completo", "nominativo", "nome_cognome", "cognome_nome", "nome_cliente",
+  "nome_paziente", "nome_dipendente", "nome_contatto", "nome_titolare", "nome_responsabile",
+  "nome_beneficiario", "nome_destinatario", "nome_alunno", "nome_socio", "autore",
+]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["nome"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = ["data_di_nascita", "data_nascita", "datanascita", "nascita", "anno_nascita"]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "indirizzo", "residenza", "domicilio", "via", "luogo_di_nascita", "luogo_nascita",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["cap", "codice_postale", "codicepostale"]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["eta"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["sesso", "genere"]
+not_after = "things"
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["nazionalita", "cittadinanza"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["email", "e_mail", "posta_elettronica", "indirizzo_email", "mail", "pec"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = ["telefono", "tel", "cellulare", "fax", "recapito_telefonico"]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = ["carta_identita", "numero_documento", "documento_identita"]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = ["codice_fiscale", "codicefiscale", "cod_fiscale", "cf"]
+not_after = "organisations"
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["passaporto", "numero_passaporto"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["patente", "numero_patente"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["numero_conto", "conto_corrente"]
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["stipendio", "salario", "retribuzione", "compenso"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["professione", "occupazione", "mestiere"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["utente", "nome_utente", "login", "creato_da", "modificato_da"]
+not_after = "things"
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["password", "parola_chiave", "parola_d_ordine"]
+
+[[rules]]
+entity = "ip_address"
+tier = "strong"
+tokens = ["indirizzo_ip"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = [
+  "diagnosi", "malattia", "patologia", "gruppo_sanguigno", "allergia", "allergie", "disabilita",
+]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["religione"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["partito_politico", "appartenenza_politica"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["sindacato", "iscrizione_sindacale"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["casellario_giudiziale", "precedenti_penali"]
+
+[[rules]]
+entity = "payment_card_number"
+tier = "strong"
+tokens = ["numero_carta", "carta_di_credito"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["maschio", "femmina", "uomo", "donna", "uomini", "donne", "maschile", "femminile"]
+also = ["misto", "tutti", "entrambi", "unisex", "signore", "signora", "bambino", "bambina"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "f"]
+
+# Written by hand, after the street types and postcode formats of Poste Italiane and Swiss Post.
+[addresses]
+streets = ['(?P<type>{types}) {name},? (?:n\.? ?)?{number}']
+locality = ',? (?:(?:I|CH)-)?(?:\d{5}|[1-9]\d{3}) {town}(?: \({province}\)| {province})?(?:,? {countries})?'
+precheck = '(?i){types}'
+
+[addresses.patterns]
+proper = "{upper}{lower}*'?{lower}+"
+name = "(?:(?:{particles}) )?{proper}(?: (?:(?:{particles}) )?(?:{proper}|[IVX]+)){0,4}"
+number = '\d{1,4}(?:/[A-Za-z0-9]{1,3}|[a-zA-Z])?'
+town = '{proper}(?: (?:di|del|sul|in) {proper}| {proper}){0,2}'
+province = '[A-Z]{2}'
+
+[addresses.lists]
+types = [
+  "Via", "V.", "Viale", "V.le", "Piazza", "P.za", "Piazzale", "Corso", "C.so", "Largo",
+  "Vicolo", "Strada", "Contrada", "Lungomare", "Lungotevere", "Borgo", "Salita", "Galleria",
+]
+particles = ["della", "delle", "degli", "dello", "dei", "del", "di", "da", "dal", "al", "san", "santa"]
+countries = ["Italia", "Svizzera", "Italy", "Switzerland"]

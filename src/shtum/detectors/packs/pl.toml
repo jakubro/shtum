@@ -1,0 +1,202 @@
+# Polish pack: field-name vocabulary, value words, and the addresses of Poland.
+# The format is documented in docs/PACKS.md.
+language = "pl"
+strip_accents = true
+head_first = true
+folds = [["ł", "l"]]
+holders = [
+  "klient", "klienta", "klienci", "uzytkownik", "uzytkownika", "pracownik", "pracownika",
+  "pacjent", "pacjenta", "czlonek", "kontakt", "osoba", "osoby", "odbiorca", "nadawca", "uczen",
+  "student", "kandydat", "rodzic", "malzonek", "wlasciciel",
+]
+qualifiers = ["nr", "numer", "pierwszy", "drugi", "1", "2"]
+fillers = ["-", "?", "n/a", "brak", "brak danych", "nieznany", "nieznana", "inne", "inny", "null"]
+
+[abbreviations]
+nr = "numer"
+tel = "telefon"
+ul = "ulica"
+
+[heads]
+things = [
+  "firmy", "firma", "pliku", "plik", "produktu", "produkt", "artykulu", "projektu", "uslugi",
+  "kategorii", "grupy", "kraju", "miasta", "sklepu", "marki", "banku", "kursu", "wydarzenia",
+  "dokumentu", "dostawcy", "konta", "roli", "tabeli", "pola", "obrazu", "modelu", "typu",
+  "statusu", "szkoly", "aplikacji", "domeny", "regionu", "dzialu", "strony", "organizacji",
+  "ulicy", "towaru", "pozycji", "id", "kod", "numer", "nr",
+]
+organisations = ["firmy", "firma", "dostawcy", "organizacji", "spolki"]
+not_postal = ["email", "mail", "ip", "mac", "www"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "imie", "imiona", "imienia", "nazwisko", "nazwiska", "imie_nazwisko", "imie_i_nazwisko",
+  "nazwisko_rodowe", "drugie_imie", "pelne_imie", "osoba_kontaktowa",
+]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["nazwa"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = ["data_urodzenia", "rok_urodzenia", "urodzony", "urodzona", "data_ur"]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "adres", "ulica", "adres_zamieszkania", "adres_zameldowania", "adres_korespondencyjny",
+  "miejsce_urodzenia", "numer_domu", "numer_mieszkania", "adres_dostawy",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["kod_pocztowy", "kodpocztowy"]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["wiek"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["plec"]
+not_after = "things"
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["obywatelstwo", "narodowosc"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["email", "e_mail", "adres_email", "poczta", "mail"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = ["telefon", "numer_telefonu", "tel_komorkowy", "komorka", "faks"]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = ["pesel", "numer_dowodu", "dowod_osobisty", "seria_dowodu"]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = ["nip"]
+not_after = "organisations"
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["numer_paszportu", "paszport"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["prawo_jazdy", "numer_prawa_jazdy"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["numer_konta", "konto_bankowe", "rachunek_bankowy", "nr_rachunku"]
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["wynagrodzenie", "pensja", "placa"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["zawod", "stanowisko"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["nazwa_uzytkownika", "login", "utworzyl", "zmodyfikowal"]
+not_after = "things"
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["haslo"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = ["diagnoza", "choroba", "schorzenie", "grupa_krwi", "alergia", "alergie", "niepelnosprawnosc", "leki"]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["religia", "wyznanie"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["przynaleznosc_partyjna", "partia_polityczna"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["zwiazek_zawodowy"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["karalnosc", "rejestr_karny"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["mężczyzna", "kobieta", "mężczyźni", "kobiety", "chłopiec", "dziewczyna", "męska", "żeńska", "męski", "żeński"]
+also = ["wszyscy", "oboje", "unisex", "pan", "pani", "dzieci"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "k"]
+
+# Written by hand, after the street types and postcode format of Poczta Polska.
+[addresses]
+streets = [
+  '(?P<type>{types}) {name} {number}',
+  '{name} {number},? {postcode} {town}',
+]
+locality = ',? {postcode} {town}(?:,? {countries})?'
+precheck = '\p{Nd}'
+
+[addresses.patterns]
+proper = '{upper}{lower}+(?:-{upper}{lower}+)*'
+name = '{proper}(?: (?:{proper}|[IVX]+)){0,3}'
+number = '\d{1,4}[a-zA-Z]?(?:/\d{1,4}[a-zA-Z]?)?(?: (?:m\.|lok\.) \d{1,4})?'
+postcode = '\d{2}-\d{3}'
+town = '{proper}(?:[ -]{proper}){0,2}'
+
+[addresses.lists]
+types = ["ul.", "ulica", "al.", "aleja", "pl.", "plac", "os.", "osiedle", "Ul.", "Al.", "Pl.", "Os."]
+countries = ["Polska", "Poland"]

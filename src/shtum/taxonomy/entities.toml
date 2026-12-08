@@ -1,0 +1,350 @@
+# Every entity id shtum names: the groups it belongs to, and what it is.
+# A group is an entity id too, and a top-level group has no parents.
+
+[personal]
+parents = []
+description = "Information about an identifiable natural person."
+
+[person_name]
+parents = ["personal"]
+description = "A natural person's name, in whole or in part."
+
+[given_name]
+parents = ["person_name"]
+description = "A person's given name, also called a first name or forename."
+
+[family_name]
+parents = ["person_name"]
+description = "A person's family name, also called a surname or last name."
+
+[full_name]
+parents = ["person_name"]
+description = "A person's given and family names together."
+
+[nickname]
+parents = ["person_name"]
+description = "A name a person goes by instead of their legal one: a nickname, alias, stage name or chosen name."
+
+[date_of_birth]
+parents = ["personal"]
+description = "A person's date of birth."
+
+[birthplace]
+parents = ["personal", "location"]
+description = "The city, region, country or hospital of a person's birth."
+
+[age]
+parents = ["personal"]
+description = "A person's age."
+
+[gender]
+parents = ["personal"]
+description = "A person's gender or sex."
+
+[marital_status]
+parents = ["personal"]
+description = "A person's marital or partnership status: single, married, divorced, widowed or in a civil partnership."
+
+[nationality]
+parents = ["personal"]
+description = "A person's nationality or citizenship."
+
+[immigration_status]
+parents = ["personal"]
+description = "A person's legal status in a country: citizen by birth or naturalisation, permanent resident, visa holder or refugee."
+
+[residence_country]
+parents = ["personal", "location"]
+description = "The country a person lives in."
+
+[education_level]
+parents = ["personal"]
+description = "A person's level of education or qualification."
+
+[vehicle_identifier]
+parents = ["personal"]
+description = "A vehicle's registration plate or identification number, which leads to its keeper."
+
+[access_badge_number]
+parents = ["personal"]
+description = "The number of a badge or card that opens a building, a car park or another physical space."
+
+[customer_number]
+parents = ["personal"]
+description = "The number or reference by which a business knows a person as its customer."
+
+[pep_status]
+parents = ["personal"]
+description = "Whether a person is a politically exposed person: one who holds or has held a prominent public office, or a relative or close associate of one."
+
+[contact]
+parents = ["personal"]
+description = "A means of reaching a person."
+
+[email_address]
+parents = ["contact"]
+description = "An email address."
+
+[work_email_address]
+parents = ["email_address"]
+description = "An email address a person uses for work, on an employer's or organisation's domain."
+
+[private_email_address]
+parents = ["email_address"]
+description = "An email address a person uses for themselves, on a mail provider's domain or one of their own."
+
+[phone_number]
+parents = ["contact"]
+description = "A telephone or fax number."
+
+[work_phone_number]
+parents = ["phone_number"]
+description = "A telephone or fax number of a person's workplace."
+
+[private_phone_number]
+parents = ["phone_number"]
+description = "A person's own mobile or home telephone number."
+
+[postal_address]
+parents = ["contact", "location"]
+description = "A street address, or a line of one."
+
+[work_address]
+parents = ["postal_address"]
+description = "The address of a person's workplace."
+
+[home_address]
+parents = ["postal_address"]
+description = "The address a person lives at."
+
+[emergency_contact]
+parents = ["contact"]
+description = "The details of the person to contact for someone in an emergency: their name, number or relationship."
+
+[government_id]
+parents = ["personal"]
+description = "A number a state issues to identify a person."
+
+[national_id_number]
+parents = ["government_id"]
+description = "A national identity, personal or social security number, in any country's format."
+
+[us_ssn]
+parents = ["national_id_number"]
+description = "A United States Social Security number."
+
+[tax_id]
+parents = ["government_id"]
+description = "A person's taxpayer identification number."
+
+[passport_number]
+parents = ["government_id"]
+description = "A passport number."
+
+[driver_license_number]
+parents = ["government_id"]
+description = "A driving licence number."
+
+[professional_license_number]
+parents = ["government_id"]
+description = "A number licensing a person to practise a profession, such as medicine or law."
+
+[employment]
+parents = ["personal"]
+description = "A person's work and pay."
+
+[compensation]
+parents = ["employment", "financial"]
+description = "A person's pay: a salary, wage, bonus or commission."
+
+[occupation]
+parents = ["employment"]
+description = "A person's job or profession."
+
+[employment_status]
+parents = ["employment"]
+description = "Whether, and how, a person is employed."
+
+[career_history]
+parents = ["employment"]
+description = "A person's work history, education, skills or certifications, as on a CV."
+
+[employee_number]
+parents = ["employment"]
+description = "The identifier an employer assigns to a member of staff."
+
+[disciplinary_record]
+parents = ["employment"]
+description = "A warning, suspension, dismissal or other corrective action taken against an employee."
+
+[performance_review]
+parents = ["employment"]
+description = "An employer's rating, review or feedback on an employee's performance."
+
+[sick_leave]
+parents = ["employment", "health"]
+description = "A record of a person's days off sick, medical leave or disability leave."
+
+[online_identifier]
+parents = ["personal"]
+description = "An identifier tying online activity to a person: a network address, a device, a session or an account."
+
+[ip_address]
+parents = ["online_identifier"]
+description = "An IPv4 or IPv6 address."
+
+[mac_address]
+parents = ["online_identifier"]
+description = "A network interface's hardware address."
+
+[device_id]
+parents = ["online_identifier"]
+description = "An identifier of a device, such as an IMEI or a hardware serial number."
+
+[advertising_id]
+parents = ["online_identifier"]
+description = "A mobile advertising identifier."
+
+[session_id]
+parents = ["online_identifier"]
+description = "An identifier of a web or application session, or the cookie carrying one."
+
+[username]
+parents = ["online_identifier"]
+description = "An account name or handle."
+
+[special_category]
+parents = ["personal"]
+description = "An attribute privacy law singles out for extra protection."
+
+[health]
+parents = ["special_category"]
+description = "Health information: a condition, diagnosis, medication, allergy, disability or blood type, or a patient's identifier."
+
+[allergy]
+parents = ["health"]
+description = "An allergy or intolerance to a food, a drug, an insect or something in the environment."
+
+[clinical_information]
+parents = ["health"]
+description = "A clinical detail about a person: a diagnosis, treatment, medication, procedure, test result or vital sign."
+
+[medical_record_number]
+parents = ["health"]
+description = "A number a health provider assigns to a patient's record."
+
+[health_insurance_number]
+parents = ["health"]
+description = "A health insurance member, policy or beneficiary number."
+
+[ethnicity]
+parents = ["special_category"]
+description = "A person's racial or ethnic origin."
+
+[religion]
+parents = ["special_category"]
+description = "A person's religious or philosophical belief."
+
+[political_opinion]
+parents = ["special_category"]
+description = "A person's political opinion or party affiliation."
+
+[union_membership]
+parents = ["special_category"]
+description = "A person's trade union membership."
+
+[sexual_orientation]
+parents = ["special_category"]
+description = "A person's sexual orientation or sex life."
+
+[gender_identity]
+parents = ["special_category"]
+description = "A person's gender identity."
+
+[genetic_data]
+parents = ["special_category"]
+description = "A person's genetic information."
+
+[biometric_data]
+parents = ["special_category"]
+description = "A biometric identifier: a fingerprint, a face or voice template, an iris scan."
+
+[criminal_record]
+parents = ["special_category"]
+description = "A person's criminal convictions or offences."
+
+[financial]
+parents = []
+description = "An account, a payment instrument, or a person's pay."
+
+[account_activity]
+parents = ["financial"]
+description = "The transactions, balances or other activity of a person's account, as a statement lists them."
+
+[payment_card_number]
+parents = ["financial"]
+description = "A credit, debit or prepaid card number."
+
+[card_security_code]
+parents = ["financial"]
+description = "A card verification code: a CVV, CVC or CID."
+
+[crypto_wallet_address]
+parents = ["financial"]
+description = "A cryptocurrency wallet address."
+
+[bank_account_number]
+parents = ["financial"]
+description = "A bank account number, in any country's format."
+
+[iban]
+parents = ["bank_account_number"]
+description = "An International Bank Account Number."
+
+[credential]
+parents = []
+description = "A secret that grants access."
+
+[password]
+parents = ["credential"]
+description = "A password or passphrase."
+
+[password_hash]
+parents = ["credential"]
+description = "A hashed password, in a modular-crypt or PHC format."
+
+[pin]
+parents = ["credential"]
+description = "A personal identification number."
+
+[private_key]
+parents = ["credential"]
+description = "A private cryptographic key."
+
+[api_key]
+parents = ["credential"]
+description = "A key that authenticates a client to an API."
+
+[secret]
+parents = ["credential"]
+description = "A random-looking secret that no more specific entity explains."
+
+[access_token]
+parents = ["credential"]
+description = "A bearer token granting access."
+
+[jwt]
+parents = ["access_token"]
+description = "A JSON Web Token."
+
+[location]
+parents = []
+description = "A place or a position."
+
+[geo_coordinates]
+parents = ["location"]
+description = "A latitude and longitude, a coordinate pair, or a geohash."
+
+[postal_code]
+parents = ["location"]
+description = "A postal or ZIP code."

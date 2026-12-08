@@ -1,0 +1,26 @@
+# Hand-written English words that rule out a person's name read from the name lists.
+# `organisation`: a word inside a matched name, or right after it, makes it an organisation or a place.
+# `first`: a run starting with an article, a preposition or a colour is a title, not a name.
+# `calendar`: a lone given name spelled as one of these is a month or a day.
+
+organisation = [
+  "academy", "agency", "airport", "association", "avenue", "ave", "bank", "bay", "beach",
+  "brothers", "building", "cafe", "center", "centre", "church", "city", "clinic", "club", "co",
+  "college", "company", "corp", "corporation", "council", "county", "court", "drive", "estate",
+  "foundation", "fund", "gallery", "gmbh", "group", "hall", "hill", "holdings", "hospital", "hotel",
+  "house", "inc", "institute", "lake", "lane", "llc", "llp", "ltd", "mill", "mount", "museum", "park",
+  "partners", "partnership", "plc", "place", "port", "railway", "rd", "restaurant", "river", "road",
+  "saint", "san", "santa", "school", "sons", "springs", "square", "st", "station", "street", "studio",
+  "studios", "trail", "trust", "university", "valley", "way",
+]
+first = [
+  "a", "al", "an", "das", "der", "die", "el", "la", "las", "le", "les", "los", "the",
+  "at", "by", "for", "from", "in", "of", "on", "to", "with",
+  "black", "blue", "brown", "gold", "golden", "gray", "green", "grey", "orange", "pink", "purple",
+  "red", "silver", "white", "yellow",
+]
+calendar = [
+  "january", "february", "march", "april", "may", "june", "july", "august", "september",
+  "october", "november", "december", "monday", "tuesday", "wednesday", "thursday", "friday",
+  "saturday", "sunday",
+]

@@ -1,0 +1,63 @@
+# The default named-entity model: where it is fetched from, its licence, how its labels are read.
+
+[model]
+name = "gliner-pii"
+repository = "nvidia/gliner-PII"
+revision = "bd23e8ef4425fd04e34c5204ab49ffaa706eae79"
+licence = "NVIDIA Open Model License"
+licence_url = "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/"
+threshold = 0.5
+
+# An empty entity marks a decoy label, asked for so its spans are not read as names or addresses.
+[labels]
+first_name = "person_name"
+last_name = "person_name"
+street_address = "postal_address"
+city = ""
+state = ""
+country = ""
+postal_code = ""
+email = ""
+user_name = ""
+medical_condition = "health"
+blood_type = "health"
+political_view = "political_opinion"
+religious_belief = "religion"
+sexuality = "sexual_orientation"
+race_ethnicity = "ethnicity"
+biometric_identifier = "biometric_data"
+
+[[files]]
+path = "gliner_config.json"
+size = 3290
+sha256 = "798b48ffb6207757145b7c0df3dc81a147c9bef85a886e87da3ab3a11b8ac844"
+
+[[files]]
+path = "pytorch_model.bin"
+size = 1782000995
+sha256 = "a4dfd0dcbd718acc86dca65fa99f1097d2796c8d7a681e1bc42f40f946c03802"
+
+[[files]]
+path = "spm.model"
+size = 2464616
+sha256 = "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd"
+
+[[files]]
+path = "tokenizer.json"
+size = 8649571
+sha256 = "953deb290bdcbd985bb91223801eeb4bea79021f0d2e24ebb764dcd2b0816cf9"
+
+[[files]]
+path = "tokenizer_config.json"
+size = 1912
+sha256 = "90ccec9ada3be53f8ef5da7187ab669ba0a8ae7d5c4d3b7cf10550a24fd7994d"
+
+[[files]]
+path = "special_tokens_map.json"
+size = 970
+sha256 = "b2f1b2f15f29a6b6d9d6ea4eca1675d2c231a71477f151d48f79cc83a625ba21"
+
+[[files]]
+path = "added_tokens.json"
+size = 86
+sha256 = "0a4df7f7953a90443fa51b6ca723242f6cb29e7fc34b1f27fc320c8e60de45b7"

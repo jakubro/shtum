@@ -1,0 +1,56 @@
+# How a field's type limits the entities it can hold.
+# `[hints]` maps a type name, lower-cased and stripped of its parameters, to a kind. A field whose
+# type hint names none of them, or that has no hint, takes its kind from its values: their Python
+# types, or the `[spellings]` its texts match; a kind missing from `[allows]` allows every entity.
+# `[allows]` lists, per kind, the entities and groups a field of that kind can hold; an entity is
+# allowed when it or a group above it is listed.
+# `[spellings]` lists, per kind, families of sets of texts that spell it; a field whose texts,
+# stripped and lower-cased, lie within one family and hold one of its sets whole takes that kind.
+# Blank text counts as missing for every kind; text beside Python bools needs only to be listed.
+# `[categories]` lists what a boolean field, or an integer field of at most `codes` distinct
+# values, may hold beside its kind's entities: categories coded as flags or numbers.
+
+[hints]
+boolean = ["bool", "boolean", "bit"]
+integer = [
+  "bigint", "bigserial", "byte", "int", "int16", "int2", "int32", "int4", "int64", "int8", "integer",
+  "long", "mediumint", "serial", "short", "smallint", "smallserial", "tinyint", "uint16", "uint32",
+  "uint64", "uint8",
+]
+decimal = [
+  "decimal", "double", "double precision", "float", "float16", "float32", "float4", "float64",
+  "float8", "money", "number", "numeric", "real", "smallmoney",
+]
+temporal = [
+  "date", "datetime", "datetime2", "datetimeoffset", "duration", "interval", "smalldatetime", "time",
+  "time with time zone", "time without time zone", "timestamp", "timestamp with time zone",
+  "timestamp without time zone", "timestamptz", "timetz",
+]
+uuid = ["uniqueidentifier", "uuid"]
+
+[allows]
+boolean = []
+integer = [
+  "age", "bank_account_number", "card_security_code", "compensation", "date_of_birth", "device_id",
+  "government_id", "health_insurance_number", "medical_record_number", "payment_card_number",
+  "phone_number", "pin", "postal_code",
+]
+decimal = [
+  "age", "bank_account_number", "card_security_code", "compensation", "date_of_birth", "device_id",
+  "geo_coordinates", "government_id", "health_insurance_number", "medical_record_number",
+  "payment_card_number", "phone_number", "pin", "postal_code",
+]
+temporal = ["date_of_birth"]
+uuid = ["credential", "online_identifier"]
+
+[categories]
+entities = [
+  "education_level", "employment_status", "gender", "nationality", "occupation", "special_category",
+]
+codes = 20
+
+[spellings]
+boolean = [
+  [["true", "false"], ["t", "f"], ["true"], ["false"]],
+  [["yes", "no"], ["y", "n"], ["yes"], ["y"], ["n"]],
+]

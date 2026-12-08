@@ -1,0 +1,7 @@
+# The test and mutation limits python.just passes to run-capped.sh.
+PYTHON_TEST_MINUTES := "30"
+PYTHON_TEST_MEMORY_MB := "16384"
+PYTHON_TEST_PROCESS_MB := "32768"
+PYTHON_MUTATE_MINUTES := "110"
+PYTHON_MUTATE_MEMORY_MB := "16384"
+PYTHON_MUTATE_PROCESS_MB := "32768"

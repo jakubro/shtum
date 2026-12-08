@@ -1,0 +1,206 @@
+# Dutch pack: field-name vocabulary, value words, and the addresses of the Netherlands and Belgium.
+# The format is documented in docs/PACKS.md.
+language = "nl"
+strip_accents = true
+compounds = true
+holders = [
+  "klant", "klanten", "gebruiker", "medewerker", "werknemer", "patient", "lid", "leden",
+  "contact", "persoon", "begunstigde", "ontvanger", "afzender", "leerling", "student",
+  "kandidaat", "ouder", "partner", "verantwoordelijke", "relatie",
+]
+qualifiers = ["nr", "nummer", "eerste", "tweede", "1", "2"]
+fillers = ["-", "?", "n/a", "onbekend", "niet opgegeven", "geen", "anders", "overig", "null"]
+
+[abbreviations]
+nr = "nummer"
+tel = "telefoon"
+adr = "adres"
+
+[heads]
+things = [
+  "bedrijf", "bedrijfs", "bestand", "bestands", "product", "producten", "artikel", "project",
+  "dienst", "categorie", "groep", "land", "stad", "plaats", "winkel", "merk", "bank", "cursus",
+  "evenement", "document", "leverancier", "rekening", "rol", "tabel", "veld", "afbeelding",
+  "model", "type", "status", "instelling", "school", "applicatie", "domein", "regio", "afdeling",
+  "site", "organisatie", "straat", "map", "menu", "boek", "film", "spel", "team", "zaal",
+]
+organisations = ["bedrijf", "bedrijfs", "leverancier", "organisatie", "instelling", "vereniging"]
+not_postal = ["email", "mail", "ip", "mac", "web"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "voornaam", "voornamen", "achternaam", "tussenvoegsel", "familienaam", "geboortenaam",
+  "roepnaam", "volledige_naam", "klantnaam", "contactpersoon", "voorletters", "meisjesnaam",
+]
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["naam"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = ["geboortedatum", "geboortejaar", "geboren_op", "geb_datum"]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "adres", "straat", "straatnaam", "huisnummer", "woonadres", "factuuradres", "afleveradres",
+  "postadres", "geboorteplaats",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["postcode"]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["leeftijd"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["geslacht", "gender", "aanhef"]
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["nationaliteit"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["email", "e_mail", "emailadres", "e_mailadres", "mail"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = ["telefoon", "telefoonnummer", "mobiel", "mobiele_nummer", "gsm", "fax"]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = [
+  "bsn", "burgerservicenummer", "sofinummer", "rijksregisternummer", "identiteitskaart",
+  "paspoort_of_id",
+]
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["paspoortnummer", "paspoort"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["rijbewijsnummer", "rijbewijs"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["rekeningnummer", "bankrekening", "bankrekeningnummer"]
+not_after = "organisations"
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["salaris", "loon", "brutoloon", "nettoloon", "uurloon"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["beroep", "functie"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["gebruikersnaam", "inlognaam", "login", "aangemaakt_door", "gewijzigd_door"]
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["wachtwoord"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = ["diagnose", "ziekte", "aandoening", "bloedgroep", "allergie", "allergieen", "handicap", "medicatie"]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["religie", "geloof", "kerkgenootschap"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["partijlidmaatschap", "politieke_partij"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["vakbond", "vakbondslidmaatschap"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["strafblad", "veroordelingen"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["man", "vrouw", "mannen", "vrouwen", "jongen", "meisje", "mannelijk", "vrouwelijk"]
+also = ["gemengd", "allen", "beide", "unisex", "heer", "mevrouw", "kinderen"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "v"]
+
+# Written by hand, after the street types and postcode formats of PostNL and bpost.
+[addresses]
+streets = [
+  '{upper}{lower}+(?P<type>{glued}) {number}',
+  '{upper}{lower}+(?P<type>{glued_weak}) {number},? {postcode} {town}',
+  '(?:{proper} ){1,3}(?P<type>{types}) {number}',
+  '(?P<type>{prefixes}) (?:(?:{particles}) )?{proper}(?: {proper}){0,2} {number}',
+]
+locality = ',? {postcode} {town}(?:,? {countries})?'
+postcodes = ["nl_postcode"]
+precheck = '\p{Nd}'
+postcode_precheck = '\p{Nd}{4} ?[A-Z]{2}'
+
+[addresses.patterns]
+proper = '{upper}{lower}+(?:-{upper}{lower}+)*'
+number = '\d{1,5}(?: ?[a-zA-Z]{1,2})?(?:-\d{1,4})?'
+nl_postcode = '[1-9]\d{3} ?(?:A[A-CE-Z]|B[ABD-Z]|[C-RT-Z][A-Z]|S[BCE-RT-Z])'
+postcode = '{nl_postcode}|(?:B-)?[1-9]\d{3}'
+town = "(?:'s-|Den )?{proper}(?: (?:aan|op|bij) (?:de |den )?{proper}| {proper}){0,2}"
+
+[addresses.lists]
+glued = [
+  "straat", "laan", "weg", "plein", "gracht", "kade", "singel", "dijk", "steeg", "dreef", "steenweg",
+]
+glued_weak = ["park", "hof", "baan", "pad", "markt", "ring", "wal", "haven", "veld", "erf"]
+types = ["Straat", "Laan", "Weg", "Plein", "Kade", "Singel", "Dijk", "Steenweg"]
+prefixes = ["Laan", "Plein", "Rue", "Avenue"]
+particles = ["van", "van de", "van der", "van den", "de", "der", "den", "het", "ter", "ten"]
+countries = ["Nederland", "België", "Belgie", "Netherlands", "Belgium"]

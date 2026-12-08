@@ -1,0 +1,239 @@
+# Spanish pack: field-name vocabulary, value words, and the addresses of ES, MX, AR, CO and CL.
+# The format is documented in docs/PACKS.md.
+language = "es"
+strip_accents = true
+head_first = true
+holders = [
+  "cliente", "clientes", "usuario", "empleado", "paciente", "miembro", "contacto", "persona",
+  "beneficiario", "destinatario", "remitente", "alumno", "estudiante", "candidato", "socio",
+  "titular", "padre", "madre", "conyuge", "responsable", "victima", "asociado",
+]
+qualifiers = ["num", "numero", "nro", "no", "primer", "segundo", "1", "2"]
+fillers = [
+  "-", "?", "n/a", "na", "s/d", "sin dato", "sin datos", "desconocido", "desconocida",
+  "no especificado", "no informado", "otro", "otros", "ninguno", "null",
+]
+
+[abbreviations]
+num = "numero"
+nro = "numero"
+tel = "telefono"
+cp = "codigo postal"
+dir = "direccion"
+fec = "fecha"
+nac = "nacimiento"
+
+[heads]
+things = [
+  "empresa", "compania", "archivo", "fichero", "producto", "articulo", "proyecto", "servicio",
+  "categoria", "grupo", "pais", "ciudad", "tienda", "marca", "banco", "curso", "evento",
+  "documento", "proveedor", "cuenta", "rol", "tabla", "campo", "imagen", "modelo", "tipo",
+  "estado", "establecimiento", "escuela", "aplicacion", "dominio", "region", "departamento",
+  "sitio", "agencia", "plato", "menu", "libro", "pelicula", "juego", "equipo", "sala", "lugar",
+  "calle", "hospital", "permanencia", "estructura", "actuacion", "id", "cod", "codigo", "num",
+  "numero", "nro",
+]
+organisations = ["empresa", "compania", "proveedor", "asociacion", "establecimiento", "banco"]
+not_postal = ["correo", "email", "ip", "mac", "web", "electronico", "electronica"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "nombre_completo", "nombres", "apellido", "apellidos", "primer_apellido", "segundo_apellido",
+  "apellido_paterno", "apellido_materno", "nombre_apellido", "nombre_y_apellido",
+  "nombres_apellidos", "nombre_cliente", "nombre_paciente", "nombre_empleado", "nombre_contacto",
+  "nombre_titular", "nombre_responsable", "nombre_victima", "nombre_asociado",
+  "nombre_beneficiario", "nombre_destinatario",
+  "nombre_alumno", "nombre_socio", "autor",
+]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["nombre"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = [
+  "fecha_nacimiento", "fecha_de_nacimiento", "fechanacimiento", "nacimiento", "fecha_nac",
+  "ano_nacimiento", "anio_nacimiento",
+]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "direccion", "domicilio", "calle", "lugar_de_nacimiento", "lugar_nacimiento",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["codigo_postal", "codigopostal", "cp"]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["edad"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["sexo", "genero"]
+not_after = "things"
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["nacionalidad", "ciudadania"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["correo", "correo_electronico", "email", "mail", "e_mail", "correo_e"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = ["telefono", "tel", "celular", "movil", "fax"]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = [
+  "dni", "nie", "numero_documento", "documento_identidad", "cedula", "curp", "rut", "run",
+  "numero_seguridad_social", "nss",
+]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = ["nif", "rfc", "cuit", "cuil", "numero_fiscal"]
+not_after = "organisations"
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["pasaporte", "numero_pasaporte"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["licencia_conducir", "licencia_de_conducir", "carnet_conducir", "permiso_conducir"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["numero_cuenta", "cuenta_bancaria", "cbu", "clabe"]
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["salario", "sueldo", "remuneracion", "salario_bruto", "salario_neto"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["profesion", "ocupacion", "oficio", "puesto"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["usuario", "nombre_usuario", "login", "creado_por", "modificado_por"]
+not_after = "things"
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["contrasena", "clave", "clave_acceso"]
+
+[[rules]]
+entity = "ip_address"
+tier = "strong"
+tokens = ["direccion_ip"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = [
+  "diagnostico", "enfermedad", "patologia", "grupo_sanguineo", "alergia", "alergias",
+  "discapacidad", "antecedentes_medicos",
+]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["religion"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["afiliacion_politica", "partido_politico"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["sindicato", "afiliacion_sindical"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["antecedentes_penales"]
+
+[[rules]]
+entity = "payment_card_number"
+tier = "strong"
+tokens = ["numero_tarjeta", "tarjeta_credito", "tarjeta_debito"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["masculino", "femenino", "hombre", "mujer", "hombres", "mujeres", "varón", "niño", "niña"]
+also = ["mixto", "todos", "ambos", "unisex", "señor", "señora"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "f", "h", "v"]
+
+# Written by hand, after the street types and postcode formats of Correos, Correos de Mexico,
+# Correo Argentino, 4-72 and Correos de Chile.
+[addresses]
+streets = [
+  '(?P<type>{types}) {name},? (?:{number}|s/n)',
+]
+locality = ',? (?:{colonia},? )?(?:(?:C\.?P\.? )?{postcode} {town}|{town},? (?:C\.?P\.? )?{postcode})(?:,? {region})?(?:,? {countries})?'
+precheck = '(?i){types}'
+
+[addresses.patterns]
+proper = '{upper}{lower}+(?:-{upper}{lower}+)*'
+name = '(?:(?:{particles}) )?{proper}(?: (?:(?:{particles}) )?(?:{proper}|\d{1,2} de {proper})){0,4}'
+number = '(?:No\.? |Nº ?|#)?\d{1,5}[a-zA-Z]?(?: ?- ?\d{1,4})?'
+postcode = '\d{5}|[A-Z]?\d{4}(?:[A-Z]{3})?|\d{6,7}'
+town = '{proper}(?: (?:de|del|de la) {proper}| {proper}){0,3}'
+colonia = '(?:Col\.? |Colonia )?{proper}(?: {proper}){0,2}'
+region = '{upper}{2,4}|{proper}(?: {proper}){0,2}'
+
+[addresses.lists]
+types = [
+  "Calle", "C/", "Avenida", "Avda.", "Av.", "Paseo", "Plaza", "Pza.", "Camino", "Carrera",
+  "Cra.", "Diagonal", "Transversal", "Ronda", "Travesía", "Pasaje", "Bulevar", "Boulevard",
+  "Calzada", "Callejón", "Costanera", "Autopista",
+]
+particles = ["de la", "de los", "de las", "del", "de", "la", "los", "las", "el"]
+countries = ["España", "México", "Mexico", "Argentina", "Colombia", "Chile"]

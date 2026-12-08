@@ -1,0 +1,727 @@
+# English pack: field-name vocabulary, value words, and the addresses of the US, UK, CA, AU and IE.
+# The format is documented in docs/PACKS.md.
+language = "en"
+holders = [
+  "applicant", "buyer", "contact", "customer", "donor", "employee", "guardian", "guest", "member",
+  "patient", "recipient", "sender", "spouse", "student", "subscriber", "user",
+]
+qualifiers = ["first", "number", "second", "third"]
+fillers = [
+  "-", "?", "n/a", "na", "nan", "none", "null", "not known", "not stated", "not specified", "other",
+  "others", "prefer not to say", "declined", "missing", "unknown", "unknown/invalid", "unspecified",
+]
+
+[abbreviations]
+acct = "account"
+addr = "address"
+adr = "address"
+adres = "address"
+cd = "code"
+cust = "customer"
+dt = "date"
+edu = "education"
+emp = "employee"
+fname = "first name"
+lname = "last name"
+mac = "mac address"
+mname = "middle name"
+nbr = "number"
+nm = "name"
+no = "number"
+num = "number"
+usr = "user"
+
+[heads]
+things = [
+  "account", "agency", "branch", "brand", "building", "business", "campaign", "category", "channel",
+  "city", "cluster", "column", "company", "country", "domain", "employer", "event", "field", "file",
+  "group", "host", "list", "location", "merchant", "metric", "office", "organisation",
+  "organization", "partner", "plan", "product", "program", "project", "region", "report",
+  "reseller", "segment", "site", "stage", "status", "store", "supplier", "survey", "table", "team",
+  "template", "tier", "type", "vendor", "venue", "workflow",
+]
+organisations = [
+  "business", "company", "corporate", "customer", "merchant", "organisation", "organization",
+  "partner", "reseller", "seller", "supplier", "vendor",
+]
+payers = [
+  "affiliate", "agency", "company", "customer", "event", "merchant", "partner", "platform", "refund",
+  "reseller", "supplier", "total", "vendor",
+]
+not_postal = ["email", "ip", "mac"]
+cover = ["term", "partial", "total", "permanent", "temporary"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "first_name", "last_name", "middle_name", "given_name", "family_name", "sur_name", "surname",
+  "forename", "maiden_name", "customer_name", "contact_name", "employee_name", "patient_name",
+  "author_name", "recipient", "recipient_name", "name_first", "name_last", "name_given",
+  "name_middle", "middle_names", "preferred_name", "emergency_contact", "emergency_contact_name",
+  "next_of_kin", "spouse_name", "father_name", "mother_name", "parent_name", "guardian_name",
+]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = ["legal_name", "nickname", "nick_name"]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = ["full_name"]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["display_name"]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["name"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["owner", "author", "contact"]
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = [
+  "date_of_birth", "dob", "birth_date", "birthdate", "birthday", "born_on", "born_at",
+  "year_of_birth", "birth_year", "yob", "birth_month", "birth_day", "month_of_birth",
+  "day_of_birth",
+]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["age"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["gender", "sex", "gender_code", "sex_code", "is_female", "is_male"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["female", "male"]
+position = "whole"
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["nationality", "citizenship", "nationality_code"]
+
+[[rules]]
+entity = "education_level"
+tier = "strong"
+tokens = ["education_level", "highest_education", "education_code", "education_number"]
+
+[[rules]]
+entity = "education_level"
+tier = "weak"
+tokens = ["education"]
+
+[[rules]]
+entity = "vehicle_identifier"
+tier = "strong"
+tokens = ["vin", "license_plate", "licence_plate", "number_plate", "registration_plate"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["email", "email_address", "e_mail", "e_mail_address"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = [
+  "phone", "phone_number", "telephone", "mobile", "mobile_number", "fax", "msisdn", "cell",
+  "cell_phone", "mobile_phone", "tel", "telephone_number", "contact_number", "phone_no",
+]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "address", "street", "address_line1", "address_line2", "address_line_1", "address_line_2",
+  "address1", "address2", "address_line",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = ["street_address", "billing_address", "shipping_address", "mailing_address", "home_address"]
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["postal_code", "postcode", "post_code", "zip", "zip_code", "zipcode"]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = [
+  "ssn", "social_security_number", "national_id", "national_id_number", "national_insurance_number",
+  "nino", "birth_number", "bsn", "pesel", "ppsn", "pps_number", "dni", "nie", "nir", "cpr",
+  "cpr_number", "hetu", "personnummer", "fodselsnummer", "personal_identity_number",
+  "social_insurance_number", "aadhaar", "aadhaar_number",
+]
+
+[[rules]]
+entity = "national_id_number"
+tier = "weak"
+tokens = ["sin", "id_number"]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = [
+  "tax_id", "vat_number", "nif", "steuer_id", "cpf", "tfn", "tax_file_number",
+  "permanent_account_number",
+]
+not_after = "organisations"
+
+[[rules]]
+entity = "tax_id"
+tier = "weak"
+tokens = ["tin"]
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["passport_number", "passport_no"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = [
+  "drivers_license", "driver_license", "driving_licence", "drivers_license_number",
+  "driver_license_number", "driving_licence_number",
+]
+
+[[rules]]
+entity = "professional_license_number"
+tier = "strong"
+tokens = ["professional_license_number", "medical_license_number"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = [
+  "salary", "salary_amount", "wage", "hourly_rate", "pay_rate", "base_pay", "gross_pay", "net_pay",
+  "compensation", "bonus", "commission",
+]
+not_after = "payers"
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["annual_salary", "base_salary", "hourly_wage"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["occupation", "job_title", "profession", "occupation_code"]
+
+[[rules]]
+entity = "employment_status"
+tier = "strong"
+tokens = ["employment_status"]
+
+[[rules]]
+entity = "ip_address"
+tier = "strong"
+tokens = [
+  "ip", "ip_address", "ipaddr", "ip_addr", "client_ip", "remote_ip", "remote_addr", "source_ip",
+  "ipv4", "ipv6", "ipv4_address", "ipv6_address",
+]
+
+[[rules]]
+entity = "mac_address"
+tier = "strong"
+tokens = ["mac_address", "mac_addr"]
+
+[[rules]]
+entity = "device_id"
+tier = "strong"
+tokens = ["device_id", "device_identifier"]
+
+[[rules]]
+entity = "advertising_id"
+tier = "strong"
+tokens = ["advertising_id", "ad_id", "idfa", "gaid", "aaid"]
+
+[[rules]]
+entity = "session_id"
+tier = "strong"
+tokens = ["session_id", "cookie_id"]
+
+[[rules]]
+entity = "online_identifier"
+tier = "strong"
+tokens = ["visitor_id"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["username", "user_name", "screen_name", "login_name"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = [
+  "created_by", "modified_by", "updated_by", "deleted_by", "changed_by", "approved_by", "edited_by",
+  "created_by_user", "create_user", "update_user", "modify_user", "create_person", "update_person",
+  "owner_login", "user_login", "login_user",
+]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = [
+  "diagnosis", "diagnoses", "diagnosis_code", "diagnosis_notes", "icd10", "icd10_code",
+  "icd9_code", "icd_code", "blood_type", "blood_group", "medical_condition", "health_condition",
+  "medication", "prescription", "allergy", "allergies", "disability_status", "type_of_disability",
+]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = ["disability"]
+not_after = "cover"
+
+[[rules]]
+entity = "medical_record_number"
+tier = "strong"
+tokens = ["medical_record_number", "mrn"]
+
+[[rules]]
+entity = "health_insurance_number"
+tier = "strong"
+tokens = [
+  "health_insurance_number", "medicare_number", "health_plan_beneficiary_number",
+  "health_plan_number", "health_plan_id",
+]
+
+[[rules]]
+entity = "ethnicity"
+tier = "strong"
+tokens = ["ethnicity", "ethnic_group", "race", "ethnicity_code", "race_code"]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = [
+  "religion", "religious_affiliation", "religion_code", "religious_belief", "religious_beliefs",
+  "faith",
+]
+
+[[rules]]
+entity = "sexual_orientation"
+tier = "strong"
+tokens = ["sexual_orientation", "sexuality"]
+
+[[rules]]
+entity = "gender_identity"
+tier = "strong"
+tokens = ["gender_identity"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = [
+  "political_affiliation", "political_party", "party_affiliation", "political_view",
+  "political_views",
+]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["union_membership", "trade_union"]
+
+[[rules]]
+entity = "genetic_data"
+tier = "strong"
+tokens = ["genetic_data", "genotype"]
+
+[[rules]]
+entity = "biometric_data"
+tier = "strong"
+tokens = [
+  "biometric_data", "voiceprint", "biometric_identifier", "biometric_id", "biometric_template",
+  "fingerprint_template", "iris_scan", "retina_scan",
+]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["criminal_record", "criminal_history", "conviction", "convictions"]
+
+[[rules]]
+entity = "payment_card_number"
+tier = "strong"
+tokens = ["card_number", "card_no", "credit_card", "debit_card", "cc_number"]
+
+[[rules]]
+entity = "card_security_code"
+tier = "strong"
+tokens = ["cvv", "cvv2", "cvc", "cvc2", "csc", "card_security_code", "cvv_code", "cvc_code"]
+
+[[rules]]
+entity = "card_security_code"
+tier = "lowers"
+tokens = ["year", "years"]
+position = "anywhere"
+
+[[rules]]
+entity = "pin"
+tier = "weak"
+tokens = ["pin", "pin_code"]
+
+[[rules]]
+entity = "pin"
+tier = "lowers"
+tokens = ["year", "years"]
+position = "anywhere"
+
+[[rules]]
+entity = "crypto_wallet_address"
+tier = "strong"
+tokens = ["wallet_address", "crypto_wallet", "bitcoin_address", "btc_address", "eth_address"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["bank_account_number", "bank_account"]
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "credential"
+tier = "strong"
+tokens = ["password_salt"]
+
+[[rules]]
+entity = "credential"
+tier = "weak"
+tokens = ["key"]
+position = "whole"
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["password", "passwd", "pwd", "passphrase"]
+
+[[rules]]
+entity = "password_hash"
+tier = "strong"
+tokens = ["password_hash", "password_digest", "hashed_password", "encrypted_password"]
+
+[[rules]]
+entity = "password_hash"
+tier = "weak"
+tokens = ["hash"]
+position = "whole"
+
+[[rules]]
+entity = "private_key"
+tier = "strong"
+tokens = ["private_key"]
+
+[[rules]]
+entity = "api_key"
+tier = "strong"
+tokens = ["api_key", "secret_access_key", "client_secret"]
+
+[[rules]]
+entity = "secret"
+tier = "strong"
+tokens = ["secret_key"]
+
+[[rules]]
+entity = "secret"
+tier = "strong"
+tokens = ["secret"]
+position = "end-of-longer"
+
+[[rules]]
+entity = "secret"
+tier = "weak"
+tokens = ["secret"]
+position = "whole"
+
+[[rules]]
+entity = "access_token"
+tier = "strong"
+tokens = ["access_token", "refresh_token", "session_token"]
+
+[[rules]]
+entity = "access_token"
+tier = "strong"
+tokens = ["token"]
+position = "end-of-longer"
+
+[[rules]]
+entity = "access_token"
+tier = "weak"
+tokens = ["token"]
+position = "whole"
+
+[[rules]]
+entity = "access_token"
+tier = "lowers"
+tokens = ["public_key_token"]
+
+[[rules]]
+entity = "geo_coordinates"
+tier = "strong"
+tokens = [
+  "latitude", "longitude", "lat", "lon", "lng", "geo_lat", "geo_lng", "coordinates",
+  "geo_location", "geolocation", "geohash", "geo_hash", "gps",
+]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = [
+  "male", "female", "man", "woman", "men", "women", "boy", "girl", "boys", "girls", "non-binary",
+  "nonbinary", "intersex",
+]
+also = [
+  "unisex", "kids", "adult", "adults", "child", "children", "both", "all", "mixed",
+]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = [
+  "m", "f", "x",
+]
+
+[[values]]
+entity = "education_level"
+source = "written by hand, after US Census educational attainment and ISCED 2011 level names"
+backs = true
+words = [
+  "less than high school", "some high school", "high school", "high school diploma",
+  "high school graduate", "high school graduate or equivalent", "hs grad", "ged", "some college",
+  "some college no degree", "associate degree", "associates degree", "associate's degree",
+  "assoc acdm", "assoc voc", "bachelor", "bachelors", "bachelor's", "bachelor degree",
+  "bachelors degree", "bachelor's degree", "master", "masters", "master's", "master degree",
+  "masters degree", "master's degree", "doctorate", "doctoral degree", "phd", "ph.d.",
+  "professional degree", "prof school", "postgraduate", "postgraduate degree", "graduate degree",
+  "undergraduate", "undergraduate degree", "primary school", "primary education",
+  "secondary school", "secondary education", "upper secondary", "lower secondary",
+  "tertiary education", "elementary school", "middle school", "junior high school", "vocational",
+  "vocational training", "vocational school", "trade school", "no schooling", "no formal education",
+  "preschool", "college degree", "university degree", "college graduate", "university graduate",
+]
+also = [
+  "primary", "secondary", "tertiary", "college", "university", "graduate", "diploma", "1st 4th",
+  "5th 6th", "7th 8th", "9th", "10th", "11th", "12th",
+]
+
+[[values]]
+entity = "occupation"
+source = "written by hand"
+backs = true
+words = [
+  "accountant", "actor", "actress", "architect", "baker", "barber", "bartender", "bookkeeper",
+  "bricklayer", "butcher", "carpenter", "cashier", "chef", "chemist", "civil servant", "cleaner",
+  "clerk", "construction worker", "cook", "dentist", "doctor", "driver", "economist", "electrician",
+  "engineer", "entrepreneur", "factory worker", "farmer", "firefighter", "fisherman", "gardener",
+  "hairdresser", "homemaker", "housekeeper", "housemaid", "housewife", "house wife", "janitor",
+  "journalist", "labourer", "laborer", "lawyer", "librarian", "machinist", "mechanic", "midwife",
+  "musician", "nurse", "painter", "paramedic", "pharmacist", "photographer", "physician", "pilot",
+  "plumber", "police officer", "postman", "professor", "programmer", "psychologist", "receptionist",
+  "salesman", "salesperson", "scientist", "secretary", "soldier", "surgeon", "tailor", "teacher",
+  "school teacher", "technician", "therapist", "veterinarian", "waiter", "waitress", "welder",
+  "blue collar", "white collar", "self employed", "tech support", "craft repair", "exec managerial",
+  "prof specialty", "handlers cleaners", "machine op inspct", "adm clerical", "farming fishing",
+  "transport moving", "priv house serv", "protective serv", "armed forces", "other service",
+]
+also = [
+  "admin", "admin.", "manager", "management", "sales", "services", "business", "retired", "student",
+  "unemployed", "director", "consultant", "analyst", "developer", "designer", "writer", "artist",
+  "banker", "officer", "worker", "employee", "self",
+]
+
+[[values]]
+entity = "ethnicity"
+source = "written by hand, after US OMB race and ethnicity categories and UK ONS ethnic groups"
+words = [
+  "asian", "hispanic", "latino", "latina", "latinx", "hispanic or latino", "not hispanic or latino",
+  "black or african american", "african american", "africanamerican", "american indian",
+  "american indian or alaska native", "alaska native", "native american", "native hawaiian",
+  "native hawaiian or other pacific islander", "pacific islander", "asian or pacific islander",
+  "asian pac islander", "amer indian eskimo", "middle eastern", "middle eastern or north african",
+  "caucasian", "two or more races", "multiracial", "mixed race", "white british", "white irish",
+  "black british", "black african", "black caribbean", "aboriginal", "first nations",
+]
+also = [
+  "white", "black", "mixed", "indian", "chinese", "pakistani", "bangladeshi", "arab", "indigenous",
+]
+
+[[values]]
+entity = "nationality"
+source = "written by hand, after the English short names of ISO 3166-1"
+backs = true
+words = [
+  "afghanistan", "albania", "algeria", "andorra", "angola", "antigua and barbuda", "argentina",
+  "armenia", "australia", "austria", "azerbaijan", "bahamas", "bahrain", "bangladesh", "barbados",
+  "belarus", "belgium", "belize", "benin", "bhutan", "bolivia", "bosnia and herzegovina",
+  "botswana", "brazil", "brunei", "bulgaria", "burkina faso", "burundi", "cabo verde", "cape verde",
+  "cambodia", "cameroon", "canada", "central african republic", "chad", "chile", "china",
+  "colombia", "comoros", "congo", "costa rica", "cote d'ivoire", "ivory coast", "croatia", "cuba",
+  "cyprus", "czechia", "czech republic", "democratic republic of the congo", "denmark", "djibouti",
+  "dominica", "dominican republic", "ecuador", "egypt", "el salvador", "equatorial guinea",
+  "eritrea", "estonia", "eswatini", "ethiopia", "fiji", "finland", "france", "gabon", "gambia",
+  "georgia", "germany", "ghana", "greece", "grenada", "guatemala", "guinea", "guinea-bissau",
+  "guyana", "haiti", "honduras", "hong kong", "hungary", "iceland", "india", "indonesia", "iran",
+  "iraq", "ireland", "israel", "italy", "jamaica", "japan", "jordan", "kazakhstan", "kenya",
+  "kiribati", "kosovo", "kuwait", "kyrgyzstan", "laos", "latvia", "lebanon", "lesotho", "liberia",
+  "libya", "liechtenstein", "lithuania", "luxembourg", "madagascar", "malawi", "malaysia",
+  "maldives", "mali", "malta", "marshall islands", "mauritania", "mauritius", "mexico",
+  "micronesia", "moldova", "monaco", "mongolia", "montenegro", "morocco", "mozambique", "myanmar",
+  "namibia", "nauru", "nepal", "netherlands", "new zealand", "nicaragua", "niger", "nigeria",
+  "north korea", "north macedonia", "norway", "oman", "pakistan", "palau", "palestine", "panama",
+  "papua new guinea", "paraguay", "peru", "philippines", "poland", "portugal", "puerto rico",
+  "qatar", "romania", "russia", "russian federation", "rwanda", "saint kitts and nevis",
+  "saint lucia", "saint vincent and the grenadines", "samoa", "san marino", "sao tome and principe",
+  "saudi arabia", "senegal", "serbia", "seychelles", "sierra leone", "singapore", "slovakia",
+  "slovenia", "solomon islands", "somalia", "south africa", "south korea", "korea", "south sudan",
+  "spain", "sri lanka", "sudan", "suriname", "sweden", "switzerland", "syria", "taiwan",
+  "tajikistan", "tanzania", "thailand", "timor-leste", "togo", "tonga", "trinidad and tobago",
+  "tunisia", "turkey", "turkiye", "turkmenistan", "tuvalu", "uganda", "ukraine",
+  "united arab emirates", "united kingdom", "uk", "great britain", "england", "scotland", "wales",
+  "northern ireland", "united states", "united states of america", "usa", "uruguay",
+  "uzbekistan", "vanuatu", "vatican city", "venezuela", "vietnam", "yemen", "zambia", "zimbabwe",
+]
+
+
+[[values]]
+entity = "religion"
+source = "written by hand, after the faiths census forms most often list"
+words = [
+  "christian", "christianity", "catholic", "protestant", "evangelical",
+  "methodist", "baptist", "lutheran", "anglican", "episcopalian", "presbyterian", "pentecostal",
+  "orthodox", "eastern orthodox", "greek orthodox", "russian orthodox", "mormon",
+  "jehovah's witness", "muslim", "islam", "sunni", "shia", "jewish", "judaism", "hindu",
+  "hinduism", "buddhist", "buddhism", "sikh", "sikhism", "jain", "shinto", "taoist", "bahai",
+  "zoroastrian", "atheist", "agnostic",
+]
+also = ["no religion", "nonreligious", "non-religious", "unaffiliated", "spiritual"]
+
+[[values]]
+entity = "sexual_orientation"
+source = "written by hand"
+words = [
+  "heterosexual", "straight", "homosexual", "gay", "lesbian", "bisexual", "pansexual", "asexual",
+  "queer",
+]
+
+[[values]]
+entity = "health"
+source = "written by hand, after the ABO and Rh blood groups"
+backs = true
+patterns = ['(?:A|B|AB|O) ?[+-]', '(?i)(?:A|B|AB|O) (?:pos|neg)(?:itive|ative)?']
+
+[[values]]
+entity = "health"
+source = "written by hand, after the shape of ICD-10 codes"
+backs = true
+patterns = ['[A-TV-Z][0-9][0-9AB](?:\.[0-9A-TV-Z]{1,4})?']
+[[ranges]]
+entity = "geo_coordinates"
+low = -180
+high = 180
+decimals = 4
+
+[[ranges]]
+entity = "age"
+low = 0
+high = 120
+decimals = 0
+
+# Written by hand, after USPS Publication 28 appendix C1 and USPS state codes, Royal Mail postcode
+# areas, Canada Post province symbols and Australia Post state abbreviations.
+[addresses]
+streets = [
+  '\d{1,6}[A-Za-z]?(?:[-/]\d{1,6}[A-Za-z]?)?,? (?:{direction} )?{street_word}(?: {street_word}){0,3} (?P<type>{types:upper})\.?(?: {direction})?{unit}?',
+]
+locality = '(?:,? {town})?(?:,? {region})?(?:,? {countries})?'
+postcodes = ["uk_postcode", "ca_postcode"]
+precheck = '(?i)\b{types}'
+postcode_precheck = '[A-Z]\p{Nd}'
+
+[addresses.patterns]
+proper = "(?:[A-Z][a-z]*['\u2019]?)?[A-Z][a-z'\u2019]+"
+direction = '{directions}\b\.?'
+street_word = '{proper}(?:-{proper})?|[A-Z]{2,}|\d{1,3}(?:st|nd|rd|th|ST|ND|RD|TH)|St\.|Mt\.'
+unit = ',? ?(?:#|{units:upper}\b\.? ?#?)[A-Za-z0-9-]{1,6}\b'
+town_word = 'St\.|Mt\.|{proper}\b'
+town = '{town_word}(?:[ -]{town_word}){0,3}|[A-Z]{2,}\b(?: [A-Z]{2,}\b){0,3}'
+region = '{us_states} \d{5}(?:-\d{4})?|{uk_postcode}|{eircode}|{ca_provinces}\.?,? {ca_postcode}|{au_states},? \d{4}'
+uk_postcode = '{uk_areas}\d[A-Z\d]? ?\d[ABD-HJLNP-UW-Z]{2}'
+ca_postcode = '{ca_first}\d{ca_letters} ?\d{ca_letters}\d'
+eircode = '{eircode_letters}\d[\dW] ?(?:\d|{eircode_letters}){4}'
+
+[addresses.lists]
+types = [
+  "Alley", "Avenue", "Ave", "Av", "Boulevard", "Blvd", "Broadway", "Bypass", "Causeway", "Circle",
+  "Cir", "Close", "Common", "Commons", "Court", "Ct", "Cove", "Crescent", "Cres", "Crossing",
+  "Drive", "Dr", "Embankment", "Esplanade", "Expressway", "Expy", "Freeway", "Fwy", "Gardens",
+  "Gdns", "Green", "Grove", "Heights", "Highway", "Hwy", "Hill", "Junction", "Lane", "Ln", "Loop",
+  "Mews", "Parade", "Pde", "Park", "Parkway", "Pkwy", "Pass", "Path", "Pike", "Place", "Pl",
+  "Plaza", "Plz", "Point", "Promenade", "Quay", "Ridge", "Rise", "Road", "Rd", "Row", "Run",
+  "Square", "Sq", "Strand", "Street", "St", "Terrace", "Ter", "Tce", "Trail", "Trl", "Turnpike",
+  "Tpke", "Village", "Walk", "Way", "Wharf",
+]
+units = ["Apartment", "Apt", "Flat", "Floor", "Fl", "Room", "Rm", "Suite", "Ste", "Unit"]
+directions = ["N", "S", "E", "W", "NE", "NW", "SE", "SW", "North", "South", "East", "West"]
+countries = [
+  "USA", "U.S.A.", "U.S.", "United States", "UK", "United Kingdom", "Canada", "Australia",
+  "Ireland",
+]
+us_states = [
+  "AL", "AK", "AS", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "GU", "HI", "ID", "IL",
+  "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MP", "MS", "MO", "MT", "NE", "NV",
+  "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "PR", "RI", "SC", "SD", "TN", "TX",
+  "UT", "VT", "VI", "VA", "WA", "WV", "WI", "WY",
+]
+uk_areas = [
+  "AB", "AL", "B", "BA", "BB", "BD", "BH", "BL", "BN", "BR", "BS", "BT", "CA", "CB", "CF", "CH",
+  "CM", "CO", "CR", "CT", "CV", "CW", "DA", "DD", "DE", "DG", "DH", "DL", "DN", "DT", "DY", "E",
+  "EC", "EH", "EN", "EX", "FK", "FY", "G", "GL", "GU", "GY", "HA", "HD", "HG", "HP", "HR", "HS",
+  "HU", "HX", "IG", "IM", "IP", "IV", "JE", "KA", "KT", "KW", "KY", "L", "LA", "LD", "LE", "LL",
+  "LN", "LS", "LU", "M", "ME", "MK", "ML", "N", "NE", "NG", "NN", "NP", "NR", "NW", "OL", "OX",
+  "PA", "PE", "PH", "PL", "PO", "PR", "RG", "RH", "RM", "S", "SA", "SE", "SG", "SK", "SL", "SM",
+  "SN", "SO", "SP", "SR", "SS", "ST", "SW", "SY", "TA", "TD", "TF", "TN", "TQ", "TR", "TS", "TW",
+  "UB", "W", "WA", "WC", "WD", "WF", "WN", "WR", "WS", "WV", "YO", "ZE",
+]
+ca_provinces = ["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"]
+au_states = ["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"]
+ca_letters = [
+  "A", "B", "C", "E", "G", "H", "J", "K", "L", "M", "N", "P", "R", "S", "T", "V", "W", "X", "Y", "Z",
+]
+ca_first = ["A", "B", "C", "E", "G", "H", "J", "K", "L", "M", "N", "P", "R", "S", "T", "V", "X", "Y"]
+eircode_letters = ["A", "C", "D", "E", "F", "H", "K", "N", "P", "R", "T", "V", "W", "X", "Y"]

@@ -1,0 +1,697 @@
+# Every named number in src/shtum the numbers page lists.
+# [[number]] sets a score, threshold, share, length or reach; [[bound]] is the rest.
+
+[[number]]
+label = "Verdict threshold"
+module = "shtum.classify"
+constant = "_THRESHOLD"
+set = "hand"
+meaning = "A candidate is a verdict only when its calibrated score reaches this."
+
+[[number]]
+label = "Command threshold"
+module = "shtum.cli"
+constant = "_THRESHOLD"
+set = "hand"
+meaning = "`shtum scan` counts an item at or above this when `--threshold` is not given."
+
+[[number]]
+label = "Binary probe"
+module = "shtum.readers"
+constant = "_BINARY_PROBE"
+set = "hand"
+meaning = "A file is skipped as binary when a NUL character appears among its first this many characters."
+
+[[number]]
+label = "Group majority"
+module = "shtum.classify"
+constant = "_MAJORITY"
+set = "hand"
+meaning = "A group is a candidate when the entities under it hold more than this share of the field's distinct values."
+
+[[number]]
+label = "Group dominance"
+module = "shtum.classify"
+constant = "_DOMINANT"
+set = "hand"
+meaning = "A group is a candidate only when no entity or group directly under it holds this share or more of the values the group holds."
+
+[[number]]
+label = "Backing"
+module = "shtum.classify"
+constant = "_BACKING"
+set = "hand"
+meaning = "A value-word signal scoring this or less counts as backing a name; a higher one counts as words that name the entity themselves."
+
+[[number]]
+label = "Decimal places"
+module = "shtum.classify"
+constant = "_PLACES"
+set = "hand"
+meaning = "Contributions and fused scores are rounded to this many places, the places calibration knots are fitted at."
+
+[[number]]
+label = "Dispute: name"
+module = "shtum.classify"
+constant = "_NAMED"
+set = "sweep"
+meaning = "A field is disputed when its strongest name signal scores at least this and its values name an unrelated entity."
+
+[[number]]
+label = "Dispute: values"
+module = "shtum.classify"
+constant = "_VALUED"
+set = "sweep"
+meaning = "...and the values' strongest evidence is at least this."
+
+[[number]]
+label = "Dispute: rival"
+module = "shtum.classify"
+constant = "_RIVAL"
+set = "sweep"
+meaning = "A field is also disputed when the top candidate and the next unrelated one are close and the lower scores at least this."
+
+[[number]]
+label = "Dispute: margin"
+module = "shtum.classify"
+constant = "_MARGIN"
+set = "sweep"
+meaning = "...and the two are within this of each other."
+
+[[number]]
+label = "Adjudicator's pick"
+module = "shtum.classify"
+constant = "_CHOSEN"
+set = "sweep"
+meaning = "An adjudicator's pick adds this to the picked candidate's fused score."
+
+[[number]]
+label = "Covered by a pick"
+module = "shtum.scanner._adjudication"
+constant = "_COVERED"
+set = "hand"
+meaning = "An entity under a picked group has its fused score multiplied by one plus this, so the pick halves it."
+
+[[number]]
+label = "Validated"
+module = "shtum.detectors._tiers"
+constant = "VALIDATED"
+set = "hand"
+meaning = "The score of a finding a checksum, a numbering plan or a decoded structure proves."
+
+[[number]]
+label = "Structural"
+module = "shtum.detectors._tiers"
+constant = "STRUCTURAL"
+set = "hand"
+meaning = "The score of a finding only its grammar or structure supports."
+
+[[number]]
+label = "Pattern"
+module = "shtum.detectors._tiers"
+constant = "PATTERN"
+set = "hand"
+meaning = "The score of a finding a pattern alone supports."
+
+[[number]]
+label = "Pack rule: strong"
+module = "shtum.detectors.packs._pack"
+constant = "SCORES"
+key = "strong"
+set = "hand"
+meaning = "The signal a pack rule of tier `strong` gives its entity, and the signal of values drawn mostly from a word list that names its entity on its own."
+
+[[number]]
+label = "Pack rule: weak"
+module = "shtum.detectors.packs._pack"
+constant = "SCORES"
+key = "weak"
+set = "hand"
+meaning = "The signal a rule of tier `weak` gives."
+
+[[number]]
+label = "Pack rule: lowers"
+module = "shtum.detectors.packs._pack"
+constant = "SCORES"
+key = "lowers"
+set = "hand"
+meaning = "The signal a rule of tier `lowers` gives against its entity."
+
+[[number]]
+label = "Sibling"
+module = "shtum.detectors.names"
+constant = "_SIBLING_SCORE"
+set = "hand"
+meaning = "The signal a sibling's name, a value list that only backs a name, or a numeric range gives an entity the field's own name already signals."
+
+[[number]]
+label = "Value words"
+module = "shtum.detectors.packs._pack"
+constant = "MOSTLY"
+set = "hand"
+meaning = "A word list names its entity when more than this share of a field's values lie within it, and a numeric range backs a name when more than this share of its numbers carry the range's decimals."
+
+[[number]]
+label = "Shortest token text"
+module = "shtum.detectors._tokenizer"
+constant = "_SHORT"
+set = "hand"
+meaning = "A text under this many bytes has its line breaks removed before its bytes per token are measured."
+
+[[number]]
+label = "Glued word piece"
+module = "shtum.detectors.names"
+constant = "_MIN_PIECE"
+set = "hand"
+meaning = "Each part a glued or compound name word splits into has at least this many characters."
+
+[[number]]
+label = "Compound word tail"
+module = "shtum.detectors.names"
+constant = "_MIN_TAIL"
+set = "hand"
+meaning = "A word split off the end of a compound name word has at least this many characters."
+
+[[number]]
+label = "Rule confidence: high"
+module = "shtum.detectors.rules"
+constant = "CONFIDENCE"
+key = "high"
+set = "hand"
+meaning = "The score of a rule match whose filter program sets its confidence to `high`; a match whose program sets none scores the rule's own score from the corpus."
+
+[[number]]
+label = "Rule confidence: medium"
+module = "shtum.detectors.rules"
+constant = "CONFIDENCE"
+key = "medium"
+set = "hand"
+meaning = "The score a filter program's `medium` confidence gives."
+
+[[number]]
+label = "Rule confidence: low"
+module = "shtum.detectors.rules"
+constant = "CONFIDENCE"
+key = "low"
+set = "hand"
+meaning = "The score a filter program's `low` confidence gives."
+
+[[number]]
+label = "Rule specificity"
+module = "shtum.detectors.rules"
+constant = "SPECIFICITY"
+set = "hand"
+meaning = "The specificity of a rule the corpus gives none; a match inside a match of a rule more specific than its own is dropped."
+
+[[number]]
+label = "Random-looking run"
+module = "shtum.detectors.randomness"
+constant = "_RANDOM"
+set = "hand"
+meaning = "The score of a random-looking run that is not hex."
+
+[[number]]
+label = "Hex run"
+module = "shtum.detectors.randomness"
+constant = "_HEX"
+set = "hand"
+meaning = "The score of a run of hex digits, which a digest and a secret share."
+
+[[number]]
+label = "Bytes per token"
+module = "shtum.detectors.randomness"
+constant = "_MAX_RATIO"
+set = "hand"
+meaning = "A run is random-looking only when `cl100k_base` needs a token for fewer than this many of its bytes."
+
+[[number]]
+label = "Digits"
+module = "shtum.detectors.randomness"
+constant = "_MAX_DIGITS"
+set = "hand"
+meaning = "...and under this share of it is digits."
+
+[[number]]
+label = "Entropy margin"
+module = "shtum.detectors.randomness"
+constant = "_ENTROPY_MARGIN"
+set = "hand"
+meaning = "...and its entropy is within this many bits of a random string of its length over the alphabet below."
+
+[[number]]
+label = "Random alphabet"
+module = "shtum.detectors.randomness"
+constant = "_ALPHABET"
+set = "hand"
+meaning = "The number of symbols the entropy of a random string of a candidate's length is measured over."
+
+[[number]]
+label = "Base64 block"
+module = "shtum.detectors.randomness"
+constant = "_BASE64_BLOCK"
+set = "hand"
+meaning = "A stretch of a path-like run is judged whole as one base64 value only when its length is a multiple of this."
+
+[[number]]
+label = "Declaring context"
+module = "shtum.detectors.randomness"
+constant = "_DECLARING"
+set = "hand"
+meaning = "A candidate is never flagged when the text at most this many characters before it declares it a digest or an SSH key."
+
+[[number]]
+label = "Identifier time ahead"
+module = "shtum.detectors.randomness"
+constant = "_YEAR"
+set = "hand"
+meaning = "An identifier's embedded time is plausible up to this many seconds after now."
+
+[[number]]
+label = "Earliest KSUID"
+module = "shtum.detectors.randomness"
+constant = "_KSUID_EARLIEST"
+set = "hand"
+meaning = "...and a KSUID's from this time on, in seconds since 1970."
+
+[[number]]
+label = "Earliest ULID"
+module = "shtum.detectors.randomness"
+constant = "_ULID_EARLIEST"
+set = "hand"
+meaning = "...a ULID's from this time on, in milliseconds since 1970."
+
+[[number]]
+label = "Earliest ObjectId"
+module = "shtum.detectors.randomness"
+constant = "_OBJECTID_EARLIEST"
+set = "hand"
+meaning = "...and an ObjectId's from this time on, in seconds since 1970; a plausible time makes the candidate an identifier, never flagged."
+
+[[number]]
+label = "Readable word head"
+module = "shtum.detectors.randomness"
+constant = "_WORD_HEAD"
+set = "hand"
+meaning = "A word inside a candidate reads as a word only when its first part has at least this many characters."
+
+[[number]]
+label = "Readable word ratio"
+module = "shtum.detectors.randomness"
+constant = "_WORD_RATIO"
+set = "hand"
+meaning = "...and `cl100k_base` reads that part as one token, or needs a token for more than this many of its bytes."
+
+[[number]]
+label = "Dashed groups"
+module = "shtum.detectors.randomness"
+constant = "_DASHED_PARTS"
+set = "hand"
+meaning = "A run split at `-`, `_` and `.` into at least this many groups of one length, at least half of them unreadable, is a token rather than words."
+
+[[number]]
+label = "Letters of decoded text"
+module = "shtum.detectors.randomness"
+constant = "_TEXT_LETTERS"
+set = "hand"
+meaning = "Base64 decoding to at least this share of letters, outside spaces, in two words or more, is plain text and never flagged."
+
+[[number]]
+label = "Shortest run"
+module = "shtum.detectors.randomness"
+constant = "_MIN_LENGTH"
+set = "hand"
+meaning = "The fewest characters a random-looking candidate has."
+
+[[number]]
+label = "Longest run"
+module = "shtum.detectors.randomness"
+constant = "_MAX_LENGTH"
+set = "hand"
+meaning = "The most characters a random-looking candidate has."
+
+[[number]]
+label = "Open key block"
+module = "shtum.detectors.credentials"
+constant = "_PEM_MIN_BASE64"
+set = "hand"
+meaning = "A private key block with no closing line is reported only when its body holds at least this many base64 characters."
+
+[[number]]
+label = "URI user part reach"
+module = "shtum.detectors.formats._emails"
+constant = "_USERINFO_WIDTH"
+set = "hand"
+meaning = "An at sign is a URI's user part, not an email address, when a `://` with no break before the local part lies within this many characters of it."
+
+[[number]]
+label = "Decoding depth"
+module = "shtum.detectors._decoding"
+constant = "DEPTH"
+set = "hand"
+meaning = "Encoded text is decoded and scanned again at most this many encodings deep."
+
+[[number]]
+label = "Shortest base64 run"
+module = "shtum.detectors._decoding"
+constant = "_BASE64_RUN"
+set = "hand"
+meaning = "A run of base64 characters is decoded only when it has at least this many."
+
+[[number]]
+label = "Shortest hex run"
+module = "shtum.detectors._decoding"
+constant = "_HEX_RUN"
+set = "hand"
+meaning = "A run of hex digits is decoded only when it has at least this many."
+
+[[number]]
+label = "Shortest decoded text"
+module = "shtum.detectors._decoding"
+constant = "_MIN_DECODED"
+set = "hand"
+meaning = "Base64 or hex decoded text is scanned again only when it has at least this many characters..."
+
+[[number]]
+label = "Printable decoded text"
+module = "shtum.detectors._decoding"
+constant = "_PRINTABLE"
+set = "hand"
+meaning = "...and at least this share of them print or are line breaks and tabs."
+
+[[number]]
+label = "Sibling reach in text"
+module = "shtum.scanner._keyed"
+constant = "_BLOCK_REACH"
+set = "hand"
+meaning = "A name attached to a value in text takes as siblings at most this many names of its block on each side."
+
+[[number]]
+label = "Inline pair value"
+module = "shtum.scanner._pairs"
+constant = "_MID_LINE"
+set = "hand"
+meaning = "A `key: value` pair inside a line is read only when its value has at most this many characters."
+
+[[number]]
+label = "Object key reach"
+module = "shtum.scanner._pairs"
+constant = "_KEY_WINDOW"
+set = "hand"
+meaning = "The key naming a JSON object, which gives the pairs inside it their parent path, is looked for at most this many characters before its opening brace."
+
+[[number]]
+label = "Private key length"
+module = "shtum.scanner._plausible"
+constant = "_KEY_MATERIAL"
+set = "hand"
+meaning = "A value named as a private key is plausible when it holds a key block's header, or has at least this many characters, no space and no more characters than the plausibility check allows a secret."
+
+[[number]]
+label = "Context before a national id"
+module = "shtum.detectors.formats._national_ids"
+constant = "_CONTEXT_REACH"
+set = "hand"
+meaning = "A national id whose written form is common is found only when a word naming it appears within this many characters before it."
+
+[[number]]
+label = "Lone given name"
+module = "shtum.detectors.people"
+constant = "_LONE"
+set = "hand"
+meaning = "The score of a given name that is the whole value; a name of two words up to the longest name below scores as a pattern does."
+
+[[number]]
+label = "Carriers of a lone name"
+module = "shtum.detectors.people"
+constant = "_LONE_MIN_CARRIERS"
+set = "hand"
+meaning = "A lone given name is a finding only when at least this many people carry it."
+
+[[number]]
+label = "Longest name"
+module = "shtum.detectors.people"
+constant = "_MAX_WORDS"
+set = "hand"
+meaning = "A name holds at most this many words."
+
+[[number]]
+label = "Kingfisher confidence: high"
+module = "shtum.extras.kingfisher"
+constant = "_SCORES"
+key = "high"
+set = "hand"
+meaning = "The score of a Kingfisher finding of `high` confidence."
+
+[[number]]
+label = "Kingfisher confidence: medium"
+module = "shtum.extras.kingfisher"
+constant = "_SCORES"
+key = "medium"
+set = "hand"
+meaning = "The score of a Kingfisher finding of `medium` confidence."
+
+[[number]]
+label = "Kingfisher confidence: low"
+module = "shtum.extras.kingfisher"
+constant = "_SCORES"
+key = "low"
+set = "hand"
+meaning = "The score of a Kingfisher finding of `low` confidence."
+
+[[number]]
+label = "Local model value length"
+module = "shtum.extras.llm"
+constant = "_VALUE_CHARACTERS"
+set = "hand"
+meaning = "Each value sent to the local model is cut to this many characters."
+
+[[number]]
+label = "Local model siblings"
+module = "shtum.extras.llm"
+constant = "_SIBLINGS"
+set = "hand"
+meaning = "At most this many siblings' names are sent to the local model with a field."
+
+[[number]]
+label = "NER window"
+module = "shtum.extras.ner"
+constant = "_WINDOW"
+set = "hand"
+meaning = "The model reads a value in windows of this many words and punctuation marks."
+
+[[number]]
+label = "NER stride"
+module = "shtum.extras.ner"
+constant = "_STRIDE"
+set = "hand"
+meaning = "Each window starts this many words after the one before, so neighbouring windows overlap."
+
+[[bound]]
+module = "shtum.cli"
+constant = "_CLEAN"
+meaning = "The exit code of a run where nothing counts"
+
+[[bound]]
+module = "shtum.cli"
+constant = "_FOUND"
+meaning = "The exit code of a run where an item counts"
+
+[[bound]]
+module = "shtum.cli"
+constant = "_FAILED"
+meaning = "The exit code of a run that failed"
+
+[[bound]]
+module = "shtum.cli._masking"
+constant = "_EXCERPT"
+meaning = "The most characters an excerpt shows before its length"
+
+[[bound]]
+module = "shtum.cli._progress"
+constant = "_REDRAW_SECONDS"
+meaning = "How often the progress bar redraws"
+
+[[bound]]
+module = "shtum.readers"
+constant = "MAX_MEMBER"
+meaning = "The largest archive member read, in bytes; a larger one is refused"
+
+[[bound]]
+module = "shtum.readers"
+constant = "MAX_ARCHIVE"
+meaning = "The most bytes an archive's members decompress to; a larger archive is refused"
+
+[[bound]]
+module = "shtum.readers"
+constant = "MAX_DEPTH"
+meaning = "The deepest archives nest; a deeper one is refused"
+
+[[bound]]
+module = "shtum.readers"
+constant = "MAX_MEMBERS"
+meaning = "The most members an archive holds; one with more is refused"
+
+[[bound]]
+module = "shtum.readers._formats"
+constant = "_FIELD_LIMIT"
+meaning = "The largest CSV field the reader accepts"
+
+[[bound]]
+module = "shtum.detectors.credentials"
+constant = "_DER_DEPTH"
+meaning = "The deepest a key's DER structure is parsed"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_BODY"
+meaning = "The length of a checksummed token's body, as its format defines it"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_CHECKSUM"
+meaning = "The length of the checksum such a token ends in"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_MACAROON_VERSION"
+meaning = "The macaroon version a PyPI token encodes"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_LOCATION"
+meaning = "A macaroon field's tag, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_IDENTIFIER"
+meaning = "A macaroon field's tag, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_VERIFICATION"
+meaning = "A macaroon field's tag, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_SIGNATURE"
+meaning = "A macaroon field's tag, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._checks"
+constant = "_SIGNATURE_SIZE"
+meaning = "The length of a macaroon's signature, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._identifiers"
+constant = "_PESEL_CENTURIES"
+meaning = "The century a Polish PESEL's month offset encodes, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors.formats._payments"
+constant = "_IBAN_LENGTHS"
+meaning = "Each country's IBAN length, as the standard defines it"
+
+[[bound]]
+module = "shtum.detectors.formats._emails"
+constant = "_LOCAL_PART_WIDTH"
+meaning = "The longest local part an email address has, as the standard defines it"
+
+[[bound]]
+module = "shtum.detectors.formats._emails"
+constant = "_BMP"
+meaning = "The first code point outside Unicode's basic plane"
+
+[[bound]]
+module = "shtum.detectors.people"
+constant = "_BMP"
+meaning = "The first code point outside Unicode's basic plane"
+
+[[bound]]
+module = "shtum.detectors.people"
+constant = "_GEORGIAN"
+meaning = "The code points of the Georgian script, written without capitals"
+
+[[bound]]
+module = "shtum.detectors.randomness"
+constant = "_KSUID_EPOCH"
+meaning = "The epoch a KSUID counts from, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._runs"
+constant = "_MEMBER"
+meaning = "The byte that marks a character of a run in the copy a scan skips through"
+
+[[bound]]
+module = "shtum.detectors._syntax"
+constant = "_OPENINGS"
+meaning = "The most openings a pattern's precheck lists"
+
+[[bound]]
+module = "shtum.detectors._syntax"
+constant = "_OPENING_WIDTH"
+meaning = "The longest opening a pattern's precheck lists"
+
+[[bound]]
+module = "shtum.detectors.formats._text"
+constant = "_LINES_APART"
+meaning = "How close two lines a precheck keeps are merged into one span to scan"
+
+[[bound]]
+module = "shtum.extras.ner.__main__"
+constant = "_CHUNK"
+meaning = "The bytes the model download reads at a time"
+
+[[bound]]
+module = "shtum.classify.weights"
+constant = "_UNIT"
+meaning = "The weights of a `Weights()` built with none, not the shipped ones"
+
+[[bound]]
+module = "shtum.detectors._decoding"
+constant = "_REMEMBERED"
+meaning = "A cache size"
+
+[[bound]]
+module = "shtum.detectors.randomness"
+constant = "_REMEMBERED"
+meaning = "A cache size"
+
+[[bound]]
+module = "shtum.scanner._pairs"
+constant = "_REMEMBERED"
+meaning = "A cache size"
+
+[[bound]]
+module = "shtum.detectors.names"
+constant = "_REMEMBERED_NAMES"
+meaning = "A cache size"
+
+[[bound]]
+module = "shtum.detectors.names"
+constant = "_MEMOIZED_VALUES"
+meaning = "A cache size"
+
+[[bound]]
+module = "shtum.cli._paths"
+constant = "_ABSENT_ON_WINDOWS"
+meaning = "The Windows error codes that mean a path is absent"
+
+[[bound]]
+module = "shtum.detectors._identifiers"
+constant = "_NIR_NO_MONTH"
+meaning = "The month digits a French NIR may not hold, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._identifiers"
+constant = "_TFN_WEIGHTS"
+meaning = "The check weights of an Australian tax file number, by its length, as the format defines them"
+
+[[bound]]
+module = "shtum.detectors._identifiers"
+constant = "_VERHOEFF_STEP"
+meaning = "The permutation of the Verhoeff check digit algorithm"
+
+[[bound]]
+module = "shtum.detectors.credentials"
+constant = "_PGP_SECRET_KEY_TAGS"
+meaning = "The OpenPGP packet tags of a secret key, as the format defines them"

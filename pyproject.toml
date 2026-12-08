@@ -1,0 +1,233 @@
+[project]
+name = "shtum"
+dynamic = ["version"]
+description = "Find sensitive data in values, and classify named fields of structured data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Jakub Roman" }]
+keywords = ["pii", "secrets", "privacy", "data-classification", "sensitive-data", "redaction"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["click>=8.5.0", "phonenumbers>=9.0.41", "rich>=15.0.0", "rich-click>=1.9.9"]
+
+[project.scripts]
+shtum = "shtum.cli:main"
+
+[project.optional-dependencies]
+presidio = ["presidio-analyzer>=2.2.364", "tldextract>=5.4.0"]
+kingfisher = ["kingfisher-secret-scanner>=1.5.0"]
+frames = ["narwhals>=2.27.1"]
+ner = ["gliner>=0.2.29"]
+parquet = ["narwhals>=2.27.1", "pyarrow>=26.0.0"]
+yaml = ["ruamel.yaml>=0.19.1"]
+xlsx = ["python-calamine>=0.9.1"]
+speed = ["tiktoken>=0.14.0"]
+dev = [
+  "shtum[presidio,kingfisher,frames,ner,parquet,yaml,xlsx,speed]",
+  "pytest>=9.1.1",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.3",
+  "ty>=0.0.105",
+  "deptry>=0.25.1",
+  "pyarrow>=26.0.0",
+  "pandas>=3.1.0",
+  "polars>=2.0.0",
+  "import-linter>=2.15",
+  "hypothesis>=6.170.5",
+  "mutmut>=3.8.0",
+  "pytest-xdist>=3.8.0",
+  "torch>=2.0.0",
+  "vulture>=2.16",
+  "pytest-socket>=0.8.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/jakubro/shtum"
+Repository = "https://github.com/jakubro/shtum"
+Issues = "https://github.com/jakubro/shtum/issues"
+
+[build-system]
+requires = ["hatchling>=1.32.4"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/shtum/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shtum"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["site/"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.deptry]
+known_first_party = ["shtum"]
+
+[tool.deptry.per_rule_ignores]
+DEP002 = [
+  "shtum",
+  "pytest",
+  "pytest-cov",
+  "pytest-socket",
+  "ruff",
+  "ty",
+  "deptry",
+  "pyarrow",
+  "pandas",
+  "polars",
+  "import-linter",
+  "hypothesis",
+  "mutmut",
+  "pytest-xdist",
+  "torch",
+  "vulture",
+]
+
+[tool.importlinter]
+root_package = "shtum"
+
+[[tool.importlinter.contracts]]
+name = "packages depend downward only"
+type = "layers"
+containers = ["shtum"]
+layers = [
+  "cli",
+  "readers | scanner",
+  "classify | detectors | eval | extras | frames",
+  "taxonomy",
+  "types",
+]
+
+[tool.coverage.run]
+data_file = "/tmp/.coverage-shtum"
+branch = true
+parallel = true
+patch = ["subprocess"]
+
+[tool.coverage.report]
+fail_under = 65
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+cache_dir = "/tmp/.pytest_cache-shtum"
+
+filterwarnings = ["error"]
+addopts = ["-pharness.hypothesis_profiles", "--disable-socket", "--allow-unix-socket"]
+
+[tool.vulture]
+paths = ["src", "tests"]
+ignore_decorators = ["@pytest.fixture", "@group.command"]
+ignore_names = [
+  # overrides the base class's hook, which presidio calls
+  "validate_result",
+  # expat parser callbacks, set by assignment
+  "EntityDeclHandler",
+  "ExternalEntityRefHandler",
+  "StartElementHandler",
+  "EndElementHandler",
+  "CharacterDataHandler",
+  # read by pytest
+  "pytestmark",
+  # a rich-click setting, read by rich-click
+  "TEXT_MARKUP",
+  # http.server dispatches on these names
+  "do_POST",
+  "log_message",
+  # the context manager protocol passes the traceback
+  "trace",
+  # used by the accuracy scripts, which vulture does not read
+  "record_baseline",
+  "measured_languages",
+  "LANGUAGE_HOLDOUT_SETS",
+  # assigned to build a subclass of the series under test
+  "__class__",
+]
+
+[tool.mutmut]
+source_paths = ["src"]
+also_copy = ["harness", "scripts", "docs"]
+pytest_add_cli_args = ["--hypothesis-profile=mutate"]
+process_isolation = "forkserver"
+use_git_change_detection = false
+do_not_mutate_patterns = [
+  # the set only spares walking a finished entity again; every loop is found without it
+  "^    finished\\.add\\(entity\\)$",
+  # _require_pairs has refused unequal lengths before the zip
+  "zip\\(labelled, (verdicts|findings), strict=True\\)",
+  # `correct` is read only for entities expected or predicted, never for None
+  "^            correct\\.update\\(\\[expected\\] if expected else \\[\\]\\)$",
+  # only the flag's truth, and that it sorts after an end's 0, is read
+  "for position, is_start in \\(\\(span\\.start, 1\\), \\(span\\.end, 0\\)\\)",
+  # the dicts are ordered sets; their values are never read
+  "^            active\\[[01]\\]\\[index\\] = None$",
+  # codec names are case-insensitive
+  "^            line = raw\\.decode\\(\"utf-8\"\\)$",
+  # codec names are case-insensitive; a dropped encoding fails the ASCII-locale write test
+  "^    with path\\.open\\(\"w\", encoding=\"utf-8\"\\) as handle:$",
+  # json reads ensure_ascii for its truth only, so None writes as False does
+  "^            handle\\.write\\(json\\.dumps\\(record, ensure_ascii=False\\)",
+  # _detect returns one list per text it is given, and _check refuses any other count first
+  "zip\\(distinct, self\\._detect\\(distinct\\), strict=True\\)",
+  "zip\\((collected|texts), results, strict=True\\)",
+  # a chain length is only ever compared, so any increasing transform of it ranks the same
+  "^            \\(_chain\\(taxonomy, group, known\\) \\+ 1 for group in taxonomy\\.ancestors\\(entity\\)\\),$",
+  "^            default=0,$",
+  # no tier scores 0, so a score above zero and one at or above it pick the same signals
+  "^        held = \\{signal\\.entity for signal in own if signal\\.score > 0\\}$",
+  "^            if s\\.score > 0$",
+  # codec names are case-insensitive; a dropped encoding fails the ASCII-locale subprocess test
+  "^    return _parse\\(source\\.read_text\\(encoding=\"utf-8\"\\), str\\(source\\)\\)$",
+  # the cache's bound and its hits change how fast a signal returns, never the signal
+  "^        found = self\\._remembered\\.get\\(key\\)$",
+  "^            if len\\(self\\._remembered\\) >= _REMEMBERED_NAMES:$",
+  "^                self\\._remembered\\.clear\\(\\)$",
+  # joiners are compared only with characters that are neither letters nor digits
+  "isolated\\(text, start, end, \"",
+  "ends_cleanly\\(text, end, \":\"\\)",
+  # an IPv6 run holds only hex digits, colons and dots
+  "^        stripped = candidate\\.rstrip\\(\"\\.\"\\)$",
+  "^            and stripped\\.strip\\(\":\"\\)$",
+  # a total is a multiple of ten exactly when its negation is
+  "^        total \\+= value - 9 if value > 9 else value$",
+  # a digit run starts with a digit, never a separator
+  "^        segments = list\\(split_numbers\\(run, 0\\)\\)$",
+  # a card has 13 digits at least, more than a single group of at most six holds
+  "^        for count in range\\(complete - first, 0, -1\\):$",
+  # a URI's scheme comes before its `://`, so the `://` never starts the text
+  "^        userinfo = _USERINFO_RE\\.search\\(",
+  # every stronger finding ends in a letter or digit, which a pattern-only finding may not follow
+  "^        if f\\.score > PATTERN or not any\\(f\\.start < s\\.end and s\\.start < f\\.end for s in stronger\\)$",
+  # codec names are case-insensitive; a dropped encoding fails the ASCII-locale subprocess test
+  "^            _vendored\\(\\) if corpus is None else _load\\(Path\\(corpus\\)\\.read_text\\(encoding=\"utf-8\"\\)\\)$",
+  # only the flag's truth is read
+  "^    in_class = False$",
+  # the end marker's value is never read, only its key
+  "^        node\\[\"\"\\] = \\{\\}$",
+  # with no suffix-list URLs the bundled list is used whether or not it is also kept on disk
+  "^        cache_dir=None,$",
+  # tldextract reads None as no URLs, as it reads an empty tuple
+  "^        suffix_list_urls=\\(\\),$",
+  # the no-op engine reads the language code only; the model name must merely be text
+  "^        \"model_name\": \"no_op\",$",
+  # Kingfisher finds a secret in UTF-16 or UTF-32 text read as UTF-8 only when it is ASCII there
+  "^        needle = found\\.secret\\.encode\\(encoding\\)\\.decode\\(errors=\"replace\"\\)$",
+]

@@ -1,0 +1,43 @@
+# Rules the converter's word rules would place wrongly, by rule id; written by hand.
+# `exclude` leaves a rule out, giving why; `entity` is what it reports; `parent` the group above it;
+# `generic` marks a rule whose match gives way to any rule's that is not generic.
+# An excluded rule's `entity` is what another scanner running the same rule reports.
+
+[private-key]
+exclude = "found by shtum's credentials detector"
+entity = "private_key"
+
+[jwt]
+exclude = "found by shtum's credentials detector"
+entity = "jwt"
+
+[jwt-base64]
+entity = "jwt"
+
+[slack-webhook-url]
+parent = "api_key"
+
+[sidekiq-sensitive-url]
+parent = "api_key"
+
+[stripe-access-token]
+parent = "api_key"
+
+[hashicorp-tf-password]
+exclude = "matches any quoted password once its Terraform file scope is dropped"
+
+[generic-api-key]
+entity = "api_key"
+generic = true
+
+[generic-password]
+entity = "password"
+generic = true
+
+[generic-credential-uri]
+exclude = "found by shtum's credentials detector"
+entity = "password"
+
+[kubernetes-secret-yaml]
+entity = "kubernetes_secret"
+parent = "credential"

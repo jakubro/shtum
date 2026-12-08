@@ -1,0 +1,15 @@
+# Keys vendors publish as examples, and key prefixes marking a test mode, grouped by the entity of
+# the vendor's keys; written by hand. A credential finding of any entity whose text is one of
+# `values` or starts with one of `prefixes` is marked special-use. Each entry names its source.
+
+[aws_access_token]
+values = ["AKIAIOSFODNN7EXAMPLE"]
+source = "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+
+[aws_secret_access_key]
+values = ["wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"]
+source = "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+
+[stripe_access_token]
+prefixes = ["sk_test_", "rk_test_", "pk_test_"]
+source = "https://docs.stripe.com/keys"

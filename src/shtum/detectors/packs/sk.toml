@@ -1,0 +1,206 @@
+# Slovak pack: field-name vocabulary, value words, and the addresses of Slovakia.
+# The format is documented in docs/PACKS.md.
+language = "sk"
+strip_accents = true
+head_first = true
+holders = [
+  "zakaznik", "zakaznika", "pouzivatel", "pouzivatela", "zamestnanec", "zamestnanca", "pacient",
+  "pacienta", "clen", "clena", "kontakt", "osoba", "osoby", "prijemca", "odosielatel",
+  "odosielatela", "student", "studenta", "ziak", "ziaka", "rodic", "rodica", "majitel",
+  "majitela", "klient", "klienta", "ziadatel", "ziadatela",
+]
+qualifiers = ["c", "cislo", "prvy", "druhy", "1", "2"]
+fillers = ["-", "?", "n/a", "neuvedene", "nezname", "neznamy", "ziadny", "ine", "ostatne", "null"]
+
+[abbreviations]
+tel = "telefon"
+nar = "narodenia"
+
+[heads]
+things = [
+  "firmy", "firma", "suboru", "subor", "produktu", "produkt", "tovaru", "polozky", "projektu",
+  "sluzby", "kategorie", "skupiny", "krajiny", "mesta", "obchodu", "znacky", "banky", "kurzu",
+  "akcie", "dokumentu", "dodavatela", "roly", "tabulky", "pola", "obrazka", "modelu", "typu",
+  "stavu", "skoly", "aplikacie", "domeny", "regionu", "oddelenia", "stranky", "organizacie",
+  "ulice", "id", "kod", "cislo",
+]
+organisations = ["firmy", "firma", "dodavatela", "organizacie", "spolocnosti"]
+not_postal = ["email", "mail", "ip", "mac", "web", "emailova"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "meno", "krstne_meno", "priezvisko", "rodne_priezvisko", "cele_meno", "meno_a_priezvisko",
+  "meno_priezvisko", "kontaktna_osoba",
+]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["autor", "majitel", "odosielatel", "prijemca"]
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = ["datum_narodenia", "rok_narodenia", "den_narodenia", "narodeny", "narodena"]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "adresa", "ulica", "bydlisko", "trvale_bydlisko", "miesto_narodenia", "supisne_cislo",
+  "postova_adresa", "dorucovacia_adresa", "fakturacna_adresa", "kontaktna_adresa",
+  "trvala_adresa",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["psc", "postove_smerovacie_cislo"]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["vek"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["pohlavie"]
+not_after = "things"
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["statna_prislusnost", "obcianstvo", "narodnost"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["email", "e_mail", "emailova_adresa", "e_mailova_adresa", "mail"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = ["telefon", "telefonne_cislo", "cislo_telefonu", "mobil", "mobilny_telefon", "fax"]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = ["rodne_cislo", "cislo_op", "obciansky_preukaz", "cislo_obcianskeho_preukazu"]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = ["dic"]
+not_after = "organisations"
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["cislo_pasu", "cestovny_pas"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["vodicsky_preukaz", "cislo_vodicskeho_preukazu"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["cislo_uctu", "bankovy_ucet"]
+not_after = "organisations"
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["mzda", "plat", "hruba_mzda", "cista_mzda"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["povolanie", "profesia", "pracovna_pozicia"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["používateľské_meno", "prihlasovacie_meno", "login", "vytvoril", "upravil"]
+not_after = "things"
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["heslo"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = ["diagnoza", "choroba", "krvna_skupina", "alergia", "alergie", "postihnutie", "zdravotny_stav"]
+
+[[rules]]
+entity = "health_insurance_number"
+tier = "strong"
+tokens = ["cislo_poistenca"]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["nabozenstvo", "vyznanie"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["politicka_strana", "stranicka_prislusnost"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["odborova_organizacia", "clenstvo_v_odboroch"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["register_trestov", "vypis_z_registra_trestov"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["muž", "žena", "muži", "ženy", "mužský", "ženský", "mužské", "ženské", "chlapec", "dievča"]
+also = ["všetci", "obaja", "unisex", "pán", "pani", "deti"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "z"]
+
+# Written by hand, after the street and postcode formats of Slovenska posta.
+[addresses]
+streets = [
+  '(?P<type>{types}) {name} {number}',
+  '{name} {number},? {postcode} {town}',
+]
+locality = ',? {postcode} {town}(?:,? {countries})?'
+precheck = '\p{Nd}'
+
+[addresses.patterns]
+proper = '{upper}{lower}+(?:-{upper}{lower}+)*'
+name = '(?:(?:Na|Pod|Nad|Za|Pri) )?(?:{proper}|{upper}{2,5})(?: (?:{proper}|{upper}{2,5})){0,3}'
+number = '\d{1,4}(?:/\d{1,4})?[a-zA-Z]?'
+postcode = '\d{3} ?\d{2}'
+town = '{proper}(?: (?:nad|pod|pri) {proper}| {proper}| [IVX]{1,4}){0,2}'
+
+[addresses.lists]
+types = ["ulica", "ul.", "námestie", "nám.", "trieda", "nábrežie"]
+countries = ["Slovenská republika", "Slovensko", "Slovakia"]

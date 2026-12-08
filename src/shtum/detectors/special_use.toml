@@ -1,0 +1,73 @@
+# Values reserved by a standard or published for testing; a finding of one is marked, not dropped.
+# Python's ipaddress module judges addresses, following IANA's special-purpose address registries.
+# Written by hand; documentation ranges are listed here.
+
+[email]
+domains = ["example.com", "example.net", "example.org"]
+domains_source = "RFC 2606, section 3; every name under these domains is reserved too"
+top_level = ["example", "invalid", "localhost", "test"]
+top_level_source = "RFC 2606, section 2, and RFC 6761"
+
+[address]
+documentation = ["192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "2001:db8::/32", "3fff::/20"]
+documentation_source = "RFC 5737, RFC 3849 and RFC 9637"
+
+[[cards]]
+source = "https://developer.paypal.com/braintree/docs/reference/general/testing/python"
+numbers = [
+  "378282246310005",
+  "371449635398431",
+  "36259600000004",
+  "6011000991300009",
+  "3530111333300000",
+  "6304000000000000",
+  "5555555555554444",
+  "2223000048400011",
+  "4111111111111111",
+  "4005519200000004",
+  "4009348888881881",
+  "4012000033330026",
+  "4012000077777777",
+  "4012888888881881",
+  "4217651111111119",
+  "4500600000000061",
+  "6243030000000001",
+  "6221261111117766",
+  "6223164991230014",
+  "4000111111111115",
+  "5105105105105100",
+  "378734493671000",
+  "6011000990139424",
+  "38520000009814",
+  "3566002020360505",
+]
+
+[[cards]]
+source = "https://docs.adyen.com/development-resources/test-cards-and-credentials/test-card-numbers"
+numbers = [
+  "4400002000000004",
+  "4000033003300335",
+  "5002510000000013",
+  "5413330033003303",
+  "6011609900000003",
+  "6445645000000002",
+  "371449635398431",
+  "6703444444444449",
+  "4871049999999910",
+  "4035501428146300",
+  "4360000001000005",
+  "6250947000000014",
+  "6250946000000016",
+  "30569309025904",
+  "6011111111111117",
+  "3566111111111113",
+  "5000550000000029",
+  "5454545454545454",
+  "2222400010000008",
+  "4917610000000000",
+  "4166676667666746",
+]
+
+[[cards]]
+source = "https://www.checkout.com/docs/developer-resources/testing/test-cards"
+numbers = ["4242424242424242", "4000020000000000"]

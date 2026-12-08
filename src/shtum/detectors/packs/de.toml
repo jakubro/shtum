@@ -1,0 +1,286 @@
+# German pack: field-name vocabulary, value words, and the addresses of Germany, Austria and Switzerland.
+# The format is documented in docs/PACKS.md.
+language = "de"
+strip_accents = true
+folds = [["ae", "a"], ["oe", "o"], ["ue", "u"]]
+compounds = true
+holders = [
+  "kunde", "kunden", "mitarbeiter", "benutzer", "nutzer", "patient", "patienten", "mitglied",
+  "mitglieds", "empfänger", "absender", "schüler", "student", "studenten", "bewerber", "kontakt",
+  "person", "personen", "vertreter", "eltern", "vater", "mutter", "ehepartner",
+]
+qualifiers = ["nr", "erste", "zweite", "dritte"]
+fillers = [
+  "-", "?", "k.a.", "k. a.", "keine angabe", "keine angaben", "unbekannt", "nicht angegeben",
+  "sonstige", "sonstiges", "ohne", "null", "none", "n/a",
+]
+
+[abbreviations]
+nr = "nummer"
+tel = "telefon"
+str = "strasse"
+plz = "postleitzahl"
+kd = "kunde"
+ma = "mitarbeiter"
+geb = "geburts"
+
+[heads]
+things = [
+  "firma", "firmen", "unternehmen", "unternehmens", "datei", "dateien", "produkt", "produkte",
+  "produkts", "artikel", "projekt", "projekts", "abteilung", "abteilungs", "kategorie",
+  "kategorien", "gruppe", "gruppen", "land", "landes", "stadt", "ort", "orts", "filiale",
+  "filial", "marke", "marken", "bank", "kurs", "kurses", "veranstaltung", "veranstaltungs",
+  "objekt", "objekt", "dokument", "dokuments", "lieferant", "lieferanten", "hersteller",
+  "konto", "kontos", "rolle", "rollen", "tabelle", "spalte", "feld", "bild", "vorlage", "ordner",
+  "server", "rechner", "geräte", "gerät", "modell", "typ", "typen", "status", "betrieb",
+  "betriebs", "verein", "vereins", "schule", "schul", "straßen", "strassen", "anwendung",
+]
+not_postal = ["email", "mail", "ip", "mac", "web"]
+organisations = [
+  "firma", "firmen", "unternehmen", "unternehmens", "lieferant", "lieferanten", "händler",
+  "hersteller", "verein", "vereins", "betrieb", "betriebs", "arbeitgeber",
+]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "vorname", "vornamen", "nachname", "nachnamen", "familienname", "zuname", "rufname",
+  "geburtsname", "mädchenname", "vor_name", "nach_name", "vollständiger_name", "voller_name",
+  "kundenname", "kunden_name", "mitarbeitername", "patientenname", "ansprechpartner",
+  "kontaktperson", "empfänger", "empfängername", "absendername", "inhabername", "elternteil",
+  "erziehungsberechtigter", "ehepartner", "nachname_vorname", "vorname_nachname",
+]
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["name"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["inhaber", "besitzer", "autor", "verfasser", "absender", "urheber"]
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = [
+  "geburtsdatum", "geburtstag", "geburts_datum", "geboren_am", "geburtsjahr", "geburts_jahr",
+  "geburtsmonat",
+]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["alter"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["geschlecht", "geschlechts"]
+
+[[rules]]
+entity = "gender"
+tier = "weak"
+tokens = ["anrede"]
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["staatsangehörigkeit", "nationalität", "staatsbürgerschaft"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["email", "e_mail", "mail", "emailadresse", "e_mail_adresse", "mailadresse"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = [
+  "telefon", "telefonnummer", "mobil", "mobilnummer", "mobiltelefon", "handy", "handynummer",
+  "fax", "faxnummer", "rufnummer", "festnetz",
+]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "adresse", "anschrift", "strasse", "strassenname", "hausnummer", "postanschrift",
+  "wohnadresse", "rechnungsadresse", "lieferadresse", "strasse_hausnummer", "wohnanschrift",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["plz", "postleitzahl"]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = [
+  "personalausweisnummer", "ausweisnummer", "personalausweis", "sozialversicherungsnummer",
+  "rentenversicherungsnummer", "versicherungsnummer",
+]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = ["steuer_id", "steueridentifikationsnummer", "steuernummer", "steuer_nummer"]
+not_after = "organisations"
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["reisepassnummer", "passnummer"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["führerscheinnummer", "führerschein"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["kontonummer", "bankverbindung"]
+not_after = "organisations"
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["gehalt", "lohn", "stundenlohn", "bruttogehalt", "nettogehalt", "jahresgehalt", "monatsgehalt"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["beruf", "berufsbezeichnung"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = [
+  "benutzername", "benutzer_name", "nutzername", "anmeldename", "login", "von_user",
+  "von_benutzer", "erstellt_von", "geändert_von", "bearbeitet_von", "eingegeben_von",
+  "gelöscht_von", "angelegt_von", "eingestellt_von", "erledigt_von", "geprüft_von",
+  "freigegeben_von",
+]
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["passwort", "kennwort"]
+
+[[rules]]
+entity = "password_hash"
+tier = "strong"
+tokens = ["passwort_hash", "kennwort_hash"]
+
+[[rules]]
+entity = "pin"
+tier = "strong"
+tokens = ["geheimzahl"]
+
+[[rules]]
+entity = "payment_card_number"
+tier = "strong"
+tokens = ["kartennummer", "kreditkartennummer"]
+
+[[rules]]
+entity = "vehicle_identifier"
+tier = "strong"
+tokens = ["kennzeichen", "kfz_kennzeichen", "fahrgestellnummer"]
+
+[[rules]]
+entity = "geo_coordinates"
+tier = "strong"
+tokens = ["breitengrad", "längengrad"]
+
+[[rules]]
+entity = "ip_address"
+tier = "strong"
+tokens = ["ip_adresse"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = [
+  "diagnose", "krankheit", "erkrankung", "blutgruppe", "allergie", "allergien", "medikament",
+  "medikamente", "behinderung", "vorerkrankung", "vorerkrankungen", "befund",
+]
+
+[[rules]]
+entity = "health_insurance_number"
+tier = "strong"
+tokens = ["krankenversicherungsnummer", "versichertennummer"]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["religion", "konfession", "religionszugehörigkeit", "glaubensbekenntnis"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["parteizugehörigkeit", "parteimitgliedschaft"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["gewerkschaft", "gewerkschaftszugehörigkeit"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["vorstrafen", "führungszeugnis"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["männlich", "weiblich", "divers", "mann", "frau", "junge", "mädchen", "männer", "frauen"]
+also = ["herr", "kinder", "alle", "beide", "unisex"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "w", "d"]
+
+# Written by hand, after the street types and postcode formats of Deutsche Post, Austrian Post and
+# Swiss Post.
+[addresses]
+streets = [
+  '(?:{lead} )?{upper}{lower}+(?P<type>{glued})\.? {number}',
+  '(?:{lead} )?(?:{proper} ){1,3}(?P<type>{types:upper})\.? {number}',
+  '(?:{lead} )?{upper}{lower}+(?P<type>{glued_weak}) {number},? {postcode} {town}',
+  '{lead} {proper}(?: {proper}){0,2} {number},? {postcode} {town}',
+]
+locality = ',? {postcode} {town}(?:,? {countries})?'
+precheck = '\p{Nd}'
+
+[addresses.patterns]
+proper = '{upper}{lower}+(?:-{upper}{lower}+)?'
+number = '\d{1,4}[a-zA-Z]?(?: ?[-/] ?\d{1,4}[a-zA-Z]?)?'
+postcode = '(?:(?:D|A|CH)-)?(?:\d{5}|[1-9]\d{3})'
+town = '{proper}(?: (?:am|an der|ob der|bei|im|in der) {proper}| {proper}){0,2}(?: \d{1,2})?'
+
+[addresses.lists]
+glued = ["straße", "strasse", "str", "weg", "allee", "gasse", "platz", "chaussee"]
+glued_weak = [
+  "ring", "damm", "ufer", "steig", "pfad", "markt", "graben", "berg", "hof", "garten", "brücke",
+  "kai", "zeile",
+]
+types = ["Straße", "Strasse", "Str", "Weg", "Allee", "Gasse", "Platz", "Chaussee"]
+lead = ["Am", "An der", "An den", "Im", "In der", "Auf dem", "Auf der", "Zum", "Zur", "Unter den", "Hinter der", "Bei der"]
+countries = ["Deutschland", "Österreich", "Schweiz", "Germany", "Austria", "Switzerland"]

@@ -1,0 +1,7 @@
+extend = "harness/ruff.toml"
+target-version = "py311"
+
+[lint.isort]
+known-first-party = [
+  "shtum",
+]

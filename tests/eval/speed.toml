@@ -1,0 +1,9 @@
+# The public repository `scripts/speed.py` times `shtum scan` on, pinned by tag and commit.
+# The tools it is timed beside are the ones `compared.toml` pins.
+
+[corpus]
+name = "scikit-learn"
+url = "https://github.com/scikit-learn/scikit-learn.git"
+tag = "1.9.1"
+commit = "866c0f51e7560ef0303cbcc5f159df5382ea9e3f"
+licence = "BSD-3-Clause"

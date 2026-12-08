@@ -1,0 +1,258 @@
+# French pack: field-name vocabulary, value words, and the addresses of France, BE, CH and LU.
+# The format is documented in docs/PACKS.md.
+language = "fr"
+strip_accents = true
+head_first = true
+holders = [
+  "client", "clients", "utilisateur", "employe", "salarie", "patient", "membre", "contact",
+  "personne", "beneficiaire", "destinataire", "expediteur", "eleve", "etudiant", "candidat",
+  "adherent", "abonne", "titulaire", "parent", "conjoint", "responsable", "gerant",
+]
+qualifiers = ["num", "numero", "no", "premier", "deuxieme", "1", "2"]
+fillers = [
+  "-", "?", "n/a", "na", "nr", "inconnu", "inconnue", "non renseigne", "non renseignee",
+  "non precise", "autre", "autres", "aucun", "aucune", "sans", "null",
+]
+
+[abbreviations]
+num = "numero"
+tel = "telephone"
+cp = "code postal"
+adr = "adresse"
+mdp = "mot de passe"
+dt = "date"
+
+[heads]
+things = [
+  "entreprise", "societe", "fichier", "produit", "article", "projet", "service", "categorie",
+  "groupe", "pays", "ville", "magasin", "marque", "banque", "cours", "evenement", "document",
+  "fournisseur", "compte", "role", "table", "champ", "image", "modele", "type", "statut",
+  "etablissement", "ecole", "application", "domaine", "region", "departement", "site", "agence",
+  "boutique", "plat", "menu", "livre", "film", "jeu", "equipe", "salle", "lieu", "rue", "id",
+  "code", "num", "numero",
+]
+organisations = ["entreprise", "societe", "fournisseur", "association", "etablissement"]
+not_postal = ["mail", "email", "ip", "mac", "web", "electronique"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "prenom", "prenoms", "nom_de_famille", "nom_famille", "nom_complet", "nom_prenom",
+  "nom_client", "nom_patient", "nom_employe", "nom_salarie", "nom_contact", "nom_titulaire",
+  "nom_responsable", "nom_gerant", "nom_naissance", "nom_de_naissance",
+  "nom_usage", "nom_d_usage", "nom_jeune_fille", "nom_beneficiaire", "nom_destinataire",
+  "nom_adherent", "nom_eleve", "nom_etudiant", "nom_auteur", "auteur",
+]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["nom"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = [
+  "date_de_naissance", "date_naissance", "datenaissance", "date_naiss", "naissance",
+  "annee_naissance", "annee_de_naissance",
+]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "lieu_de_naissance", "lieu_naissance", "adresse", "rue", "domicile", "complement_adresse",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["code_postal", "codepostal", "cp"]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["age"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["sexe", "civilite"]
+not_after = "things"
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["genre"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["nationalite", "citoyennete"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = [
+  "courriel", "email", "mail", "mel", "adresse_mail", "adresse_email", "adresse_electronique",
+  "e_mail",
+]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = [
+  "telephone", "tel", "portable", "mobile", "fax",
+]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = [
+  "numero_securite_sociale", "securite_sociale", "num_secu", "numero_secu", "nir",
+  "numero_carte_identite", "carte_identite", "numero_identite",
+]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = ["numero_fiscal", "num_fiscal", "identifiant_fiscal"]
+not_after = "organisations"
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["passeport", "numero_passeport"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["permis_de_conduire", "numero_permis"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["rib", "numero_compte", "compte_bancaire"]
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["salaire", "remuneration", "salaire_brut", "salaire_net", "prime"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["profession", "metier", "emploi", "fonction"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["nom_utilisateur", "login", "pseudo", "cree_par", "modifie_par"]
+not_after = "things"
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["identifiant"]
+position = "whole"
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["mot_de_passe", "motdepasse", "mdp"]
+
+[[rules]]
+entity = "ip_address"
+tier = "strong"
+tokens = ["adresse_ip", "address_ip"]
+
+[[rules]]
+entity = "session_id"
+tier = "strong"
+tokens = ["id_session", "session_id"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = [
+  "diagnostic", "maladie", "pathologie", "groupe_sanguin", "allergie", "allergies", "handicap",
+  "antecedents", "antecedents_medicaux",
+]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["religion", "confession"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["appartenance_politique", "parti_politique", "opinion_politique"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["syndicat", "appartenance_syndicale"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["casier_judiciaire", "condamnations"]
+
+[[rules]]
+entity = "payment_card_number"
+tier = "strong"
+tokens = ["numero_carte", "carte_bancaire", "carte_credit"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["masculin", "féminin", "homme", "femme", "hommes", "femmes", "garçon", "fille", "garçons", "filles"]
+also = ["mixte", "enfant", "enfants", "tous", "monsieur", "madame"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "f", "h"]
+
+# Written by hand, after the street types and postcode formats of La Poste, bpost, Swiss Post and
+# POST Luxembourg.
+[addresses]
+streets = [
+  '{number}(?: (?:bis|ter))?,? (?P<type>{types}) {name}',
+  '(?P<type>{types}) {name},? {number}',
+]
+locality = ',? (?:(?:F|B|CH|L)-)?(?:\d{5}|[1-9]\d{3}) {town}(?: (?:Cedex|CEDEX)(?: \d{1,2})?)?(?:,? {countries})?'
+precheck = '(?i){types}'
+
+[addresses.patterns]
+proper = '{upper}{lower}+(?:-{upper}{lower}+)*'
+name = "(?:(?:{particles}) |(?:d'|l')|)?{proper}(?: (?:(?:{particles}) |d'|l')?{proper}){0,3}"
+number = '\d{1,4}[a-zA-Z]?'
+town = '{proper}(?:-(?:en|sur|sous|le|la|les)-{proper})?(?: {proper}){0,2}'
+
+[addresses.lists]
+types = [
+  "rue", "Rue", "avenue", "Avenue", "av.", "Av.", "boulevard", "Boulevard", "bd", "Bd", "place",
+  "Place", "chemin", "Chemin", "allée", "Allée", "impasse", "Impasse", "quai", "Quai", "route",
+  "Route", "cours", "Cours", "passage", "Passage", "square", "Square", "voie", "Voie", "chaussée",
+  "Chaussée", "rond-point", "Rond-Point", "faubourg", "Faubourg",
+]
+particles = ["de la", "de l'", "des", "du", "de", "la", "le", "les", "aux", "au"]
+countries = ["France", "Belgique", "Suisse", "Luxembourg", "Belgium", "Switzerland"]

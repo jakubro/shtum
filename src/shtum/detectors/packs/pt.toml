@@ -1,0 +1,234 @@
+# Portuguese pack: field-name vocabulary, value words, and the addresses of Portugal and Brazil.
+# The format is documented in docs/PACKS.md.
+language = "pt"
+strip_accents = true
+head_first = true
+holders = [
+  "cliente", "clientes", "usuario", "funcionario", "paciente", "membro", "contato", "contacto",
+  "pessoa", "beneficiario", "destinatario", "remetente", "aluno", "estudante", "candidato",
+  "socio", "titular", "pai", "mae", "conjuge", "responsavel", "fornecedor", "vendedor",
+]
+qualifiers = ["num", "numero", "nro", "no", "primeiro", "segundo", "1", "2"]
+fillers = [
+  "-", "?", "n/a", "na", "nao informado", "nao informada", "desconhecido", "desconhecida",
+  "nao especificado", "outro", "outros", "nenhum", "null",
+]
+
+[abbreviations]
+num = "numero"
+nro = "numero"
+tel = "telefone"
+cel = "celular"
+end = "endereco"
+dt = "data"
+nasc = "nascimento"
+
+[heads]
+things = [
+  "empresa", "companhia", "arquivo", "ficheiro", "produto", "artigo", "projeto", "servico",
+  "categoria", "grupo", "pais", "cidade", "loja", "marca", "banco", "curso", "evento",
+  "documento", "conta", "papel", "tabela", "campo", "imagem", "modelo", "tipo", "estado",
+  "estabelecimento", "escola", "aplicacao", "dominio", "regiao", "departamento", "site",
+  "agencia", "prato", "livro", "filme", "jogo", "equipe", "sala", "local", "rua",
+  "fantasia", "razao", "id", "cod", "codigo", "num", "numero", "nro",
+]
+organisations = ["empresa", "companhia", "fornecedor", "associacao", "estabelecimento", "banco"]
+not_postal = ["email", "ip", "mac", "web", "eletronico", "electronico"]
+
+[siblings]
+person_name = ["person_name", "email_address", "phone_number", "postal_address", "date_of_birth"]
+
+[[rules]]
+entity = "person_name"
+tier = "strong"
+tokens = [
+  "nome_completo", "sobrenome", "apelido", "primeiro_nome", "ultimo_nome", "nome_cliente",
+  "nome_paciente", "nome_funcionario", "nome_contato", "nome_titular", "nome_responsavel",
+  "nome_mae", "nome_pai", "nome_social", "nome_beneficiario", "nome_destinatario", "nome_aluno",
+  "nome_socio", "autor",
+]
+not_after = "things"
+
+[[rules]]
+entity = "person_name"
+tier = "weak"
+tokens = ["nome"]
+not_after = "things"
+not_in_table = "things"
+
+[[rules]]
+entity = "date_of_birth"
+tier = "strong"
+tokens = [
+  "data_nascimento", "data_de_nascimento", "datanascimento", "nascimento", "data_nasc", "dt_nasc",
+  "ano_nascimento",
+]
+
+[[rules]]
+entity = "postal_address"
+tier = "strong"
+tokens = [
+  "endereco", "morada", "logradouro", "rua", "local_de_nascimento", "naturalidade",
+]
+not_after = "not_postal"
+
+[[rules]]
+entity = "postal_code"
+tier = "strong"
+tokens = ["cep", "codigo_postal", "codigopostal"]
+
+[[rules]]
+entity = "age"
+tier = "weak"
+tokens = ["idade"]
+
+[[rules]]
+entity = "gender"
+tier = "strong"
+tokens = ["sexo", "genero"]
+not_after = "things"
+
+[[rules]]
+entity = "nationality"
+tier = "strong"
+tokens = ["nacionalidade", "cidadania"]
+
+[[rules]]
+entity = "email_address"
+tier = "strong"
+tokens = ["email", "e_mail", "correio_eletronico", "endereco_eletronico", "mail"]
+
+[[rules]]
+entity = "phone_number"
+tier = "strong"
+tokens = [
+  "telefone", "tel", "celular", "telemovel", "fax", "whatsapp", "fone",
+]
+
+[[rules]]
+entity = "national_id_number"
+tier = "strong"
+tokens = [
+  "rg", "bi", "numero_documento", "documento_identidade", "cartao_cidadao", "cc",
+  "numero_seguranca_social", "niss", "pis", "nis",
+]
+
+[[rules]]
+entity = "tax_id"
+tier = "strong"
+tokens = ["cpf", "nif", "numero_contribuinte", "contribuinte"]
+not_after = "organisations"
+
+[[rules]]
+entity = "passport_number"
+tier = "strong"
+tokens = ["passaporte", "numero_passaporte"]
+
+[[rules]]
+entity = "driver_license_number"
+tier = "strong"
+tokens = ["cnh", "carta_conducao", "carteira_motorista"]
+
+[[rules]]
+entity = "bank_account_number"
+tier = "strong"
+tokens = ["numero_conta", "conta_bancaria", "agencia_conta"]
+
+[[rules]]
+entity = "iban"
+tier = "strong"
+tokens = ["iban", "nib"]
+
+[[rules]]
+entity = "compensation"
+tier = "strong"
+tokens = ["salario", "remuneracao", "vencimento", "salario_bruto", "salario_liquido"]
+
+[[rules]]
+entity = "occupation"
+tier = "strong"
+tokens = ["profissao", "ocupacao", "cargo", "funcao"]
+
+[[rules]]
+entity = "username"
+tier = "strong"
+tokens = ["usuario", "nome_usuario", "login", "utilizador", "criado_por", "alterado_por"]
+not_after = "things"
+
+[[rules]]
+entity = "password"
+tier = "strong"
+tokens = ["senha", "palavra_passe", "palavrapasse"]
+
+[[rules]]
+entity = "ip_address"
+tier = "strong"
+tokens = ["endereco_ip"]
+
+[[rules]]
+entity = "health"
+tier = "strong"
+tokens = [
+  "diagnostico", "doenca", "patologia", "tipo_sanguineo", "grupo_sanguineo", "alergia",
+  "alergias", "deficiencia",
+]
+
+[[rules]]
+entity = "religion"
+tier = "strong"
+tokens = ["religiao"]
+
+[[rules]]
+entity = "political_opinion"
+tier = "strong"
+tokens = ["filiacao_partidaria", "partido_politico"]
+
+[[rules]]
+entity = "union_membership"
+tier = "strong"
+tokens = ["sindicato", "filiacao_sindical"]
+
+[[rules]]
+entity = "criminal_record"
+tier = "strong"
+tokens = ["antecedentes_criminais", "registo_criminal"]
+
+[[rules]]
+entity = "payment_card_number"
+tier = "strong"
+tokens = ["numero_cartao", "cartao_credito"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+words = ["masculino", "feminino", "homem", "mulher", "homens", "mulheres", "menino", "menina"]
+also = ["misto", "todos", "ambos", "unissex", "senhor", "senhora"]
+
+[[values]]
+entity = "gender"
+source = "written by hand"
+backs = true
+words = ["m", "f"]
+
+# Written by hand, after the street types and postcode formats of CTT and Correios.
+[addresses]
+streets = ['(?P<type>{types}) {name},? (?:n\.?º? ?)?{number}']
+locality = ',? (?:(?:- ?)?{town}(?: - {uf})?,? (?:CEP:? )?{cep}|{pt_postcode} {town}|(?:CEP:? )?{cep}(?:,? {town})?)(?:,? {countries})?'
+precheck = '(?i){types}'
+
+[addresses.patterns]
+proper = '{upper}{lower}+(?:-{upper}{lower}+)*'
+name = '(?:(?:{particles}) )?{proper}(?: (?:(?:{particles}) )?{proper}){0,4}'
+number = '\d{1,5}[a-zA-Z]?'
+cep = '\d{5}-?\d{3}'
+pt_postcode = '\d{4}-\d{3}'
+town = '{proper}(?: (?:de|do|da|dos|das) {proper}| {proper}){0,3}'
+uf = '[A-Z]{2}'
+
+[addresses.lists]
+types = [
+  "Rua", "R.", "Avenida", "Av.", "Travessa", "Tv.", "Praça", "Pç.", "Largo", "Estrada", "Alameda",
+  "Al.", "Rodovia", "Beco", "Calçada", "Praceta", "Viela", "Quinta",
+]
+particles = ["das", "dos", "da", "do", "de"]
+countries = ["Portugal", "Brasil", "Brazil"]
