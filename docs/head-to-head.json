@@ -1,0 +1,336 @@
+{
+  "measured_on": "2026-11-13",
+  "pins": {
+    "presidio-analyzer": "2.2.366",
+    "presidio-structured": "0.0.10",
+    "kingfisher-secret-scanner": "1.5.0",
+    "spacy": "3.8.16",
+    "en_core_web_lg": "3.8.0",
+    "betterleaks": "1.9.0",
+    "gitleaks": "8.30.1"
+  },
+  "tables": {
+    "synthetic-fields": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 25,
+          "predicted": 24,
+          "correct": 24
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 25,
+          "predicted": 24,
+          "correct": 24
+        }
+      },
+      {
+        "scanner": "presidio-structured, default strategy",
+        "counts": {
+          "support": 25,
+          "predicted": 20,
+          "correct": 8
+        }
+      },
+      {
+        "scanner": "Presidio, most values' finding, field name as context",
+        "counts": {
+          "support": 25,
+          "predicted": 15,
+          "correct": 11
+        }
+      }
+    ],
+    "nemotron-pii:fields": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 2891,
+          "predicted": 2643,
+          "correct": 2486
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 2891,
+          "predicted": 2650,
+          "correct": 2485
+        }
+      },
+      {
+        "scanner": "presidio-structured, default strategy",
+        "counts": {
+          "support": 2891,
+          "predicted": 2381,
+          "correct": 989
+        }
+      },
+      {
+        "scanner": "Presidio, most values' finding, field name as context",
+        "counts": {
+          "support": 2891,
+          "predicted": 1363,
+          "correct": 1129
+        }
+      }
+    ],
+    "sotab": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 129,
+          "predicted": 21,
+          "correct": 17
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 129,
+          "predicted": 95,
+          "correct": 54
+        }
+      },
+      {
+        "scanner": "presidio-structured, default strategy",
+        "counts": {
+          "support": 129,
+          "predicted": 341,
+          "correct": 35
+        }
+      },
+      {
+        "scanner": "Presidio, most values' finding, field name as context",
+        "counts": {
+          "support": 129,
+          "predicted": 112,
+          "correct": 37
+        }
+      }
+    ],
+    "sotab-markup": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 3981,
+          "predicted": 852,
+          "correct": 836
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 3981,
+          "predicted": 2127,
+          "correct": 1842
+        }
+      },
+      {
+        "scanner": "presidio-structured, default strategy",
+        "counts": {
+          "support": 3981,
+          "predicted": 4486,
+          "correct": 1632
+        }
+      },
+      {
+        "scanner": "Presidio, most values' finding, field name as context",
+        "counts": {
+          "support": 3981,
+          "predicted": 2329,
+          "correct": 1485
+        }
+      }
+    ],
+    "uci": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 63,
+          "predicted": 39,
+          "correct": 39
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 63,
+          "predicted": 39,
+          "correct": 39
+        }
+      },
+      {
+        "scanner": "presidio-structured, default strategy",
+        "counts": {
+          "support": 63,
+          "predicted": 4,
+          "correct": 0
+        }
+      },
+      {
+        "scanner": "Presidio, most values' finding, field name as context",
+        "counts": {
+          "support": 63,
+          "predicted": 1,
+          "correct": 0
+        }
+      }
+    ],
+    "trl-gittables": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 105,
+          "predicted": 86,
+          "correct": 75
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 105,
+          "predicted": 96,
+          "correct": 85
+        }
+      },
+      {
+        "scanner": "presidio-structured, default strategy",
+        "counts": {
+          "support": 105,
+          "predicted": 91,
+          "correct": 47
+        }
+      },
+      {
+        "scanner": "Presidio, most values' finding, field name as context",
+        "counts": {
+          "support": 105,
+          "predicted": 72,
+          "correct": 45
+        }
+      }
+    ],
+    "tab": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 1063,
+          "predicted": 0,
+          "exact": 0,
+          "overlap": 0
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 1063,
+          "predicted": 1020,
+          "exact": 112,
+          "overlap": 962
+        }
+      },
+      {
+        "scanner": "Presidio, en_core_web_lg",
+        "counts": {
+          "support": 1063,
+          "predicted": 1104,
+          "exact": 359,
+          "overlap": 938
+        }
+      }
+    ],
+    "creddata": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 15753,
+          "predicted": 13962,
+          "correct": 9725
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 15753,
+          "predicted": 13945,
+          "correct": 9722
+        }
+      },
+      {
+        "scanner": "Betterleaks",
+        "counts": {
+          "support": 15753,
+          "predicted": 12289,
+          "correct": 8546
+        }
+      },
+      {
+        "scanner": "gitleaks",
+        "counts": {
+          "support": 15753,
+          "predicted": 8187,
+          "correct": 6993
+        }
+      },
+      {
+        "scanner": "Kingfisher",
+        "counts": {
+          "support": 15753,
+          "predicted": 1902,
+          "correct": 1649
+        }
+      }
+    ],
+    "secrets-bench": [
+      {
+        "scanner": "shtum",
+        "counts": {
+          "support": 900,
+          "found": 851,
+          "alike": 480,
+          "flagged": 0
+        }
+      },
+      {
+        "scanner": "shtum, NER extra",
+        "counts": {
+          "support": 900,
+          "found": 851,
+          "alike": 480,
+          "flagged": 0
+        }
+      },
+      {
+        "scanner": "Betterleaks",
+        "counts": {
+          "support": 900,
+          "found": 732,
+          "alike": 480,
+          "flagged": 0
+        }
+      },
+      {
+        "scanner": "gitleaks",
+        "counts": {
+          "support": 900,
+          "found": 716,
+          "alike": 480,
+          "flagged": 0
+        }
+      },
+      {
+        "scanner": "Kingfisher",
+        "counts": {
+          "support": 900,
+          "found": 575,
+          "alike": 480,
+          "flagged": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,584 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 930" width="720" height="930" class="plot" role="img">
+<title>Calibration curves: the precision a fused score reads, for every entity, group and the pool</title>
+<desc>23 panels, one for the pool, each group and each entity, each plotting fused score against precision from 0 to 2.1. 31 curves with 217 knots in all; a dotted line marks the verdict threshold of 0.5.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="930"/>
+<path class="grid" d="M40.00 150.00H188.00"/>
+<text class="tick small" x="34.00" y="153.50" text-anchor="end">0.0</text>
+<path class="grid" d="M40.00 106.00H188.00"/>
+<text class="tick small" x="34.00" y="109.50" text-anchor="end">0.5</text>
+<path class="grid" d="M40.00 62.00H188.00"/>
+<text class="tick small" x="34.00" y="65.50" text-anchor="end">1.0</text>
+<path class="grid" d="M40.00 62.00V150.00"/>
+<text class="tick small" x="40.00" y="164.00" text-anchor="middle">0</text>
+<path class="grid" d="M110.48 62.00V150.00"/>
+<text class="tick small" x="110.48" y="164.00" text-anchor="middle">1</text>
+<path class="grid" d="M180.95 62.00V150.00"/>
+<text class="tick small" x="180.95" y="164.00" text-anchor="middle">2</text>
+<path class="axis" d="M40.00 150.00H188.00"/>
+<path class="rule" d="M40.00 106.00H188.00"/>
+<path class="line s1" d="M40.00 150.00L40.06 150.00L40.13 150.00L40.19 150.00L40.26 150.00L40.32 150.00L40.39 150.00L40.45 150.00L40.51 150.00L40.66 150.00L40.67 138.27L40.97 138.27L40.98 128.00L41.61 128.00L41.66 117.00L42.22 117.00L42.26 112.42L68.47 112.42L68.64 91.33L69.35 91.33L69.39 80.77L89.65 80.77L89.68 67.33L89.97 66.43L108.17 66.43L108.22 66.40L109.19 66.40L109.38 66.13L115.48 66.13L115.85 63.50L137.96 63.50L138.98 62.02L139.91 62.02L142.42 62.01L165.81 62.01L185.38 62.00L188.00 62.00"/>
+<path class="line s2 dashed" d="M40.00 150.00L45.11 150.00L50.21 150.00L55.32 150.00L60.43 150.00L65.53 150.00L70.64 150.00L75.75 150.00L80.86 150.00L89.33 150.00L104.43 132.98L138.98 132.98L144.00 81.55L147.84 81.55L151.09 62.00L187.30 62.00L188.00 62.00"/>
+<circle class="mark dot s1" cx="40.51" cy="150.00" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0073" data-y="0.0000"><title>ordinary, every field: fused score 0.0073 reads 0</title></circle>
+<circle class="mark dot s1" cx="40.66" cy="150.00" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0094" data-y="0.0000"><title>ordinary, every field: fused score 0.0094 reads 0</title></circle>
+<circle class="mark dot s1" cx="40.67" cy="138.27" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0095" data-y="0.1333"><title>ordinary, every field: fused score 0.0095 reads 0.1333</title></circle>
+<circle class="mark dot s1" cx="40.97" cy="138.27" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0137" data-y="0.1333"><title>ordinary, every field: fused score 0.0137 reads 0.1333</title></circle>
+<circle class="mark dot s1" cx="40.98" cy="128.00" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0139" data-y="0.2500"><title>ordinary, every field: fused score 0.0139 reads 0.25</title></circle>
+<circle class="mark dot s1" cx="41.61" cy="128.00" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0228" data-y="0.2500"><title>ordinary, every field: fused score 0.0228 reads 0.25</title></circle>
+<circle class="mark dot s1" cx="41.66" cy="117.00" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0236" data-y="0.3750"><title>ordinary, every field: fused score 0.0236 reads 0.375</title></circle>
+<circle class="mark dot s1" cx="42.22" cy="117.00" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0315" data-y="0.3750"><title>ordinary, every field: fused score 0.0315 reads 0.375</title></circle>
+<circle class="mark dot s1" cx="42.26" cy="112.42" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.0321" data-y="0.4270"><title>ordinary, every field: fused score 0.0321 reads 0.427</title></circle>
+<circle class="mark dot s1" cx="68.47" cy="112.42" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.4039" data-y="0.4270"><title>ordinary, every field: fused score 0.4039 reads 0.427</title></circle>
+<circle class="mark dot s1" cx="68.64" cy="91.33" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.4064" data-y="0.6667"><title>ordinary, every field: fused score 0.4064 reads 0.6667</title></circle>
+<circle class="mark dot s1" cx="69.35" cy="91.33" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.4165" data-y="0.6667"><title>ordinary, every field: fused score 0.4165 reads 0.6667</title></circle>
+<circle class="mark dot s1" cx="69.39" cy="80.77" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.4170" data-y="0.7867"><title>ordinary, every field: fused score 0.417 reads 0.7867</title></circle>
+<circle class="mark dot s1" cx="89.65" cy="80.77" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.7045" data-y="0.7867"><title>ordinary, every field: fused score 0.7045 reads 0.7867</title></circle>
+<circle class="mark dot s1" cx="89.68" cy="67.33" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.7049" data-y="0.9394"><title>ordinary, every field: fused score 0.7049 reads 0.9394</title></circle>
+<circle class="mark dot s1" cx="89.97" cy="66.43" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.7090" data-y="0.9497"><title>ordinary, every field: fused score 0.709 reads 0.9497</title></circle>
+<circle class="mark dot s1" cx="108.17" cy="66.43" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.9673" data-y="0.9497"><title>ordinary, every field: fused score 0.9673 reads 0.9497</title></circle>
+<circle class="mark dot s1" cx="108.22" cy="66.40" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.9680" data-y="0.9500"><title>ordinary, every field: fused score 0.968 reads 0.95</title></circle>
+<circle class="mark dot s1" cx="109.19" cy="66.40" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.9817" data-y="0.9500"><title>ordinary, every field: fused score 0.9817 reads 0.95</title></circle>
+<circle class="mark dot s1" cx="109.38" cy="66.13" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="0.9844" data-y="0.9531"><title>ordinary, every field: fused score 0.9844 reads 0.9531</title></circle>
+<circle class="mark dot s1" cx="115.48" cy="66.13" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="1.0710" data-y="0.9531"><title>ordinary, every field: fused score 1.071 reads 0.9531</title></circle>
+<circle class="mark dot s1" cx="115.85" cy="63.50" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="1.0762" data-y="0.9829"><title>ordinary, every field: fused score 1.0762 reads 0.9829</title></circle>
+<circle class="mark dot s1" cx="137.96" cy="63.50" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="1.3900" data-y="0.9829"><title>ordinary, every field: fused score 1.39 reads 0.9829</title></circle>
+<circle class="mark dot s1" cx="138.98" cy="62.02" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="1.4044" data-y="0.9998"><title>ordinary, every field: fused score 1.4044 reads 0.9998</title></circle>
+<circle class="mark dot s1" cx="139.91" cy="62.02" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="1.4177" data-y="0.9998"><title>ordinary, every field: fused score 1.4177 reads 0.9998</title></circle>
+<circle class="mark dot s1" cx="142.42" cy="62.01" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="1.4532" data-y="0.9999"><title>ordinary, every field: fused score 1.4532 reads 0.9999</title></circle>
+<circle class="mark dot s1" cx="165.81" cy="62.01" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="1.7852" data-y="0.9999"><title>ordinary, every field: fused score 1.7852 reads 0.9999</title></circle>
+<circle class="mark dot s1" cx="185.38" cy="62.00" r="3.2" data-series="ordinary verdicts" data-panel="every field" data-x="2.0628" data-y="1.0000"><title>ordinary, every field: fused score 2.0628 reads 1</title></circle>
+<rect class="mark dot s2" x="77.66" y="146.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="0.5797" data-y="0.0000"><title>adjudicated, every field: fused score 0.5797 reads 0</title></rect>
+<rect class="mark dot s2" x="86.13" y="146.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="0.7000" data-y="0.0000"><title>adjudicated, every field: fused score 0.7 reads 0</title></rect>
+<rect class="mark dot s2" x="101.23" y="129.78" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="0.9142" data-y="0.1934"><title>adjudicated, every field: fused score 0.9142 reads 0.1934</title></rect>
+<rect class="mark dot s2" x="135.78" y="129.78" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="1.4045" data-y="0.1934"><title>adjudicated, every field: fused score 1.4045 reads 0.1934</title></rect>
+<rect class="mark dot s2" x="140.80" y="78.35" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="1.4757" data-y="0.7778"><title>adjudicated, every field: fused score 1.4757 reads 0.7778</title></rect>
+<rect class="mark dot s2" x="144.64" y="78.35" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="1.5302" data-y="0.7778"><title>adjudicated, every field: fused score 1.5302 reads 0.7778</title></rect>
+<rect class="mark dot s2" x="147.89" y="58.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="1.5763" data-y="1.0000"><title>adjudicated, every field: fused score 1.5763 reads 1</title></rect>
+<rect class="mark dot s2" x="184.10" y="58.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="every field" data-x="2.0900" data-y="1.0000"><title>adjudicated, every field: fused score 2.09 reads 1</title></rect>
+<path class="grid" d="M210.00 150.00H358.00"/>
+<path class="grid" d="M210.00 106.00H358.00"/>
+<path class="grid" d="M210.00 62.00H358.00"/>
+<path class="grid" d="M210.00 62.00V150.00"/>
+<text class="tick small" x="210.00" y="164.00" text-anchor="middle">0</text>
+<path class="grid" d="M280.48 62.00V150.00"/>
+<text class="tick small" x="280.48" y="164.00" text-anchor="middle">1</text>
+<path class="grid" d="M350.95 62.00V150.00"/>
+<text class="tick small" x="350.95" y="164.00" text-anchor="middle">2</text>
+<path class="axis" d="M210.00 150.00H358.00"/>
+<path class="rule" d="M210.00 106.00H358.00"/>
+<path class="line s1" d="M210.00 150.00L210.51 150.00L210.66 150.00L210.67 150.00L210.97 150.00L210.98 150.00L211.61 150.00L211.63 150.00L211.66 150.00L212.22 150.00L212.26 150.00L213.25 150.00L214.88 150.00L216.50 150.00L218.13 150.00L219.75 150.00L221.38 150.00L223.00 150.00L234.30 147.61L242.50 147.61L262.00 144.50L264.67 67.20L271.76 67.20L316.67 62.00L326.43 62.00L358.00 62.00"/>
+<path class="line s2 dashed" d="M210.00 150.00L216.17 150.00L222.33 150.00L228.50 150.00L234.67 150.00L240.83 150.00L247.00 150.00L250.86 150.00L253.17 150.00L259.33 150.00L285.34 150.00L314.00 81.55L317.84 81.55L321.09 62.00L358.00 62.00"/>
+<circle class="mark dot s1" cx="223.00" cy="150.00" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="0.1845" data-y="0.0000"><title>ordinary, credential (group): fused score 0.1845 reads 0</title></circle>
+<circle class="mark dot s1" cx="234.30" cy="147.61" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="0.3448" data-y="0.0272"><title>ordinary, credential (group): fused score 0.3448 reads 0.0272</title></circle>
+<circle class="mark dot s1" cx="242.50" cy="147.61" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="0.4612" data-y="0.0272"><title>ordinary, credential (group): fused score 0.4612 reads 0.0272</title></circle>
+<circle class="mark dot s1" cx="262.00" cy="144.50" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="0.7379" data-y="0.0625"><title>ordinary, credential (group): fused score 0.7379 reads 0.0625</title></circle>
+<circle class="mark dot s1" cx="264.67" cy="67.20" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="0.7757" data-y="0.9409"><title>ordinary, credential (group): fused score 0.7757 reads 0.9409</title></circle>
+<circle class="mark dot s1" cx="271.76" cy="67.20" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="0.8763" data-y="0.9409"><title>ordinary, credential (group): fused score 0.8763 reads 0.9409</title></circle>
+<circle class="mark dot s1" cx="316.67" cy="62.00" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="1.5136" data-y="1.0000"><title>ordinary, credential (group): fused score 1.5136 reads 1</title></circle>
+<circle class="mark dot s1" cx="326.43" cy="62.00" r="3.2" data-series="ordinary verdicts" data-panel="credential (group)" data-x="1.6520" data-y="1.0000"><title>ordinary, credential (group): fused score 1.652 reads 1</title></circle>
+<rect class="mark dot s2" x="256.13" y="146.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="credential (group)" data-x="0.7000" data-y="0.0000"><title>adjudicated, credential (group): fused score 0.7 reads 0</title></rect>
+<rect class="mark dot s2" x="282.14" y="146.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="credential (group)" data-x="1.0690" data-y="0.0000"><title>adjudicated, credential (group): fused score 1.069 reads 0</title></rect>
+<rect class="mark dot s2" x="310.80" y="78.35" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="credential (group)" data-x="1.4757" data-y="0.7778"><title>adjudicated, credential (group): fused score 1.4757 reads 0.7778</title></rect>
+<rect class="mark dot s2" x="314.64" y="78.35" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="credential (group)" data-x="1.5302" data-y="0.7778"><title>adjudicated, credential (group): fused score 1.5302 reads 0.7778</title></rect>
+<rect class="mark dot s2" x="317.89" y="58.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="credential (group)" data-x="1.5763" data-y="1.0000"><title>adjudicated, credential (group): fused score 1.5763 reads 1</title></rect>
+<path class="grid" d="M380.00 150.00H528.00"/>
+<path class="grid" d="M380.00 106.00H528.00"/>
+<path class="grid" d="M380.00 62.00H528.00"/>
+<path class="grid" d="M380.00 62.00V150.00"/>
+<text class="tick small" x="380.00" y="164.00" text-anchor="middle">0</text>
+<path class="grid" d="M450.48 62.00V150.00"/>
+<text class="tick small" x="450.48" y="164.00" text-anchor="middle">1</text>
+<path class="grid" d="M520.95 62.00V150.00"/>
+<text class="tick small" x="520.95" y="164.00" text-anchor="middle">2</text>
+<path class="axis" d="M380.00 150.00H528.00"/>
+<path class="rule" d="M380.00 106.00H528.00"/>
+<path class="line s1" d="M380.00 150.00L380.08 150.00L380.16 150.00L380.24 150.00L380.32 150.00L380.40 150.00L380.48 150.00L380.51 150.00L380.56 150.00L380.64 150.00L388.64 150.00L429.65 88.86L429.68 67.33L433.25 62.00L516.03 62.00L528.00 62.00"/>
+<path class="line s2 dashed" d="M380.00 150.00L392.37 150.00L404.75 150.00L417.12 150.00L420.86 150.00L429.33 150.00L429.49 150.00L441.86 150.00L444.43 150.00L454.24 150.00L466.61 150.00L478.98 150.00L528.00 150.00"/>
+<circle class="mark dot s1" cx="380.64" cy="150.00" r="3.2" data-series="ordinary verdicts" data-panel="financial (group)" data-x="0.0091" data-y="0.0000"><title>ordinary, financial (group): fused score 0.0091 reads 0</title></circle>
+<circle class="mark dot s1" cx="388.64" cy="150.00" r="3.2" data-series="ordinary verdicts" data-panel="financial (group)" data-x="0.1226" data-y="0.0000"><title>ordinary, financial (group): fused score 0.1226 reads 0</title></circle>
+<circle class="mark dot s1" cx="429.65" cy="88.86" r="3.2" data-series="ordinary verdicts" data-panel="financial (group)" data-x="0.7045" data-y="0.6948"><title>ordinary, financial (group): fused score 0.7045 reads 0.6948</title></circle>
+<circle class="mark dot s1" cx="429.68" cy="67.33" r="3.2" data-series="ordinary verdicts" data-panel="financial (group)" data-x="0.7049" data-y="0.9394"><title>ordinary, financial (group): fused score 0.7049 reads 0.9394</title></circle>
+<circle class="mark dot s1" cx="433.25" cy="62.00" r="3.2" data-series="ordinary verdicts" data-panel="financial (group)" data-x="0.7556" data-y="1.0000"><title>ordinary, financial (group): fused score 0.7556 reads 1</title></circle>
+<circle class="mark dot s1" cx="516.03" cy="62.00" r="3.2" data-series="ordinary verdicts" data-panel="financial (group)" data-x="1.9301" data-y="1.0000"><title>ordinary, financial (group): fused score 1.9301 reads 1</title></circle>
+<rect class="mark dot s2" x="475.78" y="146.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="financial (group)" data-x="1.4045" data-y="0.0000"><title>adjudicated, financial (group): fused score 1.4045 reads 0</title></rect>
+<path class="grid" d="M550.00 150.00H698.00"/>
+<path class="grid" d="M550.00 106.00H698.00"/>
+<path class="grid" d="M550.00 62.00H698.00"/>
+<path class="grid" d="M550.00 62.00V150.00"/>
+<text class="tick small" x="550.00" y="164.00" text-anchor="middle">0</text>
+<path class="grid" d="M620.48 62.00V150.00"/>
+<text class="tick small" x="620.48" y="164.00" text-anchor="middle">1</text>
+<path class="grid" d="M690.95 62.00V150.00"/>
+<text class="tick small" x="690.95" y="164.00" text-anchor="middle">2</text>
+<path class="axis" d="M550.00 150.00H698.00"/>
+<path class="rule" d="M550.00 106.00H698.00"/>
+<path class="line s1" d="M550.00 150.00L550.08 150.00L550.16 150.00L550.24 150.00L550.32 150.00L550.40 150.00L550.48 150.00L550.51 150.00L550.55 150.00L550.63 150.00L550.67 137.42L551.20 137.42L551.33 135.33L551.61 135.33L551.66 118.00L552.22 118.00L552.26 106.66L555.81 106.66L555.88 106.00L557.55 106.00L557.61 103.41L563.13 103.41L563.32 96.13L572.21 96.13L572.36 88.40L579.35 88.40L579.44 87.14L583.84 87.14L583.96 86.64L588.87 86.64L588.88 84.00L595.29 84.00L596.35 82.84L599.50 82.84L599.97 70.20L616.63 70.20L616.77 69.33L623.73 69.33L623.90 67.39L625.48 67.39L668.79 62.00L672.76 62.00L698.00 62.00"/>
+<circle class="mark dot s1" cx="550.63" cy="150.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0090" data-y="0.0000"><title>ordinary, location (group): fused score 0.009 reads 0</title></circle>
+<circle class="mark dot s1" cx="550.67" cy="137.42" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0095" data-y="0.1429"><title>ordinary, location (group): fused score 0.0095 reads 0.1429</title></circle>
+<circle class="mark dot s1" cx="551.20" cy="137.42" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0170" data-y="0.1429"><title>ordinary, location (group): fused score 0.017 reads 0.1429</title></circle>
+<circle class="mark dot s1" cx="551.33" cy="135.33" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0189" data-y="0.1667"><title>ordinary, location (group): fused score 0.0189 reads 0.1667</title></circle>
+<circle class="mark dot s1" cx="551.61" cy="135.33" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0228" data-y="0.1667"><title>ordinary, location (group): fused score 0.0228 reads 0.1667</title></circle>
+<circle class="mark dot s1" cx="551.66" cy="118.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0236" data-y="0.3636"><title>ordinary, location (group): fused score 0.0236 reads 0.3636</title></circle>
+<circle class="mark dot s1" cx="552.22" cy="118.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0315" data-y="0.3636"><title>ordinary, location (group): fused score 0.0315 reads 0.3636</title></circle>
+<circle class="mark dot s1" cx="552.26" cy="106.66" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0321" data-y="0.4925"><title>ordinary, location (group): fused score 0.0321 reads 0.4925</title></circle>
+<circle class="mark dot s1" cx="555.81" cy="106.66" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0824" data-y="0.4925"><title>ordinary, location (group): fused score 0.0824 reads 0.4925</title></circle>
+<circle class="mark dot s1" cx="555.88" cy="106.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.0834" data-y="0.5000"><title>ordinary, location (group): fused score 0.0834 reads 0.5</title></circle>
+<circle class="mark dot s1" cx="557.55" cy="106.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.1071" data-y="0.5000"><title>ordinary, location (group): fused score 0.1071 reads 0.5</title></circle>
+<circle class="mark dot s1" cx="557.61" cy="103.41" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.1080" data-y="0.5294"><title>ordinary, location (group): fused score 0.108 reads 0.5294</title></circle>
+<circle class="mark dot s1" cx="563.13" cy="103.41" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.1863" data-y="0.5294"><title>ordinary, location (group): fused score 0.1863 reads 0.5294</title></circle>
+<circle class="mark dot s1" cx="563.32" cy="96.13" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.1890" data-y="0.6122"><title>ordinary, location (group): fused score 0.189 reads 0.6122</title></circle>
+<circle class="mark dot s1" cx="572.21" cy="96.13" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.3151" data-y="0.6122"><title>ordinary, location (group): fused score 0.3151 reads 0.6122</title></circle>
+<circle class="mark dot s1" cx="572.36" cy="88.40" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.3173" data-y="0.7000"><title>ordinary, location (group): fused score 0.3173 reads 0.7</title></circle>
+<circle class="mark dot s1" cx="579.35" cy="88.40" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.4165" data-y="0.7000"><title>ordinary, location (group): fused score 0.4165 reads 0.7</title></circle>
+<circle class="mark dot s1" cx="579.44" cy="87.14" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.4177" data-y="0.7143"><title>ordinary, location (group): fused score 0.4177 reads 0.7143</title></circle>
+<circle class="mark dot s1" cx="583.84" cy="87.14" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.4801" data-y="0.7143"><title>ordinary, location (group): fused score 0.4801 reads 0.7143</title></circle>
+<circle class="mark dot s1" cx="583.96" cy="86.64" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.4819" data-y="0.7200"><title>ordinary, location (group): fused score 0.4819 reads 0.72</title></circle>
+<circle class="mark dot s1" cx="588.87" cy="86.64" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.5515" data-y="0.7200"><title>ordinary, location (group): fused score 0.5515 reads 0.72</title></circle>
+<circle class="mark dot s1" cx="588.88" cy="84.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.5517" data-y="0.7500"><title>ordinary, location (group): fused score 0.5517 reads 0.75</title></circle>
+<circle class="mark dot s1" cx="595.29" cy="84.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.6426" data-y="0.7500"><title>ordinary, location (group): fused score 0.6426 reads 0.75</title></circle>
+<circle class="mark dot s1" cx="596.35" cy="82.84" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.6576" data-y="0.7632"><title>ordinary, location (group): fused score 0.6576 reads 0.7632</title></circle>
+<circle class="mark dot s1" cx="599.50" cy="82.84" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.7023" data-y="0.7632"><title>ordinary, location (group): fused score 0.7023 reads 0.7632</title></circle>
+<circle class="mark dot s1" cx="599.97" cy="70.20" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.7090" data-y="0.9068"><title>ordinary, location (group): fused score 0.709 reads 0.9068</title></circle>
+<circle class="mark dot s1" cx="616.63" cy="70.20" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.9454" data-y="0.9068"><title>ordinary, location (group): fused score 0.9454 reads 0.9068</title></circle>
+<circle class="mark dot s1" cx="616.77" cy="69.33" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="0.9474" data-y="0.9167"><title>ordinary, location (group): fused score 0.9474 reads 0.9167</title></circle>
+<circle class="mark dot s1" cx="623.73" cy="69.33" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="1.0461" data-y="0.9167"><title>ordinary, location (group): fused score 1.0461 reads 0.9167</title></circle>
+<circle class="mark dot s1" cx="623.90" cy="67.39" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="1.0486" data-y="0.9388"><title>ordinary, location (group): fused score 1.0486 reads 0.9388</title></circle>
+<circle class="mark dot s1" cx="625.48" cy="67.39" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="1.0710" data-y="0.9388"><title>ordinary, location (group): fused score 1.071 reads 0.9388</title></circle>
+<circle class="mark dot s1" cx="668.79" cy="62.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="1.6856" data-y="1.0000"><title>ordinary, location (group): fused score 1.6856 reads 1</title></circle>
+<circle class="mark dot s1" cx="672.76" cy="62.00" r="3.2" data-series="ordinary verdicts" data-panel="location (group)" data-x="1.7419" data-y="1.0000"><title>ordinary, location (group): fused score 1.7419 reads 1</title></circle>
+<path class="grid" d="M40.00 288.00H188.00"/>
+<text class="tick small" x="34.00" y="291.50" text-anchor="end">0.0</text>
+<path class="grid" d="M40.00 244.00H188.00"/>
+<text class="tick small" x="34.00" y="247.50" text-anchor="end">0.5</text>
+<path class="grid" d="M40.00 200.00H188.00"/>
+<text class="tick small" x="34.00" y="203.50" text-anchor="end">1.0</text>
+<path class="grid" d="M40.00 200.00V288.00"/>
+<text class="tick small" x="40.00" y="302.00" text-anchor="middle">0</text>
+<path class="grid" d="M110.48 200.00V288.00"/>
+<text class="tick small" x="110.48" y="302.00" text-anchor="middle">1</text>
+<path class="grid" d="M180.95 200.00V288.00"/>
+<text class="tick small" x="180.95" y="302.00" text-anchor="middle">2</text>
+<path class="axis" d="M40.00 288.00H188.00"/>
+<path class="rule" d="M40.00 244.00H188.00"/>
+<path class="line s1" d="M40.00 288.00L40.06 288.00L40.13 288.00L40.19 288.00L40.26 288.00L40.32 288.00L40.39 288.00L40.45 288.00L40.51 288.00L40.92 288.00L40.98 249.28L44.34 249.28L45.07 246.18L59.71 246.18L59.83 228.54L68.47 228.54L68.64 214.67L70.08 214.67L70.94 209.06L77.23 209.06L77.24 206.04L88.24 206.04L88.28 201.82L91.26 201.82L91.56 201.69L109.44 201.69L110.14 201.33L137.96 201.33L138.98 200.02L139.91 200.02L142.42 200.01L165.81 200.01L185.38 200.00L188.00 200.00"/>
+<path class="line s2 dashed" d="M40.00 288.00L45.11 288.00L50.21 288.00L55.32 288.00L60.43 288.00L65.53 288.00L70.64 288.00L75.75 288.00L80.86 288.00L89.33 288.00L108.70 230.47L137.57 230.47L158.77 200.00L187.30 200.00L188.00 200.00"/>
+<circle class="mark dot s1" cx="40.51" cy="288.00" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.0073" data-y="0.0000"><title>ordinary, personal (group): fused score 0.0073 reads 0</title></circle>
+<circle class="mark dot s1" cx="40.92" cy="288.00" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.0131" data-y="0.0000"><title>ordinary, personal (group): fused score 0.0131 reads 0</title></circle>
+<circle class="mark dot s1" cx="40.98" cy="249.28" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.0139" data-y="0.4400"><title>ordinary, personal (group): fused score 0.0139 reads 0.44</title></circle>
+<circle class="mark dot s1" cx="44.34" cy="249.28" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.0616" data-y="0.4400"><title>ordinary, personal (group): fused score 0.0616 reads 0.44</title></circle>
+<circle class="mark dot s1" cx="45.07" cy="246.18" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.0719" data-y="0.4752"><title>ordinary, personal (group): fused score 0.0719 reads 0.4752</title></circle>
+<circle class="mark dot s1" cx="59.71" cy="246.18" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.2796" data-y="0.4752"><title>ordinary, personal (group): fused score 0.2796 reads 0.4752</title></circle>
+<circle class="mark dot s1" cx="59.83" cy="228.54" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.2814" data-y="0.6757"><title>ordinary, personal (group): fused score 0.2814 reads 0.6757</title></circle>
+<circle class="mark dot s1" cx="68.47" cy="228.54" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.4039" data-y="0.6757"><title>ordinary, personal (group): fused score 0.4039 reads 0.6757</title></circle>
+<circle class="mark dot s1" cx="68.64" cy="214.67" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.4064" data-y="0.8333"><title>ordinary, personal (group): fused score 0.4064 reads 0.8333</title></circle>
+<circle class="mark dot s1" cx="70.08" cy="214.67" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.4268" data-y="0.8333"><title>ordinary, personal (group): fused score 0.4268 reads 0.8333</title></circle>
+<circle class="mark dot s1" cx="70.94" cy="209.06" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.4390" data-y="0.8971"><title>ordinary, personal (group): fused score 0.439 reads 0.8971</title></circle>
+<circle class="mark dot s1" cx="77.23" cy="209.06" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.5282" data-y="0.8971"><title>ordinary, personal (group): fused score 0.5282 reads 0.8971</title></circle>
+<circle class="mark dot s1" cx="77.24" cy="206.04" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.5284" data-y="0.9314"><title>ordinary, personal (group): fused score 0.5284 reads 0.9314</title></circle>
+<circle class="mark dot s1" cx="88.24" cy="206.04" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.6845" data-y="0.9314"><title>ordinary, personal (group): fused score 0.6845 reads 0.9314</title></circle>
+<circle class="mark dot s1" cx="88.28" cy="201.82" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.6851" data-y="0.9793"><title>ordinary, personal (group): fused score 0.6851 reads 0.9793</title></circle>
+<circle class="mark dot s1" cx="91.26" cy="201.82" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.7273" data-y="0.9793"><title>ordinary, personal (group): fused score 0.7273 reads 0.9793</title></circle>
+<circle class="mark dot s1" cx="91.56" cy="201.69" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.7316" data-y="0.9808"><title>ordinary, personal (group): fused score 0.7316 reads 0.9808</title></circle>
+<circle class="mark dot s1" cx="109.44" cy="201.69" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.9853" data-y="0.9808"><title>ordinary, personal (group): fused score 0.9853 reads 0.9808</title></circle>
+<circle class="mark dot s1" cx="110.14" cy="201.33" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="0.9953" data-y="0.9849"><title>ordinary, personal (group): fused score 0.9953 reads 0.9849</title></circle>
+<circle class="mark dot s1" cx="137.96" cy="201.33" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="1.3900" data-y="0.9849"><title>ordinary, personal (group): fused score 1.39 reads 0.9849</title></circle>
+<circle class="mark dot s1" cx="138.98" cy="200.02" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="1.4044" data-y="0.9998"><title>ordinary, personal (group): fused score 1.4044 reads 0.9998</title></circle>
+<circle class="mark dot s1" cx="139.91" cy="200.02" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="1.4177" data-y="0.9998"><title>ordinary, personal (group): fused score 1.4177 reads 0.9998</title></circle>
+<circle class="mark dot s1" cx="142.42" cy="200.01" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="1.4532" data-y="0.9999"><title>ordinary, personal (group): fused score 1.4532 reads 0.9999</title></circle>
+<circle class="mark dot s1" cx="165.81" cy="200.01" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="1.7852" data-y="0.9999"><title>ordinary, personal (group): fused score 1.7852 reads 0.9999</title></circle>
+<circle class="mark dot s1" cx="185.38" cy="200.00" r="3.2" data-series="ordinary verdicts" data-panel="personal (group)" data-x="2.0628" data-y="1.0000"><title>ordinary, personal (group): fused score 2.0628 reads 1</title></circle>
+<rect class="mark dot s2" x="77.66" y="284.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="personal (group)" data-x="0.5797" data-y="0.0000"><title>adjudicated, personal (group): fused score 0.5797 reads 0</title></rect>
+<rect class="mark dot s2" x="86.13" y="284.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="personal (group)" data-x="0.7000" data-y="0.0000"><title>adjudicated, personal (group): fused score 0.7 reads 0</title></rect>
+<rect class="mark dot s2" x="105.50" y="227.27" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="personal (group)" data-x="0.9748" data-y="0.6538"><title>adjudicated, personal (group): fused score 0.9748 reads 0.6538</title></rect>
+<rect class="mark dot s2" x="134.37" y="227.27" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="personal (group)" data-x="1.3845" data-y="0.6538"><title>adjudicated, personal (group): fused score 1.3845 reads 0.6538</title></rect>
+<rect class="mark dot s2" x="155.57" y="196.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="personal (group)" data-x="1.6853" data-y="1.0000"><title>adjudicated, personal (group): fused score 1.6853 reads 1</title></rect>
+<rect class="mark dot s2" x="184.10" y="196.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="personal (group)" data-x="2.0900" data-y="1.0000"><title>adjudicated, personal (group): fused score 2.09 reads 1</title></rect>
+<path class="grid" d="M210.00 288.00H358.00"/>
+<path class="grid" d="M210.00 244.00H358.00"/>
+<path class="grid" d="M210.00 200.00H358.00"/>
+<path class="grid" d="M210.00 200.00V288.00"/>
+<text class="tick small" x="210.00" y="302.00" text-anchor="middle">0</text>
+<path class="grid" d="M280.48 200.00V288.00"/>
+<text class="tick small" x="280.48" y="302.00" text-anchor="middle">1</text>
+<path class="grid" d="M350.95 200.00V288.00"/>
+<text class="tick small" x="350.95" y="302.00" text-anchor="middle">2</text>
+<path class="axis" d="M210.00 288.00H358.00"/>
+<path class="rule" d="M210.00 244.00H358.00"/>
+<path class="line s1" d="M210.00 288.00L210.51 288.00L210.66 288.00L210.67 288.00L210.92 288.00L210.97 286.26L210.98 286.24L211.61 285.11L211.66 285.00L212.22 284.00L212.26 283.93L214.34 280.18L215.07 278.87L216.04 277.13L222.08 266.25L228.11 255.38L229.71 252.51L229.83 252.28L234.15 244.50L238.47 236.73L238.64 236.42L239.35 235.13L239.39 235.07L240.08 233.83L240.19 233.63L240.94 232.28L246.23 222.75L247.23 220.96L247.24 220.93L252.27 211.88L258.24 206.04L258.28 201.82L258.30 201.00L358.00 201.00"/>
+<circle class="mark dot s1" cx="258.30" cy="201.00" r="3.2" data-series="ordinary verdicts" data-panel="biometric_data" data-x="0.6854" data-y="0.9886"><title>ordinary, biometric_data: fused score 0.6854 reads 0.9886</title></circle>
+<path class="grid" d="M380.00 288.00H528.00"/>
+<path class="grid" d="M380.00 244.00H528.00"/>
+<path class="grid" d="M380.00 200.00H528.00"/>
+<path class="grid" d="M380.00 200.00V288.00"/>
+<text class="tick small" x="380.00" y="302.00" text-anchor="middle">0</text>
+<path class="grid" d="M450.48 200.00V288.00"/>
+<text class="tick small" x="450.48" y="302.00" text-anchor="middle">1</text>
+<path class="grid" d="M520.95 200.00V288.00"/>
+<text class="tick small" x="520.95" y="302.00" text-anchor="middle">2</text>
+<path class="axis" d="M380.00 288.00H528.00"/>
+<path class="rule" d="M380.00 244.00H528.00"/>
+<path class="line s1" d="M380.00 288.00L380.08 288.00L380.16 288.00L380.24 288.00L380.32 288.00L380.40 288.00L380.48 288.00L380.51 288.00L380.56 288.00L380.64 288.00L429.65 236.81L528.00 236.81"/>
+<circle class="mark dot s1" cx="380.64" cy="288.00" r="3.2" data-series="ordinary verdicts" data-panel="compensation" data-x="0.0091" data-y="0.0000"><title>ordinary, compensation: fused score 0.0091 reads 0</title></circle>
+<circle class="mark dot s1" cx="429.65" cy="236.81" r="3.2" data-series="ordinary verdicts" data-panel="compensation" data-x="0.7045" data-y="0.5817"><title>ordinary, compensation: fused score 0.7045 reads 0.5817</title></circle>
+<path class="grid" d="M550.00 288.00H698.00"/>
+<path class="grid" d="M550.00 244.00H698.00"/>
+<path class="grid" d="M550.00 200.00H698.00"/>
+<path class="grid" d="M550.00 200.00V288.00"/>
+<text class="tick small" x="550.00" y="302.00" text-anchor="middle">0</text>
+<path class="grid" d="M620.48 200.00V288.00"/>
+<text class="tick small" x="620.48" y="302.00" text-anchor="middle">1</text>
+<path class="grid" d="M690.95 200.00V288.00"/>
+<text class="tick small" x="690.95" y="302.00" text-anchor="middle">2</text>
+<path class="axis" d="M550.00 288.00H698.00"/>
+<path class="rule" d="M550.00 244.00H698.00"/>
+<path class="line s2 dashed" d="M550.00 288.00L556.17 288.00L562.33 288.00L568.50 288.00L574.67 288.00L580.83 288.00L587.00 288.00L590.86 288.00L593.17 288.00L599.33 288.00L661.09 200.00L698.00 200.00"/>
+<rect class="mark dot s2" x="596.13" y="284.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="credential" data-x="0.7000" data-y="0.0000"><title>adjudicated, credential: fused score 0.7 reads 0</title></rect>
+<rect class="mark dot s2" x="657.89" y="196.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="credential" data-x="1.5763" data-y="1.0000"><title>adjudicated, credential: fused score 1.5763 reads 1</title></rect>
+<path class="grid" d="M40.00 426.00H188.00"/>
+<text class="tick small" x="34.00" y="429.50" text-anchor="end">0.0</text>
+<path class="grid" d="M40.00 382.00H188.00"/>
+<text class="tick small" x="34.00" y="385.50" text-anchor="end">0.5</text>
+<path class="grid" d="M40.00 338.00H188.00"/>
+<text class="tick small" x="34.00" y="341.50" text-anchor="end">1.0</text>
+<path class="grid" d="M40.00 338.00V426.00"/>
+<text class="tick small" x="40.00" y="440.00" text-anchor="middle">0</text>
+<path class="grid" d="M110.48 338.00V426.00"/>
+<text class="tick small" x="110.48" y="440.00" text-anchor="middle">1</text>
+<path class="grid" d="M180.95 338.00V426.00"/>
+<text class="tick small" x="180.95" y="440.00" text-anchor="middle">2</text>
+<path class="axis" d="M40.00 426.00H188.00"/>
+<path class="rule" d="M40.00 382.00H188.00"/>
+<path class="line s1" d="M40.00 426.00L40.09 426.00L40.17 426.00L40.26 426.00L40.35 426.00L40.44 426.00L40.51 426.00L40.52 426.00L40.61 426.00L40.66 426.00L40.67 426.00L40.70 426.00L52.79 426.00L57.36 396.67L58.94 396.67L74.72 347.27L84.42 347.27L86.30 340.24L109.44 340.24L153.86 338.00L188.00 338.00"/>
+<path class="line s2 dashed" d="M40.00 426.00L54.85 426.00L69.69 426.00L80.86 426.00L84.54 426.00L89.33 426.00L99.39 396.13L104.43 381.15L108.70 375.10L114.23 371.00L129.08 368.47L137.57 368.47L138.98 366.44L143.93 359.34L144.00 359.23L147.84 353.71L151.09 349.04L158.77 338.00L188.00 338.00"/>
+<circle class="mark dot s1" cx="40.70" cy="426.00" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.0099" data-y="0.0000"><title>ordinary, email_address: fused score 0.0099 reads 0</title></circle>
+<circle class="mark dot s1" cx="52.79" cy="426.00" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.1815" data-y="0.0000"><title>ordinary, email_address: fused score 0.1815 reads 0</title></circle>
+<circle class="mark dot s1" cx="57.36" cy="396.67" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.2463" data-y="0.3333"><title>ordinary, email_address: fused score 0.2463 reads 0.3333</title></circle>
+<circle class="mark dot s1" cx="58.94" cy="396.67" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.2687" data-y="0.3333"><title>ordinary, email_address: fused score 0.2687 reads 0.3333</title></circle>
+<circle class="mark dot s1" cx="74.72" cy="347.27" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.4926" data-y="0.8947"><title>ordinary, email_address: fused score 0.4926 reads 0.8947</title></circle>
+<circle class="mark dot s1" cx="84.42" cy="347.27" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.6303" data-y="0.8947"><title>ordinary, email_address: fused score 0.6303 reads 0.8947</title></circle>
+<circle class="mark dot s1" cx="86.30" cy="340.24" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.6569" data-y="0.9745"><title>ordinary, email_address: fused score 0.6569 reads 0.9745</title></circle>
+<circle class="mark dot s1" cx="109.44" cy="340.24" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="0.9853" data-y="0.9745"><title>ordinary, email_address: fused score 0.9853 reads 0.9745</title></circle>
+<circle class="mark dot s1" cx="153.86" cy="338.00" r="3.2" data-series="ordinary verdicts" data-panel="email_address" data-x="1.6156" data-y="1.0000"><title>ordinary, email_address: fused score 1.6156 reads 1</title></circle>
+<rect class="mark dot s2" x="155.57" y="334.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="email_address" data-x="1.6853" data-y="1.0000"><title>adjudicated, email_address: fused score 1.6853 reads 1</title></rect>
+<path class="grid" d="M210.00 426.00H358.00"/>
+<path class="grid" d="M210.00 382.00H358.00"/>
+<path class="grid" d="M210.00 338.00H358.00"/>
+<path class="grid" d="M210.00 338.00V426.00"/>
+<text class="tick small" x="210.00" y="440.00" text-anchor="middle">0</text>
+<path class="grid" d="M280.48 338.00V426.00"/>
+<text class="tick small" x="280.48" y="440.00" text-anchor="middle">1</text>
+<path class="grid" d="M350.95 338.00V426.00"/>
+<text class="tick small" x="350.95" y="440.00" text-anchor="middle">2</text>
+<path class="axis" d="M210.00 426.00H358.00"/>
+<path class="rule" d="M210.00 382.00H358.00"/>
+<path class="line s1" d="M210.00 426.00L210.51 426.00L210.66 426.00L210.67 426.00L210.92 426.00L210.97 424.25L210.98 424.22L211.61 423.09L211.66 422.98L212.22 421.97L212.26 421.90L214.34 418.13L215.07 416.81L216.04 415.06L222.07 404.11L228.11 393.17L229.71 390.27L229.83 390.04L234.15 382.22L238.47 374.39L238.64 374.07L239.35 372.78L239.39 372.71L240.08 371.46L240.18 371.27L240.94 369.90L246.22 360.33L247.23 358.50L247.24 358.48L252.25 349.38L258.24 344.04L258.28 339.82L258.29 338.44L358.00 338.44"/>
+<circle class="mark dot s1" cx="258.29" cy="338.44" r="3.2" data-series="ordinary verdicts" data-panel="employment_status" data-x="0.6852" data-y="0.9950"><title>ordinary, employment_status: fused score 0.6852 reads 0.995</title></circle>
+<path class="grid" d="M380.00 426.00H528.00"/>
+<path class="grid" d="M380.00 382.00H528.00"/>
+<path class="grid" d="M380.00 338.00H528.00"/>
+<path class="grid" d="M380.00 338.00V426.00"/>
+<text class="tick small" x="380.00" y="440.00" text-anchor="middle">0</text>
+<path class="grid" d="M450.48 338.00V426.00"/>
+<text class="tick small" x="450.48" y="440.00" text-anchor="middle">1</text>
+<path class="grid" d="M520.95 338.00V426.00"/>
+<text class="tick small" x="520.95" y="440.00" text-anchor="middle">2</text>
+<path class="axis" d="M380.00 426.00H528.00"/>
+<path class="rule" d="M380.00 382.00H528.00"/>
+<path class="line s1" d="M380.00 426.00L380.08 426.00L380.17 426.00L380.25 426.00L380.34 426.00L380.42 426.00L380.51 426.00L380.51 426.00L380.59 426.00L380.66 426.00L380.67 426.00L380.68 426.00L390.83 426.00L429.23 338.00L491.99 338.00L528.00 338.00"/>
+<circle class="mark dot s1" cx="380.68" cy="426.00" r="3.2" data-series="ordinary verdicts" data-panel="gender" data-x="0.0096" data-y="0.0000"><title>ordinary, gender: fused score 0.0096 reads 0</title></circle>
+<circle class="mark dot s1" cx="390.83" cy="426.00" r="3.2" data-series="ordinary verdicts" data-panel="gender" data-x="0.1536" data-y="0.0000"><title>ordinary, gender: fused score 0.1536 reads 0</title></circle>
+<circle class="mark dot s1" cx="429.23" cy="338.00" r="3.2" data-series="ordinary verdicts" data-panel="gender" data-x="0.6985" data-y="1.0000"><title>ordinary, gender: fused score 0.6985 reads 1</title></circle>
+<circle class="mark dot s1" cx="491.99" cy="338.00" r="3.2" data-series="ordinary verdicts" data-panel="gender" data-x="1.5891" data-y="1.0000"><title>ordinary, gender: fused score 1.5891 reads 1</title></circle>
+<path class="grid" d="M550.00 426.00H698.00"/>
+<path class="grid" d="M550.00 382.00H698.00"/>
+<path class="grid" d="M550.00 338.00H698.00"/>
+<path class="grid" d="M550.00 338.00V426.00"/>
+<text class="tick small" x="550.00" y="440.00" text-anchor="middle">0</text>
+<path class="grid" d="M620.48 338.00V426.00"/>
+<text class="tick small" x="620.48" y="440.00" text-anchor="middle">1</text>
+<path class="grid" d="M690.95 338.00V426.00"/>
+<text class="tick small" x="690.95" y="440.00" text-anchor="middle">2</text>
+<path class="axis" d="M550.00 426.00H698.00"/>
+<path class="rule" d="M550.00 382.00H698.00"/>
+<path class="line s1" d="M550.00 426.00L550.51 426.00L550.66 426.00L550.67 426.00L550.92 426.00L550.97 424.24L550.98 424.22L551.61 423.07L551.66 422.97L552.22 421.96L552.26 421.88L554.34 418.09L555.07 416.77L556.04 415.00L562.07 404.00L568.11 393.00L569.71 390.10L569.83 389.87L574.15 382.00L578.47 374.13L578.64 373.81L579.35 372.52L579.39 372.45L580.08 371.19L580.19 371.00L580.94 369.63L586.22 360.00L587.23 358.17L587.24 358.15L592.26 349.00L598.24 344.04L598.28 339.82L598.30 338.00L698.00 338.00"/>
+<circle class="mark dot s1" cx="598.30" cy="338.00" r="3.2" data-series="ordinary verdicts" data-panel="health_insurance_number" data-x="0.6853" data-y="1.0000"><title>ordinary, health_insurance_number: fused score 0.6853 reads 1</title></circle>
+<path class="grid" d="M40.00 564.00H188.00"/>
+<text class="tick small" x="34.00" y="567.50" text-anchor="end">0.0</text>
+<path class="grid" d="M40.00 520.00H188.00"/>
+<text class="tick small" x="34.00" y="523.50" text-anchor="end">0.5</text>
+<path class="grid" d="M40.00 476.00H188.00"/>
+<text class="tick small" x="34.00" y="479.50" text-anchor="end">1.0</text>
+<path class="grid" d="M40.00 476.00V564.00"/>
+<text class="tick small" x="40.00" y="578.00" text-anchor="middle">0</text>
+<path class="grid" d="M110.48 476.00V564.00"/>
+<text class="tick small" x="110.48" y="578.00" text-anchor="middle">1</text>
+<path class="grid" d="M180.95 476.00V564.00"/>
+<text class="tick small" x="180.95" y="578.00" text-anchor="middle">2</text>
+<path class="axis" d="M40.00 564.00H188.00"/>
+<path class="rule" d="M40.00 520.00H188.00"/>
+<path class="line s1" d="M40.00 564.00L40.51 564.00L40.64 564.00L40.66 564.00L40.67 564.00L40.97 564.00L40.98 564.00L41.61 564.00L41.66 564.00L42.22 564.00L42.26 564.00L46.21 564.00L48.64 564.00L52.41 558.38L58.62 549.12L64.83 539.87L68.47 534.44L68.64 534.18L69.35 533.12L69.39 533.07L71.03 530.62L77.24 521.36L83.44 512.11L89.65 476.00L176.03 476.00L188.00 476.00"/>
+<path class="line s2 dashed" d="M40.00 564.00L52.37 564.00L64.75 564.00L77.12 564.00L80.86 564.00L89.33 564.00L89.49 564.00L101.86 564.00L104.43 564.00L114.24 564.00L126.61 564.00L138.98 564.00L188.00 564.00"/>
+<circle class="mark dot s1" cx="89.65" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="iban" data-x="0.7045" data-y="1.0000"><title>ordinary, iban: fused score 0.7045 reads 1</title></circle>
+<circle class="mark dot s1" cx="176.03" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="iban" data-x="1.9301" data-y="1.0000"><title>ordinary, iban: fused score 1.9301 reads 1</title></circle>
+<rect class="mark dot s2" x="135.78" y="560.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="iban" data-x="1.4045" data-y="0.0000"><title>adjudicated, iban: fused score 1.4045 reads 0</title></rect>
+<path class="grid" d="M210.00 564.00H358.00"/>
+<path class="grid" d="M210.00 520.00H358.00"/>
+<path class="grid" d="M210.00 476.00H358.00"/>
+<path class="grid" d="M210.00 476.00V564.00"/>
+<text class="tick small" x="210.00" y="578.00" text-anchor="middle">0</text>
+<path class="grid" d="M280.48 476.00V564.00"/>
+<text class="tick small" x="280.48" y="578.00" text-anchor="middle">1</text>
+<path class="grid" d="M350.95 476.00V564.00"/>
+<text class="tick small" x="350.95" y="578.00" text-anchor="middle">2</text>
+<path class="axis" d="M210.00 564.00H358.00"/>
+<path class="rule" d="M210.00 520.00H358.00"/>
+<path class="line s1" d="M210.00 564.00L210.51 564.00L210.64 564.00L210.66 564.00L210.67 564.00L210.72 564.00L210.97 564.00L210.98 564.00L211.44 564.00L211.61 564.00L211.66 564.00L212.16 564.00L212.22 564.00L212.26 564.00L212.88 564.00L213.60 564.00L214.32 564.00L215.04 564.00L215.76 564.00L218.64 564.00L259.65 502.91L263.25 476.00L346.03 476.00L358.00 476.00"/>
+<path class="line s2 dashed" d="M210.00 564.00L222.37 564.00L234.75 564.00L247.12 564.00L250.86 564.00L259.33 564.00L259.49 564.00L271.86 564.00L274.43 564.00L284.24 564.00L296.61 564.00L308.98 564.00L358.00 564.00"/>
+<circle class="mark dot s1" cx="215.76" cy="564.00" r="3.2" data-series="ordinary verdicts" data-panel="payment_card_number" data-x="0.0817" data-y="0.0000"><title>ordinary, payment_card_number: fused score 0.0817 reads 0</title></circle>
+<circle class="mark dot s1" cx="218.64" cy="564.00" r="3.2" data-series="ordinary verdicts" data-panel="payment_card_number" data-x="0.1226" data-y="0.0000"><title>ordinary, payment_card_number: fused score 0.1226 reads 0</title></circle>
+<circle class="mark dot s1" cx="259.65" cy="502.91" r="3.2" data-series="ordinary verdicts" data-panel="payment_card_number" data-x="0.7045" data-y="0.6942"><title>ordinary, payment_card_number: fused score 0.7045 reads 0.6942</title></circle>
+<circle class="mark dot s1" cx="263.25" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="payment_card_number" data-x="0.7556" data-y="1.0000"><title>ordinary, payment_card_number: fused score 0.7556 reads 1</title></circle>
+<circle class="mark dot s1" cx="346.03" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="payment_card_number" data-x="1.9301" data-y="1.0000"><title>ordinary, payment_card_number: fused score 1.9301 reads 1</title></circle>
+<rect class="mark dot s2" x="305.78" y="560.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="payment_card_number" data-x="1.4045" data-y="0.0000"><title>adjudicated, payment_card_number: fused score 1.4045 reads 0</title></rect>
+<path class="grid" d="M380.00 564.00H528.00"/>
+<path class="grid" d="M380.00 520.00H528.00"/>
+<path class="grid" d="M380.00 476.00H528.00"/>
+<path class="grid" d="M380.00 476.00V564.00"/>
+<text class="tick small" x="380.00" y="578.00" text-anchor="middle">0</text>
+<path class="grid" d="M450.48 476.00V564.00"/>
+<text class="tick small" x="450.48" y="578.00" text-anchor="middle">1</text>
+<path class="grid" d="M520.95 476.00V564.00"/>
+<text class="tick small" x="520.95" y="578.00" text-anchor="middle">2</text>
+<path class="axis" d="M380.00 564.00H528.00"/>
+<path class="rule" d="M380.00 520.00H528.00"/>
+<path class="line s1" d="M380.00 564.00L380.51 564.00L380.66 564.00L380.67 564.00L380.92 564.00L380.97 563.55L380.98 563.54L381.61 563.24L381.66 563.22L382.22 562.96L382.26 562.94L382.46 562.84L384.34 561.96L384.93 561.68L385.07 561.62L387.39 560.53L389.85 559.37L392.32 558.21L394.78 557.05L397.24 555.89L399.71 554.73L408.47 549.33L417.23 515.11L424.34 481.50L434.75 481.50L441.86 476.00L468.14 476.00L528.00 476.00"/>
+<circle class="mark dot s1" cx="399.71" cy="554.73" r="3.2" data-series="ordinary verdicts" data-panel="person_name" data-x="0.2796" data-y="0.1053"><title>ordinary, person_name: fused score 0.2796 reads 0.1053</title></circle>
+<circle class="mark dot s1" cx="408.47" cy="549.33" r="3.2" data-series="ordinary verdicts" data-panel="person_name" data-x="0.4039" data-y="0.1667"><title>ordinary, person_name: fused score 0.4039 reads 0.1667</title></circle>
+<circle class="mark dot s1" cx="417.23" cy="515.11" r="3.2" data-series="ordinary verdicts" data-panel="person_name" data-x="0.5282" data-y="0.5556"><title>ordinary, person_name: fused score 0.5282 reads 0.5556</title></circle>
+<circle class="mark dot s1" cx="424.34" cy="481.50" r="3.2" data-series="ordinary verdicts" data-panel="person_name" data-x="0.6291" data-y="0.9375"><title>ordinary, person_name: fused score 0.6291 reads 0.9375</title></circle>
+<circle class="mark dot s1" cx="434.75" cy="481.50" r="3.2" data-series="ordinary verdicts" data-panel="person_name" data-x="0.7768" data-y="0.9375"><title>ordinary, person_name: fused score 0.7768 reads 0.9375</title></circle>
+<circle class="mark dot s1" cx="441.86" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="person_name" data-x="0.8777" data-y="1.0000"><title>ordinary, person_name: fused score 0.8777 reads 1</title></circle>
+<circle class="mark dot s1" cx="468.14" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="person_name" data-x="1.2506" data-y="1.0000"><title>ordinary, person_name: fused score 1.2506 reads 1</title></circle>
+<path class="grid" d="M550.00 564.00H698.00"/>
+<path class="grid" d="M550.00 520.00H698.00"/>
+<path class="grid" d="M550.00 476.00H698.00"/>
+<path class="grid" d="M550.00 476.00V564.00"/>
+<text class="tick small" x="550.00" y="578.00" text-anchor="middle">0</text>
+<path class="grid" d="M620.48 476.00V564.00"/>
+<text class="tick small" x="620.48" y="578.00" text-anchor="middle">1</text>
+<path class="grid" d="M690.95 476.00V564.00"/>
+<text class="tick small" x="690.95" y="578.00" text-anchor="middle">2</text>
+<path class="axis" d="M550.00 564.00H698.00"/>
+<path class="rule" d="M550.00 520.00H698.00"/>
+<path class="line s1" d="M550.00 564.00L550.06 564.00L550.13 564.00L550.19 564.00L550.26 564.00L550.32 564.00L550.39 564.00L550.45 564.00L550.51 564.00L550.98 503.31L558.59 503.31L558.91 489.53L569.33 489.53L569.59 478.98L582.65 478.98L583.19 477.83L601.05 477.83L601.56 476.85L647.96 476.85L648.98 476.00L695.38 476.00L698.00 476.00"/>
+<circle class="mark dot s1" cx="550.51" cy="564.00" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.0073" data-y="0.0000"><title>ordinary, phone_number: fused score 0.0073 reads 0</title></circle>
+<circle class="mark dot s1" cx="550.98" cy="503.31" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.0139" data-y="0.6897"><title>ordinary, phone_number: fused score 0.0139 reads 0.6897</title></circle>
+<circle class="mark dot s1" cx="558.59" cy="503.31" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.1219" data-y="0.6897"><title>ordinary, phone_number: fused score 0.1219 reads 0.6897</title></circle>
+<circle class="mark dot s1" cx="558.91" cy="489.53" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.1264" data-y="0.8462"><title>ordinary, phone_number: fused score 0.1264 reads 0.8462</title></circle>
+<circle class="mark dot s1" cx="569.33" cy="489.53" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.2743" data-y="0.8462"><title>ordinary, phone_number: fused score 0.2743 reads 0.8462</title></circle>
+<circle class="mark dot s1" cx="569.59" cy="478.98" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.2780" data-y="0.9661"><title>ordinary, phone_number: fused score 0.278 reads 0.9661</title></circle>
+<circle class="mark dot s1" cx="582.65" cy="478.98" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.4633" data-y="0.9661"><title>ordinary, phone_number: fused score 0.4633 reads 0.9661</title></circle>
+<circle class="mark dot s1" cx="583.19" cy="477.83" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.4710" data-y="0.9792"><title>ordinary, phone_number: fused score 0.471 reads 0.9792</title></circle>
+<circle class="mark dot s1" cx="601.05" cy="477.83" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.7243" data-y="0.9792"><title>ordinary, phone_number: fused score 0.7243 reads 0.9792</title></circle>
+<circle class="mark dot s1" cx="601.56" cy="476.85" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="0.7316" data-y="0.9903"><title>ordinary, phone_number: fused score 0.7316 reads 0.9903</title></circle>
+<circle class="mark dot s1" cx="647.96" cy="476.85" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="1.3900" data-y="0.9903"><title>ordinary, phone_number: fused score 1.39 reads 0.9903</title></circle>
+<circle class="mark dot s1" cx="648.98" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="1.4044" data-y="1.0000"><title>ordinary, phone_number: fused score 1.4044 reads 1</title></circle>
+<circle class="mark dot s1" cx="695.38" cy="476.00" r="3.2" data-series="ordinary verdicts" data-panel="phone_number" data-x="2.0628" data-y="1.0000"><title>ordinary, phone_number: fused score 2.0628 reads 1</title></circle>
+<path class="grid" d="M40.00 702.00H188.00"/>
+<text class="tick small" x="34.00" y="705.50" text-anchor="end">0.0</text>
+<path class="grid" d="M40.00 658.00H188.00"/>
+<text class="tick small" x="34.00" y="661.50" text-anchor="end">0.5</text>
+<path class="grid" d="M40.00 614.00H188.00"/>
+<text class="tick small" x="34.00" y="617.50" text-anchor="end">1.0</text>
+<path class="grid" d="M40.00 614.00V702.00"/>
+<text class="tick small" x="40.00" y="716.00" text-anchor="middle">0</text>
+<path class="grid" d="M110.48 614.00V702.00"/>
+<text class="tick small" x="110.48" y="716.00" text-anchor="middle">1</text>
+<path class="grid" d="M180.95 614.00V702.00"/>
+<text class="tick small" x="180.95" y="716.00" text-anchor="middle">2</text>
+<path class="axis" d="M40.00 702.00H188.00"/>
+<path class="rule" d="M40.00 658.00H188.00"/>
+<path class="line s1" d="M40.00 702.00L40.51 702.00L40.66 702.00L40.67 702.00L40.97 702.00L40.98 702.00L41.61 702.00L41.66 702.00L42.22 702.00L42.26 702.00L43.04 702.00L46.08 702.00L49.12 702.00L52.16 702.00L53.00 702.00L55.20 701.54L58.24 700.89L61.27 700.25L64.30 699.61L64.31 616.67L188.00 616.67"/>
+<circle class="mark dot s1" cx="64.31" cy="616.67" r="3.2" data-series="ordinary verdicts" data-panel="pin" data-x="0.3450" data-y="0.9697"><title>ordinary, pin: fused score 0.345 reads 0.9697</title></circle>
+<path class="grid" d="M210.00 702.00H358.00"/>
+<path class="grid" d="M210.00 658.00H358.00"/>
+<path class="grid" d="M210.00 614.00H358.00"/>
+<path class="grid" d="M210.00 614.00V702.00"/>
+<text class="tick small" x="210.00" y="716.00" text-anchor="middle">0</text>
+<path class="grid" d="M280.48 614.00V702.00"/>
+<text class="tick small" x="280.48" y="716.00" text-anchor="middle">1</text>
+<path class="grid" d="M350.95 614.00V702.00"/>
+<text class="tick small" x="350.95" y="716.00" text-anchor="middle">2</text>
+<path class="axis" d="M210.00 702.00H358.00"/>
+<path class="rule" d="M210.00 658.00H358.00"/>
+<path class="line s1" d="M210.00 702.00L210.51 702.00L210.66 702.00L210.67 702.00L210.92 702.00L210.97 700.53L210.98 700.51L211.61 699.56L211.66 699.47L212.22 698.63L212.26 698.56L214.34 695.40L215.07 694.30L216.03 692.83L222.06 683.67L228.09 674.50L229.71 672.05L229.83 671.85L234.12 665.33L238.47 658.73L238.64 658.46L239.35 657.38L239.39 657.33L240.08 656.28L240.15 656.17L240.94 654.97L246.18 647.00L247.23 645.41L247.24 645.39L252.21 637.84L258.24 628.67L358.00 628.67"/>
+<circle class="mark dot s1" cx="258.24" cy="628.67" r="3.2" data-series="ordinary verdicts" data-panel="political_opinion" data-x="0.6845" data-y="0.8333"><title>ordinary, political_opinion: fused score 0.6845 reads 0.8333</title></circle>
+<path class="grid" d="M380.00 702.00H528.00"/>
+<path class="grid" d="M380.00 658.00H528.00"/>
+<path class="grid" d="M380.00 614.00H528.00"/>
+<path class="grid" d="M380.00 614.00V702.00"/>
+<text class="tick small" x="380.00" y="716.00" text-anchor="middle">0</text>
+<path class="grid" d="M450.48 614.00V702.00"/>
+<text class="tick small" x="450.48" y="716.00" text-anchor="middle">1</text>
+<path class="grid" d="M520.95 614.00V702.00"/>
+<text class="tick small" x="520.95" y="716.00" text-anchor="middle">2</text>
+<path class="axis" d="M380.00 702.00H528.00"/>
+<path class="rule" d="M380.00 658.00H528.00"/>
+<path class="line s1" d="M380.00 702.00L380.08 702.00L380.16 702.00L380.24 702.00L380.32 702.00L380.40 702.00L380.48 702.00L380.51 702.00L380.56 702.00L380.63 702.00L380.75 694.00L382.04 694.00L382.09 672.67L382.22 672.67L382.26 667.57L385.81 667.57L386.04 664.00L393.13 664.00L393.32 650.67L398.87 650.67L399.94 649.20L400.59 649.20L400.76 643.33L401.57 643.33L401.70 637.61L413.84 637.61L413.96 636.96L417.74 636.96L418.66 632.12L427.28 632.12L427.52 619.19L455.48 619.19L502.76 614.00L528.00 614.00"/>
+<circle class="mark dot s1" cx="380.63" cy="702.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0090" data-y="0.0000"><title>ordinary, postal_address: fused score 0.009 reads 0</title></circle>
+<circle class="mark dot s1" cx="380.75" cy="694.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0107" data-y="0.0909"><title>ordinary, postal_address: fused score 0.0107 reads 0.0909</title></circle>
+<circle class="mark dot s1" cx="382.04" cy="694.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0289" data-y="0.0909"><title>ordinary, postal_address: fused score 0.0289 reads 0.0909</title></circle>
+<circle class="mark dot s1" cx="382.09" cy="672.67" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0297" data-y="0.3333"><title>ordinary, postal_address: fused score 0.0297 reads 0.3333</title></circle>
+<circle class="mark dot s1" cx="382.22" cy="672.67" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0315" data-y="0.3333"><title>ordinary, postal_address: fused score 0.0315 reads 0.3333</title></circle>
+<circle class="mark dot s1" cx="382.26" cy="667.57" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0321" data-y="0.3913"><title>ordinary, postal_address: fused score 0.0321 reads 0.3913</title></circle>
+<circle class="mark dot s1" cx="385.81" cy="667.57" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0824" data-y="0.3913"><title>ordinary, postal_address: fused score 0.0824 reads 0.3913</title></circle>
+<circle class="mark dot s1" cx="386.04" cy="664.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.0857" data-y="0.4318"><title>ordinary, postal_address: fused score 0.0857 reads 0.4318</title></circle>
+<circle class="mark dot s1" cx="393.13" cy="664.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.1863" data-y="0.4318"><title>ordinary, postal_address: fused score 0.1863 reads 0.4318</title></circle>
+<circle class="mark dot s1" cx="393.32" cy="650.67" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.1890" data-y="0.5833"><title>ordinary, postal_address: fused score 0.189 reads 0.5833</title></circle>
+<circle class="mark dot s1" cx="398.87" cy="650.67" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.2677" data-y="0.5833"><title>ordinary, postal_address: fused score 0.2677 reads 0.5833</title></circle>
+<circle class="mark dot s1" cx="399.94" cy="649.20" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.2829" data-y="0.6000"><title>ordinary, postal_address: fused score 0.2829 reads 0.6</title></circle>
+<circle class="mark dot s1" cx="400.59" cy="649.20" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.2921" data-y="0.6000"><title>ordinary, postal_address: fused score 0.2921 reads 0.6</title></circle>
+<circle class="mark dot s1" cx="400.76" cy="643.33" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.2945" data-y="0.6667"><title>ordinary, postal_address: fused score 0.2945 reads 0.6667</title></circle>
+<circle class="mark dot s1" cx="401.57" cy="643.33" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.3060" data-y="0.6667"><title>ordinary, postal_address: fused score 0.306 reads 0.6667</title></circle>
+<circle class="mark dot s1" cx="401.70" cy="637.61" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.3079" data-y="0.7317"><title>ordinary, postal_address: fused score 0.3079 reads 0.7317</title></circle>
+<circle class="mark dot s1" cx="413.84" cy="637.61" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.4801" data-y="0.7317"><title>ordinary, postal_address: fused score 0.4801 reads 0.7317</title></circle>
+<circle class="mark dot s1" cx="413.96" cy="636.96" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.4819" data-y="0.7391"><title>ordinary, postal_address: fused score 0.4819 reads 0.7391</title></circle>
+<circle class="mark dot s1" cx="417.74" cy="636.96" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.5355" data-y="0.7391"><title>ordinary, postal_address: fused score 0.5355 reads 0.7391</title></circle>
+<circle class="mark dot s1" cx="418.66" cy="632.12" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.5485" data-y="0.7941"><title>ordinary, postal_address: fused score 0.5485 reads 0.7941</title></circle>
+<circle class="mark dot s1" cx="427.28" cy="632.12" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.6709" data-y="0.7941"><title>ordinary, postal_address: fused score 0.6709 reads 0.7941</title></circle>
+<circle class="mark dot s1" cx="427.52" cy="619.19" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="0.6743" data-y="0.9410"><title>ordinary, postal_address: fused score 0.6743 reads 0.941</title></circle>
+<circle class="mark dot s1" cx="455.48" cy="619.19" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="1.0710" data-y="0.9410"><title>ordinary, postal_address: fused score 1.071 reads 0.941</title></circle>
+<circle class="mark dot s1" cx="502.76" cy="614.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_address" data-x="1.7419" data-y="1.0000"><title>ordinary, postal_address: fused score 1.7419 reads 1</title></circle>
+<path class="grid" d="M550.00 702.00H698.00"/>
+<path class="grid" d="M550.00 658.00H698.00"/>
+<path class="grid" d="M550.00 614.00H698.00"/>
+<path class="grid" d="M550.00 614.00V702.00"/>
+<text class="tick small" x="550.00" y="716.00" text-anchor="middle">0</text>
+<path class="grid" d="M620.48 614.00V702.00"/>
+<text class="tick small" x="620.48" y="716.00" text-anchor="middle">1</text>
+<path class="grid" d="M690.95 614.00V702.00"/>
+<text class="tick small" x="690.95" y="716.00" text-anchor="middle">2</text>
+<path class="axis" d="M550.00 702.00H698.00"/>
+<path class="rule" d="M550.00 658.00H698.00"/>
+<path class="line s1" d="M550.00 702.00L550.08 702.00L550.17 702.00L550.25 702.00L550.33 702.00L550.42 702.00L550.50 702.00L550.51 702.00L550.59 702.00L550.63 702.00L550.66 691.94L550.67 658.00L551.33 645.42L599.50 645.42L599.97 636.71L615.48 636.71L615.68 623.57L616.63 623.57L668.79 614.00L698.00 614.00"/>
+<circle class="mark dot s1" cx="550.67" cy="658.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="0.0095" data-y="0.5000"><title>ordinary, postal_code: fused score 0.0095 reads 0.5</title></circle>
+<circle class="mark dot s1" cx="551.33" cy="645.42" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="0.0189" data-y="0.6429"><title>ordinary, postal_code: fused score 0.0189 reads 0.6429</title></circle>
+<circle class="mark dot s1" cx="599.50" cy="645.42" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="0.7023" data-y="0.6429"><title>ordinary, postal_code: fused score 0.7023 reads 0.6429</title></circle>
+<circle class="mark dot s1" cx="599.97" cy="636.71" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="0.7090" data-y="0.7419"><title>ordinary, postal_code: fused score 0.709 reads 0.7419</title></circle>
+<circle class="mark dot s1" cx="615.48" cy="636.71" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="0.9291" data-y="0.7419"><title>ordinary, postal_code: fused score 0.9291 reads 0.7419</title></circle>
+<circle class="mark dot s1" cx="615.68" cy="623.57" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="0.9320" data-y="0.8913"><title>ordinary, postal_code: fused score 0.932 reads 0.8913</title></circle>
+<circle class="mark dot s1" cx="616.63" cy="623.57" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="0.9454" data-y="0.8913"><title>ordinary, postal_code: fused score 0.9454 reads 0.8913</title></circle>
+<circle class="mark dot s1" cx="668.79" cy="614.00" r="3.2" data-series="ordinary verdicts" data-panel="postal_code" data-x="1.6856" data-y="1.0000"><title>ordinary, postal_code: fused score 1.6856 reads 1</title></circle>
+<path class="grid" d="M40.00 840.00H188.00"/>
+<text class="tick small" x="34.00" y="843.50" text-anchor="end">0.0</text>
+<path class="grid" d="M40.00 796.00H188.00"/>
+<text class="tick small" x="34.00" y="799.50" text-anchor="end">0.5</text>
+<path class="grid" d="M40.00 752.00H188.00"/>
+<text class="tick small" x="34.00" y="755.50" text-anchor="end">1.0</text>
+<path class="grid" d="M40.00 752.00V840.00"/>
+<text class="tick small" x="40.00" y="854.00" text-anchor="middle">0</text>
+<path class="grid" d="M110.48 752.00V840.00"/>
+<text class="tick small" x="110.48" y="854.00" text-anchor="middle">1</text>
+<path class="grid" d="M180.95 752.00V840.00"/>
+<text class="tick small" x="180.95" y="854.00" text-anchor="middle">2</text>
+<path class="axis" d="M40.00 840.00H188.00"/>
+<path class="rule" d="M40.00 796.00H188.00"/>
+<path class="line s1" d="M40.00 840.00L40.08 840.00L40.17 840.00L40.25 840.00L40.33 840.00L40.41 840.00L40.50 840.00L40.51 840.00L40.58 840.00L40.66 840.00L88.24 752.00L150.16 752.00L188.00 752.00"/>
+<circle class="mark dot s1" cx="40.66" cy="840.00" r="3.2" data-series="ordinary verdicts" data-panel="religion" data-x="0.0094" data-y="0.0000"><title>ordinary, religion: fused score 0.0094 reads 0</title></circle>
+<circle class="mark dot s1" cx="88.24" cy="752.00" r="3.2" data-series="ordinary verdicts" data-panel="religion" data-x="0.6845" data-y="1.0000"><title>ordinary, religion: fused score 0.6845 reads 1</title></circle>
+<circle class="mark dot s1" cx="150.16" cy="752.00" r="3.2" data-series="ordinary verdicts" data-panel="religion" data-x="1.5631" data-y="1.0000"><title>ordinary, religion: fused score 1.5631 reads 1</title></circle>
+<path class="grid" d="M210.00 840.00H358.00"/>
+<path class="grid" d="M210.00 796.00H358.00"/>
+<path class="grid" d="M210.00 752.00H358.00"/>
+<path class="grid" d="M210.00 752.00V840.00"/>
+<text class="tick small" x="210.00" y="854.00" text-anchor="middle">0</text>
+<path class="grid" d="M280.48 752.00V840.00"/>
+<text class="tick small" x="280.48" y="854.00" text-anchor="middle">1</text>
+<path class="grid" d="M350.95 752.00V840.00"/>
+<text class="tick small" x="350.95" y="854.00" text-anchor="middle">2</text>
+<path class="axis" d="M210.00 840.00H358.00"/>
+<path class="rule" d="M210.00 796.00H358.00"/>
+<path class="line s1" d="M210.00 840.00L210.51 840.00L210.66 840.00L210.67 840.00L210.97 840.00L210.98 840.00L211.61 840.00L211.63 840.00L211.66 840.00L212.22 840.00L212.26 840.00L213.25 840.00L214.88 840.00L216.50 840.00L218.13 840.00L219.75 840.00L221.38 840.00L223.00 840.00L236.01 840.00L264.67 752.00L358.00 752.00"/>
+<path class="line s2 dashed" d="M210.00 840.00L219.42 840.00L228.83 840.00L238.25 840.00L247.67 840.00L250.86 840.00L257.09 840.00L259.33 840.00L266.50 840.00L274.43 840.00L275.92 840.00L285.34 840.00L358.00 840.00"/>
+<circle class="mark dot s1" cx="223.00" cy="840.00" r="3.2" data-series="ordinary verdicts" data-panel="secret" data-x="0.1845" data-y="0.0000"><title>ordinary, secret: fused score 0.1845 reads 0</title></circle>
+<circle class="mark dot s1" cx="236.01" cy="840.00" r="3.2" data-series="ordinary verdicts" data-panel="secret" data-x="0.3690" data-y="0.0000"><title>ordinary, secret: fused score 0.369 reads 0</title></circle>
+<circle class="mark dot s1" cx="264.67" cy="752.00" r="3.2" data-series="ordinary verdicts" data-panel="secret" data-x="0.7757" data-y="1.0000"><title>ordinary, secret: fused score 0.7757 reads 1</title></circle>
+<rect class="mark dot s2" x="282.14" y="836.80" width="6.4" height="6.4" data-series="adjudicated verdicts" data-panel="secret" data-x="1.0690" data-y="0.0000"><title>adjudicated, secret: fused score 1.069 reads 0</title></rect>
+<path class="grid" d="M380.00 840.00H528.00"/>
+<path class="grid" d="M380.00 796.00H528.00"/>
+<path class="grid" d="M380.00 752.00H528.00"/>
+<path class="grid" d="M380.00 752.00V840.00"/>
+<text class="tick small" x="380.00" y="854.00" text-anchor="middle">0</text>
+<path class="grid" d="M450.48 752.00V840.00"/>
+<text class="tick small" x="450.48" y="854.00" text-anchor="middle">1</text>
+<path class="grid" d="M520.95 752.00V840.00"/>
+<text class="tick small" x="520.95" y="854.00" text-anchor="middle">2</text>
+<path class="axis" d="M380.00 840.00H528.00"/>
+<path class="rule" d="M380.00 796.00H528.00"/>
+<path class="line s1" d="M380.00 840.00L380.51 840.00L380.66 840.00L380.67 840.00L380.81 840.00L380.92 840.00L380.97 840.00L380.98 840.00L381.61 840.00L381.62 840.00L381.66 840.00L382.22 840.00L382.26 840.00L382.43 840.00L383.24 840.00L384.05 840.00L384.34 840.00L384.86 840.00L385.07 840.00L385.67 840.00L386.48 840.00L454.01 840.00L457.71 757.61L479.91 757.61L494.71 753.66L505.81 753.66L528.00 753.66"/>
+<circle class="mark dot s1" cx="386.48" cy="840.00" r="3.2" data-series="ordinary verdicts" data-panel="us_ssn" data-x="0.0919" data-y="0.0000"><title>ordinary, us_ssn: fused score 0.0919 reads 0</title></circle>
+<circle class="mark dot s1" cx="454.01" cy="840.00" r="3.2" data-series="ordinary verdicts" data-panel="us_ssn" data-x="1.0501" data-y="0.0000"><title>ordinary, us_ssn: fused score 1.0501 reads 0</title></circle>
+<circle class="mark dot s1" cx="457.71" cy="757.61" r="3.2" data-series="ordinary verdicts" data-panel="us_ssn" data-x="1.1026" data-y="0.9362"><title>ordinary, us_ssn: fused score 1.1026 reads 0.9362</title></circle>
+<circle class="mark dot s1" cx="479.91" cy="757.61" r="3.2" data-series="ordinary verdicts" data-panel="us_ssn" data-x="1.4177" data-y="0.9362"><title>ordinary, us_ssn: fused score 1.4177 reads 0.9362</title></circle>
+<circle class="mark dot s1" cx="494.71" cy="753.66" r="3.2" data-series="ordinary verdicts" data-panel="us_ssn" data-x="1.6277" data-y="0.9811"><title>ordinary, us_ssn: fused score 1.6277 reads 0.9811</title></circle>
+<circle class="mark dot s1" cx="505.81" cy="753.66" r="3.2" data-series="ordinary verdicts" data-panel="us_ssn" data-x="1.7852" data-y="0.9811"><title>ordinary, us_ssn: fused score 1.7852 reads 0.9811</title></circle>
+<text class="tick panel small" x="40.00" y="54.00" text-anchor="start">every field<title>ordinary: 28 knots, fitted on nemotron-pii:fields-train, schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, synthetic-fields:train, trl-gittables:fields-dev, uci:fields-dev; adjudicated: 8 knots, fitted on disputed-fields:train, nemotron-pii:fields-train, sotab-markup:fields-dev, synthetic-fields:train</title></text>
+<text class="tick panel small" x="210.00" y="54.00" text-anchor="start">credential (group)<title>ordinary: 8 knots, fitted on nemotron-pii:fields-train, schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, synthetic-fields:train, trl-gittables:fields-dev; adjudicated: 5 knots, fitted on disputed-fields:train, nemotron-pii:fields-train, synthetic-fields:train</title></text>
+<text class="tick panel small" x="380.00" y="54.00" text-anchor="start">financial (group)<title>ordinary: 6 knots, fitted on nemotron-pii:fields-train, schemapile:fields-train, sotab-markup:fields-dev, synthetic-fields:train, trl-gittables:fields-dev; adjudicated: 1 knots, fitted on disputed-fields:train</title></text>
+<text class="tick panel small" x="550.00" y="54.00" text-anchor="start">location (group)<title>ordinary: 33 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, trl-gittables:fields-dev</title></text>
+<text class="tick panel small" x="40.00" y="192.00" text-anchor="start">personal (group)<title>ordinary: 25 knots, fitted on nemotron-pii:fields-train, schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, synthetic-fields:train, trl-gittables:fields-dev, uci:fields-dev; adjudicated: 6 knots, fitted on disputed-fields:train, nemotron-pii:fields-train, synthetic-fields:train</title></text>
+<text class="tick panel small" x="210.00" y="192.00" text-anchor="start">biometric_data<title>ordinary: 1 knots, fitted on nemotron-pii:fields-train</title></text>
+<text class="tick panel small" x="380.00" y="192.00" text-anchor="start">compensation<title>ordinary: 2 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, trl-gittables:fields-dev</title></text>
+<text class="tick panel small" x="550.00" y="192.00" text-anchor="start">credential<title>adjudicated: 2 knots, fitted on disputed-fields:train, synthetic-fields:train</title></text>
+<text class="tick panel small" x="40.00" y="330.00" text-anchor="start">email_address<title>ordinary: 9 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, trl-gittables:fields-dev; adjudicated: 1 knots, fitted on disputed-fields:train</title></text>
+<text class="tick panel small" x="210.00" y="330.00" text-anchor="start">employment_status<title>ordinary: 1 knots, fitted on nemotron-pii:fields-train</title></text>
+<text class="tick panel small" x="380.00" y="330.00" text-anchor="start">gender<title>ordinary: 4 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, trl-gittables:fields-dev, uci:fields-dev</title></text>
+<text class="tick panel small" x="550.00" y="330.00" text-anchor="start">health_insurance_number<title>ordinary: 1 knots, fitted on nemotron-pii:fields-train</title></text>
+<text class="tick panel small" x="40.00" y="468.00" text-anchor="start">iban<title>ordinary: 2 knots, fitted on schemapile:fields-train, synthetic-fields:train; adjudicated: 1 knots, fitted on disputed-fields:train</title></text>
+<text class="tick panel small" x="210.00" y="468.00" text-anchor="start">payment_card_number<title>ordinary: 5 knots, fitted on nemotron-pii:fields-train, schemapile:fields-train, sotab-markup:fields-dev, synthetic-fields:train; adjudicated: 1 knots, fitted on disputed-fields:train</title></text>
+<text class="tick panel small" x="380.00" y="468.00" text-anchor="start">person_name<title>ordinary: 7 knots, fitted on schemapile:fields-train, trl-gittables:fields-dev</title></text>
+<text class="tick panel small" x="550.00" y="468.00" text-anchor="start">phone_number<title>ordinary: 13 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, trl-gittables:fields-dev</title></text>
+<text class="tick panel small" x="40.00" y="606.00" text-anchor="start">pin<title>ordinary: 1 knots, fitted on nemotron-pii:fields-train</title></text>
+<text class="tick panel small" x="210.00" y="606.00" text-anchor="start">political_opinion<title>ordinary: 1 knots, fitted on nemotron-pii:fields-train</title></text>
+<text class="tick panel small" x="380.00" y="606.00" text-anchor="start">postal_address<title>ordinary: 24 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, trl-gittables:fields-dev</title></text>
+<text class="tick panel small" x="550.00" y="606.00" text-anchor="start">postal_code<title>ordinary: 8 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, trl-gittables:fields-dev</title></text>
+<text class="tick panel small" x="40.00" y="744.00" text-anchor="start">religion<title>ordinary: 3 knots, fitted on nemotron-pii:fields-train, sotab-markup:fields-dev</title></text>
+<text class="tick panel small" x="210.00" y="744.00" text-anchor="start">secret<title>ordinary: 3 knots, fitted on schemapile:fields-train, sotab-markup:fields-dev, sotab:fields-train, trl-gittables:fields-dev; adjudicated: 1 knots, fitted on disputed-fields:train</title></text>
+<text class="tick panel small" x="380.00" y="744.00" text-anchor="start">us_ssn<title>ordinary: 6 knots, fitted on nemotron-pii:fields-train, synthetic-fields:train</title></text>
+<text class="axis-name" x="369.00" y="922.00" text-anchor="middle">Fused score</text>
+<text class="axis-name" transform="translate(12.00 476.00) rotate(-90)" text-anchor="middle">Precision</text>
+<path class="line s1" d="M40.00 16.00H68.00"/>
+<circle class="dot s1" cx="54.00" cy="16.00" r="5"/>
+<text class="legend" x="76.00" y="20.00" text-anchor="start">ordinary verdicts</text>
+<path class="line s2 dashed" d="M223.00 16.00H251.00"/>
+<rect class="dot s2" x="232.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="259.00" y="20.00" text-anchor="start">adjudicated verdicts</text>
+<path class="rule" d="M427.00 16.00H455.00"/>
+<text class="legend" x="463.00" y="20.00" text-anchor="start">verdict threshold 0.5</text>
+</g>
+</svg>

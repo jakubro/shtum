@@ -46,9 +46,7 @@ def parse(text: str, source: str) -> Pack:
     try:
         data = tomllib.loads(text)
     except tomllib.TOMLDecodeError as error:
-        message = f"{source}: not a TOML pack ({error})"
-
-        raise ValueError(message) from error
+        raise ValueError(f"{source}: not a TOML pack ({error})") from error
 
     require(source, data, _PACK_KEYS, frozenset({"language", "rules"}))
     language = data["language"]
@@ -73,9 +71,7 @@ def parse(text: str, source: str) -> Pack:
 
     for entity, kinds in sorted(siblings.items()):
         if missing := sorted(({entity} | kinds) - signalled):
-            message = f"{source}: siblings: {missing[0]!r} is signalled by no rule"
-
-            raise ValueError(message)
+            raise ValueError(f"{source}: siblings: {missing[0]!r} is signalled by no rule")
 
     compounds = as_type(
         source,
@@ -157,9 +153,7 @@ def _folding(source: str, data: Mapping[str, object]) -> Folding:
             case [str(spelled), str(read)] if spelled:
                 folds.append((spelled.casefold(), read.casefold()))
             case _:
-                message = f"{source}: {requirement}"
-
-                raise ValueError(message)
+                raise ValueError(f"{source}: {requirement}")
 
     return Folding(strip_accents, tuple(folds))
 
@@ -196,19 +190,15 @@ def _listed(where: str, item: object, signalled: set[str], folding: Folding) -> 
 
 def _value_pattern(where: str, pattern: str) -> re.Pattern[str]:
     if found := UNSUPPORTED_RE.search(pattern):
-        message = (
+        raise ValueError(
             f"{where}: {found.group()!r} is outside RE2 syntax: "
-            "no lookaround, backreference or conditional"
+            "no lookaround, backreference or conditional",
         )
-
-        raise ValueError(message)
 
     try:
         return re.compile(pattern)
     except re.error as error:
-        message = f"{where}: not a regex ({error})"
-
-        raise ValueError(message) from error
+        raise ValueError(f"{where}: not a regex ({error})") from error
 
 
 def _range(where: str, item: object, signalled: set[str]) -> Range:
@@ -236,9 +226,7 @@ def _range(where: str, item: object, signalled: set[str]) -> Range:
 
 def _signalled(where: str, entity: str, signalled: set[str]) -> None:
     if entity not in signalled:
-        message = f"{where}: {entity!r} is signalled by no rule"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: {entity!r} is signalled by no rule")
 
 
 def _rules(
@@ -263,26 +251,24 @@ def _rules(
     vetoed = [key for key in ("not_after", "not_in_table") if key in spec]
 
     if position == "anywhere" and vetoed:
-        message = f"{where}: `{vetoed[0]}` applies to a run at the end of a name, not anywhere"
-
-        raise ValueError(message)
-
-    if position == "whole" and "not_after" in spec:
-        message = f"{where}: `not_after` applies to a word before the run, which a whole name lacks"
-
-        raise ValueError(message)
-
-    if position == "end-of-longer" and "not_in_table" in spec:
-        message = f"{where}: `not_in_table` applies to a bare name, which end-of-longer never is"
-
-        raise ValueError(message)
-
-    if () in runs:
-        message = (
-            f"{where}: `tokens` holds {tokens[runs.index(())]!r}, which has no letters or digits"
+        raise ValueError(
+            f"{where}: `{vetoed[0]}` applies to a run at the end of a name, not anywhere",
         )
 
-        raise ValueError(message)
+    if position == "whole" and "not_after" in spec:
+        raise ValueError(
+            f"{where}: `not_after` applies to a word before the run, which a whole name lacks",
+        )
+
+    if position == "end-of-longer" and "not_in_table" in spec:
+        raise ValueError(
+            f"{where}: `not_in_table` applies to a bare name, which end-of-longer never is",
+        )
+
+    if () in runs:
+        raise ValueError(
+            f"{where}: `tokens` holds {tokens[runs.index(())]!r}, which has no letters or digits",
+        )
 
     return [
         Rule(entity, SCORES[tier], run, position, vetoes["not_after"], vetoes["not_in_table"])
@@ -300,9 +286,7 @@ def _heads(
         return frozenset()
 
     if not isinstance(value, str) or value not in heads:
-        message = f"{where}: `{key}` must name a list under [heads]: {sorted(heads)}"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: `{key}` must name a list under [heads]: {sorted(heads)}")
 
     return heads[value]
 
@@ -329,9 +313,7 @@ def _one(where: str, word: str) -> str:
     tokens = name_tokens(word)
 
     if len(tokens) != 1:
-        message = f"{where}: {word!r} is not one word"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: {word!r} is not one word")
 
     return tokens[0]
 
@@ -340,9 +322,9 @@ def _single(where: str, word: str) -> str:
     tokens = name_tokens(word)
 
     if len(tokens) != 1:
-        message = f"{where}: {word!r} is not one word; a head is the single token before a match"
-
-        raise ValueError(message)
+        raise ValueError(
+            f"{where}: {word!r} is not one word; a head is the single token before a match",
+        )
 
     return tokens[0]
 
@@ -356,8 +338,8 @@ def _refuse_repeats(source: str, rules: Sequence[Rule]) -> None:
         if positions and (
             rule.position in positions or not positions | {rule.position} <= _COMPLEMENTARY
         ):
-            message = f"{source}: {'_'.join(rule.tokens)!r} is listed twice for {rule.entity!r}"
-
-            raise ValueError(message)
+            raise ValueError(
+                f"{source}: {'_'.join(rule.tokens)!r} is listed twice for {rule.entity!r}",
+            )
 
         positions.add(rule.position)

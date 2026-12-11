@@ -56,9 +56,8 @@ def required_pins() -> dict[str, str]:
 
     if moved := sorted(name for name in wanted if found[name] != wanted[name]):
         shown = ", ".join(f"{name} {found[name]} (pinned {wanted[name]})" for name in moved)
-        message = f"installed tools differ from their pins: {shown}"
 
-        raise SystemExit(message)
+        raise SystemExit(f"installed tools differ from their pins: {shown}")
 
     return wanted
 
@@ -76,8 +75,6 @@ def fetched(url: str, sha256: str, directory: Path) -> Path:
             handle.write(chunk)
 
     if digest.hexdigest() != sha256:
-        message = f"{url}: sha256 {digest.hexdigest()} is not the pinned {sha256}"
-
-        raise SystemExit(message)
+        raise SystemExit(f"{url}: sha256 {digest.hexdigest()} is not the pinned {sha256}")
 
     return target

@@ -1,4 +1,4 @@
-"""Provider keys and tokens found by a vendored secret-rule corpus on Python's regex engine."""
+"""Provider keys and tokens a secret-rule corpus finds, the vendored Betterleaks one by default."""
 
 from __future__ import annotations
 

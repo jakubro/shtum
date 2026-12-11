@@ -18,7 +18,7 @@ from ._harness import fetch_script
 NAME = "nemotron-pii"
 
 
-def plant_cache(root: Path, **provenance: str) -> Path:
+def plant_cache(root: Path, **provenance: object) -> Path:
     """A converted dataset in the cache under `root`, with the given provenance."""
 
     directory = root / NAME
@@ -38,7 +38,12 @@ class TestCachedStrings:
         script = fetch_script()
         monkeypatch.setenv("SHTUM_DATA", str(tmp_path))
         pin = script.DATASETS[NAME].sha256
-        strings = plant_cache(tmp_path, sha256=pin, converted_by=script.converter_fingerprint())
+        strings = plant_cache(
+            tmp_path,
+            sha256=pin,
+            converted_by=script.converter_fingerprint(),
+            outputs={"strings": 1},
+        )
 
         assert script.cached_strings(NAME) == strings
 
@@ -50,9 +55,16 @@ def provenance_cases() -> list[Any]:
     pin = script.DATASETS[NAME].sha256
     fingerprint = script.converter_fingerprint()
 
+    written = {"sha256": pin, "converted_by": fingerprint, "outputs": {"strings": 1}}
+
     return [
-        pytest.param({"sha256": pin, "converted_by": "0" * 64}, None, id="another script version"),
-        pytest.param({"sha256": "0" * 64, "converted_by": fingerprint}, None, id="another pin"),
+        pytest.param({**written, "converted_by": "0" * 64}, None, id="another script version"),
+        pytest.param({**written, "sha256": "0" * 64}, None, id="another pin"),
+        pytest.param(
+            {"sha256": pin, "converted_by": fingerprint},
+            None,
+            id="a provenance without outputs",
+        ),
         pytest.param(None, None, id="a missing dataset"),
         pytest.param({}, "{not json", id="corrupt provenance"),
         pytest.param({}, "[1, 2]", id="provenance that is no object"),
@@ -63,7 +75,7 @@ def provenance_cases() -> list[Any]:
 def test_a_cached_dataset_not_converted_by_this_script_from_the_pin_is_refused(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    planted: dict[str, str] | None,
+    planted: dict[str, object] | None,
     provenance: str | None,
 ) -> None:
     monkeypatch.setenv("SHTUM_DATA", str(tmp_path))
@@ -84,14 +96,17 @@ def test_an_interrupted_conversion_leaves_no_provenance(
 ) -> None:
     script = fetch_script()
     monkeypatch.setenv("SHTUM_DATA", str(tmp_path / "cache"))
-    plant_cache(tmp_path / "cache", sha256="0" * 64, converted_by=script.converter_fingerprint())
+    plant_cache(
+        tmp_path / "cache",
+        sha256="0" * 64,
+        converted_by=script.converter_fingerprint(),
+        outputs={"strings": 1},
+    )
     source = tmp_path / "source.bin"
     source.write_bytes(b"labelled data")
 
     def stop(path: Path) -> tuple[list[object], dict[str, object]]:
-        message = "conversion interrupted"
-
-        raise KeyboardInterrupt(message)
+        raise KeyboardInterrupt("conversion interrupted")
 
     dataset = dataclasses.replace(
         script.DATASETS[NAME],
@@ -113,9 +128,7 @@ class _Served(io.BytesIO):
 class _Interrupted(_Served):
     def read(self, size: int | None = -1) -> bytes:
         if self.tell():
-            message = "connection reset"
-
-            raise OSError(message)
+            raise OSError("connection reset")
 
         return super().read(4)
 

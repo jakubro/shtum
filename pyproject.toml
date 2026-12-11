@@ -33,8 +33,9 @@ parquet = ["narwhals>=2.27.1", "pyarrow>=26.0.0"]
 yaml = ["ruamel.yaml>=0.19.1"]
 xlsx = ["python-calamine>=0.9.1"]
 speed = ["tiktoken>=0.14.0"]
+all = ["shtum[presidio,kingfisher,frames,ner,parquet,yaml,xlsx,speed]"]
 dev = [
-  "shtum[presidio,kingfisher,frames,ner,parquet,yaml,xlsx,speed]",
+  "shtum[all]",
   "pytest>=9.1.1",
   "pytest-cov>=7.1.0",
   "ruff>=0.17.3",

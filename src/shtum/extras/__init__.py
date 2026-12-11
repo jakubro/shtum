@@ -1,1 +1,1 @@
-"""Adapters over other scanners, each behind its own extra and never in the built-in set."""
+"""Opt-in detectors and an adjudicator, never built in; those needing a library take an extra."""

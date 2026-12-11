@@ -5,16 +5,25 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 
+from scripts.docs_pages import accuracy_charts
+from scripts.docs_pages.folded import fold
 from .adjudication import adjudication, unchanging_note
 from .languages import language_section
 from .precision import (
+    BUCKETS,
     ENTITY_TOLERANCE,
+    MAX_INTERVAL,
     MIN_BUCKET,
+    RESAMPLES,
     RISE_TOLERANCE,
     Counts,
     calibration_error,
+    calibration_interval,
+    f1_scores,
     ratio,
     reliability,
+    rise_checked,
+    threshold_curve,
 )
 
 
@@ -79,6 +88,8 @@ def render(
         Mapping[str, int],
         Mapping[str, tuple[int, int, int, int]],
     ] = ({}, {}, {}),
+    *,
+    charts: dict[str, str],
 ) -> str:
     """The document, from per-dataset counts and sizes, scored verdicts per pool, and licences.
 
@@ -92,7 +103,8 @@ def render(
     `packs` lists shipped packs, `unmeasured` those no labelled column of their language reaches.
     `schemapile` holds the datasets-table row and per-entity section of the LLM-labelled hold-out.
     `languages` holds the counts and field counts of each language's hold-out set, by set name, and
-    what `language_section` reads of each dev set whose columns carry their names.
+    what `language_section` reads of each dev set whose columns carry their names. Each chart the
+    document leads a table with is added to `charts` under its path beside the document.
     """
 
     lines = [
@@ -107,39 +119,55 @@ def render(
         "",
         "## Datasets",
         "",
+    ]
+    table = [
         "| Dataset | Kind | Fields | What it is | Labelled by | Licence |",
         "|---|---|---|---|---|---|",
     ]
 
     for name, (kind, what, labels) in DESCRIPTIONS.items():
         licence = licences.get(name.split(":")[0], "generated here")
-        lines.append(f"| `{name}` | {kind} | {sizes[name]} | {what} | {labels} | {licence} |")
+        table.append(f"| `{name}` | {kind} | {sizes[name]} | {what} | {labels} | {licence} |")
 
-    lines += [schemapile[0]] if schemapile[0] else []
+    table += [schemapile[0]] if schemapile[0] else []
+    held = [(name, kind, sizes[name]) for name, (kind, _, _) in DESCRIPTIONS.items()]
+    held += [("schemapile", "real", sizes["schemapile"])] if schemapile[0] else []
+    lines += fold(charts, "datasets", accuracy_charts.datasets(held), table)
 
     lines += ["", "## Per entity", ""]
     lines.append(
         "Precision and recall with their 95% Wilson intervals; a field the verdict leaves without an "
-        "entity counts as predicting none.",
+        "entity counts as predicting none. Micro F1 is the F1 of the counts of every entity added "
+        "together, and macro F1 the mean of the F1 of each entity listed, so an entity of a few "
+        "columns weighs as much as one of thousands.",
     )
 
     for name in DESCRIPTIONS:
+        table = [
+            "| Entity | Labelled | Predicted | Correct | Precision | Recall |",
+            "|---|---|---|---|---|---|",
+        ]
+        items = sorted(measured[name].items(), key=lambda kv: (-kv[1]["support"], kv[0]))
+
+        for entity, counts in items:
+            support, predicted, correct = counts["support"], counts["predicted"], counts["correct"]
+            table.append(
+                f"| {entity} | {support} | {predicted} | {correct} | {ratio(correct, predicted)} | {ratio(correct, support)} |",
+            )
+
+        micro, macro = f1_scores(dict(items))
         lines += [
             "",
             f"### {name}",
             "",
-            "| Entity | Labelled | Predicted | Correct | Precision | Recall |",
-            "|---|---|---|---|---|---|",
+            *fold(
+                charts,
+                f"per-entity-{accuracy_charts.slug(name)}",
+                accuracy_charts.entities(name, items),
+                table,
+                [f"Micro F1 {micro:.3f}, macro F1 {macro:.3f}."],
+            ),
         ]
-
-        for entity, counts in sorted(
-            measured[name].items(),
-            key=lambda kv: (-kv[1]["support"], kv[0]),
-        ):
-            support, predicted, correct = counts["support"], counts["predicted"], counts["correct"]
-            lines.append(
-                f"| {entity} | {support} | {predicted} | {correct} | {ratio(correct, predicted)} | {ratio(correct, support)} |",
-            )
 
     lines += schemapile[1]
     real = [name for name, (kind, _, _) in DESCRIPTIONS.items() if kind == "real"]
@@ -149,59 +177,83 @@ def render(
         for entity, counts in measured[name].items():
             labelled[entity] += counts["support"]
 
+    ranked = sorted(labelled.items(), key=lambda kv: (-kv[1], kv[0]))
+    table = [
+        "| Entity | Labelled real columns |",
+        "|---|---|",
+        *(f"| {entity} | {count or 'none'} |" for entity, count in ranked),
+    ]
+    note = (
+        f"Labelled columns per entity across {', '.join(f'`{name}`' for name in real[:-1])} and "
+        f"`{real[-1]}`, for every entity they label or a verdict on them names; none marks an entity "
+        "only verdicts name."
+    )
     lines += [
         "",
         "### Real columns behind each entity",
         "",
-        (
-            f"Labelled columns per entity across {', '.join(f'`{name}`' for name in real[:-1])} and "
-            f"`{real[-1]}`, for every entity they label or a verdict on them names; none marks an entity "
-            "only verdicts name."
-        ),
-        "",
-        "| Entity | Labelled real columns |",
-        "|---|---|",
-    ]
-    lines += [
-        f"| {entity} | {count or 'none'} |"
-        for entity, count in sorted(labelled.items(), key=lambda kv: (-kv[1], kv[0]))
+        *fold(charts, "real-columns", accuracy_charts.real_columns(ranked), table, [note]),
     ]
     lines += ["", "## Do scores mean what they say", ""]
     lines.append(
-        f"Verdicts bucketed by score. On the real and the adjudicated hold-out, a bucket's precision may not fall "
-        f"more than {RISE_TOLERANCE} below the bucket under it, and an entity with {MIN_BUCKET} or more verdicts in a "
-        f"bucket stays within {ENTITY_TOLERANCE} of the bucket's precision; `tests/eval/test_reliability.py` holds "
-        f"both, buckets under {MIN_BUCKET} verdicts aside. Scores are fitted to mean precision on real columns, so "
-        "the synthetic hold-out is shown, not held to them. The expected calibration error is the gap between a "
-        "bucket's precision and its mean score, averaged over the pool's verdicts.",
+        f"Verdicts bucketed by score into {BUCKETS} buckets, or fewer where a pool holds under {MIN_BUCKET} "
+        "verdicts per bucket or fewer distinct scores. Verdicts with one score stay in one bucket, and the cuts "
+        "between scores are the ones that bring the buckets' sizes closest to equal, by the least sum of squared "
+        "differences, so a score held by more verdicts than an equal share makes its bucket larger and the "
+        "other buckets share the rest. Each bucket's precision carries its 95% Wilson interval. On the real and the "
+        f"adjudicated hold-out, the precision of a bucket may not fall more than {RISE_TOLERANCE} below the "
+        f"bucket under it, buckets under {MIN_BUCKET} verdicts or with an interval wider than {MAX_INTERVAL} "
+        f"aside, and an entity with {MIN_BUCKET} or more verdicts in a bucket stays within {ENTITY_TOLERANCE} of "
+        "the bucket's precision; `tests/eval/test_reliability.py` holds both. Scores are fitted to mean "
+        "precision on real columns, so the synthetic hold-out is shown, not held to them. The expected "
+        "calibration error is the gap between a bucket's precision and its mean score, averaged over the "
+        f"pool's verdicts, and its interval is the 95% percentile range over {RESAMPLES} resamples of the "
+        "pool's verdicts, each cut into buckets again.",
     )
 
     for pool, scored in pools.items():
+        rows = reliability(scored)
+        table = [
+            "| Scores | Verdicts | Mean score | Precision | Entities with 20+ verdicts |",
+            "|---|---|---|---|---|",
+        ]
+
+        for row in rows:
+            listed = ", ".join(f"{e} {p:.2f}" for e, p in row.entities.items()) or "-"
+            low, high = row.interval
+            table.append(
+                f"| {row.low:.4f}-{row.high:.4f} | {row.count} | {row.mean:.3f} | "
+                f"{row.precision:.3f} ({low:.2f}-{high:.2f}) | {listed} |",
+            )
+
+        error = calibration_error(rows) if rows else None
+        drawn = accuracy_charts.reliable(heading(pool), rows, error) if rows else None
         lines += [
             "",
             f"#### {heading(pool)}",
             "",
-            "| Score | Verdicts | Mean score | Precision | Entities with 20+ verdicts |",
-            "|---|---|---|---|---|",
+            *(
+                fold(charts, f"reliability-{accuracy_charts.slug(pool)}", drawn, table)
+                if drawn
+                else table
+            ),
         ]
 
-        rows = reliability(scored)
+        if error is not None:
+            low, high = calibration_interval(scored)
+            lines += ["", f"Expected calibration error: {error:.3f} ({low:.3f}-{high:.3f})."]
 
-        for low, high, count, precision, entities, mean in rows:
-            listed = ", ".join(f"{e} {p:.2f}" for e, p in entities.items()) or "-"
-            lines.append(
-                f"| {low:.1f}-{high:.1f} | {count} | {mean:.3f} | {precision:.3f} | {listed} |",
+        if (read := len(rise_checked(rows))) < 2:
+            unread = (
+                f"{read} bucket(s) hold {MIN_BUCKET} or more verdicts within an interval of "
+                f"{MAX_INTERVAL}, so {UNMEASURED}."
             )
+            lines += ["", unread]
 
-        if rows:
-            lines += ["", f"Expected calibration error: {calibration_error(rows):.3f}."]
-
-        if (held := sum(row[2] >= MIN_BUCKET for row in rows)) < 2:
-            lines += ["", f"{held} bucket(s) hold {MIN_BUCKET} or more verdicts, so {UNMEASURED}."]
-
-    lines += adjudication(adjudicated_rows)
+    lines += threshold_section(measured, pools, charts)
+    lines += adjudication(adjudicated_rows, charts)
     lines += text
-    lines += language_section(packs, unmeasured, *languages)
+    lines += language_section(packs, unmeasured, *languages, charts=charts)
     lines += [
         "",
         "## Limits",
@@ -254,6 +306,59 @@ def render(
     ]
 
     return "\n".join(lines) + "\n"
+
+
+def threshold_section(
+    measured: Mapping[str, Mapping[str, Mapping[str, int]]],
+    pools: Mapping[str, Sequence[tuple[str, float, bool]]],
+    charts: dict[str, str],
+) -> list[str]:
+    """The section on raising the verdict threshold, a curve each for real and synthetic pools."""
+
+    lines = [
+        "",
+        "## Raising the threshold",
+        "",
+        (
+            "Precision and recall of the verdicts scoring at least each threshold from 0.5 to 1.0, each with its "
+            "95% Wilson interval. The shipped threshold is 0.5 and a verdict scores 0.5 at least, so the first "
+            "row is every verdict. Precision is over the verdicts kept and recall over the labelled columns of "
+            "the pool's datasets, so a column whose verdict falls under the threshold counts as missed. The "
+            "adjudicated hold-outs hold only the verdicts a model's answer changed and no labelled total, so "
+            "they have no curve, and no verdict scores under 0.5, so there is none below it."
+        ),
+    ]
+
+    for pool in ("real", "synthetic"):
+        support = sum(
+            held["support"]
+            for name, (kind, _, _) in DESCRIPTIONS.items()
+            if kind == pool
+            for held in measured[name].values()
+        )
+        cuts = threshold_curve(pools[pool], support)
+        table = [
+            "| Threshold | Verdicts | Correct | Precision | Recall |",
+            "|---|---|---|---|---|",
+            *(
+                f"| {cut.threshold:.2f} | {cut.predicted} | {cut.correct} | "
+                f"{ratio(cut.correct, cut.predicted)} | {ratio(cut.correct, cut.support)} |"
+                for cut in cuts
+            ),
+        ]
+        lines += [
+            "",
+            f"#### {heading(pool)}",
+            "",
+            *fold(
+                charts,
+                f"threshold-{pool}",
+                accuracy_charts.thresholds(heading(pool), cuts),
+                table,
+            ),
+        ]
+
+    return lines
 
 
 def heading(pool: str) -> str:

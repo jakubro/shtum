@@ -37,6 +37,8 @@ The constructor raises `TypeError` for an object that is not a detector, an adju
 
 `Scanner.detectors` is the tuple of detectors the scanner runs, in the order it runs them.
 
+`Scanner.from_config(path)` builds the scanner a [config file](../CONFIG.md) describes: its `language`, `entities`, `detectors` and `adjudicator`, the detectors added to the built-in set. It checks no trust record and applies neither `threshold` nor `allow`. `Scanner()` reads no config. It raises `FileNotFoundError` for a missing file and one `ValueError` listing every problem in one pass, each naming the file and the key: what the file states, and what building finds — a module that does not import, a constructor refusing its keys, a missing extra or model, an entity a detector reports that nothing declares.
+
 ### scan
 
 ```python
@@ -56,7 +58,7 @@ Returns the findings in each value, one list per value, in input order.
 
 - A `None` holds nothing. `bytes` are decoded as UTF-8, an invalid sequence read as U+FFFD, and offsets count code points of the decoded text. Any other value is scanned as `str(value)`.
 - Each distinct text reaches each detector once.
-- Where findings outside an encoded run overlap, each code point goes to the entity with the longest chain of groups above it in the taxonomy, then the higher score, the lower entity id and the lower detector name. Overlapping findings of one entity become one. Findings decoded from an encoded run are not merged with the others; findings of one entity on the same span become one. A `secret` finding is dropped wherever a finding of another entity overlaps it.
+- Where findings outside an encoded run overlap, each code point goes to the entity with the longest chain of groups above it in the taxonomy, then the higher score, the lower entity id and the lower detector name. Overlapping findings of one entity become one. Findings decoded from an encoded run are not merged with the others; findings of one entity on the same span become one, a finding that is not special-use outranking one that is, then the higher score. A `secret` finding is dropped wherever a finding of another entity overlaps it.
 - A finding whose value is reserved by a standard or published by a vendor for testing keeps its place and names why in `special_use`. So does a GitHub, npm or PyPI token failing the checksum or structure its format defines; a token passing it scores 0.95 or more. Every check runs offline.
 - A name attached to a value in text — `key: value`, `key=value`, a quoted pair, an `INSERT` column list, a header line — is read as a field's name is, and the value is a finding of the entity the name gives when it is plausible for that entity and is neither a reference such as `${X}` nor a placeholder such as `<your-token>`.
 - A run of base64, percent-encoding or hex that decodes to readable text is scanned again, five encodings deep at most. A finding inside spans the whole run, or for percent-encoding the part encoding what it found, and names the encodings in `decoded`, never the decoded value.

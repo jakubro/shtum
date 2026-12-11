@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 646" width="720" height="646" class="plot" role="img">
+<title>Every timed run of every configuration: wall time, CPU time and spread</title>
+<desc>Each of 54 timed runs of 9 configurations on 2 corpora as a dot, in three panels: wall seconds and CPU seconds on logarithmic axes, and each run&#x27;s wall time as a percentage above or below its configuration&#x27;s median on its corpus, from -14.7% to +14.3%. The medians of the first two panels are marked. Wall times run from 1.15 s to 67.27 s.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="646"/>
+<path class="grid" d="M168.00 80.00H333.33"/>
+<path class="grid" d="M168.00 108.00H333.33"/>
+<path class="grid" d="M168.00 136.00H333.33"/>
+<path class="grid" d="M168.00 164.00H333.33"/>
+<path class="grid" d="M168.00 192.00H333.33"/>
+<path class="grid" d="M168.00 220.00H333.33"/>
+<path class="grid" d="M168.00 248.00H333.33"/>
+<path class="grid" d="M168.00 276.00H333.33"/>
+<path class="grid" d="M168.00 304.00H333.33"/>
+<path class="grid" d="M168.00 66.00V318.00"/>
+<path class="grid" d="M207.44 66.00V318.00"/>
+<path class="grid" d="M250.67 66.00V318.00"/>
+<path class="grid" d="M290.11 66.00V318.00"/>
+<path class="grid" d="M333.33 66.00V318.00"/>
+<path class="axis" d="M168.00 318.00H333.33"/>
+<circle class="mark dot s1" cx="264.38" cy="88.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="1" data-x="14.6529"><title>scikit-learn, shtum, 1 worker, round 1: 14.65 s, 14.6 CPU s, load 20.2</title></circle>
+<circle class="mark dot s1" cx="264.54" cy="80.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="2" data-x="14.7179"><title>scikit-learn, shtum, 1 worker, round 2: 14.72 s, 14.6 CPU s, load 17.5</title></circle>
+<circle class="mark dot s1" cx="264.55" cy="71.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="3" data-x="14.7207"><title>scikit-learn, shtum, 1 worker, round 3: 14.72 s, 14.6 CPU s, load 16.6</title></circle>
+<polygon class="mark dot s0" points="264.54,75.00 269.54,80.00 264.54,85.00 259.54,80.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-x="14.7179"><title>scikit-learn, shtum, 1 worker, median of 3: 14.72 s</title></polygon>
+<circle class="mark dot s1" cx="248.85" cy="116.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="1" data-x="9.5054"><title>scikit-learn, shtum, 2 workers, round 1: 9.51 s, 16.8 CPU s, load 14.8</title></circle>
+<circle class="mark dot s1" cx="245.89" cy="108.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="2" data-x="8.7553"><title>scikit-learn, shtum, 2 workers, round 2: 8.76 s, 16.2 CPU s, load 15.0</title></circle>
+<circle class="mark dot s1" cx="245.88" cy="99.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="3" data-x="8.7509"><title>scikit-learn, shtum, 2 workers, round 3: 8.75 s, 16.0 CPU s, load 13.3</title></circle>
+<polygon class="mark dot s0" points="245.89,103.00 250.89,108.00 245.89,113.00 240.89,108.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-x="8.7553"><title>scikit-learn, shtum, 2 workers, median of 3: 8.76 s</title></polygon>
+<circle class="mark dot s1" cx="248.73" cy="144.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="1" data-x="9.4743"><title>scikit-learn, shtum, 4 workers, round 1: 9.47 s, 18.1 CPU s, load 13.8</title></circle>
+<circle class="mark dot s1" cx="249.80" cy="136.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="2" data-x="9.7608"><title>scikit-learn, shtum, 4 workers, round 2: 9.76 s, 18.5 CPU s, load 13.8</title></circle>
+<circle class="mark dot s1" cx="248.81" cy="127.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="3" data-x="9.4958"><title>scikit-learn, shtum, 4 workers, round 3: 9.50 s, 18.1 CPU s, load 18.6</title></circle>
+<polygon class="mark dot s0" points="248.81,131.00 253.81,136.00 248.81,141.00 243.81,136.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-x="9.4958"><title>scikit-learn, shtum, 4 workers, median of 3: 9.50 s</title></polygon>
+<circle class="mark dot s1" cx="250.24" cy="172.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="1" data-x="9.8810"><title>scikit-learn, shtum, 8 workers, round 1: 9.88 s, 18.9 CPU s, load 13.0</title></circle>
+<circle class="mark dot s1" cx="249.99" cy="164.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="2" data-x="9.8146"><title>scikit-learn, shtum, 8 workers, round 2: 9.81 s, 18.7 CPU s, load 14.7</title></circle>
+<circle class="mark dot s1" cx="252.01" cy="155.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="3" data-x="10.3814"><title>scikit-learn, shtum, 8 workers, round 3: 10.38 s, 20.0 CPU s, load 16.9</title></circle>
+<polygon class="mark dot s0" points="250.24,159.00 255.24,164.00 250.24,169.00 245.24,164.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-x="9.8810"><title>scikit-learn, shtum, 8 workers, median of 3: 9.88 s</title></polygon>
+<circle class="mark dot s1" cx="253.37" cy="200.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="1" data-x="10.7827"><title>scikit-learn, shtum, 16 workers, round 1: 10.78 s, 20.5 CPU s, load 13.1</title></circle>
+<circle class="mark dot s1" cx="250.71" cy="192.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="2" data-x="10.0131"><title>scikit-learn, shtum, 16 workers, round 2: 10.01 s, 19.2 CPU s, load 13.7</title></circle>
+<circle class="mark dot s1" cx="252.63" cy="183.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="3" data-x="10.5615"><title>scikit-learn, shtum, 16 workers, round 3: 10.56 s, 20.2 CPU s, load 15.6</title></circle>
+<polygon class="mark dot s0" points="252.63,187.00 257.63,192.00 252.63,197.00 247.63,192.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-x="10.5615"><title>scikit-learn, shtum, 16 workers, median of 3: 10.56 s</title></polygon>
+<circle class="mark dot s1" cx="253.35" cy="228.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="1" data-x="10.7760"><title>scikit-learn, shtum, 32 workers, round 1: 10.78 s, 20.6 CPU s, load 14.1</title></circle>
+<circle class="mark dot s1" cx="253.06" cy="220.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="2" data-x="10.6906"><title>scikit-learn, shtum, 32 workers, round 2: 10.69 s, 20.5 CPU s, load 16.8</title></circle>
+<circle class="mark dot s1" cx="254.06" cy="211.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="3" data-x="10.9909"><title>scikit-learn, shtum, 32 workers, round 3: 10.99 s, 21.0 CPU s, load 16.3</title></circle>
+<polygon class="mark dot s0" points="253.35,215.00 258.35,220.00 253.35,225.00 248.35,220.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-x="10.7760"><title>scikit-learn, shtum, 32 workers, median of 3: 10.78 s</title></polygon>
+<circle class="mark dot s1" cx="250.97" cy="256.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="1" data-x="10.0853"><title>scikit-learn, shtum speed extra, 8 workers, round 1: 10.09 s, 19.0 CPU s, load 17.0</title></circle>
+<circle class="mark dot s1" cx="248.31" cy="248.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="2" data-x="9.3643"><title>scikit-learn, shtum speed extra, 8 workers, round 2: 9.36 s, 17.7 CPU s, load 22.3</title></circle>
+<circle class="mark dot s1" cx="250.80" cy="239.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="3" data-x="10.0369"><title>scikit-learn, shtum speed extra, 8 workers, round 3: 10.04 s, 19.2 CPU s, load 18.5</title></circle>
+<polygon class="mark dot s0" points="250.80,243.00 255.80,248.00 250.80,253.00 245.80,248.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-x="10.0369"><title>scikit-learn, shtum speed extra, 8 workers, median of 3: 10.04 s</title></polygon>
+<rect class="mark dot s2" x="191.84" y="281.40" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="1" data-x="2.1120"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 1: 2.11 s, 3.3 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="196.91" y="273.00" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="2" data-x="2.4321"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 2: 2.43 s, 3.8 CPU s, load 17.8</title></rect>
+<rect class="mark dot s2" x="192.09" y="264.60" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="3" data-x="2.1269"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 3: 2.13 s, 3.3 CPU s, load 16.6</title></rect>
+<polygon class="mark dot s0" points="195.09,271.00 200.09,276.00 195.09,281.00 190.09,276.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-x="2.1269"><title>scikit-learn, gitleaks 8.30.1, 8 threads, median of 3: 2.13 s</title></polygon>
+<rect class="mark dot s2" x="170.13" y="309.40" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="1" data-x="1.1537"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 1: 1.15 s, 1.9 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="175.48" y="301.00" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="2" data-x="1.3390"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 2: 1.34 s, 2.4 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="178.03" y="292.60" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="3" data-x="1.4374"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 3: 1.44 s, 2.3 CPU s, load 16.3</title></rect>
+<polygon class="mark dot s0" points="178.48,299.00 183.48,304.00 178.48,309.00 173.48,304.00" data-series="median" data-panel="seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-x="1.3390"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, median of 3: 1.34 s</title></polygon>
+<text class="tick small" x="160.00" y="84.00" text-anchor="end">shtum, 1 worker</text>
+<text class="tick small" x="160.00" y="112.00" text-anchor="end">shtum, 2 workers</text>
+<text class="tick small" x="160.00" y="140.00" text-anchor="end">shtum, 4 workers</text>
+<text class="tick small" x="160.00" y="168.00" text-anchor="end">shtum, 8 workers</text>
+<text class="tick small" x="160.00" y="196.00" text-anchor="end">shtum, 16 workers</text>
+<text class="tick small" x="160.00" y="224.00" text-anchor="end">shtum, 32 workers</text>
+<text class="tick small" x="160.00" y="252.00" text-anchor="end">shtum speed extra, 8 workers</text>
+<text class="tick small" x="160.00" y="280.00" text-anchor="end">gitleaks 8.30.1, 8 threads</text>
+<text class="tick small" x="160.00" y="308.00" text-anchor="end">Betterleaks 1.9.0, 8 threads</text>
+<path class="grid" d="M355.33 80.00H520.67"/>
+<path class="grid" d="M355.33 108.00H520.67"/>
+<path class="grid" d="M355.33 136.00H520.67"/>
+<path class="grid" d="M355.33 164.00H520.67"/>
+<path class="grid" d="M355.33 192.00H520.67"/>
+<path class="grid" d="M355.33 220.00H520.67"/>
+<path class="grid" d="M355.33 248.00H520.67"/>
+<path class="grid" d="M355.33 276.00H520.67"/>
+<path class="grid" d="M355.33 304.00H520.67"/>
+<path class="grid" d="M355.33 66.00V318.00"/>
+<path class="grid" d="M394.78 66.00V318.00"/>
+<path class="grid" d="M438.00 66.00V318.00"/>
+<path class="grid" d="M477.44 66.00V318.00"/>
+<path class="grid" d="M520.67 66.00V318.00"/>
+<path class="axis" d="M355.33 318.00H520.67"/>
+<circle class="mark dot s1" cx="451.51" cy="88.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="1" data-x="14.5709"><title>scikit-learn, shtum, 1 worker, round 1: 14.65 s, 14.6 CPU s, load 20.2</title></circle>
+<circle class="mark dot s1" cx="451.69" cy="80.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="2" data-x="14.6408"><title>scikit-learn, shtum, 1 worker, round 2: 14.72 s, 14.6 CPU s, load 17.5</title></circle>
+<circle class="mark dot s1" cx="451.66" cy="71.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="3" data-x="14.6305"><title>scikit-learn, shtum, 1 worker, round 3: 14.72 s, 14.6 CPU s, load 16.6</title></circle>
+<polygon class="mark dot s0" points="451.66,75.00 456.66,80.00 451.66,85.00 446.66,80.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-x="14.6305"><title>scikit-learn, shtum, 1 worker, median of 3: 14.63 s</title></polygon>
+<circle class="mark dot s1" cx="456.62" cy="116.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="1" data-x="16.7973"><title>scikit-learn, shtum, 2 workers, round 1: 9.51 s, 16.8 CPU s, load 14.8</title></circle>
+<circle class="mark dot s1" cx="455.35" cy="108.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="2" data-x="16.2133"><title>scikit-learn, shtum, 2 workers, round 2: 8.76 s, 16.2 CPU s, load 15.0</title></circle>
+<circle class="mark dot s1" cx="454.85" cy="99.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="3" data-x="15.9886"><title>scikit-learn, shtum, 2 workers, round 3: 8.75 s, 16.0 CPU s, load 13.3</title></circle>
+<polygon class="mark dot s0" points="455.35,103.00 460.35,108.00 455.35,113.00 450.35,108.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-x="16.2133"><title>scikit-learn, shtum, 2 workers, median of 3: 16.21 s</title></polygon>
+<circle class="mark dot s1" cx="459.29" cy="144.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="1" data-x="18.0958"><title>scikit-learn, shtum, 4 workers, round 1: 9.47 s, 18.1 CPU s, load 13.8</title></circle>
+<circle class="mark dot s1" cx="460.18" cy="136.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="2" data-x="18.5462"><title>scikit-learn, shtum, 4 workers, round 2: 9.76 s, 18.5 CPU s, load 13.8</title></circle>
+<circle class="mark dot s1" cx="459.21" cy="127.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="3" data-x="18.0547"><title>scikit-learn, shtum, 4 workers, round 3: 9.50 s, 18.1 CPU s, load 18.6</title></circle>
+<polygon class="mark dot s0" points="459.29,131.00 464.29,136.00 459.29,141.00 454.29,136.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-x="18.0958"><title>scikit-learn, shtum, 4 workers, median of 3: 18.10 s</title></polygon>
+<circle class="mark dot s1" cx="460.83" cy="172.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="1" data-x="18.8872"><title>scikit-learn, shtum, 8 workers, round 1: 9.88 s, 18.9 CPU s, load 13.0</title></circle>
+<circle class="mark dot s1" cx="460.49" cy="164.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="2" data-x="18.7103"><title>scikit-learn, shtum, 8 workers, round 2: 9.81 s, 18.7 CPU s, load 14.7</title></circle>
+<circle class="mark dot s1" cx="462.80" cy="155.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="3" data-x="19.9517"><title>scikit-learn, shtum, 8 workers, round 3: 10.38 s, 20.0 CPU s, load 16.9</title></circle>
+<polygon class="mark dot s0" points="460.83,159.00 465.83,164.00 460.83,169.00 455.83,164.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-x="18.8872"><title>scikit-learn, shtum, 8 workers, median of 3: 18.89 s</title></polygon>
+<circle class="mark dot s1" cx="463.85" cy="200.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="1" data-x="20.5423"><title>scikit-learn, shtum, 16 workers, round 1: 10.78 s, 20.5 CPU s, load 13.1</title></circle>
+<circle class="mark dot s1" cx="461.38" cy="192.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="2" data-x="19.1810"><title>scikit-learn, shtum, 16 workers, round 2: 10.01 s, 19.2 CPU s, load 13.7</title></circle>
+<circle class="mark dot s1" cx="463.29" cy="183.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="3" data-x="20.2294"><title>scikit-learn, shtum, 16 workers, round 3: 10.56 s, 20.2 CPU s, load 15.6</title></circle>
+<polygon class="mark dot s0" points="463.29,187.00 468.29,192.00 463.29,197.00 458.29,192.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-x="20.2294"><title>scikit-learn, shtum, 16 workers, median of 3: 20.23 s</title></polygon>
+<circle class="mark dot s1" cx="463.99" cy="228.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="1" data-x="20.6242"><title>scikit-learn, shtum, 32 workers, round 1: 10.78 s, 20.6 CPU s, load 14.1</title></circle>
+<circle class="mark dot s1" cx="463.69" cy="220.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="2" data-x="20.4560"><title>scikit-learn, shtum, 32 workers, round 2: 10.69 s, 20.5 CPU s, load 16.8</title></circle>
+<circle class="mark dot s1" cx="464.68" cy="211.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="3" data-x="21.0241"><title>scikit-learn, shtum, 32 workers, round 3: 10.99 s, 21.0 CPU s, load 16.3</title></circle>
+<polygon class="mark dot s0" points="463.99,215.00 468.99,220.00 463.99,225.00 458.99,220.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-x="20.6242"><title>scikit-learn, shtum, 32 workers, median of 3: 20.62 s</title></polygon>
+<circle class="mark dot s1" cx="461.06" cy="256.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="1" data-x="19.0101"><title>scikit-learn, shtum speed extra, 8 workers, round 1: 10.09 s, 19.0 CPU s, load 17.0</title></circle>
+<circle class="mark dot s1" cx="458.58" cy="248.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="2" data-x="17.7414"><title>scikit-learn, shtum speed extra, 8 workers, round 2: 9.36 s, 17.7 CPU s, load 22.3</title></circle>
+<circle class="mark dot s1" cx="461.41" cy="239.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="3" data-x="19.1932"><title>scikit-learn, shtum speed extra, 8 workers, round 3: 10.04 s, 19.2 CPU s, load 18.5</title></circle>
+<polygon class="mark dot s0" points="461.06,243.00 466.06,248.00 461.06,253.00 456.06,248.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-x="19.0101"><title>scikit-learn, shtum speed extra, 8 workers, median of 3: 19.01 s</title></polygon>
+<rect class="mark dot s2" x="395.23" y="281.40" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="1" data-x="3.3032"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 1: 2.11 s, 3.3 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="400.49" y="273.00" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="2" data-x="3.8242"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 2: 2.43 s, 3.8 CPU s, load 17.8</title></rect>
+<rect class="mark dot s2" x="395.36" y="264.60" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="3" data-x="3.3146"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 3: 2.13 s, 3.3 CPU s, load 16.6</title></rect>
+<polygon class="mark dot s0" points="398.36,271.00 403.36,276.00 398.36,281.00 393.36,276.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-x="3.3146"><title>scikit-learn, gitleaks 8.30.1, 8 threads, median of 3: 3.31 s</title></polygon>
+<rect class="mark dot s2" x="374.63" y="309.40" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="1" data-x="1.8608"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 1: 1.15 s, 1.9 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="383.33" y="301.00" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="2" data-x="2.3712"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 2: 1.34 s, 2.4 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="382.37" y="292.60" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="3" data-x="2.3085"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 3: 1.44 s, 2.3 CPU s, load 16.3</title></rect>
+<polygon class="mark dot s0" points="385.37,299.00 390.37,304.00 385.37,309.00 380.37,304.00" data-series="median" data-panel="cpu_seconds" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-x="2.3085"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, median of 3: 2.31 s</title></polygon>
+<path class="grid" d="M542.67 80.00H708.00"/>
+<path class="grid" d="M542.67 108.00H708.00"/>
+<path class="grid" d="M542.67 136.00H708.00"/>
+<path class="grid" d="M542.67 164.00H708.00"/>
+<path class="grid" d="M542.67 192.00H708.00"/>
+<path class="grid" d="M542.67 220.00H708.00"/>
+<path class="grid" d="M542.67 248.00H708.00"/>
+<path class="grid" d="M542.67 276.00H708.00"/>
+<path class="grid" d="M542.67 304.00H708.00"/>
+<path class="grid" d="M542.67 66.00V318.00"/>
+<path class="grid" d="M570.22 66.00V318.00"/>
+<path class="grid" d="M597.78 66.00V318.00"/>
+<path class="grid" d="M625.33 66.00V318.00"/>
+<path class="grid" d="M652.89 66.00V318.00"/>
+<path class="grid" d="M680.44 66.00V318.00"/>
+<path class="grid" d="M708.00 66.00V318.00"/>
+<path class="axis" d="M542.67 318.00H708.00"/>
+<path class="rule" d="M625.33 66.00V318.00"/>
+<circle class="mark dot s1" cx="622.90" cy="88.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="1" data-x="-0.4420"><title>scikit-learn, shtum, 1 worker, round 1: 14.65 s, 14.6 CPU s, load 20.2</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="80.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="2" data-x="0.0000"><title>scikit-learn, shtum, 1 worker, round 2: 14.72 s, 14.6 CPU s, load 17.5</title></circle>
+<circle class="mark dot s1" cx="625.43" cy="71.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 1 worker" data-round="3" data-x="0.0184"><title>scikit-learn, shtum, 1 worker, round 3: 14.72 s, 14.6 CPU s, load 16.6</title></circle>
+<circle class="mark dot s1" cx="672.55" cy="116.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="1" data-x="8.5669"><title>scikit-learn, shtum, 2 workers, round 1: 9.51 s, 16.8 CPU s, load 14.8</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="108.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="2" data-x="0.0000"><title>scikit-learn, shtum, 2 workers, round 2: 8.76 s, 16.2 CPU s, load 15.0</title></circle>
+<circle class="mark dot s1" cx="625.05" cy="99.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 2 workers" data-round="3" data-x="-0.0507"><title>scikit-learn, shtum, 2 workers, round 3: 8.75 s, 16.0 CPU s, load 13.3</title></circle>
+<circle class="mark dot s1" cx="624.08" cy="144.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="1" data-x="-0.2273"><title>scikit-learn, shtum, 4 workers, round 1: 9.47 s, 18.1 CPU s, load 13.8</title></circle>
+<circle class="mark dot s1" cx="640.71" cy="136.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="2" data-x="2.7901"><title>scikit-learn, shtum, 4 workers, round 2: 9.76 s, 18.5 CPU s, load 13.8</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="127.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 4 workers" data-round="3" data-x="0.0000"><title>scikit-learn, shtum, 4 workers, round 3: 9.50 s, 18.1 CPU s, load 18.6</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="172.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="1" data-x="0.0000"><title>scikit-learn, shtum, 8 workers, round 1: 9.88 s, 18.9 CPU s, load 13.0</title></circle>
+<circle class="mark dot s1" cx="621.63" cy="164.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="2" data-x="-0.6720"><title>scikit-learn, shtum, 8 workers, round 2: 9.81 s, 18.7 CPU s, load 14.7</title></circle>
+<circle class="mark dot s1" cx="653.24" cy="155.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 8 workers" data-round="3" data-x="5.0635"><title>scikit-learn, shtum, 8 workers, round 3: 10.38 s, 20.0 CPU s, load 16.9</title></circle>
+<circle class="mark dot s1" cx="636.87" cy="200.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="1" data-x="2.0942"><title>scikit-learn, shtum, 16 workers, round 1: 10.78 s, 20.5 CPU s, load 13.1</title></circle>
+<circle class="mark dot s1" cx="596.72" cy="192.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="2" data-x="-5.1925"><title>scikit-learn, shtum, 16 workers, round 2: 10.01 s, 19.2 CPU s, load 13.7</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="183.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 16 workers" data-round="3" data-x="0.0000"><title>scikit-learn, shtum, 16 workers, round 3: 10.56 s, 20.2 CPU s, load 15.6</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="228.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="1" data-x="0.0000"><title>scikit-learn, shtum, 32 workers, round 1: 10.78 s, 20.6 CPU s, load 14.1</title></circle>
+<circle class="mark dot s1" cx="620.97" cy="220.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="2" data-x="-0.7922"><title>scikit-learn, shtum, 32 workers, round 2: 10.69 s, 20.5 CPU s, load 16.8</title></circle>
+<circle class="mark dot s1" cx="636.33" cy="211.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum, 32 workers" data-round="3" data-x="1.9946"><title>scikit-learn, shtum, 32 workers, round 3: 10.99 s, 21.0 CPU s, load 16.3</title></circle>
+<circle class="mark dot s1" cx="627.99" cy="256.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="1" data-x="0.4828"><title>scikit-learn, shtum speed extra, 8 workers, round 1: 10.09 s, 19.0 CPU s, load 17.0</title></circle>
+<circle class="mark dot s1" cx="588.40" cy="248.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="2" data-x="-6.7007"><title>scikit-learn, shtum speed extra, 8 workers, round 2: 9.36 s, 17.7 CPU s, load 22.3</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="239.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="scikit-learn" data-row="shtum speed extra, 8 workers" data-round="3" data-x="0.0000"><title>scikit-learn, shtum speed extra, 8 workers, round 3: 10.04 s, 19.2 CPU s, load 18.5</title></circle>
+<rect class="mark dot s2" x="618.46" y="281.40" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="1" data-x="-0.7020"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 1: 2.11 s, 3.3 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="701.41" y="273.00" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="2" data-x="14.3491"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 2: 2.43 s, 3.8 CPU s, load 17.8</title></rect>
+<rect class="mark dot s2" x="622.33" y="264.60" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="scikit-learn" data-row="gitleaks 8.30.1, 8 threads" data-round="3" data-x="0.0000"><title>scikit-learn, gitleaks 8.30.1, 8 threads, round 3: 2.13 s, 3.3 CPU s, load 16.6</title></rect>
+<rect class="mark dot s2" x="546.04" y="309.40" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="1" data-x="-13.8435"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 1: 1.15 s, 1.9 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="622.33" y="301.00" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="2" data-x="0.0000"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 2: 1.34 s, 2.4 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="662.83" y="292.60" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="scikit-learn" data-row="Betterleaks 1.9.0, 8 threads" data-round="3" data-x="7.3474"><title>scikit-learn, Betterleaks 1.9.0, 8 threads, round 3: 1.44 s, 2.3 CPU s, load 16.3</title></rect>
+<path class="grid" d="M168.00 362.00H333.33"/>
+<path class="grid" d="M168.00 390.00H333.33"/>
+<path class="grid" d="M168.00 418.00H333.33"/>
+<path class="grid" d="M168.00 446.00H333.33"/>
+<path class="grid" d="M168.00 474.00H333.33"/>
+<path class="grid" d="M168.00 502.00H333.33"/>
+<path class="grid" d="M168.00 530.00H333.33"/>
+<path class="grid" d="M168.00 558.00H333.33"/>
+<path class="grid" d="M168.00 586.00H333.33"/>
+<path class="grid" d="M168.00 348.00V600.00"/>
+<text class="tick small" x="168.00" y="614.00" text-anchor="middle">1</text>
+<path class="grid" d="M207.44 348.00V600.00"/>
+<text class="tick small" x="207.44" y="614.00" text-anchor="middle">3</text>
+<path class="grid" d="M250.67 348.00V600.00"/>
+<text class="tick small" x="250.67" y="614.00" text-anchor="middle">10</text>
+<path class="grid" d="M290.11 348.00V600.00"/>
+<text class="tick small" x="290.11" y="614.00" text-anchor="middle">30</text>
+<path class="grid" d="M333.33 348.00V600.00"/>
+<text class="tick small" x="333.33" y="614.00" text-anchor="middle">100</text>
+<path class="axis" d="M168.00 600.00H333.33"/>
+<circle class="mark dot s1" cx="311.71" cy="370.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="1" data-x="54.7526"><title>vega-datasets, shtum, 1 worker, round 1: 54.75 s, 54.5 CPU s, load 20.5</title></circle>
+<circle class="mark dot s1" cx="317.41" cy="362.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="2" data-x="64.1856"><title>vega-datasets, shtum, 1 worker, round 2: 64.19 s, 63.6 CPU s, load 15.7</title></circle>
+<circle class="mark dot s1" cx="319.10" cy="353.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="3" data-x="67.2674"><title>vega-datasets, shtum, 1 worker, round 3: 67.27 s, 68.0 CPU s, load 15.2</title></circle>
+<polygon class="mark dot s0" points="317.41,357.00 322.41,362.00 317.41,367.00 312.41,362.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-x="64.1856"><title>vega-datasets, shtum, 1 worker, median of 3: 64.19 s</title></polygon>
+<circle class="mark dot s1" cx="289.12" cy="398.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="1" data-x="29.1822"><title>vega-datasets, shtum, 2 workers, round 1: 29.18 s, 57.2 CPU s, load 14.2</title></circle>
+<circle class="mark dot s1" cx="289.66" cy="390.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="2" data-x="29.6270"><title>vega-datasets, shtum, 2 workers, round 2: 29.63 s, 58.1 CPU s, load 14.2</title></circle>
+<circle class="mark dot s1" cx="288.02" cy="381.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="3" data-x="28.3075"><title>vega-datasets, shtum, 2 workers, round 3: 28.31 s, 55.8 CPU s, load 12.5</title></circle>
+<polygon class="mark dot s0" points="289.12,385.00 294.12,390.00 289.12,395.00 284.12,390.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-x="29.1822"><title>vega-datasets, shtum, 2 workers, median of 3: 29.18 s</title></polygon>
+<circle class="mark dot s1" cx="294.73" cy="426.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="1" data-x="34.1189"><title>vega-datasets, shtum, 4 workers, round 1: 34.12 s, 53.9 CPU s, load 14.0</title></circle>
+<circle class="mark dot s1" cx="296.17" cy="418.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="2" data-x="35.5138"><title>vega-datasets, shtum, 4 workers, round 2: 35.51 s, 56.3 CPU s, load 13.9</title></circle>
+<circle class="mark dot s1" cx="293.64" cy="409.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="3" data-x="33.1010"><title>vega-datasets, shtum, 4 workers, round 3: 33.10 s, 55.8 CPU s, load 17.6</title></circle>
+<polygon class="mark dot s0" points="294.73,413.00 299.73,418.00 294.73,423.00 289.73,418.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-x="34.1189"><title>vega-datasets, shtum, 4 workers, median of 3: 34.12 s</title></polygon>
+<circle class="mark dot s1" cx="296.53" cy="454.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="1" data-x="35.8753"><title>vega-datasets, shtum, 8 workers, round 1: 35.88 s, 54.6 CPU s, load 13.9</title></circle>
+<circle class="mark dot s1" cx="295.31" cy="446.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="2" data-x="34.6807"><title>vega-datasets, shtum, 8 workers, round 2: 34.68 s, 55.2 CPU s, load 15.1</title></circle>
+<circle class="mark dot s1" cx="297.15" cy="437.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="3" data-x="36.5026"><title>vega-datasets, shtum, 8 workers, round 3: 36.50 s, 55.4 CPU s, load 17.4</title></circle>
+<polygon class="mark dot s0" points="296.53,441.00 301.53,446.00 296.53,451.00 291.53,446.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-x="35.8753"><title>vega-datasets, shtum, 8 workers, median of 3: 35.88 s</title></polygon>
+<circle class="mark dot s1" cx="296.66" cy="482.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="1" data-x="36.0079"><title>vega-datasets, shtum, 16 workers, round 1: 36.01 s, 54.4 CPU s, load 15.5</title></circle>
+<circle class="mark dot s1" cx="296.70" cy="474.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="2" data-x="36.0468"><title>vega-datasets, shtum, 16 workers, round 2: 36.05 s, 54.9 CPU s, load 16.1</title></circle>
+<circle class="mark dot s1" cx="295.98" cy="465.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="3" data-x="35.3261"><title>vega-datasets, shtum, 16 workers, round 3: 35.33 s, 54.4 CPU s, load 17.3</title></circle>
+<polygon class="mark dot s0" points="296.66,469.00 301.66,474.00 296.66,479.00 291.66,474.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-x="36.0079"><title>vega-datasets, shtum, 16 workers, median of 3: 36.01 s</title></polygon>
+<circle class="mark dot s1" cx="298.17" cy="510.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="1" data-x="37.5517"><title>vega-datasets, shtum, 32 workers, round 1: 37.55 s, 56.2 CPU s, load 18.2</title></circle>
+<circle class="mark dot s1" cx="295.31" cy="502.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="2" data-x="34.6790"><title>vega-datasets, shtum, 32 workers, round 2: 34.68 s, 52.7 CPU s, load 20.6</title></circle>
+<circle class="mark dot s1" cx="297.01" cy="493.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="3" data-x="36.3623"><title>vega-datasets, shtum, 32 workers, round 3: 36.36 s, 58.2 CPU s, load 20.1</title></circle>
+<polygon class="mark dot s0" points="297.01,497.00 302.01,502.00 297.01,507.00 292.01,502.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-x="36.3623"><title>vega-datasets, shtum, 32 workers, median of 3: 36.36 s</title></polygon>
+<circle class="mark dot s1" cx="298.38" cy="538.40" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="1" data-x="37.7684"><title>vega-datasets, shtum speed extra, 8 workers, round 1: 37.77 s, 57.9 CPU s, load 16.7</title></circle>
+<circle class="mark dot s1" cx="295.37" cy="530.00" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="2" data-x="34.7351"><title>vega-datasets, shtum speed extra, 8 workers, round 2: 34.74 s, 53.6 CPU s, load 21.2</title></circle>
+<circle class="mark dot s1" cx="301.33" cy="521.60" r="3" data-series="shtum run" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="3" data-x="41.0071"><title>vega-datasets, shtum speed extra, 8 workers, round 3: 41.01 s, 60.5 CPU s, load 20.5</title></circle>
+<polygon class="mark dot s0" points="298.38,525.00 303.38,530.00 298.38,535.00 293.38,530.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-x="37.7684"><title>vega-datasets, shtum speed extra, 8 workers, median of 3: 37.77 s</title></polygon>
+<rect class="mark dot s2" x="194.99" y="563.40" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="1" data-x="2.3058"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 1: 2.31 s, 3.2 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="198.45" y="555.00" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="2" data-x="2.5385"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 2: 2.54 s, 3.5 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="197.34" y="546.60" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="3" data-x="2.4614"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 3: 2.46 s, 3.4 CPU s, load 16.3</title></rect>
+<polygon class="mark dot s0" points="200.34,553.00 205.34,558.00 200.34,563.00 195.34,558.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-x="2.4614"><title>vega-datasets, gitleaks 8.30.1, 8 threads, median of 3: 2.46 s</title></polygon>
+<rect class="mark dot s2" x="175.95" y="591.40" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="1" data-x="1.3566"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 1: 1.36 s, 2.0 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="177.47" y="583.00" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="2" data-x="1.4153"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 2: 1.42 s, 2.1 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="178.39" y="574.60" width="6" height="6" data-series="scanner run" data-panel="seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="3" data-x="1.4522"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 3: 1.45 s, 2.2 CPU s, load 16.3</title></rect>
+<polygon class="mark dot s0" points="180.47,581.00 185.47,586.00 180.47,591.00 175.47,586.00" data-series="median" data-panel="seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-x="1.4153"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, median of 3: 1.42 s</title></polygon>
+<text class="tick small" x="160.00" y="366.00" text-anchor="end">shtum, 1 worker</text>
+<text class="tick small" x="160.00" y="394.00" text-anchor="end">shtum, 2 workers</text>
+<text class="tick small" x="160.00" y="422.00" text-anchor="end">shtum, 4 workers</text>
+<text class="tick small" x="160.00" y="450.00" text-anchor="end">shtum, 8 workers</text>
+<text class="tick small" x="160.00" y="478.00" text-anchor="end">shtum, 16 workers</text>
+<text class="tick small" x="160.00" y="506.00" text-anchor="end">shtum, 32 workers</text>
+<text class="tick small" x="160.00" y="534.00" text-anchor="end">shtum speed extra, 8 workers</text>
+<text class="tick small" x="160.00" y="562.00" text-anchor="end">gitleaks 8.30.1, 8 threads</text>
+<text class="tick small" x="160.00" y="590.00" text-anchor="end">Betterleaks 1.9.0, 8 threads</text>
+<path class="grid" d="M355.33 362.00H520.67"/>
+<path class="grid" d="M355.33 390.00H520.67"/>
+<path class="grid" d="M355.33 418.00H520.67"/>
+<path class="grid" d="M355.33 446.00H520.67"/>
+<path class="grid" d="M355.33 474.00H520.67"/>
+<path class="grid" d="M355.33 502.00H520.67"/>
+<path class="grid" d="M355.33 530.00H520.67"/>
+<path class="grid" d="M355.33 558.00H520.67"/>
+<path class="grid" d="M355.33 586.00H520.67"/>
+<path class="grid" d="M355.33 348.00V600.00"/>
+<text class="tick small" x="355.33" y="614.00" text-anchor="middle">1</text>
+<path class="grid" d="M394.78 348.00V600.00"/>
+<text class="tick small" x="394.78" y="614.00" text-anchor="middle">3</text>
+<path class="grid" d="M438.00 348.00V600.00"/>
+<text class="tick small" x="438.00" y="614.00" text-anchor="middle">10</text>
+<path class="grid" d="M477.44 348.00V600.00"/>
+<text class="tick small" x="477.44" y="614.00" text-anchor="middle">30</text>
+<path class="grid" d="M520.67 348.00V600.00"/>
+<text class="tick small" x="520.67" y="614.00" text-anchor="middle">100</text>
+<path class="axis" d="M355.33 600.00H520.67"/>
+<circle class="mark dot s1" cx="498.90" cy="370.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="1" data-x="54.5313"><title>vega-datasets, shtum, 1 worker, round 1: 54.75 s, 54.5 CPU s, load 20.5</title></circle>
+<circle class="mark dot s1" cx="504.41" cy="362.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="2" data-x="63.5899"><title>vega-datasets, shtum, 1 worker, round 2: 64.19 s, 63.6 CPU s, load 15.7</title></circle>
+<circle class="mark dot s1" cx="506.84" cy="353.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="3" data-x="68.0393"><title>vega-datasets, shtum, 1 worker, round 3: 67.27 s, 68.0 CPU s, load 15.2</title></circle>
+<polygon class="mark dot s0" points="504.41,357.00 509.41,362.00 504.41,367.00 499.41,362.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-x="63.5899"><title>vega-datasets, shtum, 1 worker, median of 3: 63.59 s</title></polygon>
+<circle class="mark dot s1" cx="500.62" cy="398.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="1" data-x="57.2096"><title>vega-datasets, shtum, 2 workers, round 1: 29.18 s, 57.2 CPU s, load 14.2</title></circle>
+<circle class="mark dot s1" cx="501.20" cy="390.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="2" data-x="58.1420"><title>vega-datasets, shtum, 2 workers, round 2: 29.63 s, 58.1 CPU s, load 14.2</title></circle>
+<circle class="mark dot s1" cx="499.70" cy="381.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="3" data-x="55.7646"><title>vega-datasets, shtum, 2 workers, round 3: 28.31 s, 55.8 CPU s, load 12.5</title></circle>
+<polygon class="mark dot s0" points="500.62,385.00 505.62,390.00 500.62,395.00 495.62,390.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-x="57.2096"><title>vega-datasets, shtum, 2 workers, median of 3: 57.21 s</title></polygon>
+<circle class="mark dot s1" cx="498.51" cy="426.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="1" data-x="53.9493"><title>vega-datasets, shtum, 4 workers, round 1: 34.12 s, 53.9 CPU s, load 14.0</title></circle>
+<circle class="mark dot s1" cx="500.02" cy="418.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="2" data-x="56.2717"><title>vega-datasets, shtum, 4 workers, round 2: 35.51 s, 56.3 CPU s, load 13.9</title></circle>
+<circle class="mark dot s1" cx="499.72" cy="409.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="3" data-x="55.8042"><title>vega-datasets, shtum, 4 workers, round 3: 33.10 s, 55.8 CPU s, load 17.6</title></circle>
+<polygon class="mark dot s0" points="499.72,413.00 504.72,418.00 499.72,423.00 494.72,418.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-x="55.8042"><title>vega-datasets, shtum, 4 workers, median of 3: 55.80 s</title></polygon>
+<circle class="mark dot s1" cx="498.94" cy="454.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="1" data-x="54.5964"><title>vega-datasets, shtum, 8 workers, round 1: 35.88 s, 54.6 CPU s, load 13.9</title></circle>
+<circle class="mark dot s1" cx="499.31" cy="446.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="2" data-x="55.1665"><title>vega-datasets, shtum, 8 workers, round 2: 34.68 s, 55.2 CPU s, load 15.1</title></circle>
+<circle class="mark dot s1" cx="499.44" cy="437.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="3" data-x="55.3590"><title>vega-datasets, shtum, 8 workers, round 3: 36.50 s, 55.4 CPU s, load 17.4</title></circle>
+<polygon class="mark dot s0" points="499.31,441.00 504.31,446.00 499.31,451.00 494.31,446.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-x="55.1665"><title>vega-datasets, shtum, 8 workers, median of 3: 55.17 s</title></polygon>
+<circle class="mark dot s1" cx="498.79" cy="482.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="1" data-x="54.3756"><title>vega-datasets, shtum, 16 workers, round 1: 36.01 s, 54.4 CPU s, load 15.5</title></circle>
+<circle class="mark dot s1" cx="499.12" cy="474.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="2" data-x="54.8794"><title>vega-datasets, shtum, 16 workers, round 2: 36.05 s, 54.9 CPU s, load 16.1</title></circle>
+<circle class="mark dot s1" cx="498.79" cy="465.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="3" data-x="54.3770"><title>vega-datasets, shtum, 16 workers, round 3: 35.33 s, 54.4 CPU s, load 17.3</title></circle>
+<polygon class="mark dot s0" points="498.79,469.00 503.79,474.00 498.79,479.00 493.79,474.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-x="54.3770"><title>vega-datasets, shtum, 16 workers, median of 3: 54.38 s</title></polygon>
+<circle class="mark dot s1" cx="499.98" cy="510.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="1" data-x="56.2022"><title>vega-datasets, shtum, 32 workers, round 1: 37.55 s, 56.2 CPU s, load 18.2</title></circle>
+<circle class="mark dot s1" cx="497.64" cy="502.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="2" data-x="52.6590"><title>vega-datasets, shtum, 32 workers, round 2: 34.68 s, 52.7 CPU s, load 20.6</title></circle>
+<circle class="mark dot s1" cx="501.24" cy="493.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="3" data-x="58.2158"><title>vega-datasets, shtum, 32 workers, round 3: 36.36 s, 58.2 CPU s, load 20.1</title></circle>
+<polygon class="mark dot s0" points="499.98,497.00 504.98,502.00 499.98,507.00 494.98,502.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-x="56.2022"><title>vega-datasets, shtum, 32 workers, median of 3: 56.20 s</title></polygon>
+<circle class="mark dot s1" cx="501.02" cy="538.40" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="1" data-x="57.8550"><title>vega-datasets, shtum speed extra, 8 workers, round 1: 37.77 s, 57.9 CPU s, load 16.7</title></circle>
+<circle class="mark dot s1" cx="498.24" cy="530.00" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="2" data-x="53.5511"><title>vega-datasets, shtum speed extra, 8 workers, round 2: 34.74 s, 53.6 CPU s, load 21.2</title></circle>
+<circle class="mark dot s1" cx="502.64" cy="521.60" r="3" data-series="shtum run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="3" data-x="60.5225"><title>vega-datasets, shtum speed extra, 8 workers, round 3: 41.01 s, 60.5 CPU s, load 20.5</title></circle>
+<polygon class="mark dot s0" points="501.02,525.00 506.02,530.00 501.02,535.00 496.02,530.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-x="57.8550"><title>vega-datasets, shtum speed extra, 8 workers, median of 3: 57.86 s</title></polygon>
+<rect class="mark dot s2" x="394.59" y="563.40" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="1" data-x="3.2448"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 1: 2.31 s, 3.2 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="397.01" y="555.00" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="2" data-x="3.4710"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 2: 2.54 s, 3.5 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="396.02" y="546.60" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="3" data-x="3.3769"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 3: 2.46 s, 3.4 CPU s, load 16.3</title></rect>
+<polygon class="mark dot s0" points="399.02,553.00 404.02,558.00 399.02,563.00 394.02,558.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-x="3.3769"><title>vega-datasets, gitleaks 8.30.1, 8 threads, median of 3: 3.38 s</title></polygon>
+<rect class="mark dot s2" x="377.94" y="591.40" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="1" data-x="2.0406"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 1: 1.36 s, 2.0 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="378.85" y="583.00" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="2" data-x="2.0931"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 2: 1.42 s, 2.1 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="380.49" y="574.60" width="6" height="6" data-series="scanner run" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="3" data-x="2.1908"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 3: 1.45 s, 2.2 CPU s, load 16.3</title></rect>
+<polygon class="mark dot s0" points="381.85,581.00 386.85,586.00 381.85,591.00 376.85,586.00" data-series="median" data-panel="cpu_seconds" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-x="2.0931"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, median of 3: 2.09 s</title></polygon>
+<path class="grid" d="M542.67 362.00H708.00"/>
+<path class="grid" d="M542.67 390.00H708.00"/>
+<path class="grid" d="M542.67 418.00H708.00"/>
+<path class="grid" d="M542.67 446.00H708.00"/>
+<path class="grid" d="M542.67 474.00H708.00"/>
+<path class="grid" d="M542.67 502.00H708.00"/>
+<path class="grid" d="M542.67 530.00H708.00"/>
+<path class="grid" d="M542.67 558.00H708.00"/>
+<path class="grid" d="M542.67 586.00H708.00"/>
+<path class="grid" d="M542.67 348.00V600.00"/>
+<text class="tick small" x="542.67" y="614.00" text-anchor="middle">-15</text>
+<path class="grid" d="M570.22 348.00V600.00"/>
+<text class="tick small" x="570.22" y="614.00" text-anchor="middle">-10</text>
+<path class="grid" d="M597.78 348.00V600.00"/>
+<text class="tick small" x="597.78" y="614.00" text-anchor="middle">-5</text>
+<path class="grid" d="M625.33 348.00V600.00"/>
+<text class="tick small" x="625.33" y="614.00" text-anchor="middle">0</text>
+<path class="grid" d="M652.89 348.00V600.00"/>
+<text class="tick small" x="652.89" y="614.00" text-anchor="middle">5</text>
+<path class="grid" d="M680.44 348.00V600.00"/>
+<text class="tick small" x="680.44" y="614.00" text-anchor="middle">10</text>
+<path class="grid" d="M708.00 348.00V600.00"/>
+<text class="tick small" x="708.00" y="614.00" text-anchor="middle">15</text>
+<path class="axis" d="M542.67 600.00H708.00"/>
+<path class="rule" d="M625.33 348.00V600.00"/>
+<circle class="mark dot s1" cx="544.34" cy="370.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="1" data-x="-14.6965"><title>vega-datasets, shtum, 1 worker, round 1: 54.75 s, 54.5 CPU s, load 20.5</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="362.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="2" data-x="0.0000"><title>vega-datasets, shtum, 1 worker, round 2: 64.19 s, 63.6 CPU s, load 15.7</title></circle>
+<circle class="mark dot s1" cx="651.79" cy="353.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 1 worker" data-round="3" data-x="4.8014"><title>vega-datasets, shtum, 1 worker, round 3: 67.27 s, 68.0 CPU s, load 15.2</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="398.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="1" data-x="0.0000"><title>vega-datasets, shtum, 2 workers, round 1: 29.18 s, 57.2 CPU s, load 14.2</title></circle>
+<circle class="mark dot s1" cx="633.73" cy="390.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="2" data-x="1.5240"><title>vega-datasets, shtum, 2 workers, round 2: 29.63 s, 58.1 CPU s, load 14.2</title></circle>
+<circle class="mark dot s1" cx="608.81" cy="381.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 2 workers" data-round="3" data-x="-2.9975"><title>vega-datasets, shtum, 2 workers, round 3: 28.31 s, 55.8 CPU s, load 12.5</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="426.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="1" data-x="0.0000"><title>vega-datasets, shtum, 4 workers, round 1: 34.12 s, 53.9 CPU s, load 14.0</title></circle>
+<circle class="mark dot s1" cx="647.87" cy="418.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="2" data-x="4.0886"><title>vega-datasets, shtum, 4 workers, round 2: 35.51 s, 56.3 CPU s, load 13.9</title></circle>
+<circle class="mark dot s1" cx="608.89" cy="409.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 4 workers" data-round="3" data-x="-2.9835"><title>vega-datasets, shtum, 4 workers, round 3: 33.10 s, 55.8 CPU s, load 17.6</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="454.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="1" data-x="0.0000"><title>vega-datasets, shtum, 8 workers, round 1: 35.88 s, 54.6 CPU s, load 13.9</title></circle>
+<circle class="mark dot s1" cx="606.98" cy="446.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="2" data-x="-3.3300"><title>vega-datasets, shtum, 8 workers, round 2: 34.68 s, 55.2 CPU s, load 15.1</title></circle>
+<circle class="mark dot s1" cx="634.97" cy="437.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 8 workers" data-round="3" data-x="1.7485"><title>vega-datasets, shtum, 8 workers, round 3: 36.50 s, 55.4 CPU s, load 17.4</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="482.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="1" data-x="0.0000"><title>vega-datasets, shtum, 16 workers, round 1: 36.01 s, 54.4 CPU s, load 15.5</title></circle>
+<circle class="mark dot s1" cx="625.93" cy="474.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="2" data-x="0.1079"><title>vega-datasets, shtum, 16 workers, round 2: 36.05 s, 54.9 CPU s, load 16.1</title></circle>
+<circle class="mark dot s1" cx="614.90" cy="465.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 16 workers" data-round="3" data-x="-1.8935"><title>vega-datasets, shtum, 16 workers, round 3: 35.33 s, 54.4 CPU s, load 17.3</title></circle>
+<circle class="mark dot s1" cx="643.36" cy="510.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="1" data-x="3.2710"><title>vega-datasets, shtum, 32 workers, round 1: 37.55 s, 56.2 CPU s, load 18.2</title></circle>
+<circle class="mark dot s1" cx="599.82" cy="502.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="2" data-x="-4.6292"><title>vega-datasets, shtum, 32 workers, round 2: 34.68 s, 52.7 CPU s, load 20.6</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="493.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum, 32 workers" data-round="3" data-x="0.0000"><title>vega-datasets, shtum, 32 workers, round 3: 36.36 s, 58.2 CPU s, load 20.1</title></circle>
+<circle class="mark dot s1" cx="625.33" cy="538.40" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="1" data-x="0.0000"><title>vega-datasets, shtum speed extra, 8 workers, round 1: 37.77 s, 57.9 CPU s, load 16.7</title></circle>
+<circle class="mark dot s1" cx="581.07" cy="530.00" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="2" data-x="-8.0314"><title>vega-datasets, shtum speed extra, 8 workers, round 2: 34.74 s, 53.6 CPU s, load 21.2</title></circle>
+<circle class="mark dot s1" cx="672.59" cy="521.60" r="3" data-series="shtum run" data-panel="spread" data-corpus="vega-datasets" data-row="shtum speed extra, 8 workers" data-round="3" data-x="8.5750"><title>vega-datasets, shtum speed extra, 8 workers, round 3: 41.01 s, 60.5 CPU s, load 20.5</title></circle>
+<rect class="mark dot s2" x="587.51" y="563.40" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="1" data-x="-6.3194"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 1: 2.31 s, 3.2 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="639.60" y="555.00" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="2" data-x="3.1331"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 2: 2.54 s, 3.5 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="622.33" y="546.60" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="vega-datasets" data-row="gitleaks 8.30.1, 8 threads" data-round="3" data-x="0.0000"><title>vega-datasets, gitleaks 8.30.1, 8 threads, round 3: 2.46 s, 3.4 CPU s, load 16.3</title></rect>
+<rect class="mark dot s2" x="599.47" y="591.40" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="1" data-x="-4.1485"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 1: 1.36 s, 2.0 CPU s, load 15.0</title></rect>
+<rect class="mark dot s2" x="622.33" y="583.00" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="2" data-x="0.0000"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 2: 1.42 s, 2.1 CPU s, load 17.4</title></rect>
+<rect class="mark dot s2" x="636.67" y="574.60" width="6" height="6" data-series="scanner run" data-panel="spread" data-corpus="vega-datasets" data-row="Betterleaks 1.9.0, 8 threads" data-round="3" data-x="2.6007"><title>vega-datasets, Betterleaks 1.9.0, 8 threads, round 3: 1.45 s, 2.2 CPU s, load 16.3</title></rect>
+<text class="tick panel small" x="8.00" y="54.00" text-anchor="start">scikit-learn 1.9.1, source code</text>
+<text class="tick panel small" x="8.00" y="336.00" text-anchor="start">vega-datasets v3.3.1, data files</text>
+<text class="axis-name" x="250.67" y="636.00" text-anchor="middle">Wall seconds (log scale)</text>
+<text class="axis-name" x="438.00" y="636.00" text-anchor="middle">CPU seconds (log scale)</text>
+<text class="axis-name" x="625.33" y="636.00" text-anchor="middle">Wall time against the median (%)</text>
+<circle class="dot s1" cx="182.00" cy="16.00" r="5"/>
+<text class="legend" x="204.00" y="20.00" text-anchor="start">shtum run</text>
+<rect class="dot s2" x="304.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="331.00" y="20.00" text-anchor="start">scanner run</text>
+<polygon class="dot s0" points="450.00,11.00 455.00,16.00 450.00,21.00 445.00,16.00"/>
+<text class="legend" x="472.00" y="20.00" text-anchor="start">median</text>
+</g>
+</svg>

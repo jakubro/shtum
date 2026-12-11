@@ -1,9 +1,18 @@
-# The public repository `scripts/speed.py` times `shtum scan` on, pinned by tag and commit.
+# The public repositories `scripts/speed.py` times `shtum scan` on, each pinned by tag and commit.
 # The tools it is timed beside are the ones `compared.toml` pins.
 
-[corpus]
+[[corpus]]
 name = "scikit-learn"
+kind = "source code"
 url = "https://github.com/scikit-learn/scikit-learn.git"
 tag = "1.9.1"
 commit = "866c0f51e7560ef0303cbcc5f159df5382ea9e3f"
 licence = "BSD-3-Clause"
+
+[[corpus]]
+name = "vega-datasets"
+kind = "data files"
+url = "https://github.com/vega/vega-datasets.git"
+tag = "v3.3.1"
+commit = "5448e25297c8f705be78e879d5423d55d04dc6f1"
+licence = "BSD-3-Clause for the code; each dataset under its source's terms, as its datapackage.json lists them"

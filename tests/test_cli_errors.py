@@ -54,9 +54,7 @@ class TestUnexpectedError:
         (folder / "b.txt").write_text("two\n", encoding="utf-8")
 
         def unreadable(path: Path, name: str) -> None:
-            message = f"cannot read {secret}"
-
-            raise RuntimeError(message)
+            raise RuntimeError(f"cannot read {secret}")
 
         monkeypatch.setattr("shtum.cli._scanning.read", unreadable)
 
@@ -76,9 +74,7 @@ class TestUnexpectedError:
         (folder / "a.txt").write_text("one\n", encoding="utf-8")
 
         def unreadable(path: Path, name: str) -> None:
-            message = "cannot read"
-
-            raise RuntimeError(message)
+            raise RuntimeError("cannot read")
 
         monkeypatch.setattr("shtum.cli._scanning.read", unreadable)
 
@@ -95,9 +91,7 @@ class TestUnexpectedError:
         (folder / "a.txt").write_text("one\n", encoding="utf-8")
 
         def unreadable(path: Path, name: str) -> None:
-            message = f"cannot read {secret}"
-
-            raise RuntimeError(message)
+            raise RuntimeError(f"cannot read {secret}")
 
         def unmaskable(scanner: Scanner, text: str) -> str:
             raise ValueError(text)

@@ -46,6 +46,25 @@ counted = [f for f in scanner.scan(text) if f.score >= 0.5 and f.special_use is 
 
 A finding that a checksum or a numbering plan validates scores higher than one that only a pattern or a structure supports, so a stricter threshold keeps the findings with the most behind them. [The numbers behind a verdict](../how-it-works/numbers.md) lists the tiers.
 
+## Replacing findings
+
+shtum reports spans and replaces nothing. A scrubber that swaps each finding for its entity works from the end of the text, so the spans of the earlier findings stay valid:
+
+```python
+line = "2026-12-07 INFO login ok user=ana.ruiz@example.com from 8.8.8.8 card 4111 1111 1111 1111"
+
+for finding in sorted(scanner.scan(line), key=lambda found: found.start, reverse=True):
+    line = line[: finding.start] + f"[{finding.entity}]" + line[finding.end :]
+
+print(line)
+```
+
+```text
+2026-12-07 INFO login ok user=[email_address] from [ip_address] card [payment_card_number]
+```
+
+The loop replaces the marked findings too; filtering on `special_use` first, as in [Filtering findings](#filtering-findings), leaves a test value in place.
+
 ## Values, bytes and nulls
 
 ```python
@@ -116,4 +135,4 @@ A finding found inside base64 or hex is reported over the whole encoded run, sin
 
 ## Where findings overlap
 
-Where findings outside an encoded run overlap, each code point goes to the entity with the longest chain of groups above it in the taxonomy, then the higher score, the lower entity id and the lower detector name; overlapping findings of one entity become one. Findings decoded from an encoded run are not merged with the others; findings of one entity on the same span become one. A `secret` finding, random-looking text no more specific entity explains, is dropped wherever a finding of another entity overlaps it.
+Where findings outside an encoded run overlap, each code point goes to the entity with the longest chain of groups above it in the taxonomy, then the higher score, the lower entity id and the lower detector name; overlapping findings of one entity become one. Findings decoded from an encoded run are not merged with the others; findings of one entity on the same span become one, a finding that is not special-use outranking one that is, then the higher score. A `secret` finding, random-looking text no more specific entity explains, is dropped wherever a finding of another entity overlaps it.

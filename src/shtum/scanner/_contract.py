@@ -21,16 +21,12 @@ def refuse_misfits(detectors: Sequence[object]) -> None:
 
     for detector in detectors:
         if not isinstance(detector, ValueDetector | FieldDetector):
-            message = (
-                f"{detector!r} is not a detector: it needs name, entities, and detect() or assess()"
+            raise TypeError(
+                f"{detector!r} is not a detector: it needs name, entities, and detect() or assess()",
             )
 
-            raise TypeError(message)
-
         if detector.name in names:
-            message = f"two detectors are named {detector.name!r}; each needs its own name"
-
-            raise ValueError(message)
+            raise ValueError(f"two detectors are named {detector.name!r}; each needs its own name")
 
         names.add(detector.name)
 
@@ -45,12 +41,10 @@ def depths(detectors: Sequence[Detector], taxonomy: Taxonomy) -> dict[str, int]:
             try:
                 _chain(taxonomy, entity, depth)
             except KeyError as error:
-                message = (
+                raise ValueError(
                     f"detector {detector.name!r} declares {entity!r}, which the taxonomy does not "
-                    "hold; extend the taxonomy and pass it as taxonomy="
-                )
-
-                raise ValueError(message) from error
+                    "hold; extend the taxonomy and pass it as taxonomy=",
+                ) from error
 
     return depth
 
@@ -59,93 +53,75 @@ def check_findings(detector: ValueDetector, texts: Sequence[str], results: objec
     """Raise unless `results` holds, per text, findings with valid spans, scores and entities."""
 
     if not isinstance(results, list | tuple):
-        message = (
+        raise TypeError(
             f"detector {detector.name!r} returned {type(results).__name__}; "
-            "detect returns one list per text"
+            "detect returns one list per text",
         )
-
-        raise TypeError(message)
 
     if len(results) != len(texts):
-        message = (
+        raise ValueError(
             f"detector {detector.name!r} returned {len(results)} results for {len(texts)} texts; "
-            "detect returns one list per text"
+            "detect returns one list per text",
         )
-
-        raise ValueError(message)
 
     for text, findings in zip(texts, results, strict=True):
         if not isinstance(findings, list | tuple):
-            message = (
+            raise TypeError(
                 f"detector {detector.name!r} returned {type(findings).__name__} for a text; "
-                "detect returns a list of findings per text"
+                "detect returns a list of findings per text",
             )
-
-            raise TypeError(message)
 
         for finding in findings:
             if not isinstance(finding, Finding):
-                message = f"detector {detector.name!r} reported {finding!r}, which is not a Finding"
-
-                raise TypeError(message)
+                raise TypeError(
+                    f"detector {detector.name!r} reported {finding!r}, which is not a Finding",
+                )
 
             if not 0 <= finding.start < finding.end <= len(text):
-                message = (
+                raise ValueError(
                     f"detector {detector.name!r} reported span {finding.start}-{finding.end} "
-                    f"in a text of {len(text)} code points"
+                    f"in a text of {len(text)} code points",
                 )
-
-                raise ValueError(message)
 
             if not 0 <= finding.score <= 1:
-                message = (
+                raise ValueError(
                     f"detector {detector.name!r} reported score {finding.score!r}; scores run "
-                    "from 0 to 1"
+                    "from 0 to 1",
                 )
-
-                raise ValueError(message)
 
             if finding.entity not in detector.entities:
-                message = (
+                raise ValueError(
                     f"detector {detector.name!r} reported {finding.entity!r}, which its entities "
-                    "do not declare"
+                    "do not declare",
                 )
-
-                raise ValueError(message)
 
 
 def check_signals(detector: FieldDetector, signals: object) -> None:
     """Raise unless `signals` is a list of signals with valid scores and entities."""
 
     if not isinstance(signals, list | tuple):
-        message = (
+        raise TypeError(
             f"detector {detector.name!r} returned {type(signals).__name__}; "
-            "assess returns a list of signals"
+            "assess returns a list of signals",
         )
-
-        raise TypeError(message)
 
     for signal in signals:
         if not isinstance(signal, Signal):
-            message = f"detector {detector.name!r} reported {signal!r}, which is not a Signal"
-
-            raise TypeError(message)
+            raise TypeError(
+                f"detector {detector.name!r} reported {signal!r}, which is not a Signal",
+            )
 
         if not -1 <= signal.score <= 1:
-            message = (
+            raise ValueError(
                 f"detector {detector.name!r} reported score {signal.score!r}; signal scores run "
-                "from -1 to 1"
+                "from -1 to 1",
             )
-
-            raise ValueError(message)
 
         if signal.entity not in detector.entities:
-            message = (
+            raise ValueError(
                 f"detector {detector.name!r} signalled {signal.entity!r}, which its entities "
-                "do not declare"
+                "do not declare",
             )
-
-            raise ValueError(message)
 
 
 def _chain(taxonomy: Taxonomy, entity: str, known: dict[str, int]) -> int:

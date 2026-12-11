@@ -2,20 +2,68 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
+from importlib.metadata import distributions, packages_distributions
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from scripts.accuracy_report.measurement import measurement_key, saved_measurement
+from scripts.accuracy_report.measurement import (
+    MODULES,
+    PACKAGES,
+    measurement_key,
+    saved_measurement,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PYTHON = "3.11.9 (main)"
-PACKAGES = ("alpha==1.0", "beta==2.0")
+INSTALLED = {
+    "alpha": "1.0",
+    "beta": "2.0",
+    "gamma": "3.0",
+    "delta": "4.0",
+    "epsilon": "5.0",
+    "zeta": "6.0",
+    "omega": "7.0",
+}
+LOCK = """\
+[[package]]
+name = "shtum"
+dependencies = [{ name = "alpha" }]
+
+[package.optional-dependencies]
+all = [{ name = "beta", extra = ["fast"] }]
+dev = [{ name = "gamma" }]
+
+[[package]]
+name = "alpha"
+
+[[package]]
+name = "beta"
+dependencies = [{ name = "delta" }]
+
+[package.optional-dependencies]
+fast = [{ name = "epsilon" }]
+slow = [{ name = "zeta" }]
+
+[[package]]
+name = "gamma"
+
+[[package]]
+name = "delta"
+
+[[package]]
+name = "epsilon"
+
+[[package]]
+name = "zeta"
+"""
 TREE = {
+    "uv.lock": LOCK,
     "src/shtum/engine.py": "def scan(): ...\n",
     "src/shtum/classify/weights.toml": "name = 0.5\n",
     "src/shtum/classify/calibration.toml": 'version = "a"\n',
@@ -50,7 +98,7 @@ def planted(tmp_path: Path, **changes: str) -> dict[str, Any]:
         "data": tmp_path / "data",
         "model": tmp_path / "model",
         "python": PYTHON,
-        "packages": PACKAGES,
+        "packages": INSTALLED,
     }
 
 
@@ -69,9 +117,7 @@ def key(tmp_path: Path, **changes: str) -> str:
         ("tests/eval/adjudicated.tsv", "m\tk\t1\n"),
         ("tests/eval/uci-variables.tsv", "age\tbirth\n"),
         ("tests/eval/labels.json", "{}"),
-        ("scripts/accuracy.py", "print('measure')\n"),
         ("scripts/accuracy_report/measurement.py", "def measure(): return 1\n"),
-        ("scripts/accuracy_report/new_section.py", "x = 1\n"),
         ("scripts/fetch_dataset.py", "print('convert')\n"),
         ("scripts/datasets/records.py", "def record(): return 1\n"),
         ("scripts/datasets/new_source.py", "x = 1\n"),
@@ -98,6 +144,8 @@ def test_changing_an_input_changes_the_key(tmp_path: Path, name: str, text: str)
         ("tests/eval/__pycache__/_harness.pyc", "b"),
         ("data/nemotron-pii/source", "another download\n"),
         ("scripts/calibrate.py", "print('refit')\n"),
+        ("scripts/accuracy.py", "print('measure')\n"),
+        ("scripts/accuracy_report/new_section.py", "x = 1\n"),
     ],
 )
 def test_changing_what_a_measurement_is_not_made_from_keeps_the_key(
@@ -108,18 +156,40 @@ def test_changing_what_a_measurement_is_not_made_from_keeps_the_key(
     assert key(tmp_path / "before") == key(tmp_path / "after", **{name: text})
 
 
-def test_the_interpreter_and_each_installed_package_are_part_of_the_key(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "changed",
+    [
+        {"python": "3.14.0 (main)"},
+        {"packages": {**INSTALLED, "alpha": "1.1"}},
+        {"packages": {**INSTALLED, "delta": "4.1"}},
+        {"packages": {**INSTALLED, "epsilon": "5.1"}},
+    ],
+)
+def test_the_interpreter_and_each_package_the_lock_resolves_shtum_to_are_part_of_the_key(
+    tmp_path: Path,
+    changed: dict[str, Any],
+) -> None:
     inputs = planted(tmp_path)
 
-    variants: list[dict[str, Any]] = [
-        inputs,
-        {**inputs, "python": "3.14.0 (main)"},
-        {**inputs, "packages": ("alpha==1.1", "beta==2.0")},
-        {**inputs, "packages": (*PACKAGES, "gamma==1")},
-    ]
-    keys = {measurement_key(**variant) for variant in variants}
+    assert measurement_key(**inputs) != measurement_key(**{**inputs, **changed})
 
-    assert len(keys) == 4
+
+@pytest.mark.parametrize(
+    "packages",
+    [
+        {**INSTALLED, "gamma": "3.1"},
+        {**INSTALLED, "zeta": "6.1"},
+        {**INSTALLED, "omega": "7.1"},
+    ],
+)
+def test_a_package_the_lock_does_not_resolve_shtum_to_keeps_the_key(
+    tmp_path: Path,
+    packages: dict[str, str],
+) -> None:
+    inputs = planted(tmp_path)
+    changed: dict[str, Any] = {**inputs, "packages": packages}
+
+    assert measurement_key(**inputs) == measurement_key(**changed)
 
 
 def test_a_measurement_made_while_an_input_changed_is_not_saved(tmp_path: Path) -> None:
@@ -148,14 +218,17 @@ def test_a_saved_measurement_is_read_instead_of_made_again(tmp_path: Path) -> No
     assert len(made) == 2
 
 
-def test_every_repository_module_a_measurement_runs_lies_under_a_hashed_path() -> None:
+def test_every_repository_module_and_package_a_measurement_imports_is_part_of_the_key(
+    tmp_path: Path,
+) -> None:
     script = (
         "import sys, tests.eval._harness as h\n"
         "h.fetch_script()\n"
         "from shtum.extras.ner import NER\n"
         "import shtum.detectors.packs\n"
-        "print('\\n'.join(m.__file__ for m in list(sys.modules.values())"
-        " if getattr(m, '__file__', None)))\n"
+        "import scripts.accuracy_report.measurement\n"
+        "for name, module in list(sys.modules.items()):\n"
+        "    print(name, getattr(module, '__file__', None) or '', sep='\\t')\n"
     )
     out = subprocess.run(
         [sys.executable, "-c", script],
@@ -163,20 +236,35 @@ def test_every_repository_module_a_measurement_runs_lies_under_a_hashed_path() -
         capture_output=True,
         text=True,
         check=True,
-    ).stdout.split("\n")
+    ).stdout
+    imported = dict(line.split("\t") for line in out.splitlines())
     hashed = (
         "src/shtum/",
         "tests/eval/",
-        "scripts/accuracy.py",
-        "scripts/accuracy_report/",
-        "scripts/fetch_dataset.py",
-        "scripts/datasets/",
+        *(f"scripts/{name}" for name in MODULES),
+        *(f"scripts/{name}/" for name in PACKAGES),
     )
     inside = [
         Path(f).resolve().relative_to(REPO_ROOT).as_posix()
-        for f in out
+        for f in imported.values()
         if f and Path(f).resolve().is_relative_to(REPO_ROOT)
     ]
     unhashed = [f for f in inside if f != "tests/__init__.py" and not f.startswith(hashed)]
+    (tmp_path / "uv.lock").write_text((REPO_ROOT / "uv.lock").read_text(encoding="utf-8"))
+    installed = {_pep503(d.metadata["Name"]): d.version for d in distributions()}
+    owners = packages_distributions()
+    used = {_pep503(d) for name in imported for d in owners.get(name.partition(".")[0], ())}
+    inputs: dict[str, Any] = {"root": tmp_path, "data": tmp_path, "model": tmp_path, "python": ""}
+    base = measurement_key(**inputs, packages=installed)
+    unkeyed = [
+        name
+        for name in sorted(used)
+        if measurement_key(**inputs, packages={**installed, name: "changed"}) == base
+    ]
 
     assert not unhashed
+    assert not unkeyed
+
+
+def _pep503(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()

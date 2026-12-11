@@ -25,10 +25,19 @@ def write(stream: TextIO, text: str) -> None:
     stream.write(text.encode(encoding, "backslashreplace").decode(encoding))
 
 
-def report(items: Sequence[Item], scanned: int, skipped: int, threshold: float) -> str:
-    """Return the text report: a Rich table where stdout is a terminal, else fixed-width columns."""
+def report(
+    items: Sequence[Item],
+    scanned: int,
+    skipped: int,
+    threshold: float,
+    footnotes: Sequence[str] = (),
+) -> str:
+    """Return the text report: a Rich table where stdout is a terminal, else fixed-width columns.
 
-    told = _summary(items, scanned, skipped, threshold)
+    Each of `footnotes` is added to the one summary line, after a semicolon.
+    """
+
+    told = _summary(items, scanned, skipped, threshold, footnotes)
     console = Console()
 
     if console.is_terminal:
@@ -62,7 +71,13 @@ def _table(items: Sequence[Item]) -> str:
     )
 
 
-def _summary(items: Sequence[Item], scanned: int, skipped: int, threshold: float) -> str:
+def _summary(
+    items: Sequence[Item],
+    scanned: int,
+    skipped: int,
+    threshold: float,
+    footnotes: Sequence[str],
+) -> str:
     counts = Counter(status(item) for item in items)
     counted, accepted = counts["counted"], counts["accepted"]
     told = f"{counted} counted and {accepted} accepted"
@@ -70,7 +85,9 @@ def _summary(items: Sequence[Item], scanned: int, skipped: int, threshold: float
     if reported := counts["reported"]:
         told = f"{counted} counted, {accepted} accepted and {reported} reported"
 
-    return f"{told} at or above {threshold}; {scanned} files scanned, {skipped} skipped as binary\n"
+    told += f" at or above {threshold}; {scanned} files scanned, {skipped} skipped as binary"
+
+    return "".join([told, *(f"; {note}" for note in footnotes), "\n"])
 
 
 def _rendered(items: Sequence[Item], told: str, console: Console) -> str:

@@ -43,9 +43,7 @@ def convert(source: Path) -> tuple[Outputs, dict[str, object]]:
             task = row["task_name"]
 
             if task not in TASKS:
-                message = f"piimb: task with no decision: {task!r}"
-
-                raise SystemExit(message)
+                raise SystemExit(f"piimb: task with no decision: {task!r}")
 
             if task == MAPA and row["language"] != _ENGLISH:
                 dropped[row["language"]] += 1

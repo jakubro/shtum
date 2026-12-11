@@ -6,6 +6,8 @@ The base install depends on `phonenumbers` and `rich-click` and never touches th
 pip install "shtum[frames,parquet]"
 ```
 
+`shtum[all]` installs every extra in the table below and none of the development tools.
+
 | Extra | Adds | Uses |
 |---|---|---|
 | `frames` | pandas, polars and pyarrow inputs and outputs, through narwhals | [Series](text-and-values.md#series) and [dataframes](fields.md#dataframes) |
@@ -16,6 +18,7 @@ pip install "shtum[frames,parquet]"
 | `ner` | The `NER` detector, through gliner | [NER](#ner) |
 | `presidio` | The `Presidio` adapter | [Presidio](#presidio) |
 | `kingfisher` | The `Kingfisher` adapter | [Kingfisher](#kingfisher) |
+| `all` | Every extra above, the `ner` extra's dependencies included | Everything in this table |
 
 Without an extra, a feature that needs it raises `ImportError` naming the extra. [What each extra adds](../how-it-works/extras.md) lists the dependencies, the model and the licence each brings.
 
@@ -40,6 +43,8 @@ The files go to `shtum/models/gliner-pii` under `$XDG_CACHE_HOME`, or `~/.cache`
 ```bash
 pip install "shtum[ner]" --extra-index-url https://download.pytorch.org/whl/cpu
 ```
+
+`shtum[all]` takes the same flag.
 
 `NER` is opt-in. It joins the built-in set:
 
@@ -91,6 +96,25 @@ scanner = Scanner([*Scanner().detectors, Kingfisher()])
 ```
 
 A finding names its rule in `detector`, as `kingfisher:<rule id>`, and spans the secret.
+
+## Using an extra from the command
+
+`shtum scan` runs the built-in set. An extra's detector, and the adjudicator below, join a scan through a [config file](../CONFIG.md):
+
+```toml
+[[detectors]]
+use = "ner"
+
+[[detectors]]
+use = "presidio"
+
+[adjudicator]
+use = "llm"
+url = "http://127.0.0.1:8080/v1"
+model = "qwen3-4b"
+```
+
+With `ner`, `shtum scan` reads as many files at once as a quarter of the usable CPUs, since each worker holds the model, about 4 GB, and runs 4 threads; the command's own process holds one more copy, so a scan with 4 workers holds five copies, about 20 GB. `shtum trust` records the file, or `--config .shtum.toml` reads it as named. A missing extra, or an NER model that was not fetched, ends the run with exit code `2` and the one-line fix the detector names.
 
 ## A local model as adjudicator
 

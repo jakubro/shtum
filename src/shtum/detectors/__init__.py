@@ -1,4 +1,4 @@
-"""The contracts a detector meets to plug into a scanner, and the detectors shtum ships."""
+"""The detector and adjudicator contracts a scanner takes, and the detectors needing no extra."""
 
 from __future__ import annotations
 

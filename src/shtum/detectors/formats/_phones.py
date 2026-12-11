@@ -23,6 +23,9 @@ _NATIONAL_PHONE_RE = re.compile(r"(?:\(\d{2,4}\) ?\d{2,8}|\d{2,4}[ -]\d{2,4})(?:
 _PLUS_DIGIT_RE = re.compile(f"[{re.escape(_PLUS_CHARS)}]" + r"\D{0,10}\d")
 _PHONE_CANDIDATES_LOCAL = line_local(_PHONE_CANDIDATE_RE)
 _PHONE_GATES = (re.compile(rb"0(?:[ -]?0){9}"), re.compile(rb"\(00"))
+_RUN_MIN = 12
+_DIGITS_MIN = 10
+_DIGITS_MAX = 15
 
 
 def _international_phones(text: str) -> Iterator[Finding]:
@@ -72,7 +75,7 @@ def _plus_lines(text: str) -> Iterator[str]:
 
 def _national_phones(text: str) -> Iterator[Finding]:
     for run in gated(_PHONE_RUN_RE, text, gate_lines(text, char_classes(text), *_PHONE_GATES)):
-        if len(run.group()) < 12:
+        if len(run.group()) < _RUN_MIN:
             continue
 
         for start, number in split_numbers(run, len(run.group("area"))):
@@ -80,7 +83,7 @@ def _national_phones(text: str) -> Iterator[Finding]:
 
             # Ten digits at least: a separated SSN has nine, an ISO date eight.
             if (
-                10 <= sum(char.isdigit() for char in number) <= 15
+                _DIGITS_MIN <= sum(char.isdigit() for char in number) <= _DIGITS_MAX
                 and _NATIONAL_PHONE_RE.fullmatch(number)
                 and not MAC_RE.fullmatch(number)
                 and text[start - 1 : start] != "+"

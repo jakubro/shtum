@@ -1,4 +1,4 @@
-"""National identity and tax numbers, each proven by the check its issuer defines.
+"""National identity and tax numbers: each one's grammar, and its issuer's check where it has one.
 
 A number whose check a random string passes too rarely to mislead - a check letter beside its
 digits, a birth number written with its slash, a NIR written in its groups, a Norwegian number's

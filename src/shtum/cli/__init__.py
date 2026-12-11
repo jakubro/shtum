@@ -13,15 +13,19 @@ import rich_click as click
 from click.exceptions import Exit
 
 from ._allow import ALLOW_FILE, accepted, allow_entries
+from ._exit import CLEAN, FAILED, FOUND
 from ._files import find_files, find_targets, why_unread
-from ._masking import redacted
+from ._masking import redacted, refused
 from ._paths import shown
 from ._progress import progress
 from ._report import report, write
 from ._sarif import sarif
 from ._scanning import outcomes
+from ._setup import default_workers, footnotes, prepare
+from ._trust_command import trust_command
 from .. import __version__
 from ..scanner import Scanner
+from ..scanner._config import CONFIG_FILE
 
 
 __all__ = ["main"]
@@ -29,7 +33,6 @@ __all__ = ["main"]
 click.rich_click.TEXT_MARKUP = "markdown"
 
 _THRESHOLD = 0.5
-_FOUND, _CLEAN, _FAILED = 1, 0, 2
 
 
 class _RootGroup(click.RichGroup):
@@ -51,7 +54,7 @@ class _RootGroup(click.RichGroup):
                     text = type(error).__name__
 
             write(sys.stderr, f"shtum: error: {text}\n")
-            ctx.exit(_FAILED)
+            ctx.exit(FAILED)
 
 
 class _Score(click.FloatRange):
@@ -90,6 +93,9 @@ def group(ctx: click.Context, debug: bool) -> None:
 
     **Terms:**
 
+    - **config**: a `.shtum.toml` choosing the detectors, languages, entities, threshold and allow
+      file a scan uses; `shtum scan` finds the nearest one above the working folder, and reads it
+      only once `shtum trust` has recorded it.
     - **entity**: the kind of data an item holds, as `email_address` or `github_pat`.
     - **score**: how sure shtum is, from 0 to 1.
     - **threshold**: the lowest score that counts, set by `--threshold`.
@@ -103,18 +109,22 @@ def group(ctx: click.Context, debug: bool) -> None:
     - `shtum scan .`: report what the working folder holds
     - add the items that are no leak to `.shtum-allow`, then scan again
     - `shtum scan . --format sarif > shtum.sarif`: write the report a CI can annotate with
+    - `shtum trust`: review what a `.shtum.toml` runs, then trust it so scans read it
 
     **Exit codes:**
 
     - `0`: nothing counts
     - `1`: an item at or above the threshold counts
     - `2`: a usage error, an unexpected error, a path named that does not exist, a file that
-      cannot be read, or a path named that gives no file to scan
+      cannot be read, a path named that gives no file to scan, or a config that is not trusted,
+      cannot be read or is invalid
 
-    Run `shtum scan --help` for the command's arguments, options and examples.
+    Run `shtum scan --help` for the command's arguments, options and examples, and
+    `shtum trust --help` for how a config is trusted.
     """
 
     ctx.meta["debug"] = debug
+    ctx.meta["scanner"] = Scanner()
 
 
 @group.command("scan")
@@ -128,8 +138,8 @@ def group(ctx: click.Context, debug: bool) -> None:
 @click.option(
     "--threshold",
     type=_Score(),
-    default=_THRESHOLD,
-    show_default=True,
+    default=None,
+    show_default=f"{_THRESHOLD}, or the config's",
     metavar="SCORE",
     help=(
         "The lowest score that counts. A field's verdict scores 0.5 at least, so a lower "
@@ -142,7 +152,8 @@ def group(ctx: click.Context, debug: bool) -> None:
     type=click.Path(path_type=Path),
     help=(
         f"A file of lines of `glob` or `glob:field` to accept; `#` starts a comment only as a "
-        f"line's first non-blank character. Default: `{ALLOW_FILE}`, when present."
+        f"line's first non-blank character. Default: the config's `allow`, else `{ALLOW_FILE}` "
+        "beside the config, or in the working folder without one, when present."
     ),
 )
 @click.option(
@@ -156,13 +167,26 @@ def group(ctx: click.Context, debug: bool) -> None:
 @click.option(
     "--workers",
     type=click.IntRange(min=1),
-    default=_usable_cpus,
-    show_default="the CPUs usable",
+    default=None,
+    show_default="the CPUs usable, a quarter of them with the config's ner",
     metavar="N",
     help=(
         "Files read at once, in as many processes. 1 reads them in this process; the report is "
         "the same either way."
     ),
+)
+@click.option(
+    "--config",
+    "config_file",
+    type=click.Path(path_type=Path),
+    metavar="FILE",
+    help="Read exactly this config, trusted or not, instead of discovering one.",
+)
+@click.option(
+    "--no-config",
+    is_flag=True,
+    default=False,
+    help=f"Ignore any `{CONFIG_FILE}`: the built-in detectors and the flags alone.",
 )
 @click.option(
     "-q",
@@ -175,10 +199,12 @@ def group(ctx: click.Context, debug: bool) -> None:
 def scan_command(
     ctx: click.Context,
     paths: tuple[Path, ...],
-    threshold: float,
+    threshold: float | None,
     allow: Path | None,
     fmt: str,
-    workers: int,
+    config_file: Path | None,
+    no_config: bool,
+    workers: int | None,
     quiet: bool,
 ) -> None:
     """Report the sensitive data in files.
@@ -190,6 +216,13 @@ def scan_command(
     each finding with its line and column; archive members are read alike. A binary file is
     skipped. A folder named is read even when git ignores it. A value a standard reserves or a
     vendor publishes for testing is reported, never counted.
+
+    The built-in detectors run in English unless a config adds more: the nearest `.shtum.toml`
+    in the working folder or above it, read only while `shtum trust` has recorded its path and
+    bytes - otherwise the scan refuses before reading any file. `--config FILE` reads exactly that
+    file with no record needed, and `--no-config` reads none. An invalid config is refused with
+    every problem in one pass, each naming the file and the key, those found by building its
+    detectors included.
 
     Nothing is printed until every file is scanned. Then the report goes to stdout and each
     warning and problem to stderr, masked so that an error never prints a value. On a terminal
@@ -206,7 +239,9 @@ def scan_command(
     - `1`: an item at or above the threshold counts, neither accepted nor reported
     - `2`: a path named does not exist, a file cannot be read, or a path named gives no file
       to scan - a folder holding none, one that cannot be looked into, or files that are all
-      binary. It wins over `1`, and each such path is named on stderr with why
+      binary. It wins over `1`, and each such path is named on stderr with why. Before any file
+      is read: a discovered config that is not trusted or changed since it was trusted, or a
+      config that cannot be read, is invalid, or names a missing extra or model
 
     **Examples:**
 
@@ -214,19 +249,40 @@ def scan_command(
     - `shtum scan exports data.csv --threshold 0.8`: count only what scores 0.8 or more
     - `shtum scan src --format sarif > shtum.sarif`: the report as SARIF
     - `shtum scan . --allow ci/allow.txt --quiet`: a CI run with its own allow file
+    - `shtum scan . --config .shtum.toml`: a CI run reading the repository's config, untrusted
     """
+
+    if config_file is not None and no_config:
+        raise click.UsageError("--config and --no-config cannot be used together", ctx)
 
     problems: list[str] = []
     notes: list[str] = []
 
     try:
-        allowed = allow_entries(allow)
+        setup = prepare(config_file, no_config)
+    except (OSError, ValueError, ImportError) as error:
+        write(sys.stderr, refused(ctx.meta["scanner"], error))
+        ctx.exit(FAILED)
+
+    config = setup.config
+    beside = None if config is None else config.source.parent
+
+    if threshold is None:
+        threshold = config.threshold if config and config.threshold is not None else _THRESHOLD
+
+    if allow is None and config is not None:
+        allow = config.allow
+
+    try:
+        allowed = allow_entries(allow, beside)
     except (OSError, ValueError) as error:
         write(sys.stderr, f"shtum: cannot read the allow file: {error}\n")
-        ctx.exit(_FAILED)
+        ctx.exit(FAILED)
 
-    scanner = Scanner()
+    workers = workers or default_workers(config, _usable_cpus())
+    scanner, counter, added = setup.built
     ctx.meta["scanner"] = scanner
+    asked = unanswered = 0
     items = []
     scanned = skipped = 0
     targets = find_targets(paths, problems)
@@ -236,25 +292,35 @@ def scan_command(
 
     try:
         with progress(len(files), quiet) as advance:
-            for (_, origins), (found, problem) in zip(
+            for (_, origins), outcome in zip(
                 files,
-                outcomes(scanner, [path for path, _ in files], threshold, workers),
+                outcomes(
+                    scanner,
+                    counter,
+                    config,
+                    [path for path, _ in files],
+                    threshold,
+                    workers,
+                ),
                 strict=True,
             ):
-                if problem is not None:
-                    problems.append(problem)
+                if outcome.problem is not None:
+                    problems.append(outcome.problem)
                     failed |= origins
-                elif found is None:
+                elif outcome.items is None:
                     skipped += 1
                 else:
                     scanned += 1
                     read |= origins
-                    items += [accepted(item, allowed) for item in found]
+                    items += [accepted(item, allowed) for item in outcome.items]
 
+                asked += outcome.asked
+                unanswered += outcome.unanswered
+                notes += [text for text in outcome.warnings if text not in notes]
                 advance()
     except BrokenProcessPool:
         write(sys.stderr, "shtum: a worker process died; run again with --workers 1\n")
-        ctx.exit(_FAILED)
+        ctx.exit(FAILED)
 
     problems += [
         redacted(scanner, f"{shown(entry.path)}: nothing scanned: {why_unread(entry)}")
@@ -263,9 +329,18 @@ def scan_command(
     ]
 
     if fmt == "sarif":
-        write(sys.stdout, sarif(items, sys.stdout.encoding or "utf-8"))
+        write(
+            sys.stdout,
+            sarif(
+                items,
+                sys.stdout.encoding or "utf-8",
+                added,
+                counter and counter.adjudicator,
+            ),
+        )
     else:
-        write(sys.stdout, report(items, scanned, skipped, threshold))
+        notes_of_run = footnotes(setup, asked, unanswered)
+        write(sys.stdout, report(items, scanned, skipped, threshold, notes_of_run))
 
     for note in notes:
         write(sys.stderr, f"shtum: warning: {note}\n")
@@ -274,9 +349,12 @@ def scan_command(
         write(sys.stderr, f"shtum: {problem}\n")
 
     if problems:
-        ctx.exit(_FAILED)
+        ctx.exit(FAILED)
 
-    ctx.exit(_FOUND if any(item.counted for item in items) else _CLEAN)
+    ctx.exit(FOUND if any(item.counted for item in items) else CLEAN)
+
+
+group.add_command(trust_command)
 
 
 def main(argv: list[str] | None = None) -> int:

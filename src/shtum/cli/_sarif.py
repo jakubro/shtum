@@ -10,13 +10,21 @@ from urllib.parse import quote
 
 from ._item import Item, in_values
 from .. import __version__
+from ..detectors import Adjudicator
+from ..scanner._contract import Detector
 
 
 _SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
+_INDENT = 2
 
 
-def sarif(items: Sequence[Item], encoding: str) -> str:
-    """Return the items as SARIF 2.1.0 JSON."""
+def sarif(
+    items: Sequence[Item],
+    encoding: str,
+    detectors: Sequence[Detector] = (),
+    adjudicator: Adjudicator | None = None,
+) -> str:
+    """Return the items as SARIF 2.1.0 JSON, `detectors` and `adjudicator` listed as extensions."""
 
     results = []
 
@@ -49,32 +57,52 @@ def sarif(items: Sequence[Item], encoding: str) -> str:
 
         results.append(result)
 
+    components = [_component(detector, "detector") for detector in detectors]
+
+    if adjudicator is not None:
+        components.append(_component(adjudicator, "adjudicator"))
+
+    tool: dict[str, Any] = {
+        "driver": {
+            "name": "shtum",
+            "version": __version__,
+            "informationUri": "https://github.com/jakubro/shtum",
+        },
+    }
+
+    if components:
+        tool["extensions"] = components
+
     log = {
         "version": "2.1.0",
         "$schema": _SARIF_SCHEMA,
         "runs": [
             {
-                "tool": {
-                    "driver": {
-                        "name": "shtum",
-                        "version": __version__,
-                        "informationUri": "https://github.com/jakubro/shtum",
-                    },
-                },
+                "tool": tool,
                 "columnKind": "unicodeCodePoints",
                 "results": results,
             },
         ],
     }
 
-    text = json.dumps(log, indent=2, ensure_ascii=False)
+    text = json.dumps(log, indent=_INDENT, ensure_ascii=False)
 
     try:
         text.encode(encoding)
     except UnicodeEncodeError:
-        text = json.dumps(log, indent=2)
+        text = json.dumps(log, indent=_INDENT)
 
     return text + "\n"
+
+
+def _component(added: Detector | Adjudicator, role: str) -> dict[str, Any]:
+    kind = type(added)
+
+    return {
+        "name": added.name,
+        "fullName": f"{kind.__module__}.{kind.__qualname__}",
+        "properties": {"role": role},
+    }
 
 
 def _message(item: Item) -> str:

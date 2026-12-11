@@ -374,9 +374,7 @@ class TestFetch:
     def refused(url: str) -> None:
         """Stand in for the network: refuse every request, naming its URL."""
 
-        message = f"refused: {url}"
-
-        raise OSError(message)
+        raise OSError(f"refused: {url}")
 
 
 class TestWithoutTheExtra:

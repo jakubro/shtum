@@ -29,6 +29,7 @@ _PEM_JOINED_RE = re.compile(r"^\+\s*[\"'`]|[\"'`]\s*\+$")
 _PEM_ENCRYPTED_RE = re.compile(r"Proc-Type: ?4,ENCRYPTED")
 _FAILS_STRUCTURE = "fails its structure"
 _DER_DEPTH = 16
+_LENGTH_OCTETS = 4
 _OPENSSH_MAGIC = b"openssh-key-v1\x00"
 _PGP_SECRET_KEY_TAGS = frozenset({5, 7})
 
@@ -280,9 +281,7 @@ def _der_key(label: str, decoded: bytes) -> bool:
 
 def _children(content: bytes, depth: int) -> list[int]:
     if depth > _DER_DEPTH:
-        message = "DER nested too deep"
-
-        raise ValueError(message)
+        raise ValueError("DER nested too deep")
 
     tags = []
 
@@ -299,26 +298,20 @@ def _children(content: bytes, depth: int) -> list[int]:
 
 def _tlv(data: bytes) -> tuple[int, bytes, bytes]:
     if len(data) < 2:
-        message = "truncated DER"
-
-        raise ValueError(message)
+        raise ValueError("truncated DER")
 
     size, offset = data[1], 2
 
     if size & 0x80:
         width = size & 0x7F
 
-        if not 0 < width <= 4 or len(data) < 2 + width:
-            message = "unreadable DER length"
-
-            raise ValueError(message)
+        if not 0 < width <= _LENGTH_OCTETS or len(data) < 2 + width:
+            raise ValueError("unreadable DER length")
 
         size, offset = int.from_bytes(data[2 : 2 + width]), 2 + width
 
     if len(data) < offset + size:
-        message = "truncated DER"
-
-        raise ValueError(message)
+        raise ValueError("truncated DER")
 
     return data[0], data[offset : offset + size], data[offset + size :]
 

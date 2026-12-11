@@ -23,9 +23,9 @@ def chosen_pick(name: str, chosen: str | None, candidates: Sequence[str]) -> str
         return None
 
     if chosen not in candidates:
-        message = f"adjudicator {name!r} chose {chosen!r}, which is not one of {list(candidates)}"
-
-        raise ValueError(message)
+        raise ValueError(
+            f"adjudicator {name!r} chose {chosen!r}, which is not one of {list(candidates)}",
+        )
 
     return chosen
 

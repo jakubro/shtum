@@ -57,9 +57,9 @@ class Kingfisher:
         try:
             from kingfisher_sdk import Scanner
         except ImportError as error:
-            message = "the Kingfisher adapter needs its extra: pip install shtum[kingfisher]"
-
-            raise ImportError(message) from error
+            raise ImportError(
+                "the Kingfisher adapter needs its extra: pip install shtum[kingfisher]",
+            ) from error
 
         self._scanner = Scanner(rules)
 

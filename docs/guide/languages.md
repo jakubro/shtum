@@ -70,6 +70,16 @@ A pack is one TOML file. The [pack format](../PACKS.md) documents every key, fro
 Scanner(language=("en", Path("packs/eo.toml")))
 ```
 
+## From the command
+
+`shtum scan` reads English unless a [config file](../CONFIG.md) names more:
+
+```toml
+language = ["en", "de", "packs/eo.toml"]
+```
+
+An entry ending in `.toml` is a pack file, read relative to the config's folder; any other entry is a shipped code. The same key serves `Scanner.from_config(path)`.
+
 ## What is measured
 
 Not every pack has published numbers. [Measured accuracy](../ACCURACY.md) lists, per pack, what measures it: a hold-out set labelled by the data's own markup, dev data for column names only (whose counts are not published), or nothing. [Reading the accuracy page](../how-it-works/accuracy.md) explains why a pack with dev data only publishes no counts.

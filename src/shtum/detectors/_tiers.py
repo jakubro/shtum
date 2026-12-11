@@ -1,4 +1,4 @@
-"""Scores the built-in value detectors share, from the strongest kind of evidence to the weakest."""
+"""Scores shared by several value detectors and the token checks, strongest evidence to weakest."""
 
 from __future__ import annotations
 

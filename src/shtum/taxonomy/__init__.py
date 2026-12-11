@@ -48,9 +48,7 @@ class Taxonomy:
         """
 
         if entity not in self._parents:
-            message = f"unknown entity {entity!r}"
-
-            raise KeyError(message)
+            raise KeyError(f"unknown entity {entity!r}")
 
         found: list[str] = []
         level = self._parents[entity]
@@ -69,21 +67,19 @@ class Taxonomy:
         """
 
         if isinstance(parents, str):
-            message = f"parents is a sequence of entity ids, not one string; pass [{parents!r}]"
-
-            raise TypeError(message)
+            raise TypeError(
+                f"parents is a sequence of entity ids, not one string; pass [{parents!r}]",
+            )
 
         if entity in _default_parents():
-            message = f"{entity!r} is a built-in entity; extend adds caller-defined entities only"
-
-            raise ValueError(message)
+            raise ValueError(
+                f"{entity!r} is a built-in entity; extend adds caller-defined entities only",
+            )
 
         groups = tuple(parents)
 
         if not groups:
-            message = f"{entity!r} needs at least one parent group"
-
-            raise ValueError(message)
+            raise ValueError(f"{entity!r} needs at least one parent group")
 
         held = self._parents.get(entity, ())
         merged = {**self._parents, entity: (*held, *(p for p in groups if p not in held))}
@@ -110,9 +106,7 @@ def _validate(parents: Mapping[str, tuple[str, ...]]) -> None:
     for entity, groups in parents.items():
         for group in groups:
             if group not in parents:
-                message = f"unknown parent {group!r} for entity {entity!r}"
-
-                raise ValueError(message)
+                raise ValueError(f"unknown parent {group!r} for entity {entity!r}")
 
     finished: set[str] = set()
 
@@ -131,9 +125,8 @@ def _refuse_loops(
 
     if entity in chain:
         loop = [*chain[chain.index(entity) :], entity]
-        message = f"parent chain loops: {' -> '.join(loop)}"
 
-        raise ValueError(message)
+        raise ValueError(f"parent chain loops: {' -> '.join(loop)}")
 
     for group in parents[entity]:
         _refuse_loops(parents, group, [*chain, entity], finished)

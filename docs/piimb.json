@@ -1,0 +1,179 @@
+{
+  "measured_on": "2026-12-07",
+  "revision": "5f47fff823b3fd7138cfed39e25ca24af8549e25",
+  "license": "CC-BY-NC-4.0",
+  "dropped": {
+    "languages": [
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "ga",
+      "hu",
+      "it",
+      "lt",
+      "lv",
+      "mt",
+      "nl",
+      "pt",
+      "ro",
+      "sk",
+      "sv"
+    ],
+    "sentences": 11496,
+    "reason": "the other 20 languages are labelled by an LLM projecting two hand-annotated English documents, and published numbers count only labels from people or the data's own markup"
+  },
+  "tasks": {
+    "ai4privacy-en": {
+      "source": "Ai4Privacy OpenPII 1M",
+      "labelled_by": "the dataset's generator",
+      "sentences": 18538,
+      "characters": 1774805,
+      "support": 394457
+    },
+    "ai4privacy-multi": {
+      "source": "Ai4Privacy OpenPII 1M",
+      "labelled_by": "the dataset's generator",
+      "sentences": 16413,
+      "characters": 1640283,
+      "support": 362682
+    },
+    "nemotron-pii": {
+      "source": "NVIDIA Nemotron-PII",
+      "labelled_by": "the dataset's generator",
+      "sentences": 77907,
+      "characters": 4737260,
+      "support": 620958
+    },
+    "gretel": {
+      "source": "Gretel PII Masking EN v1",
+      "labelled_by": "the dataset's generator",
+      "sentences": 19601,
+      "characters": 1069851,
+      "support": 284533
+    },
+    "privy": {
+      "source": "Privy",
+      "labelled_by": "the dataset's generator",
+      "sentences": 5363,
+      "characters": 1511343,
+      "support": 103065
+    },
+    "mapa-eur-lex": {
+      "source": "MAPA EUR-LEX PII",
+      "labelled_by": "PIIMB's maintainer, by hand, on the English documents",
+      "sentences": 704,
+      "characters": 98519,
+      "support": 2957
+    }
+  },
+  "scores": {
+    "Default install": {
+      "ai4privacy-en": {
+        "precision": 0.956,
+        "recall": 0.249,
+        "f1": 0.395,
+        "f2": 0.292,
+        "fpr": 0.0033
+      },
+      "gretel": {
+        "precision": 0.962,
+        "recall": 0.37,
+        "f1": 0.534,
+        "f2": 0.422,
+        "fpr": 0.0053
+      },
+      "nemotron-pii": {
+        "precision": 0.966,
+        "recall": 0.275,
+        "f1": 0.428,
+        "f2": 0.321,
+        "fpr": 0.0014
+      },
+      "privy": {
+        "precision": 0.959,
+        "recall": 0.29,
+        "f1": 0.445,
+        "f2": 0.337,
+        "fpr": 0.0009
+      },
+      "English average": {
+        "precision": 0.961,
+        "recall": 0.296,
+        "f1": 0.451,
+        "f2": 0.343,
+        "fpr": 0.0027
+      },
+      "ai4privacy-multi": {
+        "precision": 0.989,
+        "recall": 0.162,
+        "f1": 0.279,
+        "f2": 0.195,
+        "fpr": 0.0005
+      },
+      "mapa-eur-lex": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f2": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "NER extra": {
+      "ai4privacy-en": {
+        "precision": 0.947,
+        "recall": 0.623,
+        "f1": 0.752,
+        "f2": 0.669,
+        "fpr": 0.0099
+      },
+      "gretel": {
+        "precision": 0.933,
+        "recall": 0.654,
+        "f1": 0.769,
+        "f2": 0.696,
+        "fpr": 0.0171
+      },
+      "nemotron-pii": {
+        "precision": 0.871,
+        "recall": 0.433,
+        "f1": 0.579,
+        "f2": 0.481,
+        "fpr": 0.0096
+      },
+      "privy": {
+        "precision": 0.823,
+        "recall": 0.527,
+        "f1": 0.643,
+        "f2": 0.568,
+        "fpr": 0.0083
+      },
+      "English average": {
+        "precision": 0.894,
+        "recall": 0.559,
+        "f1": 0.686,
+        "f2": 0.604,
+        "fpr": 0.0112
+      },
+      "ai4privacy-multi": {
+        "precision": 0.883,
+        "recall": 0.57,
+        "f1": 0.693,
+        "f2": 0.614,
+        "fpr": 0.0215
+      },
+      "mapa-eur-lex": {
+        "precision": 0.557,
+        "recall": 0.143,
+        "f1": 0.228,
+        "f2": 0.168,
+        "fpr": 0.0035
+      }
+    }
+  }
+}

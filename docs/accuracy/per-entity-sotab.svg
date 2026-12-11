@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 228" width="720" height="228" class="plot" role="img">
+<title>Precision and recall of each entity on sotab</title>
+<desc>A dot and its 95% Wilson interval for each of 8 entities, each with its labelled count, in a panel each for precision, recall. 13 shares are drawn, from 0.000 to 1.000; a row with nothing to divide is marked, not drawn.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="228"/>
+<path class="grid" d="M124.00 64.00H400.00"/>
+<path class="grid" d="M124.00 80.00H400.00"/>
+<path class="grid" d="M124.00 96.00H400.00"/>
+<path class="grid" d="M124.00 112.00H400.00"/>
+<path class="grid" d="M124.00 128.00H400.00"/>
+<path class="grid" d="M124.00 144.00H400.00"/>
+<path class="grid" d="M124.00 160.00H400.00"/>
+<path class="grid" d="M124.00 176.00H400.00"/>
+<path class="grid" d="M124.00 56.00V184.00"/>
+<text class="tick small" x="124.00" y="198.00" text-anchor="middle">0.00</text>
+<path class="grid" d="M193.00 56.00V184.00"/>
+<text class="tick small" x="193.00" y="198.00" text-anchor="middle">0.25</text>
+<path class="grid" d="M262.00 56.00V184.00"/>
+<text class="tick small" x="262.00" y="198.00" text-anchor="middle">0.50</text>
+<path class="grid" d="M331.00 56.00V184.00"/>
+<text class="tick small" x="331.00" y="198.00" text-anchor="middle">0.75</text>
+<path class="grid" d="M400.00 56.00V184.00"/>
+<text class="tick small" x="400.00" y="198.00" text-anchor="middle">1.00</text>
+<path class="axis" d="M124.00 184.00H400.00"/>
+<rect class="mark bar s1" x="260.18" y="62.50" width="90.33" height="3.00" data-series="Precision" data-panel="Precision" data-row="postal_address (32)" data-x="0.6786" data-low="0.4934" data-high="0.8207"><title>postal_address (32): precision 0.679 (0.49-0.82), 19 of 28</title></rect>
+<rect class="mark bar s1" x="221.76" y="110.50" width="144.96" height="3.00" data-series="Precision" data-panel="Precision" data-row="postal_code (17)" data-x="0.6667" data-low="0.3542" data-high="0.8794"><title>postal_code (17): precision 0.667 (0.35-0.88), 6 of 9</title></rect>
+<rect class="mark bar s1" x="237.99" y="126.50" width="114.24" height="3.00" data-series="Precision" data-panel="Precision" data-row="phone_number (13)" data-x="0.6471" data-low="0.4130" data-high="0.8269"><title>phone_number (13): precision 0.647 (0.41-0.83), 11 of 17</title></rect>
+<rect class="mark bar s1" x="292.27" y="142.50" width="107.73" height="3.00" data-series="Precision" data-panel="Precision" data-row="email_address (10)" data-x="1.0000" data-low="0.6097" data-high="1.0000"><title>email_address (10): precision 1.000 (0.61-1.00), 6 of 6</title></rect>
+<rect class="mark bar s1" x="302.20" y="158.50" width="97.80" height="3.00" data-series="Precision" data-panel="Precision" data-row="gender (10)" data-x="1.0000" data-low="0.6457" data-high="1.0000"><title>gender (10): precision 1.000 (0.65-1.00), 7 of 7</title></rect>
+<rect class="mark bar s1" x="124.00" y="174.50" width="218.99" height="3.00" data-series="Precision" data-panel="Precision" data-row="contact (0)" data-x="0.0000" data-low="0.0000" data-high="0.7935"><title>contact (0): precision 0.000 (0.00-0.79), 0 of 1</title></rect>
+<circle class="mark dot s1" cx="311.29" cy="64.00" r="4" data-series="Precision" data-panel="Precision" data-row="postal_address (32)" data-x="0.6786" data-correct="19" data-total="28"><title>postal_address (32): precision 0.679 (0.49-0.82), 19 of 28</title></circle>
+<circle class="mark dot s1" cx="308.00" cy="112.00" r="4" data-series="Precision" data-panel="Precision" data-row="postal_code (17)" data-x="0.6667" data-correct="6" data-total="9"><title>postal_code (17): precision 0.667 (0.35-0.88), 6 of 9</title></circle>
+<circle class="mark dot s1" cx="302.59" cy="128.00" r="4" data-series="Precision" data-panel="Precision" data-row="phone_number (13)" data-x="0.6471" data-correct="11" data-total="17"><title>phone_number (13): precision 0.647 (0.41-0.83), 11 of 17</title></circle>
+<circle class="mark dot s1" cx="400.00" cy="144.00" r="4" data-series="Precision" data-panel="Precision" data-row="email_address (10)" data-x="1.0000" data-correct="6" data-total="6"><title>email_address (10): precision 1.000 (0.61-1.00), 6 of 6</title></circle>
+<circle class="mark dot s1" cx="400.00" cy="160.00" r="4" data-series="Precision" data-panel="Precision" data-row="gender (10)" data-x="1.0000" data-correct="7" data-total="7"><title>gender (10): precision 1.000 (0.65-1.00), 7 of 7</title></circle>
+<circle class="mark dot s1" cx="124.00" cy="176.00" r="4" data-series="Precision" data-panel="Precision" data-row="contact (0)" data-x="0.0000" data-correct="0" data-total="1"><title>contact (0): precision 0.000 (0.00-0.79), 0 of 1</title></circle>
+<text class="tick small" x="116.00" y="68.00" text-anchor="end">postal_address (32)</text>
+<text class="tick small" x="116.00" y="84.00" text-anchor="end">person_name (24)</text>
+<text class="direct small" x="128.00" y="83.00" text-anchor="start">none predicted</text>
+<text class="tick small" x="116.00" y="100.00" text-anchor="end">geo_coordinates (23)</text>
+<text class="direct small" x="128.00" y="99.00" text-anchor="start">none predicted</text>
+<text class="tick small" x="116.00" y="116.00" text-anchor="end">postal_code (17)</text>
+<text class="tick small" x="116.00" y="132.00" text-anchor="end">phone_number (13)</text>
+<text class="tick small" x="116.00" y="148.00" text-anchor="end">email_address (10)</text>
+<text class="tick small" x="116.00" y="164.00" text-anchor="end">gender (10)</text>
+<text class="tick small" x="116.00" y="180.00" text-anchor="end">contact (0)</text>
+<path class="grid" d="M432.00 64.00H708.00"/>
+<path class="grid" d="M432.00 80.00H708.00"/>
+<path class="grid" d="M432.00 96.00H708.00"/>
+<path class="grid" d="M432.00 112.00H708.00"/>
+<path class="grid" d="M432.00 128.00H708.00"/>
+<path class="grid" d="M432.00 144.00H708.00"/>
+<path class="grid" d="M432.00 160.00H708.00"/>
+<path class="grid" d="M432.00 176.00H708.00"/>
+<path class="grid" d="M432.00 56.00V184.00"/>
+<text class="tick small" x="432.00" y="198.00" text-anchor="middle">0.00</text>
+<path class="grid" d="M501.00 56.00V184.00"/>
+<text class="tick small" x="501.00" y="198.00" text-anchor="middle">0.25</text>
+<path class="grid" d="M570.00 56.00V184.00"/>
+<text class="tick small" x="570.00" y="198.00" text-anchor="middle">0.50</text>
+<path class="grid" d="M639.00 56.00V184.00"/>
+<text class="tick small" x="639.00" y="198.00" text-anchor="middle">0.75</text>
+<path class="grid" d="M708.00 56.00V184.00"/>
+<text class="tick small" x="708.00" y="198.00" text-anchor="middle">1.00</text>
+<path class="axis" d="M432.00 184.00H708.00"/>
+<rect class="mark bar s2" x="548.64" y="62.50" width="88.93" height="3.00" data-series="Recall" data-panel="Recall" data-row="postal_address (32)" data-x="0.5938" data-low="0.4226" data-high="0.7448"><title>postal_address (32): recall 0.594 (0.42-0.74), 19 of 32</title></rect>
+<rect class="mark bar s2" x="432.00" y="78.50" width="38.08" height="3.00" data-series="Recall" data-panel="Recall" data-row="person_name (24)" data-x="0.0000" data-low="0.0000" data-high="0.1380"><title>person_name (24): recall 0.000 (0.00-0.14), 0 of 24</title></rect>
+<rect class="mark bar s2" x="432.00" y="94.50" width="39.50" height="3.00" data-series="Recall" data-panel="Recall" data-row="geo_coordinates (23)" data-x="0.0000" data-low="0.0000" data-high="0.1431"><title>geo_coordinates (23): recall 0.000 (0.00-0.14), 0 of 23</title></rect>
+<rect class="mark bar s2" x="479.77" y="110.50" width="114.24" height="3.00" data-series="Recall" data-panel="Recall" data-row="postal_code (17)" data-x="0.3529" data-low="0.1731" data-high="0.5870"><title>postal_code (17): recall 0.353 (0.17-0.59), 6 of 17</title></rect>
+<rect class="mark bar s2" x="591.43" y="126.50" width="104.63" height="3.00" data-series="Recall" data-panel="Recall" data-row="phone_number (13)" data-x="0.8462" data-low="0.5777" data-high="0.9567"><title>phone_number (13): recall 0.846 (0.58-0.96), 11 of 13</title></rect>
+<rect class="mark bar s2" x="518.30" y="142.50" width="143.28" height="3.00" data-series="Recall" data-panel="Recall" data-row="email_address (10)" data-x="0.6000" data-low="0.3127" data-high="0.8318"><title>email_address (10): recall 0.600 (0.31-0.83), 6 of 10</title></rect>
+<rect class="mark bar s2" x="541.51" y="158.50" width="136.74" height="3.00" data-series="Recall" data-panel="Recall" data-row="gender (10)" data-x="0.7000" data-low="0.3968" data-high="0.8922"><title>gender (10): recall 0.700 (0.40-0.89), 7 of 10</title></rect>
+<rect class="mark dot s2" x="591.88" y="60.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="postal_address (32)" data-x="0.5938" data-correct="19" data-total="32"><title>postal_address (32): recall 0.594 (0.42-0.74), 19 of 32</title></rect>
+<rect class="mark dot s2" x="428.00" y="76.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="person_name (24)" data-x="0.0000" data-correct="0" data-total="24"><title>person_name (24): recall 0.000 (0.00-0.14), 0 of 24</title></rect>
+<rect class="mark dot s2" x="428.00" y="92.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="geo_coordinates (23)" data-x="0.0000" data-correct="0" data-total="23"><title>geo_coordinates (23): recall 0.000 (0.00-0.14), 0 of 23</title></rect>
+<rect class="mark dot s2" x="525.41" y="108.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="postal_code (17)" data-x="0.3529" data-correct="6" data-total="17"><title>postal_code (17): recall 0.353 (0.17-0.59), 6 of 17</title></rect>
+<rect class="mark dot s2" x="661.54" y="124.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="phone_number (13)" data-x="0.8462" data-correct="11" data-total="13"><title>phone_number (13): recall 0.846 (0.58-0.96), 11 of 13</title></rect>
+<rect class="mark dot s2" x="593.60" y="140.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="email_address (10)" data-x="0.6000" data-correct="6" data-total="10"><title>email_address (10): recall 0.600 (0.31-0.83), 6 of 10</title></rect>
+<rect class="mark dot s2" x="621.20" y="156.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="gender (10)" data-x="0.7000" data-correct="7" data-total="10"><title>gender (10): recall 0.700 (0.40-0.89), 7 of 10</title></rect>
+<text class="direct small" x="436.00" y="179.00" text-anchor="start">none labelled</text>
+<text class="tick panel small" x="262.00" y="46.00" text-anchor="middle">Precision</text>
+<text class="axis-name" x="262.00" y="218.00" text-anchor="middle">Precision (0 to 1)</text>
+<text class="tick panel small" x="570.00" y="46.00" text-anchor="middle">Recall</text>
+<text class="axis-name" x="570.00" y="218.00" text-anchor="middle">Recall (0 to 1)</text>
+<circle class="dot s1" cx="138.00" cy="16.00" r="5"/>
+<text class="legend" x="160.00" y="20.00" text-anchor="start">Precision</text>
+<rect class="dot s2" x="260.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="287.00" y="20.00" text-anchor="start">Recall</text>
+<path class="line s0" d="M357.00 16.00H385.00"/>
+<circle class="dot s0" cx="371.00" cy="16.00" r="5"/>
+<text class="legend" x="393.00" y="20.00" text-anchor="start">95% Wilson interval</text>
+</g>
+</svg>

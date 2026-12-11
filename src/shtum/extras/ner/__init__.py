@@ -23,6 +23,7 @@ _NAME = "ner"
 _ENTITIES = frozenset(entity for entity in LABELS.values() if entity)
 _WINDOW = 300
 _STRIDE = 250
+_BATCH = 16
 _TEXT_RE = re.compile(r"[^\W\d_]{2,}\s+[^\W\d_]{2,}")
 _WORD_RE = re.compile(r"\w+(?:[-_]\w+)*|\S")
 
@@ -49,30 +50,25 @@ class NER:
         self,
         model: str | os.PathLike[str] | None = None,
         *,
-        batch_size: int = 16,
+        batch_size: int = _BATCH,
     ) -> None:
         if batch_size < 1:
-            message = f"batch_size must be at least 1, not {batch_size!r}"
-
-            raise ValueError(message)
+            raise ValueError(f"batch_size must be at least 1, not {batch_size!r}")
 
         try:
             from gliner import GLiNER
         except ImportError as error:
-            message = "the NER detector needs its extra: pip install shtum[ner]"
-
-            raise ImportError(message) from error
+            raise ImportError("the NER detector needs its extra: pip install shtum[ner]") from error
 
         directory = default_directory() if model is None else Path(model)
 
         if missing := [str(f["path"]) for f in FILES if not (directory / str(f["path"])).is_file()]:
             fetch = COMMAND if model is None else f"{COMMAND} --to {shlex.quote(str(directory))}"
-            message = (
-                f"no NER model in {directory} (missing {', '.join(missing)}); "
-                f"fetch it with: {fetch}"
-            )
 
-            raise FileNotFoundError(message)
+            raise FileNotFoundError(
+                f"no NER model in {directory} (missing {', '.join(missing)}); "
+                f"fetch it with: {fetch}",
+            )
 
         self._model: BaseEncoderGLiNER = GLiNER.from_pretrained(
             str(directory),

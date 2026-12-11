@@ -36,6 +36,30 @@ _TEST_WORDS_RE = re.compile(
     r"^(?:foo|bar|baz)|token|secret|passw|api[_-]?key|\.\.\.|\(\)|\)\.|^[)(:@]|^0x[0-9a-f]+$|^\d+\.\d+$",
 )
 _KEY_MATERIAL = 40
+_ANYTHING_MAX = 120
+_PERSON_WORDS_MAX = 5
+_PERSON_MAX = 60
+_DATE_MAX = 40
+_AGE_MAX = 130
+_HANDLE_MAX = 64
+_PASSPHRASE_MIN = 4
+_PASSPHRASE_MAX = 256
+_PIN_MIN = 4
+_PIN_MAX = 8
+_SECRET_MIN = 8
+_SECRET_MAX = 4096
+_NUMBERED_MIN = 4
+_NUMBERED_MAX = 40
+_NUMBERED_DIGITS = 4
+_POSTAL_CODE_MIN = 3
+_POSTAL_CODE_MAX = 12
+_POSTAL_CODE_DIGITS = 2
+_ADDRESS_MIN = 5
+_ADDRESS_MAX = 200
+_ADDRESS_WORDS = 2
+_PHONE_DIGITS = 7
+_WORD_MAX = 40
+_TEXT_MAX = 200
 _YEAR_RE = re.compile(r"(?<!\d)(?:1[89]|20)\d{2}(?!\d)")
 _DATE_RE = re.compile(r"(?<!\d)\d{1,4}[-/. ]\d{1,2}[-/. ]\d{1,4}(?!\d)")
 _DIGITS_RE = re.compile(r"\d")
@@ -94,15 +118,15 @@ def _not_secret(text: str, key: str) -> bool:
 
 
 def _anything(text: str) -> bool:
-    return 0 < len(text) <= 120
+    return 0 < len(text) <= _ANYTHING_MAX
 
 
 def _person(text: str) -> bool:
     words = text.split()
 
     return (
-        0 < len(words) <= 5
-        and len(text) <= 60
+        0 < len(words) <= _PERSON_WORDS_MAX
+        and len(text) <= _PERSON_MAX
         and not _DIGITS_RE.search(text)
         and all(any(c.isalpha() for c in word) for word in words)
         and any(word[:1].isupper() for word in words)
@@ -111,33 +135,33 @@ def _person(text: str) -> bool:
 
 
 def _date(text: str) -> bool:
-    return len(text) <= 40 and bool(_DATE_RE.search(text) or _YEAR_RE.search(text))
+    return len(text) <= _DATE_MAX and bool(_DATE_RE.search(text) or _YEAR_RE.search(text))
 
 
 def _age(text: str) -> bool:
     number = text.split(maxsplit=1)[0] if text.split() else ""
 
-    return number.isdigit() and int(number) <= 130
+    return number.isdigit() and int(number) <= _AGE_MAX
 
 
 def _handle(text: str) -> bool:
     return (
-        0 < len(text) <= 64
+        0 < len(text) <= _HANDLE_MAX
         and not any(c.isspace() for c in text)
         and any(c.isalpha() for c in text)
     )
 
 
 def _passphrase(text: str) -> bool:
-    return 4 <= len(text) <= 256
+    return _PASSPHRASE_MIN <= len(text) <= _PASSPHRASE_MAX
 
 
 def _pin(text: str) -> bool:
-    return text.isdigit() and 4 <= len(text) <= 8
+    return text.isdigit() and _PIN_MIN <= len(text) <= _PIN_MAX
 
 
 def _secret(text: str) -> bool:
-    return 8 <= len(text) <= 4096 and not any(c.isspace() for c in text)
+    return _SECRET_MIN <= len(text) <= _SECRET_MAX and not any(c.isspace() for c in text)
 
 
 def _key(text: str) -> bool:
@@ -145,19 +169,31 @@ def _key(text: str) -> bool:
 
 
 def _numbered(text: str) -> bool:
-    return 4 <= len(text) <= 40 and len(_DIGITS_RE.findall(text)) >= 4
+    return (
+        _NUMBERED_MIN <= len(text) <= _NUMBERED_MAX
+        and len(_DIGITS_RE.findall(text)) >= _NUMBERED_DIGITS
+    )
 
 
 def _postal_code(text: str) -> bool:
-    return 3 <= len(text) <= 12 and len(_DIGITS_RE.findall(text)) >= 2
+    return (
+        _POSTAL_CODE_MIN <= len(text) <= _POSTAL_CODE_MAX
+        and len(_DIGITS_RE.findall(text)) >= _POSTAL_CODE_DIGITS
+    )
 
 
 def _address(text: str) -> bool:
-    return 5 <= len(text) <= 200 and bool(_DIGITS_RE.search(text)) and len(text.split()) >= 2
+    return (
+        _ADDRESS_MIN <= len(text) <= _ADDRESS_MAX
+        and bool(_DIGITS_RE.search(text))
+        and len(text.split()) >= _ADDRESS_WORDS
+    )
 
 
 def _phone(text: str) -> bool:
-    return len(_DIGITS_RE.findall(text)) >= 7 and all(c.isdigit() or c in " +-().x/" for c in text)
+    return len(_DIGITS_RE.findall(text)) >= _PHONE_DIGITS and all(
+        c.isdigit() or c in " +-().x/" for c in text
+    )
 
 
 def _email(text: str) -> bool:
@@ -165,11 +201,11 @@ def _email(text: str) -> bool:
 
 
 def _word(text: str) -> bool:
-    return 0 < len(text) <= 40 and bool(_WORD_START_RE.search(text))
+    return 0 < len(text) <= _WORD_MAX and bool(_WORD_START_RE.search(text))
 
 
 def _text(text: str) -> bool:
-    return 0 < len(text) <= 200 and bool(_WORD_START_RE.search(text))
+    return 0 < len(text) <= _TEXT_MAX and bool(_WORD_START_RE.search(text))
 
 
 _SHAPES = (

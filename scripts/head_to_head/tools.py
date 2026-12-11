@@ -13,7 +13,7 @@ from functools import cache, partial
 from pathlib import Path
 from typing import Any, cast
 
-from .work import THREADS, saved
+from .work import THREADS, parallel, saved
 
 
 def ner_verdicts(fields: list[Any]) -> list[str | None]:
@@ -36,35 +36,70 @@ def ner_sentences(texts: list[str]) -> list[list[Any]]:
     return _sentence_scanner().scan_values(texts)
 
 
-def presidio_findings(texts: list[str]) -> list[list[Any]]:
-    """Return the findings of each text from Presidio run as a detector."""
+def default_findings(texts: list[str]) -> list[list[Any]]:
+    """Return the findings of each text from the detectors the package ships."""
 
-    from presidio_analyzer import AnalyzerEngine
+    from tests.eval._harness import SCANNER
+
+    return SCANNER.scan_values(texts)
+
+
+def presidio_findings(texts: list[str], characters: int) -> list[list[Any]]:
+    """Return the findings of each text from Presidio run as a detector.
+
+    Presidio's own results are kept keyed by its pins and the texts, in chunks of at most
+    `characters`, and read through shtum's adapter afresh.
+    """
 
     from shtum import Scanner
     from shtum.extras.presidio import Presidio
 
-    return Scanner([Presidio(AnalyzerEngine())]).scan_values(texts)
+    results = parallel(presidio_results, texts, characters, pinned=True)
+    supported = saved("presidio-supported", "en", _supported, pinned=True)
+    replayed = _Replayed(supported, dict(zip(texts, results, strict=True)))
+
+    return Scanner([Presidio(cast("Any", replayed))]).scan_values(texts)
+
+
+def presidio_results(texts: list[str]) -> list[list[tuple[str, int, int, float]]]:
+    """Return the type, span and score of each result Presidio's analyzer gives for each text."""
+
+    return [
+        [(r.entity_type, r.start, r.end, r.score) for r in _analyzer().analyze(text, language="en")]
+        for text in texts
+    ]
 
 
 def presidio_verdicts(fields: list[Any]) -> list[tuple[str | None, str | None]]:
-    """Return each field's entity as presidio-structured and as most of its values name it."""
+    """Return each field's entity as presidio-structured and as most of its values name it.
+
+    Presidio's own types are kept keyed by its pins and the fields, and mapped onto shtum's afresh.
+    """
+
+    return [
+        (_mapped(structured), _mapped(majority))
+        for structured, majority in parallel(presidio_types, fields, pinned=True)
+    ]
+
+
+def presidio_types(fields: list[Any]) -> list[tuple[str | None, str | None]]:
+    """Return each field's type as presidio-structured names it and as most values hold it."""
 
     import pandas as pd
-    from presidio_analyzer import AnalyzerEngine, BatchAnalyzerEngine, RecognizerResult
+    from presidio_analyzer import BatchAnalyzerEngine, RecognizerResult
     from presidio_structured import PandasAnalysisBuilder
 
-    analyzer = AnalyzerEngine()
+    analyzer = _analyzer()
     builder = PandasAnalysisBuilder(analyzer, batch_size=64)
     batch = BatchAnalyzerEngine(analyzer)
-    verdicts: list[tuple[str | None, str | None]] = []
+    types: list[tuple[str | None, str | None]] = []
 
     for field in fields:
         values = [str(value) for value in field.values if value is not None and str(value).strip()]
         name = str(field.path[-1]) or "column"
 
         if not values:
-            verdicts.append((None, None))
+            types.append((None, None))
             continue
 
         structured = builder.generate_analysis(pd.DataFrame({name: values})).entity_mapping
@@ -72,42 +107,48 @@ def presidio_verdicts(fields: list[Any]) -> list[tuple[str | None, str | None]]:
         found = cast("list[list[RecognizerResult]]", results.recognizer_results)
         tops = Counter(max(each, key=_score).entity_type for each in found if each)
         top, count = tops.most_common(1)[0] if tops else (None, 0)
-        verdicts.append(
-            (_mapped(structured.get(name)), _mapped(top) if 2 * count > len(values) else None),
-        )
+        types.append((structured.get(name), top if 2 * count > len(values) else None))
 
-    return verdicts
+    return types
 
 
 def scanner_spans(texts: Sequence[str]) -> dict[str, list[list[tuple[int, int]]]]:
-    """Return the spans each secret scanner finds in each text, by scanner."""
+    """Return the spans each secret scanner finds in each text, by scanner.
 
-    import kingfisher_sdk
-
-    def kingfisher() -> list[list[tuple[int, int]]]:
-        scanner = kingfisher_sdk.Scanner(None)
-        spans = []
-
-        for text in texts:
-            data = text.encode()
-            spans.append(
-                [
-                    (
-                        len(data[: f.location["start_offset"]].decode(errors="replace")),
-                        len(data[: f.location["end_offset"]].decode(errors="replace")),
-                    )
-                    for f in scanner.scan(data)
-                    if f.visible
-                ],
-            )
-
-        return spans
+    Each scanner's spans are kept keyed by its pin and the texts, not by shtum's code.
+    """
 
     return {
-        "Betterleaks": saved("betterleaks", texts, partial(_leaks, "betterleaks", texts)),
-        "gitleaks": saved("gitleaks", texts, partial(_leaks, "gitleaks", texts)),
-        "Kingfisher": saved("kingfisher", texts, kingfisher),
+        "Betterleaks": saved(
+            "betterleaks",
+            texts,
+            partial(_leaks, "betterleaks", texts),
+            pinned=True,
+        ),
+        "gitleaks": saved("gitleaks", texts, partial(_leaks, "gitleaks", texts), pinned=True),
+        "Kingfisher": parallel(kingfisher_spans, texts, pinned=True),
     }
+
+
+def kingfisher_spans(texts: list[str]) -> list[list[tuple[int, int]]]:
+    """Return the spans Kingfisher finds in each text, in code points."""
+
+    spans = []
+
+    for text in texts:
+        data = text.encode()
+        spans.append(
+            [
+                (
+                    len(data[: f.location["start_offset"]].decode(errors="replace")),
+                    len(data[: f.location["end_offset"]].decode(errors="replace")),
+                )
+                for f in _kingfisher().scan(data)
+                if f.visible
+            ],
+        )
+
+    return spans
 
 
 @cache
@@ -117,6 +158,38 @@ def _ner_scanner() -> Any:
 
     # A batch pads every window to its longest; CredData windows reach thousands of subword tokens
     return Scanner([*Scanner().detectors, NamedEntities(batch_size=1)])
+
+
+@cache
+def _analyzer() -> Any:
+    from presidio_analyzer import AnalyzerEngine
+
+    return AnalyzerEngine()
+
+
+@cache
+def _kingfisher() -> Any:
+    import kingfisher_sdk
+
+    return kingfisher_sdk.Scanner(None)
+
+
+def _supported() -> list[str]:
+    return _analyzer().get_supported_entities("en")
+
+
+class _Replayed:
+    def __init__(self, supported: list[str], results: dict[str, list[Any]]) -> None:
+        self._supported = supported
+        self._results = results
+
+    def get_supported_entities(self, language: str) -> list[str]:
+        return self._supported
+
+    def analyze(self, text: str, language: str) -> list[Any]:
+        from presidio_analyzer import RecognizerResult
+
+        return [RecognizerResult(*result) for result in self._results[text]]
 
 
 @cache

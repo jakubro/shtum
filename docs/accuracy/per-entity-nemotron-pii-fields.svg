@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 820" width="720" height="820" class="plot" role="img">
+<title>Precision and recall of each entity on nemotron-pii:fields</title>
+<desc>A dot and its 95% Wilson interval for each of 45 entities, each with its labelled count, in a panel each for precision, recall. 78 shares are drawn, from 0.000 to 1.000; a row with nothing to divide is marked, not drawn.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="820"/>
+<path class="grid" d="M191.20 64.00H433.60"/>
+<path class="grid" d="M191.20 80.00H433.60"/>
+<path class="grid" d="M191.20 96.00H433.60"/>
+<path class="grid" d="M191.20 112.00H433.60"/>
+<path class="grid" d="M191.20 128.00H433.60"/>
+<path class="grid" d="M191.20 144.00H433.60"/>
+<path class="grid" d="M191.20 160.00H433.60"/>
+<path class="grid" d="M191.20 176.00H433.60"/>
+<path class="grid" d="M191.20 192.00H433.60"/>
+<path class="grid" d="M191.20 208.00H433.60"/>
+<path class="grid" d="M191.20 224.00H433.60"/>
+<path class="grid" d="M191.20 240.00H433.60"/>
+<path class="grid" d="M191.20 256.00H433.60"/>
+<path class="grid" d="M191.20 272.00H433.60"/>
+<path class="grid" d="M191.20 288.00H433.60"/>
+<path class="grid" d="M191.20 304.00H433.60"/>
+<path class="grid" d="M191.20 320.00H433.60"/>
+<path class="grid" d="M191.20 336.00H433.60"/>
+<path class="grid" d="M191.20 352.00H433.60"/>
+<path class="grid" d="M191.20 368.00H433.60"/>
+<path class="grid" d="M191.20 384.00H433.60"/>
+<path class="grid" d="M191.20 400.00H433.60"/>
+<path class="grid" d="M191.20 416.00H433.60"/>
+<path class="grid" d="M191.20 432.00H433.60"/>
+<path class="grid" d="M191.20 448.00H433.60"/>
+<path class="grid" d="M191.20 464.00H433.60"/>
+<path class="grid" d="M191.20 480.00H433.60"/>
+<path class="grid" d="M191.20 496.00H433.60"/>
+<path class="grid" d="M191.20 512.00H433.60"/>
+<path class="grid" d="M191.20 528.00H433.60"/>
+<path class="grid" d="M191.20 544.00H433.60"/>
+<path class="grid" d="M191.20 560.00H433.60"/>
+<path class="grid" d="M191.20 576.00H433.60"/>
+<path class="grid" d="M191.20 592.00H433.60"/>
+<path class="grid" d="M191.20 608.00H433.60"/>
+<path class="grid" d="M191.20 624.00H433.60"/>
+<path class="grid" d="M191.20 640.00H433.60"/>
+<path class="grid" d="M191.20 656.00H433.60"/>
+<path class="grid" d="M191.20 672.00H433.60"/>
+<path class="grid" d="M191.20 688.00H433.60"/>
+<path class="grid" d="M191.20 704.00H433.60"/>
+<path class="grid" d="M191.20 720.00H433.60"/>
+<path class="grid" d="M191.20 736.00H433.60"/>
+<path class="grid" d="M191.20 752.00H433.60"/>
+<path class="grid" d="M191.20 768.00H433.60"/>
+<path class="grid" d="M191.20 56.00V776.00"/>
+<text class="tick small" x="191.20" y="790.00" text-anchor="middle">0.00</text>
+<path class="grid" d="M251.80 56.00V776.00"/>
+<text class="tick small" x="251.80" y="790.00" text-anchor="middle">0.25</text>
+<path class="grid" d="M312.40 56.00V776.00"/>
+<text class="tick small" x="312.40" y="790.00" text-anchor="middle">0.50</text>
+<path class="grid" d="M373.00 56.00V776.00"/>
+<text class="tick small" x="373.00" y="790.00" text-anchor="middle">0.75</text>
+<path class="grid" d="M433.60 56.00V776.00"/>
+<text class="tick small" x="433.60" y="790.00" text-anchor="middle">1.00</text>
+<path class="axis" d="M191.20 776.00H433.60"/>
+<rect class="mark bar s1" x="380.37" y="62.50" width="15.44" height="3.00" data-series="Precision" data-panel="Precision" data-row="person_name (472)" data-x="0.8144" data-low="0.7804" data-high="0.8441"><title>person_name (472): precision 0.814 (0.78-0.84), 465 of 571</title></rect>
+<rect class="mark bar s1" x="424.93" y="78.50" width="6.82" height="3.00" data-series="Precision" data-panel="Precision" data-row="email_address (355)" data-x="0.9834" data-low="0.9642" data-high="0.9924"><title>email_address (355): precision 0.983 (0.96-0.99), 355 of 361</title></rect>
+<rect class="mark bar s1" x="382.54" y="94.50" width="18.56" height="3.00" data-series="Precision" data-panel="Precision" data-row="phone_number (305)" data-x="0.8311" data-low="0.7893" data-high="0.8659"><title>phone_number (305): precision 0.831 (0.79-0.87), 305 of 367</title></rect>
+<rect class="mark bar s1" x="419.47" y="110.50" width="12.44" height="3.00" data-series="Precision" data-panel="Precision" data-row="payment_card_number (144)" data-x="0.9796" data-low="0.9417" data-high="0.9930"><title>payment_card_number (144): precision 0.980 (0.94-0.99), 144 of 147</title></rect>
+<rect class="mark bar s1" x="421.67" y="126.50" width="11.01" height="3.00" data-series="Precision" data-panel="Precision" data-row="date_of_birth (142)" data-x="0.9861" data-low="0.9508" data-high="0.9962"><title>date_of_birth (142): precision 0.986 (0.95-1.00), 142 of 144</title></rect>
+<rect class="mark bar s1" x="400.76" y="142.50" width="21.53" height="3.00" data-series="Precision" data-panel="Precision" data-row="postal_address (137)" data-x="0.9195" data-low="0.8645" data-high="0.9533"><title>postal_address (137): precision 0.919 (0.86-0.95), 137 of 149</title></rect>
+<rect class="mark bar s1" x="422.43" y="158.50" width="10.81" height="3.00" data-series="Precision" data-panel="Precision" data-row="occupation (129)" data-x="0.9916" data-low="0.9539" data-high="0.9985"><title>occupation (129): precision 0.992 (0.95-1.00), 118 of 119</title></rect>
+<rect class="mark bar s1" x="420.52" y="174.50" width="12.66" height="3.00" data-series="Precision" data-panel="Precision" data-row="biometric_data (100)" data-x="0.9901" data-low="0.9460" data-high="0.9983"><title>biometric_data (100): precision 0.990 (0.95-1.00), 100 of 101</title></rect>
+<rect class="mark bar s1" x="422.88" y="190.50" width="10.72" height="3.00" data-series="Precision" data-panel="Precision" data-row="health_insurance_number (87)" data-x="1.0000" data-low="0.9558" data-high="1.0000"><title>health_insurance_number (87): precision 1.000 (0.96-1.00), 83 of 83</title></rect>
+<rect class="mark bar s1" x="421.79" y="206.50" width="11.81" height="3.00" data-series="Precision" data-panel="Precision" data-row="employment_status (75)" data-x="1.0000" data-low="0.9513" data-high="1.0000"><title>employment_status (75): precision 1.000 (0.95-1.00), 75 of 75</title></rect>
+<rect class="mark bar s1" x="412.47" y="222.50" width="20.43" height="3.00" data-series="Precision" data-panel="Precision" data-row="username (75)" data-x="0.9836" data-low="0.9128" data-high="0.9971"><title>username (75): precision 0.984 (0.91-1.00), 60 of 61</title></rect>
+<rect class="mark bar s1" x="383.80" y="238.50" width="33.81" height="3.00" data-series="Precision" data-panel="Precision" data-row="us_ssn (74)" data-x="0.8810" data-low="0.7946" data-high="0.9340"><title>us_ssn (74): precision 0.881 (0.79-0.93), 74 of 84</title></rect>
+<rect class="mark bar s1" x="420.99" y="254.50" width="12.61" height="3.00" data-series="Precision" data-panel="Precision" data-row="postal_code (70)" data-x="1.0000" data-low="0.9480" data-high="1.0000"><title>postal_code (70): precision 1.000 (0.95-1.00), 70 of 70</title></rect>
+<rect class="mark bar s1" x="411.08" y="270.50" width="21.77" height="3.00" data-series="Precision" data-panel="Precision" data-row="ethnicity (56)" data-x="0.9825" data-low="0.9071" data-high="0.9969"><title>ethnicity (56): precision 0.982 (0.91-1.00), 56 of 57</title></rect>
+<rect class="mark bar s1" x="417.77" y="286.50" width="15.83" height="3.00" data-series="Precision" data-panel="Precision" data-row="pin (56)" data-x="1.0000" data-low="0.9347" data-high="1.0000"><title>pin (56): precision 1.000 (0.93-1.00), 55 of 55</title></rect>
+<rect class="mark bar s1" x="410.23" y="302.50" width="23.37" height="3.00" data-series="Precision" data-panel="Precision" data-row="vehicle_identifier (55)" data-x="1.0000" data-low="0.9036" data-high="1.0000"><title>vehicle_identifier (55): precision 1.000 (0.90-1.00), 36 of 36</title></rect>
+<rect class="mark bar s1" x="416.31" y="318.50" width="17.29" height="3.00" data-series="Precision" data-panel="Precision" data-row="medical_record_number (53)" data-x="1.0000" data-low="0.9287" data-high="1.0000"><title>medical_record_number (53): precision 1.000 (0.93-1.00), 50 of 50</title></rect>
+<rect class="mark bar s1" x="397.60" y="334.50" width="31.47" height="3.00" data-series="Precision" data-panel="Precision" data-row="gender (52)" data-x="0.9455" data-low="0.8515" data-high="0.9813"><title>gender (52): precision 0.945 (0.85-0.98), 52 of 55</title></rect>
+<rect class="mark bar s1" x="384.50" y="350.50" width="39.16" height="3.00" data-series="Precision" data-panel="Precision" data-row="age (48)" data-x="0.9057" data-low="0.7975" data-high="0.9590"><title>age (48): precision 0.906 (0.80-0.96), 48 of 53</title></rect>
+<rect class="mark bar s1" x="367.68" y="366.50" width="56.93" height="3.00" data-series="Precision" data-panel="Precision" data-row="national_id_number (47)" data-x="0.8929" data-low="0.7280" data-high="0.9629"><title>national_id_number (47): precision 0.893 (0.73-0.96), 25 of 28</title></rect>
+<rect class="mark bar s1" x="391.17" y="382.50" width="36.99" height="3.00" data-series="Precision" data-panel="Precision" data-row="education_level (43)" data-x="0.9348" data-low="0.8250" data-high="0.9776"><title>education_level (43): precision 0.935 (0.82-0.98), 43 of 46</title></rect>
+<rect class="mark bar s1" x="352.50" y="398.50" width="52.00" height="3.00" data-series="Precision" data-panel="Precision" data-row="ip_address (42)" data-x="0.7925" data-low="0.6654" data-high="0.8800"><title>ip_address (42): precision 0.792 (0.67-0.88), 42 of 53</title></rect>
+<rect class="mark bar s1" x="283.12" y="414.50" width="50.37" height="3.00" data-series="Precision" data-panel="Precision" data-row="health (41)" data-x="0.4824" data-low="0.3792" data-high="0.5870"><title>health (41): precision 0.482 (0.38-0.59), 41 of 85</title></rect>
+<rect class="mark bar s1" x="412.36" y="430.50" width="21.24" height="3.00" data-series="Precision" data-panel="Precision" data-row="card_security_code (40)" data-x="1.0000" data-low="0.9124" data-high="1.0000"><title>card_security_code (40): precision 1.000 (0.91-1.00), 40 of 40</title></rect>
+<rect class="mark bar s1" x="402.40" y="446.50" width="31.20" height="3.00" data-series="Precision" data-panel="Precision" data-row="political_opinion (26)" data-x="1.0000" data-low="0.8713" data-high="1.0000"><title>political_opinion (26): precision 1.000 (0.87-1.00), 26 of 26</title></rect>
+<rect class="mark bar s1" x="400.15" y="478.50" width="33.45" height="3.00" data-series="Precision" data-panel="Precision" data-row="religion (24)" data-x="1.0000" data-low="0.8620" data-high="1.0000"><title>religion (24): precision 1.000 (0.86-1.00), 24 of 24</title></rect>
+<rect class="mark bar s1" x="380.76" y="494.50" width="50.88" height="3.00" data-series="Precision" data-panel="Precision" data-row="password (21)" data-x="0.9545" data-low="0.7820" data-high="0.9919"><title>password (21): precision 0.955 (0.78-0.99), 21 of 22</title></rect>
+<rect class="mark bar s1" x="374.82" y="526.50" width="58.78" height="3.00" data-series="Precision" data-panel="Precision" data-row="tax_id (19)" data-x="1.0000" data-low="0.7575" data-high="1.0000"><title>tax_id (19): precision 1.000 (0.76-1.00), 12 of 12</title></rect>
+<rect class="mark bar s1" x="386.67" y="542.50" width="46.93" height="3.00" data-series="Precision" data-panel="Precision" data-row="geo_coordinates (16)" data-x="1.0000" data-low="0.8064" data-high="1.0000"><title>geo_coordinates (16): precision 1.000 (0.81-1.00), 16 of 16</title></rect>
+<rect class="mark bar s1" x="325.00" y="558.50" width="97.22" height="3.00" data-series="Precision" data-panel="Precision" data-row="api_key (15)" data-x="0.8333" data-low="0.5520" data-high="0.9530"><title>api_key (15): precision 0.833 (0.55-0.95), 10 of 12</title></rect>
+<rect class="mark bar s1" x="346.28" y="574.50" width="78.84" height="3.00" data-series="Precision" data-panel="Precision" data-row="mac_address (14)" data-x="0.8750" data-low="0.6398" data-high="0.9650"><title>mac_address (14): precision 0.875 (0.64-0.97), 14 of 16</title></rect>
+<rect class="mark bar s1" x="354.96" y="590.50" width="78.64" height="3.00" data-series="Precision" data-panel="Precision" data-row="device_id (9)" data-x="1.0000" data-low="0.6756" data-high="1.0000"><title>device_id (9): precision 1.000 (0.68-1.00), 8 of 8</title></rect>
+<rect class="mark bar s1" x="314.85" y="606.50" width="118.75" height="3.00" data-series="Precision" data-panel="Precision" data-row="sexual_orientation (4)" data-x="1.0000" data-low="0.5101" data-high="1.0000"><title>sexual_orientation (4): precision 1.000 (0.51-1.00), 4 of 4</title></rect>
+<rect class="mark bar s1" x="191.20" y="622.50" width="136.11" height="3.00" data-series="Precision" data-panel="Precision" data-row="access_token (0)" data-x="0.0000" data-low="0.0000" data-high="0.5615"><title>access_token (0): precision 0.000 (0.00-0.56), 0 of 3</title></rect>
+<rect class="mark bar s1" x="191.20" y="638.50" width="192.33" height="3.00" data-series="Precision" data-panel="Precision" data-row="advertising_id (0)" data-x="0.0000" data-low="0.0000" data-high="0.7935"><title>advertising_id (0): precision 0.000 (0.00-0.79), 0 of 1</title></rect>
+<rect class="mark bar s1" x="191.20" y="654.50" width="192.33" height="3.00" data-series="Precision" data-panel="Precision" data-row="bank_account_number (0)" data-x="0.0000" data-low="0.0000" data-high="0.7935"><title>bank_account_number (0): precision 0.000 (0.00-0.79), 0 of 1</title></rect>
+<rect class="mark bar s1" x="191.20" y="670.50" width="85.89" height="3.00" data-series="Precision" data-panel="Precision" data-row="compensation (0)" data-x="0.0000" data-low="0.0000" data-high="0.3543"><title>compensation (0): precision 0.000 (0.00-0.35), 0 of 7</title></rect>
+<rect class="mark bar s1" x="191.20" y="686.50" width="192.33" height="3.00" data-series="Precision" data-panel="Precision" data-row="gender_identity (0)" data-x="0.0000" data-low="0.0000" data-high="0.7935"><title>gender_identity (0): precision 0.000 (0.00-0.79), 0 of 1</title></rect>
+<rect class="mark bar s1" x="191.20" y="702.50" width="192.33" height="3.00" data-series="Precision" data-panel="Precision" data-row="government_id (0)" data-x="0.0000" data-low="0.0000" data-high="0.7935"><title>government_id (0): precision 0.000 (0.00-0.79), 0 of 1</title></rect>
+<rect class="mark bar s1" x="191.20" y="718.50" width="42.63" height="3.00" data-series="Precision" data-panel="Precision" data-row="jwt (0)" data-x="0.0000" data-low="0.0000" data-high="0.1759"><title>jwt (0): precision 0.000 (0.00-0.18), 0 of 18</title></rect>
+<rect class="mark bar s1" x="191.20" y="734.50" width="136.11" height="3.00" data-series="Precision" data-panel="Precision" data-row="nationality (0)" data-x="0.0000" data-low="0.0000" data-high="0.5615"><title>nationality (0): precision 0.000 (0.00-0.56), 0 of 3</title></rect>
+<rect class="mark bar s1" x="191.20" y="750.50" width="159.41" height="3.00" data-series="Precision" data-panel="Precision" data-row="passport_number (0)" data-x="0.0000" data-low="0.0000" data-high="0.6576"><title>passport_number (0): precision 0.000 (0.00-0.66), 0 of 2</title></rect>
+<rect class="mark bar s1" x="191.20" y="766.50" width="159.41" height="3.00" data-series="Precision" data-panel="Precision" data-row="personal (0)" data-x="0.0000" data-low="0.0000" data-high="0.6576"><title>personal (0): precision 0.000 (0.00-0.66), 0 of 2</title></rect>
+<circle class="mark dot s1" cx="388.60" cy="64.00" r="4" data-series="Precision" data-panel="Precision" data-row="person_name (472)" data-x="0.8144" data-correct="465" data-total="571"><title>person_name (472): precision 0.814 (0.78-0.84), 465 of 571</title></circle>
+<circle class="mark dot s1" cx="429.57" cy="80.00" r="4" data-series="Precision" data-panel="Precision" data-row="email_address (355)" data-x="0.9834" data-correct="355" data-total="361"><title>email_address (355): precision 0.983 (0.96-0.99), 355 of 361</title></circle>
+<circle class="mark dot s1" cx="392.65" cy="96.00" r="4" data-series="Precision" data-panel="Precision" data-row="phone_number (305)" data-x="0.8311" data-correct="305" data-total="367"><title>phone_number (305): precision 0.831 (0.79-0.87), 305 of 367</title></circle>
+<circle class="mark dot s1" cx="428.65" cy="112.00" r="4" data-series="Precision" data-panel="Precision" data-row="payment_card_number (144)" data-x="0.9796" data-correct="144" data-total="147"><title>payment_card_number (144): precision 0.980 (0.94-0.99), 144 of 147</title></circle>
+<circle class="mark dot s1" cx="430.23" cy="128.00" r="4" data-series="Precision" data-panel="Precision" data-row="date_of_birth (142)" data-x="0.9861" data-correct="142" data-total="144"><title>date_of_birth (142): precision 0.986 (0.95-1.00), 142 of 144</title></circle>
+<circle class="mark dot s1" cx="414.08" cy="144.00" r="4" data-series="Precision" data-panel="Precision" data-row="postal_address (137)" data-x="0.9195" data-correct="137" data-total="149"><title>postal_address (137): precision 0.919 (0.86-0.95), 137 of 149</title></circle>
+<circle class="mark dot s1" cx="431.56" cy="160.00" r="4" data-series="Precision" data-panel="Precision" data-row="occupation (129)" data-x="0.9916" data-correct="118" data-total="119"><title>occupation (129): precision 0.992 (0.95-1.00), 118 of 119</title></circle>
+<circle class="mark dot s1" cx="431.20" cy="176.00" r="4" data-series="Precision" data-panel="Precision" data-row="biometric_data (100)" data-x="0.9901" data-correct="100" data-total="101"><title>biometric_data (100): precision 0.990 (0.95-1.00), 100 of 101</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="192.00" r="4" data-series="Precision" data-panel="Precision" data-row="health_insurance_number (87)" data-x="1.0000" data-correct="83" data-total="83"><title>health_insurance_number (87): precision 1.000 (0.96-1.00), 83 of 83</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="208.00" r="4" data-series="Precision" data-panel="Precision" data-row="employment_status (75)" data-x="1.0000" data-correct="75" data-total="75"><title>employment_status (75): precision 1.000 (0.95-1.00), 75 of 75</title></circle>
+<circle class="mark dot s1" cx="429.63" cy="224.00" r="4" data-series="Precision" data-panel="Precision" data-row="username (75)" data-x="0.9836" data-correct="60" data-total="61"><title>username (75): precision 0.984 (0.91-1.00), 60 of 61</title></circle>
+<circle class="mark dot s1" cx="404.74" cy="240.00" r="4" data-series="Precision" data-panel="Precision" data-row="us_ssn (74)" data-x="0.8810" data-correct="74" data-total="84"><title>us_ssn (74): precision 0.881 (0.79-0.93), 74 of 84</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="256.00" r="4" data-series="Precision" data-panel="Precision" data-row="postal_code (70)" data-x="1.0000" data-correct="70" data-total="70"><title>postal_code (70): precision 1.000 (0.95-1.00), 70 of 70</title></circle>
+<circle class="mark dot s1" cx="429.35" cy="272.00" r="4" data-series="Precision" data-panel="Precision" data-row="ethnicity (56)" data-x="0.9825" data-correct="56" data-total="57"><title>ethnicity (56): precision 0.982 (0.91-1.00), 56 of 57</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="288.00" r="4" data-series="Precision" data-panel="Precision" data-row="pin (56)" data-x="1.0000" data-correct="55" data-total="55"><title>pin (56): precision 1.000 (0.93-1.00), 55 of 55</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="304.00" r="4" data-series="Precision" data-panel="Precision" data-row="vehicle_identifier (55)" data-x="1.0000" data-correct="36" data-total="36"><title>vehicle_identifier (55): precision 1.000 (0.90-1.00), 36 of 36</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="320.00" r="4" data-series="Precision" data-panel="Precision" data-row="medical_record_number (53)" data-x="1.0000" data-correct="50" data-total="50"><title>medical_record_number (53): precision 1.000 (0.93-1.00), 50 of 50</title></circle>
+<circle class="mark dot s1" cx="420.38" cy="336.00" r="4" data-series="Precision" data-panel="Precision" data-row="gender (52)" data-x="0.9455" data-correct="52" data-total="55"><title>gender (52): precision 0.945 (0.85-0.98), 52 of 55</title></circle>
+<circle class="mark dot s1" cx="410.73" cy="352.00" r="4" data-series="Precision" data-panel="Precision" data-row="age (48)" data-x="0.9057" data-correct="48" data-total="53"><title>age (48): precision 0.906 (0.80-0.96), 48 of 53</title></circle>
+<circle class="mark dot s1" cx="407.63" cy="368.00" r="4" data-series="Precision" data-panel="Precision" data-row="national_id_number (47)" data-x="0.8929" data-correct="25" data-total="28"><title>national_id_number (47): precision 0.893 (0.73-0.96), 25 of 28</title></circle>
+<circle class="mark dot s1" cx="417.79" cy="384.00" r="4" data-series="Precision" data-panel="Precision" data-row="education_level (43)" data-x="0.9348" data-correct="43" data-total="46"><title>education_level (43): precision 0.935 (0.82-0.98), 43 of 46</title></circle>
+<circle class="mark dot s1" cx="383.29" cy="400.00" r="4" data-series="Precision" data-panel="Precision" data-row="ip_address (42)" data-x="0.7925" data-correct="42" data-total="53"><title>ip_address (42): precision 0.792 (0.67-0.88), 42 of 53</title></circle>
+<circle class="mark dot s1" cx="308.12" cy="416.00" r="4" data-series="Precision" data-panel="Precision" data-row="health (41)" data-x="0.4824" data-correct="41" data-total="85"><title>health (41): precision 0.482 (0.38-0.59), 41 of 85</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="432.00" r="4" data-series="Precision" data-panel="Precision" data-row="card_security_code (40)" data-x="1.0000" data-correct="40" data-total="40"><title>card_security_code (40): precision 1.000 (0.91-1.00), 40 of 40</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="448.00" r="4" data-series="Precision" data-panel="Precision" data-row="political_opinion (26)" data-x="1.0000" data-correct="26" data-total="26"><title>political_opinion (26): precision 1.000 (0.87-1.00), 26 of 26</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="480.00" r="4" data-series="Precision" data-panel="Precision" data-row="religion (24)" data-x="1.0000" data-correct="24" data-total="24"><title>religion (24): precision 1.000 (0.86-1.00), 24 of 24</title></circle>
+<circle class="mark dot s1" cx="422.58" cy="496.00" r="4" data-series="Precision" data-panel="Precision" data-row="password (21)" data-x="0.9545" data-correct="21" data-total="22"><title>password (21): precision 0.955 (0.78-0.99), 21 of 22</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="528.00" r="4" data-series="Precision" data-panel="Precision" data-row="tax_id (19)" data-x="1.0000" data-correct="12" data-total="12"><title>tax_id (19): precision 1.000 (0.76-1.00), 12 of 12</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="544.00" r="4" data-series="Precision" data-panel="Precision" data-row="geo_coordinates (16)" data-x="1.0000" data-correct="16" data-total="16"><title>geo_coordinates (16): precision 1.000 (0.81-1.00), 16 of 16</title></circle>
+<circle class="mark dot s1" cx="393.20" cy="560.00" r="4" data-series="Precision" data-panel="Precision" data-row="api_key (15)" data-x="0.8333" data-correct="10" data-total="12"><title>api_key (15): precision 0.833 (0.55-0.95), 10 of 12</title></circle>
+<circle class="mark dot s1" cx="403.30" cy="576.00" r="4" data-series="Precision" data-panel="Precision" data-row="mac_address (14)" data-x="0.8750" data-correct="14" data-total="16"><title>mac_address (14): precision 0.875 (0.64-0.97), 14 of 16</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="592.00" r="4" data-series="Precision" data-panel="Precision" data-row="device_id (9)" data-x="1.0000" data-correct="8" data-total="8"><title>device_id (9): precision 1.000 (0.68-1.00), 8 of 8</title></circle>
+<circle class="mark dot s1" cx="433.60" cy="608.00" r="4" data-series="Precision" data-panel="Precision" data-row="sexual_orientation (4)" data-x="1.0000" data-correct="4" data-total="4"><title>sexual_orientation (4): precision 1.000 (0.51-1.00), 4 of 4</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="624.00" r="4" data-series="Precision" data-panel="Precision" data-row="access_token (0)" data-x="0.0000" data-correct="0" data-total="3"><title>access_token (0): precision 0.000 (0.00-0.56), 0 of 3</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="640.00" r="4" data-series="Precision" data-panel="Precision" data-row="advertising_id (0)" data-x="0.0000" data-correct="0" data-total="1"><title>advertising_id (0): precision 0.000 (0.00-0.79), 0 of 1</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="656.00" r="4" data-series="Precision" data-panel="Precision" data-row="bank_account_number (0)" data-x="0.0000" data-correct="0" data-total="1"><title>bank_account_number (0): precision 0.000 (0.00-0.79), 0 of 1</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="672.00" r="4" data-series="Precision" data-panel="Precision" data-row="compensation (0)" data-x="0.0000" data-correct="0" data-total="7"><title>compensation (0): precision 0.000 (0.00-0.35), 0 of 7</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="688.00" r="4" data-series="Precision" data-panel="Precision" data-row="gender_identity (0)" data-x="0.0000" data-correct="0" data-total="1"><title>gender_identity (0): precision 0.000 (0.00-0.79), 0 of 1</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="704.00" r="4" data-series="Precision" data-panel="Precision" data-row="government_id (0)" data-x="0.0000" data-correct="0" data-total="1"><title>government_id (0): precision 0.000 (0.00-0.79), 0 of 1</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="720.00" r="4" data-series="Precision" data-panel="Precision" data-row="jwt (0)" data-x="0.0000" data-correct="0" data-total="18"><title>jwt (0): precision 0.000 (0.00-0.18), 0 of 18</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="736.00" r="4" data-series="Precision" data-panel="Precision" data-row="nationality (0)" data-x="0.0000" data-correct="0" data-total="3"><title>nationality (0): precision 0.000 (0.00-0.56), 0 of 3</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="752.00" r="4" data-series="Precision" data-panel="Precision" data-row="passport_number (0)" data-x="0.0000" data-correct="0" data-total="2"><title>passport_number (0): precision 0.000 (0.00-0.66), 0 of 2</title></circle>
+<circle class="mark dot s1" cx="191.20" cy="768.00" r="4" data-series="Precision" data-panel="Precision" data-row="personal (0)" data-x="0.0000" data-correct="0" data-total="2"><title>personal (0): precision 0.000 (0.00-0.66), 0 of 2</title></circle>
+<text class="tick small" x="183.20" y="68.00" text-anchor="end">person_name (472)</text>
+<text class="tick small" x="183.20" y="84.00" text-anchor="end">email_address (355)</text>
+<text class="tick small" x="183.20" y="100.00" text-anchor="end">phone_number (305)</text>
+<text class="tick small" x="183.20" y="116.00" text-anchor="end">payment_card_number (144)</text>
+<text class="tick small" x="183.20" y="132.00" text-anchor="end">date_of_birth (142)</text>
+<text class="tick small" x="183.20" y="148.00" text-anchor="end">postal_address (137)</text>
+<text class="tick small" x="183.20" y="164.00" text-anchor="end">occupation (129)</text>
+<text class="tick small" x="183.20" y="180.00" text-anchor="end">biometric_data (100)</text>
+<text class="tick small" x="183.20" y="196.00" text-anchor="end">health_insurance_number (87)</text>
+<text class="tick small" x="183.20" y="212.00" text-anchor="end">employment_status (75)</text>
+<text class="tick small" x="183.20" y="228.00" text-anchor="end">username (75)</text>
+<text class="tick small" x="183.20" y="244.00" text-anchor="end">us_ssn (74)</text>
+<text class="tick small" x="183.20" y="260.00" text-anchor="end">postal_code (70)</text>
+<text class="tick small" x="183.20" y="276.00" text-anchor="end">ethnicity (56)</text>
+<text class="tick small" x="183.20" y="292.00" text-anchor="end">pin (56)</text>
+<text class="tick small" x="183.20" y="308.00" text-anchor="end">vehicle_identifier (55)</text>
+<text class="tick small" x="183.20" y="324.00" text-anchor="end">medical_record_number (53)</text>
+<text class="tick small" x="183.20" y="340.00" text-anchor="end">gender (52)</text>
+<text class="tick small" x="183.20" y="356.00" text-anchor="end">age (48)</text>
+<text class="tick small" x="183.20" y="372.00" text-anchor="end">national_id_number (47)</text>
+<text class="tick small" x="183.20" y="388.00" text-anchor="end">education_level (43)</text>
+<text class="tick small" x="183.20" y="404.00" text-anchor="end">ip_address (42)</text>
+<text class="tick small" x="183.20" y="420.00" text-anchor="end">health (41)</text>
+<text class="tick small" x="183.20" y="436.00" text-anchor="end">card_security_code (40)</text>
+<text class="tick small" x="183.20" y="452.00" text-anchor="end">political_opinion (26)</text>
+<text class="tick small" x="183.20" y="468.00" text-anchor="end">session_id (26)</text>
+<text class="direct small" x="195.20" y="467.00" text-anchor="start">none predicted</text>
+<text class="tick small" x="183.20" y="484.00" text-anchor="end">religion (24)</text>
+<text class="tick small" x="183.20" y="500.00" text-anchor="end">password (21)</text>
+<text class="tick small" x="183.20" y="516.00" text-anchor="end">professional_license_number (19)</text>
+<text class="direct small" x="195.20" y="515.00" text-anchor="start">none predicted</text>
+<text class="tick small" x="183.20" y="532.00" text-anchor="end">tax_id (19)</text>
+<text class="tick small" x="183.20" y="548.00" text-anchor="end">geo_coordinates (16)</text>
+<text class="tick small" x="183.20" y="564.00" text-anchor="end">api_key (15)</text>
+<text class="tick small" x="183.20" y="580.00" text-anchor="end">mac_address (14)</text>
+<text class="tick small" x="183.20" y="596.00" text-anchor="end">device_id (9)</text>
+<text class="tick small" x="183.20" y="612.00" text-anchor="end">sexual_orientation (4)</text>
+<text class="tick small" x="183.20" y="628.00" text-anchor="end">access_token (0)</text>
+<text class="tick small" x="183.20" y="644.00" text-anchor="end">advertising_id (0)</text>
+<text class="tick small" x="183.20" y="660.00" text-anchor="end">bank_account_number (0)</text>
+<text class="tick small" x="183.20" y="676.00" text-anchor="end">compensation (0)</text>
+<text class="tick small" x="183.20" y="692.00" text-anchor="end">gender_identity (0)</text>
+<text class="tick small" x="183.20" y="708.00" text-anchor="end">government_id (0)</text>
+<text class="tick small" x="183.20" y="724.00" text-anchor="end">jwt (0)</text>
+<text class="tick small" x="183.20" y="740.00" text-anchor="end">nationality (0)</text>
+<text class="tick small" x="183.20" y="756.00" text-anchor="end">passport_number (0)</text>
+<text class="tick small" x="183.20" y="772.00" text-anchor="end">personal (0)</text>
+<path class="grid" d="M465.60 64.00H708.00"/>
+<path class="grid" d="M465.60 80.00H708.00"/>
+<path class="grid" d="M465.60 96.00H708.00"/>
+<path class="grid" d="M465.60 112.00H708.00"/>
+<path class="grid" d="M465.60 128.00H708.00"/>
+<path class="grid" d="M465.60 144.00H708.00"/>
+<path class="grid" d="M465.60 160.00H708.00"/>
+<path class="grid" d="M465.60 176.00H708.00"/>
+<path class="grid" d="M465.60 192.00H708.00"/>
+<path class="grid" d="M465.60 208.00H708.00"/>
+<path class="grid" d="M465.60 224.00H708.00"/>
+<path class="grid" d="M465.60 240.00H708.00"/>
+<path class="grid" d="M465.60 256.00H708.00"/>
+<path class="grid" d="M465.60 272.00H708.00"/>
+<path class="grid" d="M465.60 288.00H708.00"/>
+<path class="grid" d="M465.60 304.00H708.00"/>
+<path class="grid" d="M465.60 320.00H708.00"/>
+<path class="grid" d="M465.60 336.00H708.00"/>
+<path class="grid" d="M465.60 352.00H708.00"/>
+<path class="grid" d="M465.60 368.00H708.00"/>
+<path class="grid" d="M465.60 384.00H708.00"/>
+<path class="grid" d="M465.60 400.00H708.00"/>
+<path class="grid" d="M465.60 416.00H708.00"/>
+<path class="grid" d="M465.60 432.00H708.00"/>
+<path class="grid" d="M465.60 448.00H708.00"/>
+<path class="grid" d="M465.60 464.00H708.00"/>
+<path class="grid" d="M465.60 480.00H708.00"/>
+<path class="grid" d="M465.60 496.00H708.00"/>
+<path class="grid" d="M465.60 512.00H708.00"/>
+<path class="grid" d="M465.60 528.00H708.00"/>
+<path class="grid" d="M465.60 544.00H708.00"/>
+<path class="grid" d="M465.60 560.00H708.00"/>
+<path class="grid" d="M465.60 576.00H708.00"/>
+<path class="grid" d="M465.60 592.00H708.00"/>
+<path class="grid" d="M465.60 608.00H708.00"/>
+<path class="grid" d="M465.60 624.00H708.00"/>
+<path class="grid" d="M465.60 640.00H708.00"/>
+<path class="grid" d="M465.60 656.00H708.00"/>
+<path class="grid" d="M465.60 672.00H708.00"/>
+<path class="grid" d="M465.60 688.00H708.00"/>
+<path class="grid" d="M465.60 704.00H708.00"/>
+<path class="grid" d="M465.60 720.00H708.00"/>
+<path class="grid" d="M465.60 736.00H708.00"/>
+<path class="grid" d="M465.60 752.00H708.00"/>
+<path class="grid" d="M465.60 768.00H708.00"/>
+<path class="grid" d="M465.60 56.00V776.00"/>
+<text class="tick small" x="465.60" y="790.00" text-anchor="middle">0.00</text>
+<path class="grid" d="M526.20 56.00V776.00"/>
+<text class="tick small" x="526.20" y="790.00" text-anchor="middle">0.25</text>
+<path class="grid" d="M586.80 56.00V776.00"/>
+<text class="tick small" x="586.80" y="790.00" text-anchor="middle">0.50</text>
+<path class="grid" d="M647.40 56.00V776.00"/>
+<text class="tick small" x="647.40" y="790.00" text-anchor="middle">0.75</text>
+<path class="grid" d="M708.00 56.00V776.00"/>
+<text class="tick small" x="708.00" y="790.00" text-anchor="middle">1.00</text>
+<path class="axis" d="M465.60 776.00H708.00"/>
+<rect class="mark bar s2" x="700.66" y="62.50" width="5.60" height="3.00" data-series="Recall" data-panel="Recall" data-row="person_name (472)" data-x="0.9852" data-low="0.9697" data-high="0.9928"><title>person_name (472): recall 0.985 (0.97-0.99), 465 of 472</title></rect>
+<rect class="mark bar s2" x="705.41" y="78.50" width="2.59" height="3.00" data-series="Recall" data-panel="Recall" data-row="email_address (355)" data-x="1.0000" data-low="0.9893" data-high="1.0000"><title>email_address (355): recall 1.000 (0.99-1.00), 355 of 355</title></rect>
+<rect class="mark bar s2" x="704.98" y="94.50" width="3.02" height="3.00" data-series="Recall" data-panel="Recall" data-row="phone_number (305)" data-x="1.0000" data-low="0.9876" data-high="1.0000"><title>phone_number (305): recall 1.000 (0.99-1.00), 305 of 305</title></rect>
+<rect class="mark bar s2" x="701.70" y="110.50" width="6.30" height="3.00" data-series="Recall" data-panel="Recall" data-row="payment_card_number (144)" data-x="1.0000" data-low="0.9740" data-high="1.0000"><title>payment_card_number (144): recall 1.000 (0.97-1.00), 144 of 144</title></rect>
+<rect class="mark bar s2" x="701.62" y="126.50" width="6.38" height="3.00" data-series="Recall" data-panel="Recall" data-row="date_of_birth (142)" data-x="1.0000" data-low="0.9737" data-high="1.0000"><title>date_of_birth (142): recall 1.000 (0.97-1.00), 142 of 142</title></rect>
+<rect class="mark bar s2" x="701.39" y="142.50" width="6.61" height="3.00" data-series="Recall" data-panel="Recall" data-row="postal_address (137)" data-x="1.0000" data-low="0.9727" data-high="1.0000"><title>postal_address (137): recall 1.000 (0.97-1.00), 137 of 137</title></rect>
+<rect class="mark bar s2" x="672.55" y="158.50" width="23.75" height="3.00" data-series="Recall" data-panel="Recall" data-row="occupation (129)" data-x="0.9147" data-low="0.8538" data-high="0.9517"><title>occupation (129): recall 0.915 (0.85-0.95), 118 of 129</title></rect>
+<rect class="mark bar s2" x="699.03" y="174.50" width="8.97" height="3.00" data-series="Recall" data-panel="Recall" data-row="biometric_data (100)" data-x="1.0000" data-low="0.9630" data-high="1.0000"><title>biometric_data (100): recall 1.000 (0.96-1.00), 100 of 100</title></rect>
+<rect class="mark bar s2" x="680.77" y="190.50" width="22.86" height="3.00" data-series="Recall" data-panel="Recall" data-row="health_insurance_number (87)" data-x="0.9540" data-low="0.8877" data-high="0.9820"><title>health_insurance_number (87): recall 0.954 (0.89-0.98), 83 of 87</title></rect>
+<rect class="mark bar s2" x="696.19" y="206.50" width="11.81" height="3.00" data-series="Recall" data-panel="Recall" data-row="employment_status (75)" data-x="1.0000" data-low="0.9513" data-high="1.0000"><title>employment_status (75): recall 1.000 (0.95-1.00), 75 of 75</title></rect>
+<rect class="mark bar s2" x="634.28" y="222.50" width="43.39" height="3.00" data-series="Recall" data-panel="Recall" data-row="username (75)" data-x="0.8000" data-low="0.6959" data-high="0.8749"><title>username (75): recall 0.800 (0.70-0.87), 60 of 75</title></rect>
+<rect class="mark bar s2" x="696.04" y="238.50" width="11.96" height="3.00" data-series="Recall" data-panel="Recall" data-row="us_ssn (74)" data-x="1.0000" data-low="0.9507" data-high="1.0000"><title>us_ssn (74): recall 1.000 (0.95-1.00), 74 of 74</title></rect>
+<rect class="mark bar s2" x="695.39" y="254.50" width="12.61" height="3.00" data-series="Recall" data-panel="Recall" data-row="postal_code (70)" data-x="1.0000" data-low="0.9480" data-high="1.0000"><title>postal_code (70): recall 1.000 (0.95-1.00), 70 of 70</title></rect>
+<rect class="mark bar s2" x="692.44" y="270.50" width="15.56" height="3.00" data-series="Recall" data-panel="Recall" data-row="ethnicity (56)" data-x="1.0000" data-low="0.9358" data-high="1.0000"><title>ethnicity (56): recall 1.000 (0.94-1.00), 56 of 56</title></rect>
+<rect class="mark bar s2" x="685.10" y="286.50" width="22.13" height="3.00" data-series="Recall" data-panel="Recall" data-row="pin (56)" data-x="0.9821" data-low="0.9055" data-high="0.9968"><title>pin (56): recall 0.982 (0.91-1.00), 55 of 56</title></rect>
+<rect class="mark bar s2" x="592.26" y="302.50" width="59.11" height="3.00" data-series="Recall" data-panel="Recall" data-row="vehicle_identifier (55)" data-x="0.6545" data-low="0.5225" data-high="0.7664"><title>vehicle_identifier (55): recall 0.655 (0.52-0.77), 36 of 55</title></rect>
+<rect class="mark bar s2" x="670.74" y="318.50" width="32.55" height="3.00" data-series="Recall" data-panel="Recall" data-row="medical_record_number (53)" data-x="0.9434" data-low="0.8463" data-high="0.9806"><title>medical_record_number (53): recall 0.943 (0.85-0.98), 50 of 53</title></rect>
+<rect class="mark bar s2" x="691.32" y="334.50" width="16.68" height="3.00" data-series="Recall" data-panel="Recall" data-row="gender (52)" data-x="1.0000" data-low="0.9312" data-high="1.0000"><title>gender (52): recall 1.000 (0.93-1.00), 52 of 52</title></rect>
+<rect class="mark bar s2" x="690.04" y="350.50" width="17.96" height="3.00" data-series="Recall" data-panel="Recall" data-row="age (48)" data-x="1.0000" data-low="0.9259" data-high="1.0000"><title>age (48): recall 1.000 (0.93-1.00), 48 of 48</title></rect>
+<rect class="mark bar s2" x="560.70" y="366.50" width="66.50" height="3.00" data-series="Recall" data-panel="Recall" data-row="national_id_number (47)" data-x="0.5319" data-low="0.3923" data-high="0.6667"><title>national_id_number (47): recall 0.532 (0.39-0.67), 25 of 47</title></rect>
+<rect class="mark bar s2" x="688.12" y="382.50" width="19.88" height="3.00" data-series="Recall" data-panel="Recall" data-row="education_level (43)" data-x="1.0000" data-low="0.9180" data-high="1.0000"><title>education_level (43): recall 1.000 (0.92-1.00), 43 of 43</title></rect>
+<rect class="mark bar s2" x="687.69" y="398.50" width="20.31" height="3.00" data-series="Recall" data-panel="Recall" data-row="ip_address (42)" data-x="1.0000" data-low="0.9162" data-high="1.0000"><title>ip_address (42): recall 1.000 (0.92-1.00), 42 of 42</title></rect>
+<rect class="mark bar s2" x="687.23" y="414.50" width="20.77" height="3.00" data-series="Recall" data-panel="Recall" data-row="health (41)" data-x="1.0000" data-low="0.9143" data-high="1.0000"><title>health (41): recall 1.000 (0.91-1.00), 41 of 41</title></rect>
+<rect class="mark bar s2" x="686.76" y="430.50" width="21.24" height="3.00" data-series="Recall" data-panel="Recall" data-row="card_security_code (40)" data-x="1.0000" data-low="0.9124" data-high="1.0000"><title>card_security_code (40): recall 1.000 (0.91-1.00), 40 of 40</title></rect>
+<rect class="mark bar s2" x="676.80" y="446.50" width="31.20" height="3.00" data-series="Recall" data-panel="Recall" data-row="political_opinion (26)" data-x="1.0000" data-low="0.8713" data-high="1.0000"><title>political_opinion (26): recall 1.000 (0.87-1.00), 26 of 26</title></rect>
+<rect class="mark bar s2" x="465.60" y="462.50" width="31.20" height="3.00" data-series="Recall" data-panel="Recall" data-row="session_id (26)" data-x="0.0000" data-low="0.0000" data-high="0.1287"><title>session_id (26): recall 0.000 (0.00-0.13), 0 of 26</title></rect>
+<rect class="mark bar s2" x="674.55" y="478.50" width="33.45" height="3.00" data-series="Recall" data-panel="Recall" data-row="religion (24)" data-x="1.0000" data-low="0.8620" data-high="1.0000"><title>religion (24): recall 1.000 (0.86-1.00), 24 of 24</title></rect>
+<rect class="mark bar s2" x="670.52" y="494.50" width="37.48" height="3.00" data-series="Recall" data-panel="Recall" data-row="password (21)" data-x="1.0000" data-low="0.8454" data-high="1.0000"><title>password (21): recall 1.000 (0.85-1.00), 21 of 21</title></rect>
+<rect class="mark bar s2" x="465.60" y="510.50" width="40.77" height="3.00" data-series="Recall" data-panel="Recall" data-row="professional_license_number (19)" data-x="0.0000" data-low="0.0000" data-high="0.1682"><title>professional_license_number (19): recall 0.000 (0.00-0.17), 0 of 19</title></rect>
+<rect class="mark bar s2" x="565.08" y="526.50" width="96.50" height="3.00" data-series="Recall" data-panel="Recall" data-row="tax_id (19)" data-x="0.6316" data-low="0.4104" data-high="0.8085"><title>tax_id (19): recall 0.632 (0.41-0.81), 12 of 19</title></rect>
+<rect class="mark bar s2" x="661.07" y="542.50" width="46.93" height="3.00" data-series="Recall" data-panel="Recall" data-row="geo_coordinates (16)" data-x="1.0000" data-low="0.8064" data-high="1.0000"><title>geo_coordinates (16): recall 1.000 (0.81-1.00), 16 of 16</title></rect>
+<rect class="mark bar s2" x="566.71" y="558.50" width="104.50" height="3.00" data-series="Recall" data-panel="Recall" data-row="api_key (15)" data-x="0.6667" data-low="0.4171" data-high="0.8482"><title>api_key (15): recall 0.667 (0.42-0.85), 10 of 15</title></rect>
+<rect class="mark bar s2" x="655.81" y="574.50" width="52.19" height="3.00" data-series="Recall" data-panel="Recall" data-row="mac_address (14)" data-x="1.0000" data-low="0.7847" data-high="1.0000"><title>mac_address (14): recall 1.000 (0.78-1.00), 14 of 14</title></rect>
+<rect class="mark bar s2" x="602.56" y="590.50" width="100.62" height="3.00" data-series="Recall" data-panel="Recall" data-row="device_id (9)" data-x="0.8889" data-low="0.5650" data-high="0.9801"><title>device_id (9): recall 0.889 (0.57-0.98), 8 of 9</title></rect>
+<rect class="mark bar s2" x="589.25" y="606.50" width="118.75" height="3.00" data-series="Recall" data-panel="Recall" data-row="sexual_orientation (4)" data-x="1.0000" data-low="0.5101" data-high="1.0000"><title>sexual_orientation (4): recall 1.000 (0.51-1.00), 4 of 4</title></rect>
+<rect class="mark dot s2" x="700.41" y="60.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="person_name (472)" data-x="0.9852" data-correct="465" data-total="472"><title>person_name (472): recall 0.985 (0.97-0.99), 465 of 472</title></rect>
+<rect class="mark dot s2" x="704.00" y="76.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="email_address (355)" data-x="1.0000" data-correct="355" data-total="355"><title>email_address (355): recall 1.000 (0.99-1.00), 355 of 355</title></rect>
+<rect class="mark dot s2" x="704.00" y="92.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="phone_number (305)" data-x="1.0000" data-correct="305" data-total="305"><title>phone_number (305): recall 1.000 (0.99-1.00), 305 of 305</title></rect>
+<rect class="mark dot s2" x="704.00" y="108.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="payment_card_number (144)" data-x="1.0000" data-correct="144" data-total="144"><title>payment_card_number (144): recall 1.000 (0.97-1.00), 144 of 144</title></rect>
+<rect class="mark dot s2" x="704.00" y="124.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="date_of_birth (142)" data-x="1.0000" data-correct="142" data-total="142"><title>date_of_birth (142): recall 1.000 (0.97-1.00), 142 of 142</title></rect>
+<rect class="mark dot s2" x="704.00" y="140.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="postal_address (137)" data-x="1.0000" data-correct="137" data-total="137"><title>postal_address (137): recall 1.000 (0.97-1.00), 137 of 137</title></rect>
+<rect class="mark dot s2" x="683.33" y="156.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="occupation (129)" data-x="0.9147" data-correct="118" data-total="129"><title>occupation (129): recall 0.915 (0.85-0.95), 118 of 129</title></rect>
+<rect class="mark dot s2" x="704.00" y="172.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="biometric_data (100)" data-x="1.0000" data-correct="100" data-total="100"><title>biometric_data (100): recall 1.000 (0.96-1.00), 100 of 100</title></rect>
+<rect class="mark dot s2" x="692.86" y="188.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="health_insurance_number (87)" data-x="0.9540" data-correct="83" data-total="87"><title>health_insurance_number (87): recall 0.954 (0.89-0.98), 83 of 87</title></rect>
+<rect class="mark dot s2" x="704.00" y="204.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="employment_status (75)" data-x="1.0000" data-correct="75" data-total="75"><title>employment_status (75): recall 1.000 (0.95-1.00), 75 of 75</title></rect>
+<rect class="mark dot s2" x="655.52" y="220.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="username (75)" data-x="0.8000" data-correct="60" data-total="75"><title>username (75): recall 0.800 (0.70-0.87), 60 of 75</title></rect>
+<rect class="mark dot s2" x="704.00" y="236.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="us_ssn (74)" data-x="1.0000" data-correct="74" data-total="74"><title>us_ssn (74): recall 1.000 (0.95-1.00), 74 of 74</title></rect>
+<rect class="mark dot s2" x="704.00" y="252.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="postal_code (70)" data-x="1.0000" data-correct="70" data-total="70"><title>postal_code (70): recall 1.000 (0.95-1.00), 70 of 70</title></rect>
+<rect class="mark dot s2" x="704.00" y="268.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="ethnicity (56)" data-x="1.0000" data-correct="56" data-total="56"><title>ethnicity (56): recall 1.000 (0.94-1.00), 56 of 56</title></rect>
+<rect class="mark dot s2" x="699.67" y="284.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="pin (56)" data-x="0.9821" data-correct="55" data-total="56"><title>pin (56): recall 0.982 (0.91-1.00), 55 of 56</title></rect>
+<rect class="mark dot s2" x="620.26" y="300.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="vehicle_identifier (55)" data-x="0.6545" data-correct="36" data-total="55"><title>vehicle_identifier (55): recall 0.655 (0.52-0.77), 36 of 55</title></rect>
+<rect class="mark dot s2" x="690.28" y="316.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="medical_record_number (53)" data-x="0.9434" data-correct="50" data-total="53"><title>medical_record_number (53): recall 0.943 (0.85-0.98), 50 of 53</title></rect>
+<rect class="mark dot s2" x="704.00" y="332.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="gender (52)" data-x="1.0000" data-correct="52" data-total="52"><title>gender (52): recall 1.000 (0.93-1.00), 52 of 52</title></rect>
+<rect class="mark dot s2" x="704.00" y="348.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="age (48)" data-x="1.0000" data-correct="48" data-total="48"><title>age (48): recall 1.000 (0.93-1.00), 48 of 48</title></rect>
+<rect class="mark dot s2" x="590.54" y="364.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="national_id_number (47)" data-x="0.5319" data-correct="25" data-total="47"><title>national_id_number (47): recall 0.532 (0.39-0.67), 25 of 47</title></rect>
+<rect class="mark dot s2" x="704.00" y="380.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="education_level (43)" data-x="1.0000" data-correct="43" data-total="43"><title>education_level (43): recall 1.000 (0.92-1.00), 43 of 43</title></rect>
+<rect class="mark dot s2" x="704.00" y="396.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="ip_address (42)" data-x="1.0000" data-correct="42" data-total="42"><title>ip_address (42): recall 1.000 (0.92-1.00), 42 of 42</title></rect>
+<rect class="mark dot s2" x="704.00" y="412.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="health (41)" data-x="1.0000" data-correct="41" data-total="41"><title>health (41): recall 1.000 (0.91-1.00), 41 of 41</title></rect>
+<rect class="mark dot s2" x="704.00" y="428.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="card_security_code (40)" data-x="1.0000" data-correct="40" data-total="40"><title>card_security_code (40): recall 1.000 (0.91-1.00), 40 of 40</title></rect>
+<rect class="mark dot s2" x="704.00" y="444.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="political_opinion (26)" data-x="1.0000" data-correct="26" data-total="26"><title>political_opinion (26): recall 1.000 (0.87-1.00), 26 of 26</title></rect>
+<rect class="mark dot s2" x="461.60" y="460.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="session_id (26)" data-x="0.0000" data-correct="0" data-total="26"><title>session_id (26): recall 0.000 (0.00-0.13), 0 of 26</title></rect>
+<rect class="mark dot s2" x="704.00" y="476.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="religion (24)" data-x="1.0000" data-correct="24" data-total="24"><title>religion (24): recall 1.000 (0.86-1.00), 24 of 24</title></rect>
+<rect class="mark dot s2" x="704.00" y="492.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="password (21)" data-x="1.0000" data-correct="21" data-total="21"><title>password (21): recall 1.000 (0.85-1.00), 21 of 21</title></rect>
+<rect class="mark dot s2" x="461.60" y="508.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="professional_license_number (19)" data-x="0.0000" data-correct="0" data-total="19"><title>professional_license_number (19): recall 0.000 (0.00-0.17), 0 of 19</title></rect>
+<rect class="mark dot s2" x="614.69" y="524.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="tax_id (19)" data-x="0.6316" data-correct="12" data-total="19"><title>tax_id (19): recall 0.632 (0.41-0.81), 12 of 19</title></rect>
+<rect class="mark dot s2" x="704.00" y="540.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="geo_coordinates (16)" data-x="1.0000" data-correct="16" data-total="16"><title>geo_coordinates (16): recall 1.000 (0.81-1.00), 16 of 16</title></rect>
+<rect class="mark dot s2" x="623.20" y="556.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="api_key (15)" data-x="0.6667" data-correct="10" data-total="15"><title>api_key (15): recall 0.667 (0.42-0.85), 10 of 15</title></rect>
+<rect class="mark dot s2" x="704.00" y="572.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="mac_address (14)" data-x="1.0000" data-correct="14" data-total="14"><title>mac_address (14): recall 1.000 (0.78-1.00), 14 of 14</title></rect>
+<rect class="mark dot s2" x="677.07" y="588.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="device_id (9)" data-x="0.8889" data-correct="8" data-total="9"><title>device_id (9): recall 0.889 (0.57-0.98), 8 of 9</title></rect>
+<rect class="mark dot s2" x="704.00" y="604.00" width="8" height="8" data-series="Recall" data-panel="Recall" data-row="sexual_orientation (4)" data-x="1.0000" data-correct="4" data-total="4"><title>sexual_orientation (4): recall 1.000 (0.51-1.00), 4 of 4</title></rect>
+<text class="direct small" x="469.60" y="627.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="643.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="659.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="675.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="691.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="707.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="723.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="739.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="755.00" text-anchor="start">none labelled</text>
+<text class="direct small" x="469.60" y="771.00" text-anchor="start">none labelled</text>
+<text class="tick panel small" x="312.40" y="46.00" text-anchor="middle">Precision</text>
+<text class="axis-name" x="312.40" y="810.00" text-anchor="middle">Precision (0 to 1)</text>
+<text class="tick panel small" x="586.80" y="46.00" text-anchor="middle">Recall</text>
+<text class="axis-name" x="586.80" y="810.00" text-anchor="middle">Recall (0 to 1)</text>
+<circle class="dot s1" cx="205.20" cy="16.00" r="5"/>
+<text class="legend" x="227.20" y="20.00" text-anchor="start">Precision</text>
+<rect class="dot s2" x="327.20" y="11.00" width="10" height="10"/>
+<text class="legend" x="354.20" y="20.00" text-anchor="start">Recall</text>
+<path class="line s0" d="M424.20 16.00H452.20"/>
+<circle class="dot s0" cx="438.20" cy="16.00" r="5"/>
+<text class="legend" x="460.20" y="20.00" text-anchor="start">95% Wilson interval</text>
+</g>
+</svg>

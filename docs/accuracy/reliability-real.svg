@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" class="plot" role="img">
+<title>Real hold-out: precision against mean score, by score bucket</title>
+<desc>For each of 10 score buckets of 1783 verdicts, a dot at the mean score of its verdicts and the share of them that were right, with that share&#x27;s 95% Wilson interval and sized by the verdicts it holds, against the line where the two are equal, and the verdicts per bucket beneath. The expected calibration error is 0.027.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="452"/>
+<path class="grid" d="M64.00 302.00H696.00"/>
+<text class="tick small" x="58.00" y="305.50" text-anchor="end">0.0</text>
+<path class="grid" d="M64.00 252.00H696.00"/>
+<text class="tick small" x="58.00" y="255.50" text-anchor="end">0.2</text>
+<path class="grid" d="M64.00 202.00H696.00"/>
+<text class="tick small" x="58.00" y="205.50" text-anchor="end">0.4</text>
+<path class="grid" d="M64.00 152.00H696.00"/>
+<text class="tick small" x="58.00" y="155.50" text-anchor="end">0.6</text>
+<path class="grid" d="M64.00 102.00H696.00"/>
+<text class="tick small" x="58.00" y="105.50" text-anchor="end">0.8</text>
+<path class="grid" d="M64.00 52.00H696.00"/>
+<text class="tick small" x="58.00" y="55.50" text-anchor="end">1.0</text>
+<path class="grid" d="M64.00 52.00V302.00"/>
+<path class="grid" d="M190.40 52.00V302.00"/>
+<path class="grid" d="M316.80 52.00V302.00"/>
+<path class="grid" d="M443.20 52.00V302.00"/>
+<path class="grid" d="M569.60 52.00V302.00"/>
+<path class="grid" d="M696.00 52.00V302.00"/>
+<path class="axis" d="M64.00 302.00H696.00"/>
+<rect class="mark bar s1" x="207.69" y="121.00" width="2.00" height="45.87" data-series="bucket precision" data-row="0.5000-0.6429" data-panel="interval" data-x="0.6373" data-low="0.5405" data-high="0.7240"><title>Scores 0.5000-0.6429: 102 verdicts, mean score 0.614, precision 0.637 (0.54-0.72)</title></rect>
+<rect class="mark bar s1" x="326.22" y="92.45" width="2.00" height="41.46" data-series="bucket precision" data-row="0.6477-0.7391" data-panel="interval" data-x="0.7653" data-low="0.6724" data-high="0.8382"><title>Scores 0.6477-0.7391: 98 verdicts, mean score 0.708, precision 0.765 (0.67-0.84)</title></rect>
+<rect class="mark bar s1" x="432.39" y="94.17" width="2.00" height="41.69" data-series="bucket precision" data-row="0.7419-0.8462" data-panel="interval" data-x="0.7576" data-low="0.6646" data-high="0.8313"><title>Scores 0.7419-0.8462: 99 verdicts, mean score 0.792, precision 0.758 (0.66-0.83)</title></rect>
+<rect class="mark bar s1" x="577.28" y="90.30" width="2.00" height="40.85" data-series="bucket precision" data-row="0.8913-0.9409" data-panel="interval" data-x="0.7755" data-low="0.6834" data-high="0.8468"><title>Scores 0.8913-0.9409: 98 verdicts, mean score 0.907, precision 0.776 (0.68-0.85)</title></rect>
+<rect class="mark bar s1" x="620.42" y="69.05" width="2.00" height="14.33" data-series="bucket precision" data-row="0.9410-0.9410" data-panel="interval" data-x="0.9070" data-low="0.8745" data-high="0.9318"><title>Scores 0.9410-0.9410: 398 verdicts, mean score 0.941, precision 0.907 (0.87-0.93)</title></rect>
+<rect class="mark bar s1" x="652.20" y="66.96" width="2.00" height="47.97" data-series="bucket precision" data-row="0.9529-0.9700" data-panel="interval" data-x="0.8723" data-low="0.7483" data-high="0.9402"><title>Scores 0.9529-0.9700: 47 verdicts, mean score 0.966, precision 0.872 (0.75-0.94)</title></rect>
+<rect class="mark bar s1" x="662.78" y="53.55" width="2.00" height="11.47" data-series="bucket precision" data-row="0.9745-0.9764" data-panel="interval" data-x="0.9818" data-low="0.9479" data-high="0.9938"><title>Scores 0.9745-0.9764: 165 verdicts, mean score 0.975, precision 0.982 (0.95-0.99)</title></rect>
+<rect class="mark bar s1" x="668.80" y="54.18" width="2.00" height="11.83" data-series="bucket precision" data-row="0.9792-0.9849" data-panel="interval" data-x="0.9777" data-low="0.9440" data-high="0.9913"><title>Scores 0.9792-0.9849: 179 verdicts, mean score 0.979, precision 0.978 (0.94-0.99)</title></rect>
+<rect class="mark bar s1" x="682.74" y="52.28" width="2.00" height="3.45" data-series="bucket precision" data-row="0.9903-0.9903" data-panel="interval" data-x="0.9959" data-low="0.9851" data-high="0.9989"><title>Scores 0.9903-0.9903: 484 verdicts, mean score 0.990, precision 0.996 (0.99-1.00)</title></rect>
+<rect class="mark bar s1" x="694.90" y="53.22" width="2.00" height="14.34" data-series="bucket precision" data-row="0.9920-1.0000" data-panel="interval" data-x="0.9823" data-low="0.9378" data-high="0.9951"><title>Scores 0.9920-1.0000: 113 verdicts, mean score 1.000, precision 0.982 (0.94-1.00)</title></rect>
+<path class="guide" d="M64.00 177.00L696.00 52.00"/>
+<circle class="mark dot s1" cx="208.69" cy="142.69" r="7.21348" data-series="bucket precision" data-row="0.5000-0.6429" data-x="0.6145" data-y="0.6373" data-count="102"><title>Scores 0.5000-0.6429: 102 verdicts, mean score 0.614, precision 0.637 (0.54-0.72)</title></circle>
+<circle class="mark dot s1" cx="327.22" cy="110.67" r="7.14984" data-series="bucket precision" data-row="0.6477-0.7391" data-x="0.7082" data-y="0.7653" data-count="98"><title>Scores 0.6477-0.7391: 98 verdicts, mean score 0.708, precision 0.765 (0.67-0.84)</title></circle>
+<circle class="mark dot s1" cx="433.39" cy="112.61" r="7.16587" data-series="bucket precision" data-row="0.7419-0.8462" data-x="0.7922" data-y="0.7576" data-count="99"><title>Scores 0.7419-0.8462: 99 verdicts, mean score 0.792, precision 0.758 (0.66-0.83)</title></circle>
+<circle class="mark dot s1" cx="578.28" cy="108.12" r="7.14984" data-series="bucket precision" data-row="0.8913-0.9409" data-x="0.9069" data-y="0.7755" data-count="98"><title>Scores 0.8913-0.9409: 98 verdicts, mean score 0.907, precision 0.776 (0.68-0.85)</title></circle>
+<circle class="mark dot s1" cx="621.42" cy="75.24" r="10.3477" data-series="bucket precision" data-row="0.9410-0.9410" data-x="0.9410" data-y="0.9070" data-count="398"><title>Scores 0.9410-0.9410: 398 verdicts, mean score 0.941, precision 0.907 (0.87-0.93)</title></circle>
+<circle class="mark dot s1" cx="653.20" cy="83.91" r="6.18134" data-series="bucket precision" data-row="0.9529-0.9700" data-x="0.9661" data-y="0.8723" data-count="47"><title>Scores 0.9529-0.9700: 47 verdicts, mean score 0.966, precision 0.872 (0.75-0.94)</title></circle>
+<circle class="mark dot s1" cx="663.78" cy="56.55" r="8.08712" data-series="bucket precision" data-row="0.9745-0.9764" data-x="0.9745" data-y="0.9818" data-count="165"><title>Scores 0.9745-0.9764: 165 verdicts, mean score 0.975, precision 0.982 (0.95-0.99)</title></circle>
+<circle class="mark dot s1" cx="669.80" cy="57.59" r="8.25698" data-series="bucket precision" data-row="0.9792-0.9849" data-x="0.9793" data-y="0.9777" data-count="179"><title>Scores 0.9792-0.9849: 179 verdicts, mean score 0.979, precision 0.978 (0.94-0.99)</title></circle>
+<circle class="mark dot s1" cx="683.74" cy="53.03" r="11" data-series="bucket precision" data-row="0.9903-0.9903" data-x="0.9903" data-y="0.9959" data-count="484"><title>Scores 0.9903-0.9903: 484 verdicts, mean score 0.990, precision 0.996 (0.99-1.00)</title></circle>
+<circle class="mark dot s1" cx="695.90" cy="56.42" r="7.38232" data-series="bucket precision" data-row="0.9920-1.0000" data-x="0.9999" data-y="0.9823" data-count="113"><title>Scores 0.9920-1.0000: 113 verdicts, mean score 1.000, precision 0.982 (0.94-1.00)</title></circle>
+<path class="grid" d="M64.00 402.00H696.00"/>
+<text class="tick small" x="58.00" y="405.50" text-anchor="end">1</text>
+<path class="grid" d="M64.00 378.67H696.00"/>
+<text class="tick small" x="58.00" y="382.17" text-anchor="end">10</text>
+<path class="grid" d="M64.00 355.33H696.00"/>
+<text class="tick small" x="58.00" y="358.83" text-anchor="end">100</text>
+<path class="grid" d="M64.00 332.00H696.00"/>
+<text class="tick small" x="58.00" y="335.50" text-anchor="end">1000</text>
+<path class="grid" d="M64.00 332.00V402.00"/>
+<text class="tick small" x="64.00" y="416.00" text-anchor="middle">0.5</text>
+<path class="grid" d="M190.40 332.00V402.00"/>
+<text class="tick small" x="190.40" y="416.00" text-anchor="middle">0.6</text>
+<path class="grid" d="M316.80 332.00V402.00"/>
+<text class="tick small" x="316.80" y="416.00" text-anchor="middle">0.7</text>
+<path class="grid" d="M443.20 332.00V402.00"/>
+<text class="tick small" x="443.20" y="416.00" text-anchor="middle">0.8</text>
+<path class="grid" d="M569.60 332.00V402.00"/>
+<text class="tick small" x="569.60" y="416.00" text-anchor="middle">0.9</text>
+<path class="grid" d="M696.00 332.00V402.00"/>
+<text class="tick small" x="696.00" y="416.00" text-anchor="middle">1.0</text>
+<path class="axis" d="M64.00 402.00H696.00"/>
+<rect class="mark bar s2" x="196.69" y="355.13" width="24.00" height="46.87" data-series="verdicts" data-row="0.5000-0.6429" data-x="102"><title>Scores 0.5000-0.6429: 102 verdicts, mean score 0.614, precision 0.637 (0.54-0.72)</title></rect>
+<rect class="mark bar s2" x="315.22" y="355.54" width="24.00" height="46.46" data-series="verdicts" data-row="0.6477-0.7391" data-x="98"><title>Scores 0.6477-0.7391: 98 verdicts, mean score 0.708, precision 0.765 (0.67-0.84)</title></rect>
+<rect class="mark bar s2" x="421.39" y="355.44" width="24.00" height="46.56" data-series="verdicts" data-row="0.7419-0.8462" data-x="99"><title>Scores 0.7419-0.8462: 99 verdicts, mean score 0.792, precision 0.758 (0.66-0.83)</title></rect>
+<rect class="mark bar s2" x="566.28" y="355.54" width="24.00" height="46.46" data-series="verdicts" data-row="0.8913-0.9409" data-x="98"><title>Scores 0.8913-0.9409: 98 verdicts, mean score 0.907, precision 0.776 (0.68-0.85)</title></rect>
+<rect class="mark bar s2" x="609.42" y="341.34" width="24.00" height="60.66" data-series="verdicts" data-row="0.9410-0.9410" data-x="398"><title>Scores 0.9410-0.9410: 398 verdicts, mean score 0.941, precision 0.907 (0.87-0.93)</title></rect>
+<rect class="mark bar s2" x="648.91" y="362.98" width="8.58" height="39.02" data-series="verdicts" data-row="0.9529-0.9700" data-x="47"><title>Scores 0.9529-0.9700: 47 verdicts, mean score 0.966, precision 0.872 (0.75-0.94)</title></rect>
+<rect class="mark bar s2" x="661.77" y="350.26" width="4.02" height="51.74" data-series="verdicts" data-row="0.9745-0.9764" data-x="165"><title>Scores 0.9745-0.9764: 165 verdicts, mean score 0.975, precision 0.982 (0.95-0.99)</title></rect>
+<rect class="mark bar s2" x="667.79" y="349.43" width="4.02" height="52.57" data-series="verdicts" data-row="0.9792-0.9849" data-x="179"><title>Scores 0.9792-0.9849: 179 verdicts, mean score 0.979, precision 0.978 (0.94-0.99)</title></rect>
+<rect class="mark bar s2" x="678.66" y="339.35" width="10.16" height="62.65" data-series="verdicts" data-row="0.9903-0.9903" data-x="484"><title>Scores 0.9903-0.9903: 484 verdicts, mean score 0.990, precision 0.996 (0.99-1.00)</title></rect>
+<rect class="mark bar s2" x="690.82" y="354.09" width="10.16" height="47.91" data-series="verdicts" data-row="0.9920-1.0000" data-x="113"><title>Scores 0.9920-1.0000: 113 verdicts, mean score 1.000, precision 0.982 (0.94-1.00)</title></rect>
+<text class="direct small" x="208.69" y="351.13" text-anchor="middle">102</text>
+<text class="direct small" x="327.22" y="351.54" text-anchor="middle">98</text>
+<text class="direct small" x="433.39" y="351.44" text-anchor="middle">99</text>
+<text class="direct small" x="578.28" y="351.54" text-anchor="middle">98</text>
+<text class="direct small" x="621.42" y="337.34" text-anchor="middle">398</text>
+<text class="direct small" x="653.20" y="358.98" text-anchor="middle">47</text>
+<text class="direct small" x="683.74" y="335.35" text-anchor="middle">484</text>
+<text class="axis-name" transform="translate(16.00 177.00) rotate(-90)" text-anchor="middle">Precision, 95% Wilson interval</text>
+<text class="axis-name" transform="translate(16.00 367.00) rotate(-90)" text-anchor="middle">Verdicts (log)</text>
+<text class="axis-name" x="380.00" y="442.00" text-anchor="middle">Mean score of the verdicts in the bucket</text>
+<circle class="dot s1" cx="78.00" cy="16.00" r="5"/>
+<text class="legend" x="100.00" y="20.00" text-anchor="start">bucket precision</text>
+<path class="guide" d="M240.00 16.00H268.00"/>
+<text class="legend" x="276.00" y="20.00" text-anchor="start">mean score equals precision</text>
+<rect class="bar s2" x="493.00" y="10.00" width="28" height="12"/>
+<text class="legend" x="529.00" y="20.00" text-anchor="start">verdicts</text>
+</g>
+</svg>

@@ -8,7 +8,7 @@
 |---|---|
 | `0` | Nothing counts |
 | `1` | An item at or above the threshold counts |
-| `2` | A usage error, a path that does not exist, a file that cannot be read, a path that gives no file to scan, or an unforeseen error |
+| `2` | A usage error, a path that does not exist, a file that cannot be read, a path that gives no file to scan, a config that is not trusted or is invalid, or an unforeseen error |
 
 `2` wins over `1`. A job that must tell a leak from a broken run reads the code; one that fails on any non-zero code needs nothing more.
 
@@ -74,7 +74,7 @@ shtum scan exports --threshold 0.9
 
 ## Accepting an item
 
-An item that is not a leak, such as a fixture holding invented values or a documented example, is accepted in an allow file. The file is `.shtum-allow` in the working folder, or the one `--allow` names, one entry per line:
+An item that is not a leak, such as a fixture holding invented values or a documented example, is accepted in an allow file. The file is `.shtum-allow` in the working folder, or beside the [config](#a-config) when one is read, or the one the config's `allow` or `--allow` names, one entry per line:
 
 ```text
 # invented values for the tests
@@ -90,10 +90,22 @@ docs/*.md
 
 An accepted item is still shown, with the status `accepted`, and never fails the run. Entries match the path as the report shows it. A field that is itself sensitive, such as a column named after a token, is shown masked and is accepted in its masked form.
 
+## A config
+
+A `.shtum.toml` in the repository runs more than the built-in detectors in English: the opt-in detectors, languages, entities and detectors of your own, and a threshold and allow file kept with the repository. [The config file](../CONFIG.md) lists the keys.
+
+A job passes the file with `--config`, which reads exactly that file and needs no record:
+
+```bash
+shtum scan . --config .shtum.toml --format sarif > shtum.sarif
+```
+
+Without `--config`, the nearest `.shtum.toml` is read only after `shtum trust` recorded its path and bytes on that machine, so a job that did not run `shtum trust` and finds a config fails with exit code `2` unless it passes `--config` or `--no-config`.
+
 ## Reported values
 
 A value a standard reserves or a vendor publishes for testing is `reported`, never `counted`: an address at `example.com`, a card number payment processors publish for testing, a loopback address, a token whose checksum does not hold. Nothing needs accepting for these. The [command line reference](../reference/cli.md#special-use-values) lists them all, and a finding's `special_use` names which applies.
 
 ## Speed
 
-`--workers N` reads N files at once, each in a process of its own, and the report, its order and the exit code are the same for every N. The `speed` extra counts the tokens `Randomness` and the secret rules measure with tiktoken, and the counts are the same. [Measured speed](../SPEED.md) times a scan of a public repository.
+`--workers N` reads N files at once, each in a process of its own, and the report, its order and the exit code are the same for every N. The `speed` extra counts the tokens `Randomness` and the secret rules measure with tiktoken, and the counts are the same. [Measured speed](../SPEED.md) times a scan of two public repositories, one of source code and one of data files, at 1, 2, 4, 8, 16 and 32 workers.

@@ -42,9 +42,7 @@ def convert(source: Path) -> tuple[Outputs, dict[str, object]]:
     labels = {column["pii_gt"] for table in tables.values() for column in table["columns"].values()}
 
     if unmapped := sorted(labels - set(_TRL_ENTITIES)):
-        message = f"trl-gittables: labels with no mapping decision: {unmapped}"
-
-        raise SystemExit(message)
+        raise SystemExit(f"trl-gittables: labels with no mapping decision: {unmapped}")
 
     outputs: Outputs = {"fields-dev": [], "fields-holdout": []}
 

@@ -13,10 +13,11 @@ from shtum.classify import Calibration, Weights
 
 
 # gliner's import chain warns from torch, and the `error` filter would turn that into a failure
+# torch words it "is deprecated" below Python 3.14 and "is not supported in Python 3.14+" from it
 with warnings.catch_warnings():
     warnings.filterwarnings(
         "ignore",
-        message=r"`torch\.jit\.script` is deprecated",
+        message=r"`torch\.jit\.script` is (?:deprecated|not supported in Python 3\.14\+)",
         category=FutureWarning,
     )
     importlib.import_module("gliner.model")

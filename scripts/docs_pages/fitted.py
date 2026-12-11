@@ -3,18 +3,46 @@
 from __future__ import annotations
 
 import tomllib
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from importlib import resources
 from typing import Any
 
-from shtum.classify import KINDS
-from .tables import code, number, table
+from shtum import Taxonomy
+from shtum.classify import KINDS, Calibration
+from shtum.classify.calibration import calibration_group
+from . import census, curve_charts, weights_chart
+from .fixed import constant
+from .tables import code, figure, number, table
+
+
+FIT_SETTINGS = {
+    ("fit_weights", "SHRINK"),
+    ("fit_weights", "MIN_PAIRS"),
+    ("fit_weights", "MIN_POSITIVE"),
+    ("fit_weights", "ROUNDS"),
+    ("fit_weights", "TOLERANCE"),
+    ("calibrate", "MIN_PAIRS"),
+    ("calibrate", "SYNTHETIC_SEEDS"),
+    ("fit_weights", "VERSION"),
+    ("calibrate", "VERSION"),
+}
+TAXONOMY = Taxonomy()
+_LEVELS = ("pooled", "group", "entity")
+WEIGHTS_CHART = "how-it-works/numbers-weights.svg"
+WEIGHTS_TITLE = "The fitted weight of each kind of evidence, for every fit"
+CURVES_CHART = "how-it-works/numbers-curves.svg"
+CURVES_TITLE = (
+    "Calibration curves: the precision a fused score reads, for every entity, group and the pool"
+)
 
 
 def fit_settings() -> str:
     """Return the settings the weight fit and the calibration fit run with."""
 
     from scripts import calibrate, fit_weights
+
+    if unlisted := census.script_constants("fit_weights", "calibrate") - FIT_SETTINGS:
+        raise SystemExit(f"fit settings on no row of the numbers page: {sorted(unlisted)}")
 
     rows = [
         (
@@ -36,7 +64,13 @@ def fit_settings() -> str:
             "Weights",
             "rounds",
             number(fit_weights.ROUNDS),
-            "The most rounds of coordinate descent a fit runs; it stops earlier once no weight moves",
+            "The most rounds of coordinate descent a fit runs",
+        ),
+        (
+            "Weights",
+            "tolerance",
+            number(fit_weights.TOLERANCE),
+            "The fit stops before its last round once no weight moves by as much as this in a round",
         ),
         (
             "Calibration",
@@ -50,13 +84,25 @@ def fit_settings() -> str:
             number(len(calibrate.SYNTHETIC_SEEDS)),
             "The generated tables of the synthetic training set come from this many seeds",
         ),
+        (
+            "Weights",
+            "file version",
+            number(fit_weights.VERSION),
+            "The version the fit writes into the weights file it rewrites; it moves no verdict",
+        ),
+        (
+            "Calibration",
+            "file version",
+            number(calibrate.VERSION),
+            "The version the fit writes into the calibration file it rewrites; it moves no verdict",
+        ),
     ]
 
     return table(["Fit", "Setting", "Value", "Meaning"], rows)
 
 
 def weights() -> str:
-    """Return every fitted weight: pooled, per top-level group and per entity."""
+    """Return the weights chart and, folded beneath, every fitted weight: pooled, group, entity."""
 
     data = _read("weights.toml")
     rows = [("pooled", "every field", *_weights(data["all"]))]
@@ -64,8 +110,28 @@ def weights() -> str:
     rows += [
         ("entity", f"`{name}`", *_weights(weighs)) for name, weighs in data["entities"].items()
     ]
+    body = table(["Level", "For", *map("`{}`".format, KINDS)], rows)
 
-    return table(["Level", "For", *map("`{}`".format, KINDS)], rows)
+    return figure(
+        WEIGHTS_TITLE,
+        WEIGHTS_CHART.rpartition("/")[2],
+        "The figures the chart draws",
+        body,
+    )
+
+
+def weights_figure() -> str:
+    """Return the SVG of every fitted weight, a panel per kind of evidence."""
+
+    data = _read("weights.toml")
+    rows = [weights_chart.Row("pooled", "every field", data["all"])]
+    rows += [
+        weights_chart.Row("group", f"{name} (group)", weighs)
+        for name, weighs in data["groups"].items()
+    ]
+    rows += [weights_chart.Row("entity", name, weighs) for name, weighs in data["entities"].items()]
+
+    return weights_chart.chart(rows, KINDS, WEIGHTS_TITLE)
 
 
 def weight_sets() -> str:
@@ -80,7 +146,7 @@ def weight_sets() -> str:
 
 
 def curves() -> str:
-    """Return every calibration curve with its knots' range and the sets it was fitted on."""
+    """Return the curves chart and, folded beneath it, each curve's knots' range and fitted sets."""
 
     rows = [
         (
@@ -94,10 +160,47 @@ def curves() -> str:
         )
         for verdicts, level, name, points, held in _curves(_read("calibration.toml"))
     ]
-
-    return table(
+    body = table(
         ["Verdicts", "Level", "For", "Knots", "Fused score", "Precision", "Fitted on"],
         rows,
+    )
+
+    return figure(
+        CURVES_TITLE,
+        CURVES_CHART.rpartition("/")[2],
+        "The sets each curve was fitted on",
+        body,
+    )
+
+
+def curves_figure() -> str:
+    """Return the SVG of every calibration curve, a panel per entity, group and the pooled curve."""
+
+    shipped = Calibration.shipped()
+    found: dict[tuple[int, str], list[curve_charts.Line]] = {}
+
+    for verdicts, level, name, points, held in _curves(_read("calibration.toml")):
+        key = name.strip("`")
+        family = shipped if verdicts == "ordinary" else shipped.adjudication()
+        read, wider = _reader(family, level, key)
+        line = curve_charts.Line(
+            verdicts,
+            [(float(raw), float(fitted)) for raw, fitted in points],
+            read,
+            wider,
+            held,
+        )
+        found.setdefault((_LEVELS.index(level), key), []).append(line)
+
+    panels = [
+        curve_charts.Panel(_panel_title(_LEVELS[rank], key), lines)
+        for (rank, key), lines in sorted(found.items())
+    ]
+
+    return curve_charts.calibration_chart(
+        panels,
+        constant("shtum.classify", "_THRESHOLD"),
+        CURVES_TITLE,
     )
 
 
@@ -155,6 +258,32 @@ def _read(name: str) -> dict[str, Any]:
     return tomllib.loads(
         resources.files("shtum.classify").joinpath(name).read_text(encoding="utf-8"),
     )
+
+
+def _reader(
+    family: Calibration,
+    level: str,
+    key: str,
+) -> tuple[Callable[[float], float], list[float]]:
+    if level == "pooled":
+        alone, probe, wider = Calibration(pooled=family.pooled), "person_name", ()
+    elif level == "group":
+        alone = Calibration(groups=family.groups, pooled=family.pooled)
+        probe, wider = key, family.pooled
+    else:
+        alone = Calibration(
+            entities={key: family.entities[key]},
+            groups=family.groups,
+            pooled=family.pooled,
+        )
+        group = family.groups.get(calibration_group(key, TAXONOMY), ())
+        probe, wider = key, (*group, *family.pooled)
+
+    return (lambda raw: alone.score(probe, raw, TAXONOMY)), [raw for raw, _ in wider]
+
+
+def _panel_title(level: str, key: str) -> str:
+    return {"pooled": "every field", "group": f"{key} (group)"}.get(level, key)
 
 
 def _weights(weighs: Mapping[str, float]) -> list[str]:

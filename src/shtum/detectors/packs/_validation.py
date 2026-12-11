@@ -22,14 +22,10 @@ def require(
     """Raise `ValueError` for a key of `data` outside `allowed` or a `required` one it lacks."""
 
     if unknown := sorted(set(data) - allowed):
-        message = f"{where}: unknown key {unknown[0]!r}; expected some of {sorted(allowed)}"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: unknown key {unknown[0]!r}; expected some of {sorted(allowed)}")
 
     if missing := sorted(required - set(data)):
-        message = f"{where}: missing key {missing[0]!r}"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: missing key {missing[0]!r}")
 
 
 def as_type(where: str, value: object, kind: type[_T], requirement: str) -> _T:
@@ -38,18 +34,14 @@ def as_type(where: str, value: object, kind: type[_T], requirement: str) -> _T:
     if isinstance(value, kind):
         return value
 
-    message = f"{where}: {requirement}"
-
-    raise ValueError(message)
+    raise ValueError(f"{where}: {requirement}")
 
 
 def need(where: str, key: str, condition: object, requirement: str) -> None:
     """Raise `ValueError` naming `key` and what it must be unless `condition` holds."""
 
     if not condition:
-        message = f"{where}: `{key}` must be {requirement}"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: `{key}` must be {requirement}")
 
 
 def word_lists(source: str, key: str, item: object) -> dict[str, list[str]]:

@@ -15,11 +15,11 @@ from ._paths import decoded, path_mode
 ALLOW_FILE = ".shtum-allow"
 
 
-def allow_entries(path: Path | None) -> list[tuple[str, str | None]]:
-    """Read the allow file at `path`, or `.shtum-allow` if present, as `(glob, field)` entries."""
+def allow_entries(path: Path | None, beside: Path | None = None) -> list[tuple[str, str | None]]:
+    """Read the allow file at `path`, or any `.shtum-allow` in `beside` or here, as entries."""
 
     if path is None:
-        path = Path(ALLOW_FILE)
+        path = Path(ALLOW_FILE) if beside is None else beside / ALLOW_FILE
 
         if not stat.S_ISREG(path_mode(path)):
             return []

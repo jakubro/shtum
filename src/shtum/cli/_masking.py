@@ -8,13 +8,14 @@ from ..scanner import Scanner
 
 
 _EXCERPT = 4
+_EXCERPT_DIVISOR = 4
 _ELLIPSIS = "\u2026"
 
 
 def masked(value: str, decoded: Sequence[str] = ()) -> str:
     """Return the start of `value` and its length, never the value."""
 
-    kept = printable(value[: min(_EXCERPT, len(value) // 4)])
+    kept = printable(value[: min(_EXCERPT, len(value) // _EXCERPT_DIVISOR)])
     encodings = "".join(f", {encoding}" for encoding in decoded)
 
     return f"{kept}{_ELLIPSIS}({len(value)} chars{encodings})"
@@ -35,3 +36,9 @@ def redacted(scanner: Scanner, text: str) -> str:
         )
 
     return text
+
+
+def refused(scanner: Scanner, error: Exception) -> str:
+    """Return each line of `error` as a `shtum:` line of stderr, its findings masked."""
+
+    return "".join(f"shtum: {redacted(scanner, line)}\n" for line in str(error).splitlines())

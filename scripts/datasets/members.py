@@ -58,9 +58,7 @@ def open_member(archive: zipfile.ZipFile, name: str) -> Slice:
     info = archive.getinfo(name)
 
     if info.compress_type != zipfile.ZIP_STORED:
-        message = f"{name} is compressed; only a stored member can be read in place"
-
-        raise ValueError(message)
+        raise ValueError(f"{name} is compressed; only a stored member can be read in place")
 
     handle = archive.fp
     assert handle is not None
@@ -104,6 +102,4 @@ def copy_range(url: str, part: Slice, target: Path) -> None:
         if handle.tell() == part.size:
             return
 
-    message = f"{url}: {target.name} stopped short after {ATTEMPTS} attempts"
-
-    raise OSError(message)
+    raise OSError(f"{url}: {target.name} stopped short after {ATTEMPTS} attempts")

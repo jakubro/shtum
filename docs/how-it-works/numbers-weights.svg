@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 414" width="720" height="414" class="plot" role="img">
+<title>The fitted weight of each kind of evidence, for every fit</title>
+<desc>A dot for each of 20 fits and each of 5 fitted kinds of evidence, from 0.62 to 1.46 around a weight of 1. The kinds the fit leaves at their fixed start, lowers, are drawn hollow.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="414"/>
+<path class="grid" d="M150.00 60.00H231.33"/>
+<path class="grid" d="M150.00 76.00H231.33"/>
+<path class="grid" d="M150.00 92.00H231.33"/>
+<path class="grid" d="M150.00 108.00H231.33"/>
+<path class="grid" d="M150.00 124.00H231.33"/>
+<path class="grid" d="M150.00 140.00H231.33"/>
+<path class="grid" d="M150.00 156.00H231.33"/>
+<path class="grid" d="M150.00 172.00H231.33"/>
+<path class="grid" d="M150.00 188.00H231.33"/>
+<path class="grid" d="M150.00 204.00H231.33"/>
+<path class="grid" d="M150.00 220.00H231.33"/>
+<path class="grid" d="M150.00 236.00H231.33"/>
+<path class="grid" d="M150.00 252.00H231.33"/>
+<path class="grid" d="M150.00 268.00H231.33"/>
+<path class="grid" d="M150.00 284.00H231.33"/>
+<path class="grid" d="M150.00 300.00H231.33"/>
+<path class="grid" d="M150.00 316.00H231.33"/>
+<path class="grid" d="M150.00 332.00H231.33"/>
+<path class="grid" d="M150.00 348.00H231.33"/>
+<path class="grid" d="M150.00 364.00H231.33"/>
+<path class="grid" d="M156.78 52.00V372.00"/>
+<text class="tick small" x="156.78" y="386.00" text-anchor="middle">0.5</text>
+<path class="grid" d="M190.67 52.00V372.00"/>
+<text class="tick small" x="190.67" y="386.00" text-anchor="middle">1.0</text>
+<path class="grid" d="M224.56 52.00V372.00"/>
+<text class="tick small" x="224.56" y="386.00" text-anchor="middle">1.5</text>
+<path class="axis" d="M150.00 372.00H231.33"/>
+<path class="rule" d="M190.67 52.00V372.00"/>
+<circle class="mark dot s1" cx="177.08" cy="60.00" r="4" data-series="pooled" data-panel="name" data-row="every field" data-x="0.7995"><title>pooled every field: name weight 0.7995</title></circle>
+<rect class="mark dot s2" x="177.31" y="72.00" width="8" height="8" data-series="group" data-panel="name" data-row="credential (group)" data-x="0.8619"><title>group credential (group): name weight 0.8619</title></rect>
+<rect class="mark dot s2" x="171.95" y="88.00" width="8" height="8" data-series="group" data-panel="name" data-row="financial (group)" data-x="0.7828"><title>group financial (group): name weight 0.7828</title></rect>
+<rect class="mark dot s2" x="172.30" y="104.00" width="8" height="8" data-series="group" data-panel="name" data-row="location (group)" data-x="0.7880"><title>group location (group): name weight 0.788</title></rect>
+<rect class="mark dot s2" x="170.43" y="120.00" width="8" height="8" data-series="group" data-panel="name" data-row="personal (group)" data-x="0.7605"><title>group personal (group): name weight 0.7605</title></rect>
+<polygon class="mark dot s3" points="174.50,136.00 178.50,140.00 174.50,144.00 170.50,140.00" data-series="entity" data-panel="name" data-row="biometric_data" data-x="0.7615"><title>entity biometric_data: name weight 0.7615</title></polygon>
+<polygon class="mark dot s3" points="175.97,152.00 179.97,156.00 175.97,160.00 171.97,156.00" data-series="entity" data-panel="name" data-row="card_security_code" data-x="0.7832"><title>entity card_security_code: name weight 0.7832</title></polygon>
+<polygon class="mark dot s3" points="170.35,168.00 174.35,172.00 170.35,176.00 166.35,172.00" data-series="entity" data-panel="name" data-row="email_address" data-x="0.7003"><title>entity email_address: name weight 0.7003</title></polygon>
+<polygon class="mark dot s3" points="174.49,184.00 178.49,188.00 174.49,192.00 170.49,188.00" data-series="entity" data-panel="name" data-row="employment_status" data-x="0.7613"><title>entity employment_status: name weight 0.7613</title></polygon>
+<polygon class="mark dot s3" points="175.49,200.00 179.49,204.00 175.49,208.00 171.49,204.00" data-series="entity" data-panel="name" data-row="gender" data-x="0.7761"><title>entity gender: name weight 0.7761</title></polygon>
+<polygon class="mark dot s3" points="174.49,216.00 178.49,220.00 174.49,224.00 170.49,220.00" data-series="entity" data-panel="name" data-row="health_insurance_number" data-x="0.7614"><title>entity health_insurance_number: name weight 0.7614</title></polygon>
+<polygon class="mark dot s3" points="174.28,232.00 178.28,236.00 174.28,240.00 170.28,236.00" data-series="entity" data-panel="name" data-row="mac_address" data-x="0.7582"><title>entity mac_address: name weight 0.7582</title></polygon>
+<polygon class="mark dot s3" points="170.27,248.00 174.27,252.00 170.27,256.00 166.27,252.00" data-series="entity" data-panel="name" data-row="person_name" data-x="0.6990"><title>entity person_name: name weight 0.699</title></polygon>
+<polygon class="mark dot s3" points="173.55,264.00 177.55,268.00 173.55,272.00 169.55,268.00" data-series="entity" data-panel="name" data-row="phone_number" data-x="0.7475"><title>entity phone_number: name weight 0.7475</title></polygon>
+<polygon class="mark dot s3" points="181.34,280.00 185.34,284.00 181.34,288.00 177.34,284.00" data-series="entity" data-panel="name" data-row="pin" data-x="0.8624"><title>entity pin: name weight 0.8624</title></polygon>
+<polygon class="mark dot s3" points="174.44,296.00 178.44,300.00 174.44,304.00 170.44,300.00" data-series="entity" data-panel="name" data-row="political_opinion" data-x="0.7606"><title>entity political_opinion: name weight 0.7606</title></polygon>
+<polygon class="mark dot s3" points="173.41,312.00 177.41,316.00 173.41,320.00 169.41,316.00" data-series="entity" data-panel="name" data-row="postal_address" data-x="0.7454"><title>entity postal_address: name weight 0.7454</title></polygon>
+<polygon class="mark dot s3" points="178.63,328.00 182.63,332.00 178.63,336.00 174.63,332.00" data-series="entity" data-panel="name" data-row="postal_code" data-x="0.8224"><title>entity postal_code: name weight 0.8224</title></polygon>
+<polygon class="mark dot s3" points="174.43,344.00 178.43,348.00 174.43,352.00 170.43,348.00" data-series="entity" data-panel="name" data-row="religion" data-x="0.7605"><title>entity religion: name weight 0.7605</title></polygon>
+<polygon class="mark dot s3" points="174.29,360.00 178.29,364.00 174.29,368.00 170.29,364.00" data-series="entity" data-panel="name" data-row="us_ssn" data-x="0.7584"><title>entity us_ssn: name weight 0.7584</title></polygon>
+<text class="tick small" x="142.00" y="64.00" text-anchor="end">every field</text>
+<text class="tick small" x="142.00" y="80.00" text-anchor="end">credential (group)</text>
+<text class="tick small" x="142.00" y="96.00" text-anchor="end">financial (group)</text>
+<text class="tick small" x="142.00" y="112.00" text-anchor="end">location (group)</text>
+<text class="tick small" x="142.00" y="128.00" text-anchor="end">personal (group)</text>
+<text class="tick small" x="142.00" y="144.00" text-anchor="end">biometric_data</text>
+<text class="tick small" x="142.00" y="160.00" text-anchor="end">card_security_code</text>
+<text class="tick small" x="142.00" y="176.00" text-anchor="end">email_address</text>
+<text class="tick small" x="142.00" y="192.00" text-anchor="end">employment_status</text>
+<text class="tick small" x="142.00" y="208.00" text-anchor="end">gender</text>
+<text class="tick small" x="142.00" y="224.00" text-anchor="end">health_insurance_number</text>
+<text class="tick small" x="142.00" y="240.00" text-anchor="end">mac_address</text>
+<text class="tick small" x="142.00" y="256.00" text-anchor="end">person_name</text>
+<text class="tick small" x="142.00" y="272.00" text-anchor="end">phone_number</text>
+<text class="tick small" x="142.00" y="288.00" text-anchor="end">pin</text>
+<text class="tick small" x="142.00" y="304.00" text-anchor="end">political_opinion</text>
+<text class="tick small" x="142.00" y="320.00" text-anchor="end">postal_address</text>
+<text class="tick small" x="142.00" y="336.00" text-anchor="end">postal_code</text>
+<text class="tick small" x="142.00" y="352.00" text-anchor="end">religion</text>
+<text class="tick small" x="142.00" y="368.00" text-anchor="end">us_ssn</text>
+<path class="grid" d="M245.33 60.00H326.67"/>
+<path class="grid" d="M245.33 76.00H326.67"/>
+<path class="grid" d="M245.33 92.00H326.67"/>
+<path class="grid" d="M245.33 108.00H326.67"/>
+<path class="grid" d="M245.33 124.00H326.67"/>
+<path class="grid" d="M245.33 140.00H326.67"/>
+<path class="grid" d="M245.33 156.00H326.67"/>
+<path class="grid" d="M245.33 172.00H326.67"/>
+<path class="grid" d="M245.33 188.00H326.67"/>
+<path class="grid" d="M245.33 204.00H326.67"/>
+<path class="grid" d="M245.33 220.00H326.67"/>
+<path class="grid" d="M245.33 236.00H326.67"/>
+<path class="grid" d="M245.33 252.00H326.67"/>
+<path class="grid" d="M245.33 268.00H326.67"/>
+<path class="grid" d="M245.33 284.00H326.67"/>
+<path class="grid" d="M245.33 300.00H326.67"/>
+<path class="grid" d="M245.33 316.00H326.67"/>
+<path class="grid" d="M245.33 332.00H326.67"/>
+<path class="grid" d="M245.33 348.00H326.67"/>
+<path class="grid" d="M245.33 364.00H326.67"/>
+<path class="grid" d="M252.11 52.00V372.00"/>
+<text class="tick small" x="252.11" y="386.00" text-anchor="middle">0.5</text>
+<path class="grid" d="M286.00 52.00V372.00"/>
+<text class="tick small" x="286.00" y="386.00" text-anchor="middle">1.0</text>
+<path class="grid" d="M319.89 52.00V372.00"/>
+<text class="tick small" x="319.89" y="386.00" text-anchor="middle">1.5</text>
+<path class="axis" d="M245.33 372.00H326.67"/>
+<path class="rule" d="M286.00 52.00V372.00"/>
+<circle class="mark dot s1" cx="271.62" cy="60.00" r="4" data-series="pooled" data-panel="sibling" data-row="every field" data-x="0.7878"><title>pooled every field: sibling weight 0.7878</title></circle>
+<rect class="mark dot s2" x="267.62" y="72.00" width="8" height="8" data-series="group" data-panel="sibling" data-row="credential (group)" data-x="0.7878"><title>group credential (group): sibling weight 0.7878</title></rect>
+<rect class="mark dot s2" x="267.62" y="88.00" width="8" height="8" data-series="group" data-panel="sibling" data-row="financial (group)" data-x="0.7878"><title>group financial (group): sibling weight 0.7878</title></rect>
+<rect class="mark dot s2" x="267.62" y="104.00" width="8" height="8" data-series="group" data-panel="sibling" data-row="location (group)" data-x="0.7878"><title>group location (group): sibling weight 0.7878</title></rect>
+<rect class="mark dot s2" x="259.57" y="120.00" width="8" height="8" data-series="group" data-panel="sibling" data-row="personal (group)" data-x="0.6691"><title>group personal (group): sibling weight 0.6691</title></rect>
+<polygon class="mark dot s3" points="263.57,136.00 267.57,140.00 263.57,144.00 259.57,140.00" data-series="entity" data-panel="sibling" data-row="biometric_data" data-x="0.6691"><title>entity biometric_data: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="271.62,152.00 275.62,156.00 271.62,160.00 267.62,156.00" data-series="entity" data-panel="sibling" data-row="card_security_code" data-x="0.7878"><title>entity card_security_code: sibling weight 0.7878</title></polygon>
+<polygon class="mark dot s3" points="263.57,168.00 267.57,172.00 263.57,176.00 259.57,172.00" data-series="entity" data-panel="sibling" data-row="email_address" data-x="0.6691"><title>entity email_address: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="263.57,184.00 267.57,188.00 263.57,192.00 259.57,188.00" data-series="entity" data-panel="sibling" data-row="employment_status" data-x="0.6691"><title>entity employment_status: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="263.57,200.00 267.57,204.00 263.57,208.00 259.57,204.00" data-series="entity" data-panel="sibling" data-row="gender" data-x="0.6691"><title>entity gender: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="263.57,216.00 267.57,220.00 263.57,224.00 259.57,220.00" data-series="entity" data-panel="sibling" data-row="health_insurance_number" data-x="0.6691"><title>entity health_insurance_number: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="263.57,232.00 267.57,236.00 263.57,240.00 259.57,236.00" data-series="entity" data-panel="sibling" data-row="mac_address" data-x="0.6691"><title>entity mac_address: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="260.33,248.00 264.33,252.00 260.33,256.00 256.33,252.00" data-series="entity" data-panel="sibling" data-row="person_name" data-x="0.6213"><title>entity person_name: sibling weight 0.6213</title></polygon>
+<polygon class="mark dot s3" points="263.57,264.00 267.57,268.00 263.57,272.00 259.57,268.00" data-series="entity" data-panel="sibling" data-row="phone_number" data-x="0.6691"><title>entity phone_number: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="271.62,280.00 275.62,284.00 271.62,288.00 267.62,284.00" data-series="entity" data-panel="sibling" data-row="pin" data-x="0.7878"><title>entity pin: sibling weight 0.7878</title></polygon>
+<polygon class="mark dot s3" points="263.57,296.00 267.57,300.00 263.57,304.00 259.57,300.00" data-series="entity" data-panel="sibling" data-row="political_opinion" data-x="0.6691"><title>entity political_opinion: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="271.62,312.00 275.62,316.00 271.62,320.00 267.62,316.00" data-series="entity" data-panel="sibling" data-row="postal_address" data-x="0.7878"><title>entity postal_address: sibling weight 0.7878</title></polygon>
+<polygon class="mark dot s3" points="271.62,328.00 275.62,332.00 271.62,336.00 267.62,332.00" data-series="entity" data-panel="sibling" data-row="postal_code" data-x="0.7878"><title>entity postal_code: sibling weight 0.7878</title></polygon>
+<polygon class="mark dot s3" points="263.57,344.00 267.57,348.00 263.57,352.00 259.57,348.00" data-series="entity" data-panel="sibling" data-row="religion" data-x="0.6691"><title>entity religion: sibling weight 0.6691</title></polygon>
+<polygon class="mark dot s3" points="263.57,360.00 267.57,364.00 263.57,368.00 259.57,364.00" data-series="entity" data-panel="sibling" data-row="us_ssn" data-x="0.6691"><title>entity us_ssn: sibling weight 0.6691</title></polygon>
+<path class="grid" d="M340.67 60.00H422.00"/>
+<path class="grid" d="M340.67 76.00H422.00"/>
+<path class="grid" d="M340.67 92.00H422.00"/>
+<path class="grid" d="M340.67 108.00H422.00"/>
+<path class="grid" d="M340.67 124.00H422.00"/>
+<path class="grid" d="M340.67 140.00H422.00"/>
+<path class="grid" d="M340.67 156.00H422.00"/>
+<path class="grid" d="M340.67 172.00H422.00"/>
+<path class="grid" d="M340.67 188.00H422.00"/>
+<path class="grid" d="M340.67 204.00H422.00"/>
+<path class="grid" d="M340.67 220.00H422.00"/>
+<path class="grid" d="M340.67 236.00H422.00"/>
+<path class="grid" d="M340.67 252.00H422.00"/>
+<path class="grid" d="M340.67 268.00H422.00"/>
+<path class="grid" d="M340.67 284.00H422.00"/>
+<path class="grid" d="M340.67 300.00H422.00"/>
+<path class="grid" d="M340.67 316.00H422.00"/>
+<path class="grid" d="M340.67 332.00H422.00"/>
+<path class="grid" d="M340.67 348.00H422.00"/>
+<path class="grid" d="M340.67 364.00H422.00"/>
+<path class="grid" d="M347.44 52.00V372.00"/>
+<text class="tick small" x="347.44" y="386.00" text-anchor="middle">0.5</text>
+<path class="grid" d="M381.33 52.00V372.00"/>
+<text class="tick small" x="381.33" y="386.00" text-anchor="middle">1.0</text>
+<path class="grid" d="M415.22 52.00V372.00"/>
+<text class="tick small" x="415.22" y="386.00" text-anchor="middle">1.5</text>
+<path class="axis" d="M340.67 372.00H422.00"/>
+<path class="rule" d="M381.33 52.00V372.00"/>
+<circle class="mark dot s1" cx="380.17" cy="60.00" r="4" data-series="pooled" data-panel="words" data-row="every field" data-x="0.9828"><title>pooled every field: words weight 0.9828</title></circle>
+<rect class="mark dot s2" x="376.17" y="72.00" width="8" height="8" data-series="group" data-panel="words" data-row="credential (group)" data-x="0.9828"><title>group credential (group): words weight 0.9828</title></rect>
+<rect class="mark dot s2" x="376.17" y="88.00" width="8" height="8" data-series="group" data-panel="words" data-row="financial (group)" data-x="0.9828"><title>group financial (group): words weight 0.9828</title></rect>
+<rect class="mark dot s2" x="376.17" y="104.00" width="8" height="8" data-series="group" data-panel="words" data-row="location (group)" data-x="0.9828"><title>group location (group): words weight 0.9828</title></rect>
+<rect class="mark dot s2" x="375.73" y="120.00" width="8" height="8" data-series="group" data-panel="words" data-row="personal (group)" data-x="0.9764"><title>group personal (group): words weight 0.9764</title></rect>
+<polygon class="mark dot s3" points="379.73,136.00 383.73,140.00 379.73,144.00 375.73,140.00" data-series="entity" data-panel="words" data-row="biometric_data" data-x="0.9764"><title>entity biometric_data: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="380.17,152.00 384.17,156.00 380.17,160.00 376.17,156.00" data-series="entity" data-panel="words" data-row="card_security_code" data-x="0.9828"><title>entity card_security_code: words weight 0.9828</title></polygon>
+<polygon class="mark dot s3" points="379.73,168.00 383.73,172.00 379.73,176.00 375.73,172.00" data-series="entity" data-panel="words" data-row="email_address" data-x="0.9764"><title>entity email_address: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="379.73,184.00 383.73,188.00 379.73,192.00 375.73,188.00" data-series="entity" data-panel="words" data-row="employment_status" data-x="0.9764"><title>entity employment_status: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="380.63,200.00 384.63,204.00 380.63,208.00 376.63,204.00" data-series="entity" data-panel="words" data-row="gender" data-x="0.9896"><title>entity gender: words weight 0.9896</title></polygon>
+<polygon class="mark dot s3" points="379.73,216.00 383.73,220.00 379.73,224.00 375.73,220.00" data-series="entity" data-panel="words" data-row="health_insurance_number" data-x="0.9764"><title>entity health_insurance_number: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="379.73,232.00 383.73,236.00 379.73,240.00 375.73,236.00" data-series="entity" data-panel="words" data-row="mac_address" data-x="0.9764"><title>entity mac_address: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="379.73,248.00 383.73,252.00 379.73,256.00 375.73,252.00" data-series="entity" data-panel="words" data-row="person_name" data-x="0.9764"><title>entity person_name: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="379.73,264.00 383.73,268.00 379.73,272.00 375.73,268.00" data-series="entity" data-panel="words" data-row="phone_number" data-x="0.9764"><title>entity phone_number: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="380.17,280.00 384.17,284.00 380.17,288.00 376.17,284.00" data-series="entity" data-panel="words" data-row="pin" data-x="0.9828"><title>entity pin: words weight 0.9828</title></polygon>
+<polygon class="mark dot s3" points="379.73,296.00 383.73,300.00 379.73,304.00 375.73,300.00" data-series="entity" data-panel="words" data-row="political_opinion" data-x="0.9764"><title>entity political_opinion: words weight 0.9764</title></polygon>
+<polygon class="mark dot s3" points="380.17,312.00 384.17,316.00 380.17,320.00 376.17,316.00" data-series="entity" data-panel="words" data-row="postal_address" data-x="0.9828"><title>entity postal_address: words weight 0.9828</title></polygon>
+<polygon class="mark dot s3" points="380.17,328.00 384.17,332.00 380.17,336.00 376.17,332.00" data-series="entity" data-panel="words" data-row="postal_code" data-x="0.9828"><title>entity postal_code: words weight 0.9828</title></polygon>
+<polygon class="mark dot s3" points="379.72,344.00 383.72,348.00 379.72,352.00 375.72,348.00" data-series="entity" data-panel="words" data-row="religion" data-x="0.9762"><title>entity religion: words weight 0.9762</title></polygon>
+<polygon class="mark dot s3" points="379.73,360.00 383.73,364.00 379.73,368.00 375.73,364.00" data-series="entity" data-panel="words" data-row="us_ssn" data-x="0.9764"><title>entity us_ssn: words weight 0.9764</title></polygon>
+<path class="grid" d="M436.00 60.00H517.33"/>
+<path class="grid" d="M436.00 76.00H517.33"/>
+<path class="grid" d="M436.00 92.00H517.33"/>
+<path class="grid" d="M436.00 108.00H517.33"/>
+<path class="grid" d="M436.00 124.00H517.33"/>
+<path class="grid" d="M436.00 140.00H517.33"/>
+<path class="grid" d="M436.00 156.00H517.33"/>
+<path class="grid" d="M436.00 172.00H517.33"/>
+<path class="grid" d="M436.00 188.00H517.33"/>
+<path class="grid" d="M436.00 204.00H517.33"/>
+<path class="grid" d="M436.00 220.00H517.33"/>
+<path class="grid" d="M436.00 236.00H517.33"/>
+<path class="grid" d="M436.00 252.00H517.33"/>
+<path class="grid" d="M436.00 268.00H517.33"/>
+<path class="grid" d="M436.00 284.00H517.33"/>
+<path class="grid" d="M436.00 300.00H517.33"/>
+<path class="grid" d="M436.00 316.00H517.33"/>
+<path class="grid" d="M436.00 332.00H517.33"/>
+<path class="grid" d="M436.00 348.00H517.33"/>
+<path class="grid" d="M436.00 364.00H517.33"/>
+<path class="grid" d="M442.78 52.00V372.00"/>
+<text class="tick small" x="442.78" y="386.00" text-anchor="middle">0.5</text>
+<path class="grid" d="M476.67 52.00V372.00"/>
+<text class="tick small" x="476.67" y="386.00" text-anchor="middle">1.0</text>
+<path class="grid" d="M510.56 52.00V372.00"/>
+<text class="tick small" x="510.56" y="386.00" text-anchor="middle">1.5</text>
+<path class="axis" d="M436.00 372.00H517.33"/>
+<path class="rule" d="M476.67 52.00V372.00"/>
+<circle class="mark dot s1" cx="478.84" cy="60.00" r="4" data-series="pooled" data-panel="backs" data-row="every field" data-x="1.0320"><title>pooled every field: backs weight 1.032</title></circle>
+<rect class="mark dot s2" x="474.84" y="72.00" width="8" height="8" data-series="group" data-panel="backs" data-row="credential (group)" data-x="1.0320"><title>group credential (group): backs weight 1.032</title></rect>
+<rect class="mark dot s2" x="474.84" y="88.00" width="8" height="8" data-series="group" data-panel="backs" data-row="financial (group)" data-x="1.0320"><title>group financial (group): backs weight 1.032</title></rect>
+<rect class="mark dot s2" x="474.88" y="104.00" width="8" height="8" data-series="group" data-panel="backs" data-row="location (group)" data-x="1.0327"><title>group location (group): backs weight 1.0327</title></rect>
+<rect class="mark dot s2" x="477.05" y="120.00" width="8" height="8" data-series="group" data-panel="backs" data-row="personal (group)" data-x="1.0647"><title>group personal (group): backs weight 1.0647</title></rect>
+<polygon class="mark dot s3" points="481.05,136.00 485.05,140.00 481.05,144.00 477.05,140.00" data-series="entity" data-panel="backs" data-row="biometric_data" data-x="1.0647"><title>entity biometric_data: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="478.84,152.00 482.84,156.00 478.84,160.00 474.84,156.00" data-series="entity" data-panel="backs" data-row="card_security_code" data-x="1.0320"><title>entity card_security_code: backs weight 1.032</title></polygon>
+<polygon class="mark dot s3" points="481.05,168.00 485.05,172.00 481.05,176.00 477.05,172.00" data-series="entity" data-panel="backs" data-row="email_address" data-x="1.0647"><title>entity email_address: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="481.05,184.00 485.05,188.00 481.05,192.00 477.05,188.00" data-series="entity" data-panel="backs" data-row="employment_status" data-x="1.0647"><title>entity employment_status: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="481.10,200.00 485.10,204.00 481.10,208.00 477.10,204.00" data-series="entity" data-panel="backs" data-row="gender" data-x="1.0654"><title>entity gender: backs weight 1.0654</title></polygon>
+<polygon class="mark dot s3" points="481.05,216.00 485.05,220.00 481.05,224.00 477.05,220.00" data-series="entity" data-panel="backs" data-row="health_insurance_number" data-x="1.0647"><title>entity health_insurance_number: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="481.05,232.00 485.05,236.00 481.05,240.00 477.05,236.00" data-series="entity" data-panel="backs" data-row="mac_address" data-x="1.0647"><title>entity mac_address: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="481.05,248.00 485.05,252.00 481.05,256.00 477.05,252.00" data-series="entity" data-panel="backs" data-row="person_name" data-x="1.0647"><title>entity person_name: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="481.05,264.00 485.05,268.00 481.05,272.00 477.05,268.00" data-series="entity" data-panel="backs" data-row="phone_number" data-x="1.0647"><title>entity phone_number: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="478.84,280.00 482.84,284.00 478.84,288.00 474.84,284.00" data-series="entity" data-panel="backs" data-row="pin" data-x="1.0320"><title>entity pin: backs weight 1.032</title></polygon>
+<polygon class="mark dot s3" points="481.05,296.00 485.05,300.00 481.05,304.00 477.05,300.00" data-series="entity" data-panel="backs" data-row="political_opinion" data-x="1.0647"><title>entity political_opinion: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="478.88,312.00 482.88,316.00 478.88,320.00 474.88,316.00" data-series="entity" data-panel="backs" data-row="postal_address" data-x="1.0327"><title>entity postal_address: backs weight 1.0327</title></polygon>
+<polygon class="mark dot s3" points="478.88,328.00 482.88,332.00 478.88,336.00 474.88,332.00" data-series="entity" data-panel="backs" data-row="postal_code" data-x="1.0327"><title>entity postal_code: backs weight 1.0327</title></polygon>
+<polygon class="mark dot s3" points="481.05,344.00 485.05,348.00 481.05,352.00 477.05,348.00" data-series="entity" data-panel="backs" data-row="religion" data-x="1.0647"><title>entity religion: backs weight 1.0647</title></polygon>
+<polygon class="mark dot s3" points="481.05,360.00 485.05,364.00 481.05,368.00 477.05,364.00" data-series="entity" data-panel="backs" data-row="us_ssn" data-x="1.0647"><title>entity us_ssn: backs weight 1.0647</title></polygon>
+<path class="grid" d="M531.33 60.00H612.67"/>
+<path class="grid" d="M531.33 76.00H612.67"/>
+<path class="grid" d="M531.33 92.00H612.67"/>
+<path class="grid" d="M531.33 108.00H612.67"/>
+<path class="grid" d="M531.33 124.00H612.67"/>
+<path class="grid" d="M531.33 140.00H612.67"/>
+<path class="grid" d="M531.33 156.00H612.67"/>
+<path class="grid" d="M531.33 172.00H612.67"/>
+<path class="grid" d="M531.33 188.00H612.67"/>
+<path class="grid" d="M531.33 204.00H612.67"/>
+<path class="grid" d="M531.33 220.00H612.67"/>
+<path class="grid" d="M531.33 236.00H612.67"/>
+<path class="grid" d="M531.33 252.00H612.67"/>
+<path class="grid" d="M531.33 268.00H612.67"/>
+<path class="grid" d="M531.33 284.00H612.67"/>
+<path class="grid" d="M531.33 300.00H612.67"/>
+<path class="grid" d="M531.33 316.00H612.67"/>
+<path class="grid" d="M531.33 332.00H612.67"/>
+<path class="grid" d="M531.33 348.00H612.67"/>
+<path class="grid" d="M531.33 364.00H612.67"/>
+<path class="grid" d="M538.11 52.00V372.00"/>
+<text class="tick small" x="538.11" y="386.00" text-anchor="middle">0.5</text>
+<path class="grid" d="M572.00 52.00V372.00"/>
+<text class="tick small" x="572.00" y="386.00" text-anchor="middle">1.0</text>
+<path class="grid" d="M605.89 52.00V372.00"/>
+<text class="tick small" x="605.89" y="386.00" text-anchor="middle">1.5</text>
+<path class="axis" d="M531.33 372.00H612.67"/>
+<path class="rule" d="M572.00 52.00V372.00"/>
+<circle class="mark dot s1" cx="591.91" cy="60.00" r="4" data-series="pooled" data-panel="values" data-row="every field" data-x="1.2938"><title>pooled every field: values weight 1.2938</title></circle>
+<rect class="mark dot s2" x="562.74" y="72.00" width="8" height="8" data-series="group" data-panel="values" data-row="credential (group)" data-x="0.9224"><title>group credential (group): values weight 0.9224</title></rect>
+<rect class="mark dot s2" x="587.66" y="88.00" width="8" height="8" data-series="group" data-panel="values" data-row="financial (group)" data-x="1.2901"><title>group financial (group): values weight 1.2901</title></rect>
+<rect class="mark dot s2" x="587.83" y="104.00" width="8" height="8" data-series="group" data-panel="values" data-row="location (group)" data-x="1.2926"><title>group location (group): values weight 1.2926</title></rect>
+<rect class="mark dot s2" x="593.78" y="120.00" width="8" height="8" data-series="group" data-panel="values" data-row="personal (group)" data-x="1.3803"><title>group personal (group): values weight 1.3803</title></rect>
+<polygon class="mark dot s3" points="597.78,136.00 601.78,140.00 597.78,144.00 593.78,140.00" data-series="entity" data-panel="values" data-row="biometric_data" data-x="1.3803"><title>entity biometric_data: values weight 1.3803</title></polygon>
+<polygon class="mark dot s3" points="591.66,152.00 595.66,156.00 591.66,160.00 587.66,156.00" data-series="entity" data-panel="values" data-row="card_security_code" data-x="1.2901"><title>entity card_security_code: values weight 1.2901</title></polygon>
+<polygon class="mark dot s3" points="587.70,168.00 591.70,172.00 587.70,176.00 583.70,172.00" data-series="entity" data-panel="values" data-row="email_address" data-x="1.2316"><title>entity email_address: values weight 1.2316</title></polygon>
+<polygon class="mark dot s3" points="597.78,184.00 601.78,188.00 597.78,192.00 593.78,188.00" data-series="entity" data-panel="values" data-row="employment_status" data-x="1.3803"><title>entity employment_status: values weight 1.3803</title></polygon>
+<polygon class="mark dot s3" points="597.76,200.00 601.76,204.00 597.76,208.00 593.76,204.00" data-series="entity" data-panel="values" data-row="gender" data-x="1.3800"><title>entity gender: values weight 1.38</title></polygon>
+<polygon class="mark dot s3" points="597.78,216.00 601.78,220.00 597.78,224.00 593.78,220.00" data-series="entity" data-panel="values" data-row="health_insurance_number" data-x="1.3803"><title>entity health_insurance_number: values weight 1.3803</title></polygon>
+<polygon class="mark dot s3" points="597.64,232.00 601.64,236.00 597.64,240.00 593.64,236.00" data-series="entity" data-panel="values" data-row="mac_address" data-x="1.3783"><title>entity mac_address: values weight 1.3783</title></polygon>
+<polygon class="mark dot s3" points="597.74,248.00 601.74,252.00 597.74,256.00 593.74,252.00" data-series="entity" data-panel="values" data-row="person_name" data-x="1.3797"><title>entity person_name: values weight 1.3797</title></polygon>
+<polygon class="mark dot s3" points="603.39,264.00 607.39,268.00 603.39,272.00 599.39,268.00" data-series="entity" data-panel="values" data-row="phone_number" data-x="1.4632"><title>entity phone_number: values weight 1.4632</title></polygon>
+<polygon class="mark dot s3" points="566.74,280.00 570.74,284.00 566.74,288.00 562.74,284.00" data-series="entity" data-panel="values" data-row="pin" data-x="0.9224"><title>entity pin: values weight 0.9224</title></polygon>
+<polygon class="mark dot s3" points="597.78,296.00 601.78,300.00 597.78,304.00 593.78,300.00" data-series="entity" data-panel="values" data-row="political_opinion" data-x="1.3803"><title>entity political_opinion: values weight 1.3803</title></polygon>
+<polygon class="mark dot s3" points="594.96,312.00 598.96,316.00 594.96,320.00 590.96,316.00" data-series="entity" data-panel="values" data-row="postal_address" data-x="1.3387"><title>entity postal_address: values weight 1.3387</title></polygon>
+<polygon class="mark dot s3" points="584.32,328.00 588.32,332.00 584.32,336.00 580.32,332.00" data-series="entity" data-panel="values" data-row="postal_code" data-x="1.1817"><title>entity postal_code: values weight 1.1817</title></polygon>
+<polygon class="mark dot s3" points="597.78,344.00 601.78,348.00 597.78,352.00 593.78,348.00" data-series="entity" data-panel="values" data-row="religion" data-x="1.3803"><title>entity religion: values weight 1.3803</title></polygon>
+<polygon class="mark dot s3" points="597.64,360.00 601.64,364.00 597.64,368.00 593.64,364.00" data-series="entity" data-panel="values" data-row="us_ssn" data-x="1.3783"><title>entity us_ssn: values weight 1.3783</title></polygon>
+<path class="grid" d="M626.67 60.00H708.00"/>
+<path class="grid" d="M626.67 76.00H708.00"/>
+<path class="grid" d="M626.67 92.00H708.00"/>
+<path class="grid" d="M626.67 108.00H708.00"/>
+<path class="grid" d="M626.67 124.00H708.00"/>
+<path class="grid" d="M626.67 140.00H708.00"/>
+<path class="grid" d="M626.67 156.00H708.00"/>
+<path class="grid" d="M626.67 172.00H708.00"/>
+<path class="grid" d="M626.67 188.00H708.00"/>
+<path class="grid" d="M626.67 204.00H708.00"/>
+<path class="grid" d="M626.67 220.00H708.00"/>
+<path class="grid" d="M626.67 236.00H708.00"/>
+<path class="grid" d="M626.67 252.00H708.00"/>
+<path class="grid" d="M626.67 268.00H708.00"/>
+<path class="grid" d="M626.67 284.00H708.00"/>
+<path class="grid" d="M626.67 300.00H708.00"/>
+<path class="grid" d="M626.67 316.00H708.00"/>
+<path class="grid" d="M626.67 332.00H708.00"/>
+<path class="grid" d="M626.67 348.00H708.00"/>
+<path class="grid" d="M626.67 364.00H708.00"/>
+<path class="grid" d="M633.44 52.00V372.00"/>
+<text class="tick small" x="633.44" y="386.00" text-anchor="middle">-1.5</text>
+<path class="grid" d="M667.33 52.00V372.00"/>
+<text class="tick small" x="667.33" y="386.00" text-anchor="middle">-1.0</text>
+<path class="grid" d="M701.22 52.00V372.00"/>
+<text class="tick small" x="701.22" y="386.00" text-anchor="middle">-0.5</text>
+<path class="axis" d="M626.67 372.00H708.00"/>
+<circle class="mark dot s1 hollow" cx="667.33" cy="60.00" r="4" data-series="pooled" data-panel="lowers" data-row="every field" data-x="-1.0000"><title>pooled every field: lowers weight -1</title></circle>
+<rect class="mark dot s2 hollow" x="663.33" y="72.00" width="8" height="8" data-series="group" data-panel="lowers" data-row="credential (group)" data-x="-1.0000"><title>group credential (group): lowers weight -1</title></rect>
+<rect class="mark dot s2 hollow" x="663.33" y="88.00" width="8" height="8" data-series="group" data-panel="lowers" data-row="financial (group)" data-x="-1.0000"><title>group financial (group): lowers weight -1</title></rect>
+<rect class="mark dot s2 hollow" x="663.33" y="104.00" width="8" height="8" data-series="group" data-panel="lowers" data-row="location (group)" data-x="-1.0000"><title>group location (group): lowers weight -1</title></rect>
+<rect class="mark dot s2 hollow" x="663.33" y="120.00" width="8" height="8" data-series="group" data-panel="lowers" data-row="personal (group)" data-x="-1.0000"><title>group personal (group): lowers weight -1</title></rect>
+<polygon class="mark dot s3 hollow" points="667.33,136.00 671.33,140.00 667.33,144.00 663.33,140.00" data-series="entity" data-panel="lowers" data-row="biometric_data" data-x="-1.0000"><title>entity biometric_data: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,152.00 671.33,156.00 667.33,160.00 663.33,156.00" data-series="entity" data-panel="lowers" data-row="card_security_code" data-x="-1.0000"><title>entity card_security_code: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,168.00 671.33,172.00 667.33,176.00 663.33,172.00" data-series="entity" data-panel="lowers" data-row="email_address" data-x="-1.0000"><title>entity email_address: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,184.00 671.33,188.00 667.33,192.00 663.33,188.00" data-series="entity" data-panel="lowers" data-row="employment_status" data-x="-1.0000"><title>entity employment_status: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,200.00 671.33,204.00 667.33,208.00 663.33,204.00" data-series="entity" data-panel="lowers" data-row="gender" data-x="-1.0000"><title>entity gender: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,216.00 671.33,220.00 667.33,224.00 663.33,220.00" data-series="entity" data-panel="lowers" data-row="health_insurance_number" data-x="-1.0000"><title>entity health_insurance_number: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,232.00 671.33,236.00 667.33,240.00 663.33,236.00" data-series="entity" data-panel="lowers" data-row="mac_address" data-x="-1.0000"><title>entity mac_address: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,248.00 671.33,252.00 667.33,256.00 663.33,252.00" data-series="entity" data-panel="lowers" data-row="person_name" data-x="-1.0000"><title>entity person_name: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,264.00 671.33,268.00 667.33,272.00 663.33,268.00" data-series="entity" data-panel="lowers" data-row="phone_number" data-x="-1.0000"><title>entity phone_number: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,280.00 671.33,284.00 667.33,288.00 663.33,284.00" data-series="entity" data-panel="lowers" data-row="pin" data-x="-1.0000"><title>entity pin: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,296.00 671.33,300.00 667.33,304.00 663.33,300.00" data-series="entity" data-panel="lowers" data-row="political_opinion" data-x="-1.0000"><title>entity political_opinion: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,312.00 671.33,316.00 667.33,320.00 663.33,316.00" data-series="entity" data-panel="lowers" data-row="postal_address" data-x="-1.0000"><title>entity postal_address: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,328.00 671.33,332.00 667.33,336.00 663.33,332.00" data-series="entity" data-panel="lowers" data-row="postal_code" data-x="-1.0000"><title>entity postal_code: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,344.00 671.33,348.00 667.33,352.00 663.33,348.00" data-series="entity" data-panel="lowers" data-row="religion" data-x="-1.0000"><title>entity religion: lowers weight -1</title></polygon>
+<polygon class="mark dot s3 hollow" points="667.33,360.00 671.33,364.00 667.33,368.00 663.33,364.00" data-series="entity" data-panel="lowers" data-row="us_ssn" data-x="-1.0000"><title>entity us_ssn: lowers weight -1</title></polygon>
+<text class="tick panel small" x="190.67" y="42.00" text-anchor="middle">name</text>
+<text class="tick panel small" x="286.00" y="42.00" text-anchor="middle">sibling</text>
+<text class="tick panel small" x="381.33" y="42.00" text-anchor="middle">words</text>
+<text class="tick panel small" x="476.67" y="42.00" text-anchor="middle">backs</text>
+<text class="tick panel small" x="572.00" y="42.00" text-anchor="middle">values</text>
+<text class="tick panel small" x="667.33" y="42.00" text-anchor="middle">lowers (fixed)</text>
+<text class="axis-name" x="429.00" y="404.00" text-anchor="middle">Weight of the kind of evidence</text>
+<circle class="dot s1" cx="164.00" cy="16.00" r="5"/>
+<text class="legend" x="186.00" y="20.00" text-anchor="start">pooled</text>
+<rect class="dot s2" x="265.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="292.00" y="20.00" text-anchor="start">group</text>
+<polygon class="dot s3" points="369.00,11.00 374.00,16.00 369.00,21.00 364.00,16.00"/>
+<text class="legend" x="391.00" y="20.00" text-anchor="start">entity</text>
+<path class="rule" d="M461.00 16.00H489.00"/>
+<text class="legend" x="497.00" y="20.00" text-anchor="start">weight 1</text>
+<circle class="dot s1 hollow" cx="595.00" cy="16.00" r="5"/>
+<text class="legend" x="617.00" y="20.00" text-anchor="start">fixed, not fitted</text>
+</g>
+</svg>

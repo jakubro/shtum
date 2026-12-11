@@ -53,9 +53,8 @@ def convert(source: Path) -> tuple[Outputs, dict[str, object]]:
 
     if found != len(labels) + len(languages):
         missing = len(labels) + len(languages) - found
-        message = f"schemapile: {missing} labelled columns are not in the pinned file"
 
-        raise SystemExit(message)
+        raise SystemExit(f"schemapile: {missing} labelled columns are not in the pinned file")
 
     conversion = {
         "labels": "assigned by an LLM (Claude) from each column's name, type and siblings",

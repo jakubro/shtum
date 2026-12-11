@@ -45,9 +45,9 @@ class Weights:
                 or weighs["lowers"] > 0
                 or any(w < 0 for kind, w in weighs.items() if kind != "lowers")
             ):
-                message = f"weights {name!r} must give each of {list(KINDS)} a finite weight of its sign: {dict(weighs)}"
-
-                raise ValueError(message)
+                raise ValueError(
+                    f"weights {name!r} must give each of {list(KINDS)} a finite weight of its sign: {dict(weighs)}",
+                )
 
     @classmethod
     def shipped(cls) -> Weights:

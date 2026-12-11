@@ -41,11 +41,9 @@ def pack(ranks_file: bytes) -> bytes:
         token, rank = line.split()
 
         if int(rank) != expected:
-            message = (
-                f"rank {int(rank)} where {expected} was expected; the ranks must be contiguous"
+            raise ValueError(
+                f"rank {int(rank)} where {expected} was expected; the ranks must be contiguous",
             )
-
-            raise ValueError(message)
 
         tokens.append(base64.b64decode(token))
 
@@ -104,9 +102,7 @@ def _fetch(url: str, sha256: str) -> bytes:
         body = response.read()
 
     if hashlib.sha256(body).hexdigest() != sha256:
-        message = f"{url}: sha256 does not match the pinned {sha256}; nothing written"
-
-        raise SystemExit(message)
+        raise SystemExit(f"{url}: sha256 does not match the pinned {sha256}; nothing written")
 
     return body
 

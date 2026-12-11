@@ -13,6 +13,7 @@ The base install runs the whole path in [from a value to a finding, from a field
 | `ner` | Value detectors | `gliner`, which brings `torch`, `transformers` and others | `nvidia/gliner-PII`, fetched once by a command | `gliner` Apache-2.0; the model, the NVIDIA Open Model License |
 | `presidio` | Value detectors | `presidio-analyzer`, which brings `spacy` and others, and `tldextract` | None | MIT, BSD-3-Clause |
 | `kingfisher` | Value detectors | `kingfisher-secret-scanner` | None | Apache-2.0 |
+| `all` | Every stage above | The packages of every extra above | `nvidia/gliner-PII`, fetched once by a command, as for `ner` | Those of the extras above |
 | none (`LocalModel`) | Adjudication | Nothing | A model the caller serves on the same machine | The model's own |
 
 ## frames
@@ -29,7 +30,7 @@ Each adds a reader for one file format to `shtum scan` and `shtum.readers.read`:
 
 ## ner
 
-`NER` is a value detector that reads free text with a local model. It finds person names, street addresses and the special categories of personal data (health, religion, political opinion, sexual orientation, ethnicity and biometric data), and a finding scores the model's confidence. It joins a scanner's built-in set with `Scanner([*Scanner().detectors, NER()])`, and its findings go through the same overlap resolution as every other detector's.
+`NER` is a value detector that reads free text with a local model. It finds person names, street addresses and the special categories of personal data (health, religion, political opinion, sexual orientation, ethnicity and biometric data), and a finding scores the model's confidence. It joins a scanner's built-in set with `Scanner([*Scanner().detectors, NER()])`, or `shtum scan` through `use = "ner"` in a [config file](../CONFIG.md#detectors), and its findings go through the same overlap resolution as every other detector's.
 
 | | |
 |---|---|
@@ -41,7 +42,7 @@ Each adds a reader for one file format to `shtum scan` and `shtum.readers.read`:
 | Network | shtum never downloads the model on its own. The command is the only thing that does |
 | Training data | The model's card names Nemotron-PII as its training dataset |
 
-The last row bears on [reading the accuracy page](accuracy.md): shtum's `nemotron-pii` figures for this extra are measured on data from its model's training distribution. To take the CPU build of PyTorch rather than the CUDA one, `pip install "shtum[ner]" --extra-index-url https://download.pytorch.org/whl/cpu` installs it.
+The last row bears on [reading the accuracy page](accuracy.md): shtum's `nemotron-pii` figures for this extra are measured on data from its model's training distribution. To take the CPU build of PyTorch rather than the CUDA one, `pip install "shtum[ner]" --extra-index-url https://download.pytorch.org/whl/cpu` installs it, and `shtum[all]` takes the same flag.
 
 ## presidio
 

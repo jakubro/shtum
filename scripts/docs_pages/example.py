@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from functools import cache
 from itertools import pairwise
+from typing import NamedTuple
 
 from shtum import Field, FieldDetector, FieldVerdict, Scanner, Signal, Taxonomy
 from shtum.classify import Calibration, Weights, evidence_kind
+from shtum.classify.calibration import calibration_group
+from . import curve_charts
 from .fixed import constant
-from .tables import code, number, table
+from .tables import code, figure, number, table
 
 
 SCANNER = Scanner()
@@ -21,29 +25,101 @@ CUSTOMERS = (
     Field(("crm", "customers", "first_name"), ("Ana", "Li")),
     Field(("crm", "customers", "plan"), ("pro", "free")),
 )
+SHOWN = (1, 0)
+SUMS_CHARTS = {
+    index: f"how-it-works/numbers-sums-{CUSTOMERS[index].path[-1].replace('_', '-')}.svg"
+    for index in SHOWN
+}
+SIBLINGS_CHART = "how-it-works/numbers-siblings.svg"
+SIBLINGS_TITLE = "A column called name reads a higher score as each sibling is added"
+
+
+class _Column(NamedTuple):
+    target: Field
+    beside: Sequence[Field]
+    entity: str
+    rows: list[tuple[str, ...]]
+    pieces: list[curve_charts.Contribution]
+    fused: float
+    score: float
 
 
 def sums() -> str:
     """Return the sums of two columns' evidence and how each sum reads off its curve."""
 
-    verdicts = SCANNER.classify(CUSTOMERS)
-
-    return "\n\n".join(
-        _sum(CUSTOMERS[index], [f for f in CUSTOMERS if f is not CUSTOMERS[index]], verdicts[index])
-        for index in (1, 0)
-    )
+    return "\n\n".join(_sum(index) for index in SHOWN)
 
 
 def siblings() -> str:
-    """Return a bare `name` column's fused and calibrated score beside no, one and two siblings."""
+    """Return a bare `name` column's chart beside no, one and two siblings, figures folded below."""
 
+    rows = [
+        (
+            code(f.path[-1] for f in beside) or "none",
+            number(fused),
+            number(calibrated),
+            f"`{entity}`" if entity else "none",
+        )
+        for beside, fused, calibrated, entity in _walk()
+    ]
+    body = table(["Siblings beside `name`", "Fused score", "Calibrated score", "Verdict"], rows)
+
+    return figure(
+        SIBLINGS_TITLE,
+        SIBLINGS_CHART.rpartition("/")[2],
+        "The figures the chart draws",
+        body,
+    )
+
+
+def siblings_figure() -> str:
+    """Return the `person_name` curve's SVG with a bare `name` column's score per sibling count."""
+
+    states = [
+        curve_charts.State(
+            ", ".join(f.path[-1] for f in beside) or "no siblings",
+            fused,
+            calibrated,
+            entity or "none",
+        )
+        for beside, fused, calibrated, entity in _walk()
+    ]
+
+    return curve_charts.walk_chart(
+        SIBLINGS_TITLE,
+        "person_name",
+        states,
+        _line("person_name"),
+        constant("shtum.classify", "_THRESHOLD"),
+    )
+
+
+def sums_figure_of(index: int) -> str:
+    """Return the SVG of one shown column's contributions adding up, read off its entity's curve."""
+
+    column = _columns()[index]
+    name = column.target.path[-1]
+
+    return curve_charts.example_chart(
+        f"{name}: contributions add up to a fused score, read off the {column.entity} curve",
+        column.entity,
+        column.pieces,
+        column.fused,
+        column.score,
+        _line(column.entity),
+        constant("shtum.classify", "_THRESHOLD"),
+    )
+
+
+@cache
+def _walk() -> list[tuple[tuple[Field, ...], float, float, str | None]]:
     name = Field(("shop", "contacts", "name"), ("Ana Ruiz", "Li Wei"))
     email = Field(("shop", "contacts", "email"), ("ana.ruiz@example.com",))
     phone = Field(("shop", "contacts", "phone"), ("+44 20 7946 0958",))
     threshold = constant("shtum.classify", "_THRESHOLD")
     weighs = WEIGHTS.of("person_name", TAXONOMY)
     chain = {"person_name", *TAXONOMY.ancestors("person_name")}
-    rows = []
+    found = []
 
     for beside in ((), (email,), (email, phone)):
         verdict = SCANNER.classify([name, *beside])[0]
@@ -53,16 +129,9 @@ def siblings() -> str:
 
         assert (verdict.entity == "person_name") == (calibrated >= threshold)
 
-        rows.append(
-            (
-                code(f.path[-1] for f in beside) or "none",
-                number(fused),
-                number(calibrated),
-                f"`{verdict.entity}`" if verdict.entity else "none",
-            ),
-        )
+        found.append((beside, fused, calibrated, verdict.entity))
 
-    return table(["Siblings beside `name`", "Fused score", "Calibrated score", "Verdict"], rows)
+    return found
 
 
 def interpolation() -> str:
@@ -89,7 +158,61 @@ def interpolation() -> str:
     )
 
 
-def _sum(target: Field, beside: Sequence[Field], verdict: FieldVerdict) -> str:
+@cache
+def _columns() -> dict[int, _Column]:
+    verdicts = SCANNER.classify(CUSTOMERS)
+
+    return {
+        index: _column(
+            CUSTOMERS[index],
+            [f for f in CUSTOMERS if f is not CUSTOMERS[index]],
+            verdicts[index],
+        )
+        for index in SHOWN
+    }
+
+
+def _line(entity: str) -> curve_charts.Line:
+    group = CALIBRATION.groups.get(calibration_group(entity, TAXONOMY), ())
+    wider = [raw for raw, _ in (*group, *CALIBRATION.pooled)]
+
+    return curve_charts.Line(
+        "ordinary",
+        CALIBRATION.entities[entity],
+        lambda raw: CALIBRATION.score(entity, raw, TAXONOMY),
+        wider,
+        [],
+    )
+
+
+def _sum(index: int) -> str:
+    column = _columns()[index]
+    target, beside = column.target, column.beside
+    name = target.path[-1]
+    table_text = table(
+        ["Evidence", "What was read", "Amount", "Kind", "Weight", "Weight times amount"],
+        column.rows,
+    )
+    chart = SUMS_CHARTS[index]
+
+    return "\n\n".join(
+        [
+            figure(
+                f"{name}: contributions add up to a fused score, read off the {column.entity} curve",
+                chart.rpartition("/")[2],
+                f"The figures the chart draws for `{name}`",
+                table_text,
+            ),
+            (
+                f"`{name}` holds {code(map(str, target.values))}, beside "
+                f"{code(f.path[-1] for f in beside)}. "
+                + _reading(column.entity, column.fused, column.score)
+            ),
+        ],
+    )
+
+
+def _column(target: Field, beside: Sequence[Field], verdict: FieldVerdict) -> _Column:
     entity = verdict.entity
 
     assert entity is not None
@@ -98,13 +221,15 @@ def _sum(target: Field, beside: Sequence[Field], verdict: FieldVerdict) -> str:
     signals = {signal.detail: signal for signal in _signals(target, beside)}
     distinct = len(dict.fromkeys(target.values))
     rows = []
+    pieces = []
     fused = 0.0
 
     for piece in verdict.support:
         if piece.share is None:
             signal = signals[piece.detail or ""]
             kind, amount = evidence_kind(signal), abs(signal.score)
-            read = f"`{piece.detail}`"
+            read = piece.detail or ""
+            cell = f"`{read}`"
         else:
             best = max(
                 f.score
@@ -116,16 +241,18 @@ def _sum(target: Field, beside: Sequence[Field], verdict: FieldVerdict) -> str:
             read = (
                 f"{piece.distinct} of {distinct} distinct values hold it, best score {number(best)}"
             )
+            cell = read
 
         contribution = round(weighs[kind] * amount, 4)
 
         assert abs(contribution - piece.contribution) < 1e-9
 
         fused = round(fused + contribution, 4)
+        pieces.append(curve_charts.Contribution(kind, read, weighs[kind], amount, contribution))
         rows.append(
             (
                 f"`{piece.detector}`",
-                read,
+                cell,
                 number(amount),
                 f"`{kind}`",
                 number(weighs[kind]),
@@ -137,19 +264,7 @@ def _sum(target: Field, beside: Sequence[Field], verdict: FieldVerdict) -> str:
 
     assert abs(CALIBRATION.score(entity, fused, TAXONOMY) - verdict.score) < 1e-9
 
-    return "\n\n".join(
-        [
-            (
-                f"`{target.path[-1]}` holds {code(map(str, target.values))}, beside "
-                f"{code(f.path[-1] for f in beside)}."
-            ),
-            table(
-                ["Evidence", "What was read", "Amount", "Kind", "Weight", "Weight times amount"],
-                rows,
-            ),
-            _reading(entity, fused, verdict.score),
-        ],
-    )
+    return _Column(target, beside, entity, rows, pieces, fused, verdict.score)
 
 
 def _signals(target: Field, beside: Sequence[Field]) -> list[Signal]:

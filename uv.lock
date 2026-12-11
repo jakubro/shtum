@@ -2424,6 +2424,17 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+all = [
+    { name = "gliner" },
+    { name = "kingfisher-secret-scanner" },
+    { name = "narwhals" },
+    { name = "presidio-analyzer" },
+    { name = "pyarrow" },
+    { name = "python-calamine" },
+    { name = "ruamel-yaml" },
+    { name = "tiktoken" },
+    { name = "tldextract" },
+]
 dev = [
     { name = "deptry" },
     { name = "gliner" },
@@ -2481,43 +2492,52 @@ yaml = [
 requires-dist = [
     { name = "click", specifier = ">=8.5.0" },
     { name = "deptry", marker = "extra == 'dev'", specifier = ">=0.25.1" },
+    { name = "gliner", marker = "extra == 'all'", specifier = ">=0.2.29" },
     { name = "gliner", marker = "extra == 'dev'", specifier = ">=0.2.29" },
     { name = "gliner", marker = "extra == 'ner'", specifier = ">=0.2.29" },
     { name = "hypothesis", marker = "extra == 'dev'", specifier = ">=6.170.5" },
     { name = "import-linter", marker = "extra == 'dev'", specifier = ">=2.15" },
+    { name = "kingfisher-secret-scanner", marker = "extra == 'all'", specifier = ">=1.5.0" },
     { name = "kingfisher-secret-scanner", marker = "extra == 'dev'", specifier = ">=1.5.0" },
     { name = "kingfisher-secret-scanner", marker = "extra == 'kingfisher'", specifier = ">=1.5.0" },
     { name = "mutmut", marker = "extra == 'dev'", specifier = ">=3.8.0" },
+    { name = "narwhals", marker = "extra == 'all'", specifier = ">=2.27.1" },
     { name = "narwhals", marker = "extra == 'dev'", specifier = ">=2.27.1" },
     { name = "narwhals", marker = "extra == 'frames'", specifier = ">=2.27.1" },
     { name = "narwhals", marker = "extra == 'parquet'", specifier = ">=2.27.1" },
     { name = "pandas", marker = "extra == 'dev'", specifier = ">=3.1.0" },
     { name = "phonenumbers", specifier = ">=9.0.41" },
     { name = "polars", marker = "extra == 'dev'", specifier = ">=2.0.0" },
+    { name = "presidio-analyzer", marker = "extra == 'all'", specifier = ">=2.2.364" },
     { name = "presidio-analyzer", marker = "extra == 'dev'", specifier = ">=2.2.364" },
     { name = "presidio-analyzer", marker = "extra == 'presidio'", specifier = ">=2.2.364" },
+    { name = "pyarrow", marker = "extra == 'all'", specifier = ">=26.0.0" },
     { name = "pyarrow", marker = "extra == 'dev'", specifier = ">=26.0.0" },
     { name = "pyarrow", marker = "extra == 'parquet'", specifier = ">=26.0.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1.1" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1.0" },
     { name = "pytest-socket", marker = "extra == 'dev'", specifier = ">=0.8.1" },
     { name = "pytest-xdist", marker = "extra == 'dev'", specifier = ">=3.8.0" },
+    { name = "python-calamine", marker = "extra == 'all'", specifier = ">=0.9.1" },
     { name = "python-calamine", marker = "extra == 'dev'", specifier = ">=0.9.1" },
     { name = "python-calamine", marker = "extra == 'xlsx'", specifier = ">=0.9.1" },
     { name = "rich", specifier = ">=15.0.0" },
     { name = "rich-click", specifier = ">=1.9.9" },
+    { name = "ruamel-yaml", marker = "extra == 'all'", specifier = ">=0.19.1" },
     { name = "ruamel-yaml", marker = "extra == 'dev'", specifier = ">=0.19.1" },
     { name = "ruamel-yaml", marker = "extra == 'yaml'", specifier = ">=0.19.1" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.3" },
+    { name = "tiktoken", marker = "extra == 'all'", specifier = ">=0.14.0" },
     { name = "tiktoken", marker = "extra == 'dev'", specifier = ">=0.14.0" },
     { name = "tiktoken", marker = "extra == 'speed'", specifier = ">=0.14.0" },
+    { name = "tldextract", marker = "extra == 'all'", specifier = ">=5.4.0" },
     { name = "tldextract", marker = "extra == 'dev'", specifier = ">=5.4.0" },
     { name = "tldextract", marker = "extra == 'presidio'", specifier = ">=5.4.0" },
     { name = "torch", marker = "extra == 'dev'", specifier = ">=2.0.0", index = "https://download.pytorch.org/whl/cpu" },
     { name = "ty", marker = "extra == 'dev'", specifier = ">=0.0.105" },
     { name = "vulture", marker = "extra == 'dev'", specifier = ">=2.16" },
 ]
-provides-extras = ["dev", "frames", "kingfisher", "ner", "parquet", "presidio", "speed", "xlsx", "yaml"]
+provides-extras = ["all", "dev", "frames", "kingfisher", "ner", "parquet", "presidio", "speed", "xlsx", "yaml"]
 
 [[package]]
 name = "six"

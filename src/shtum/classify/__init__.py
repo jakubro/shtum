@@ -1,4 +1,4 @@
-"""One verdict per field, weighed from its name's signals and its distinct values' findings."""
+"""One verdict per field, from its field detectors' signals and its distinct values' findings."""
 
 from __future__ import annotations
 

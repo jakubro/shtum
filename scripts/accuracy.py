@@ -3,9 +3,13 @@
 One measurement per state of the code, data, model and interpreter is saved under `~/.cache/shtum`
 and every command reads it, measuring first when none matches. `write` rewrites the document;
 `check` regenerates it under the date it is stamped with and fails when that changes it; `baseline`
-rewrites `tests/eval/baseline.json`.
+rewrites `tests/eval/baseline.json`. The charts leading its tables are written beside it under
+`docs/accuracy/`, and `check` fails on one that differs from what the measurement draws.
 
 `SHTUM_ACCURACY_THREADS` (default 4) caps the threads the libraries it loads start.
+`SHTUM_ACCURACY_WORKERS` sets how many processes a measurement scores its datasets and replays the
+adjudication in, and how many run the NER extra over TAB beside them; by default the CPUs over
+those threads, and half as many for the NER extra.
 
 Usage: python scripts/accuracy.py [write | check | baseline]
 """
@@ -38,8 +42,8 @@ THREADS = int(os.environ.get("SHTUM_ACCURACY_THREADS", "4"))
 TARGET = REPO_ROOT / "docs" / "ACCURACY.md"
 
 
-def generate(generated_on: str) -> str:
-    """The saved measurement's document, stamped `generated_on`, keeping `compare.py`'s sections."""
+def generate(generated_on: str) -> tuple[str, dict[str, str]]:
+    """The saved measurement's document, keeping `compare.py`'s sections, and its charts by path."""
 
     import tomllib
 
@@ -54,6 +58,7 @@ def generate(generated_on: str) -> str:
     )
 
     saved = saved_measurement()
+    charts: dict[str, str] = {}
     everything, pools = saved["measured"], saved["pools"]
     measured = recorded({name: result for name, result in everything.items() if name in FIELD_SETS})
     llm = recorded({name: result for name, result in everything.items() if name in LLM_FIELD_SETS})
@@ -84,22 +89,24 @@ def generate(generated_on: str) -> str:
     )
     document = render(
         measured,
-        saved["sizes"],
+        {**saved["sizes"], "schemapile": saved["llm_sizes"]["schemapile"]},
         pools,
         licences,
         calibration["version"],
         generated_on,
         saved["rows"],
         (*unchanging_curves(calibration), *saved["unchanged"]),
-        text_section(texts, saved["ner"], provenance),
+        text_section(texts, saved["ner"], provenance, charts),
         shipped(),
         frozenset(shipped()) - PUBLISHED_PACKS - measured_languages(),
         schemapile_section(
             llm["schemapile"],
             saved["llm_sizes"]["schemapile"],
             {"license": licences["schemapile"]},
+            charts,
         ),
         (languages, saved["language_sizes"], saved["language_names"]),
+        charts=charts,
     )
 
     committed = TARGET.read_text(encoding="utf-8")
@@ -108,14 +115,20 @@ def generate(generated_on: str) -> str:
         if kept := kept_section(committed, heading):
             document = with_kept_section(document, heading, kept)
 
-    return document
+    return document, charts
 
 
 def write() -> int:
     """Rewrite the document from the saved measurement."""
 
-    TARGET.write_text(generate(datetime.now(UTC).date().isoformat()), encoding="utf-8")
-    print(f"wrote {TARGET}")
+    document, charts = generate(datetime.now(UTC).date().isoformat())
+    TARGET.write_text(document, encoding="utf-8")
+
+    for path, svg in charts.items():
+        (TARGET.parent / path).parent.mkdir(parents=True, exist_ok=True)
+        (TARGET.parent / path).write_text(svg, encoding="utf-8")
+
+    print(f"wrote {TARGET} and {len(charts)} charts")
 
     return 0
 
@@ -142,10 +155,16 @@ def check() -> int:
 
         return 1
 
-    fresh = generate(stamped.group(1))
+    fresh, charts = generate(stamped.group(1))
+    stale = [
+        path
+        for path, svg in charts.items()
+        if not (TARGET.parent / path).is_file()
+        or (TARGET.parent / path).read_text(encoding="utf-8") != svg
+    ]
 
-    if fresh == committed:
-        print(f"{TARGET} is what the measurement writes")
+    if fresh == committed and not stale:
+        print(f"{TARGET} and its {len(charts)} charts are what the measurement writes")
 
         return 0
 
@@ -158,8 +177,15 @@ def check() -> int:
         lineterm="",
     )
     print("\n".join(list(differences)[:60]), file=sys.stderr)
+
+    for path in stale:
+        print(
+            f"chart {path} is missing or differs from what the measurement draws",
+            file=sys.stderr,
+        )
+
     print(
-        f"regenerating {TARGET} changes it; run `just accuracy` and commit the result",
+        f"regenerating {TARGET} changes it or its charts; run `just accuracy` and commit the result",
         file=sys.stderr,
     )
 

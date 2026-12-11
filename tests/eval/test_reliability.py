@@ -10,9 +10,9 @@ import pytest
 
 from scripts.accuracy_report.precision import (
     ENTITY_TOLERANCE,
-    MIN_BUCKET,
     RISE_TOLERANCE,
     reliability,
+    rise_checked,
 )
 from shtum.eval import LabelledField, load_fields
 from ._harness import (
@@ -60,17 +60,17 @@ def scored(pool: str) -> list[tuple[str, float, bool]]:
 
 @pytest.mark.parametrize("pool", HELD)
 def test_precision_does_not_fall_as_scores_rise(pool: str) -> None:
-    rows = [row for row in reliability(scored(pool)) if row[2] >= MIN_BUCKET]
+    rows = rise_checked(reliability(scored(pool)))
 
-    assert all(high[3] >= low[3] - RISE_TOLERANCE for low, high in pairwise(rows))
+    assert all(high.precision >= low.precision - RISE_TOLERANCE for low, high in pairwise(rows))
 
 
 @pytest.mark.parametrize("pool", HELD)
 def test_entities_at_the_same_score_share_its_precision(pool: str) -> None:
     gaps = {
-        (row[0], entity): abs(precision - row[3])
+        (row.low, entity): abs(precision - row.precision)
         for row in reliability(scored(pool))
-        for entity, precision in row[4].items()
+        for entity, precision in row.entities.items()
     }
 
     assert gaps
@@ -78,7 +78,7 @@ def test_entities_at_the_same_score_share_its_precision(pool: str) -> None:
 
 
 def test_the_real_hold_out_fills_two_buckets_so_a_rise_is_measured() -> None:
-    assert sum(row[2] >= MIN_BUCKET for row in reliability(scored("real"))) >= 2
+    assert len(rise_checked(reliability(scored("real")))) >= 2
 
 
 @pytest.mark.parametrize(

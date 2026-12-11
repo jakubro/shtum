@@ -99,9 +99,9 @@ def score_fields(
 
     for index, (item, verdict) in enumerate(zip(labelled, verdicts, strict=True)):
         if verdict.path != item.field.path:
-            message = f"verdict {index} is for {verdict.path!r}, the field is {item.field.path!r}"
-
-            raise ValueError(message)
+            raise ValueError(
+                f"verdict {index} is for {verdict.path!r}, the field is {item.field.path!r}",
+            )
 
         expected, got = item.entity, verdict.entity
         support.update([expected] if expected else [])
@@ -253,9 +253,9 @@ def _overlapping_pairs(expected: list[Span], got: list[Span]) -> list[list[int]]
 
 def _require_pairs(labelled: int, predicted: int) -> None:
     if labelled != predicted:
-        message = f"{labelled} labelled items but {predicted} predictions; score one per item"
-
-        raise ValueError(message)
+        raise ValueError(
+            f"{labelled} labelled items but {predicted} predictions; score one per item",
+        )
 
 
 def _table(metrics: Mapping[str, Metrics]) -> list[str]:

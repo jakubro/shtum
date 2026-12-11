@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" class="plot" role="img">
+<title>Exact and overlap precision and recall of person names on TAB</title>
+<desc>A dot and its 95% Wilson interval for each of 3 rows, exact and overlap, in a panel each for precision, recall. 10 shares are drawn, from 0.000 to 0.933; a row with nothing to divide is marked, not drawn.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="190"/>
+<path class="grid" d="M73.60 71.00H374.80"/>
+<path class="grid" d="M73.60 101.00H374.80"/>
+<path class="grid" d="M73.60 131.00H374.80"/>
+<path class="grid" d="M73.60 56.00V146.00"/>
+<text class="tick small" x="73.60" y="160.00" text-anchor="middle">0.00</text>
+<path class="grid" d="M148.90 56.00V146.00"/>
+<text class="tick small" x="148.90" y="160.00" text-anchor="middle">0.25</text>
+<path class="grid" d="M224.20 56.00V146.00"/>
+<text class="tick small" x="224.20" y="160.00" text-anchor="middle">0.50</text>
+<path class="grid" d="M299.50 56.00V146.00"/>
+<text class="tick small" x="299.50" y="160.00" text-anchor="middle">0.75</text>
+<path class="grid" d="M374.80 56.00V146.00"/>
+<text class="tick small" x="374.80" y="160.00" text-anchor="middle">1.00</text>
+<path class="axis" d="M73.60 146.00H374.80"/>
+<rect class="mark bar s1" x="123.32" y="94.00" width="31.74" height="2.00" data-series="exact" data-panel="Precision" data-row="PersonNames" data-stage="exact" data-x="0.2130" data-low="0.1651" data-high="0.2704"><title>PersonNames, exact: precision 0.213 (0.17-0.27), 49 of 230</title></rect>
+<rect class="mark bar s2" x="340.11" y="106.00" width="20.64" height="2.00" data-series="overlap" data-panel="Precision" data-row="PersonNames" data-stage="overlap" data-x="0.9261" data-low="0.8848" data-high="0.9533"><title>PersonNames, overlap: precision 0.926 (0.88-0.95), 213 of 230</title></rect>
+<rect class="mark bar s1" x="102.55" y="124.00" width="11.62" height="2.00" data-series="exact" data-panel="Precision" data-row="NER extra" data-stage="exact" data-x="0.1140" data-low="0.0961" data-high="0.1347"><title>NER extra, exact: precision 0.114 (0.10-0.13), 119 of 1044</title></rect>
+<rect class="mark bar s2" x="349.54" y="136.00" width="9.17" height="2.00" data-series="overlap" data-panel="Precision" data-row="NER extra" data-stage="overlap" data-x="0.9330" data-low="0.9161" data-high="0.9466"><title>NER extra, overlap: precision 0.933 (0.92-0.95), 974 of 1044</title></rect>
+<path class="line s0" d="M137.77 101.00L352.54 101.00"/>
+<path class="line s0" d="M107.93 131.00L354.60 131.00"/>
+<circle class="mark dot s1 hollow" cx="137.77" cy="101.00" r="4" data-series="exact" data-panel="Precision" data-row="PersonNames" data-stage="exact" data-x="0.2130" data-correct="49" data-total="230"><title>PersonNames, exact: precision 0.213 (0.17-0.27), 49 of 230</title></circle>
+<rect class="mark dot s2" x="348.54" y="97.00" width="8" height="8" data-series="overlap" data-panel="Precision" data-row="PersonNames" data-stage="overlap" data-x="0.9261" data-correct="213" data-total="230"><title>PersonNames, overlap: precision 0.926 (0.88-0.95), 213 of 230</title></rect>
+<circle class="mark dot s1 hollow" cx="107.93" cy="131.00" r="4" data-series="exact" data-panel="Precision" data-row="NER extra" data-stage="exact" data-x="0.1140" data-correct="119" data-total="1044"><title>NER extra, exact: precision 0.114 (0.10-0.13), 119 of 1044</title></circle>
+<rect class="mark dot s2" x="350.60" y="127.00" width="8" height="8" data-series="overlap" data-panel="Precision" data-row="NER extra" data-stage="overlap" data-x="0.9330" data-correct="974" data-total="1044"><title>NER extra, overlap: precision 0.933 (0.92-0.95), 974 of 1044</title></rect>
+<text class="tick small" x="65.60" y="75.00" text-anchor="end">default</text>
+<text class="direct small" x="77.60" y="68.00" text-anchor="start">exact: none predicted</text>
+<text class="direct small" x="77.60" y="80.00" text-anchor="start">overlap: none predicted</text>
+<text class="tick small" x="65.60" y="105.00" text-anchor="end">PersonNames</text>
+<text class="tick small" x="65.60" y="135.00" text-anchor="end">NER extra</text>
+<path class="grid" d="M406.80 71.00H708.00"/>
+<path class="grid" d="M406.80 101.00H708.00"/>
+<path class="grid" d="M406.80 131.00H708.00"/>
+<path class="grid" d="M406.80 56.00V146.00"/>
+<text class="tick small" x="406.80" y="160.00" text-anchor="middle">0.00</text>
+<path class="grid" d="M482.10 56.00V146.00"/>
+<text class="tick small" x="482.10" y="160.00" text-anchor="middle">0.25</text>
+<path class="grid" d="M557.40 56.00V146.00"/>
+<text class="tick small" x="557.40" y="160.00" text-anchor="middle">0.50</text>
+<path class="grid" d="M632.70 56.00V146.00"/>
+<text class="tick small" x="632.70" y="160.00" text-anchor="middle">0.75</text>
+<path class="grid" d="M708.00 56.00V146.00"/>
+<text class="tick small" x="708.00" y="160.00" text-anchor="middle">1.00</text>
+<path class="axis" d="M406.80 146.00H708.00"/>
+<rect class="mark bar s1" x="406.80" y="64.00" width="1.08" height="2.00" data-series="exact" data-panel="Recall" data-row="default" data-stage="exact" data-x="0.0000" data-low="0.0000" data-high="0.0036"><title>default, exact: recall 0.000 (0.00-0.00), 0 of 1063</title></rect>
+<rect class="mark bar s2" x="406.80" y="76.00" width="1.08" height="2.00" data-series="overlap" data-panel="Recall" data-row="default" data-stage="overlap" data-x="0.0000" data-low="0.0000" data-high="0.0036"><title>default, overlap: recall 0.000 (0.00-0.00), 0 of 1063</title></rect>
+<rect class="mark bar s1" x="417.35" y="94.00" width="7.64" height="2.00" data-series="exact" data-panel="Recall" data-row="PersonNames" data-stage="exact" data-x="0.0461" data-low="0.0350" data-high="0.0604"><title>PersonNames, exact: recall 0.046 (0.04-0.06), 49 of 1063</title></rect>
+<rect class="mark bar s2" x="460.24" y="106.00" width="14.48" height="2.00" data-series="overlap" data-panel="Recall" data-row="PersonNames" data-stage="overlap" data-x="0.2004" data-low="0.1774" data-high="0.2255"><title>PersonNames, overlap: recall 0.200 (0.18-0.23), 213 of 1063</title></rect>
+<rect class="mark bar s1" x="435.23" y="124.00" width="11.43" height="2.00" data-series="exact" data-panel="Recall" data-row="NER extra" data-stage="exact" data-x="0.1119" data-low="0.0944" data-high="0.1323"><title>NER extra, exact: recall 0.112 (0.09-0.13), 119 of 1063</title></rect>
+<rect class="mark bar s2" x="677.30" y="136.00" width="10.05" height="2.00" data-series="overlap" data-panel="Recall" data-row="NER extra" data-stage="overlap" data-x="0.9163" data-low="0.8981" data-high="0.9315"><title>NER extra, overlap: recall 0.916 (0.90-0.93), 974 of 1063</title></rect>
+<path class="line s0" d="M406.80 71.00L406.80 71.00"/>
+<path class="line s0" d="M420.68 101.00L467.15 101.00"/>
+<path class="line s0" d="M440.52 131.00L682.78 131.00"/>
+<circle class="mark dot s1 hollow" cx="406.80" cy="71.00" r="4" data-series="exact" data-panel="Recall" data-row="default" data-stage="exact" data-x="0.0000" data-correct="0" data-total="1063"><title>default, exact: recall 0.000 (0.00-0.00), 0 of 1063</title></circle>
+<rect class="mark dot s2" x="402.80" y="67.00" width="8" height="8" data-series="overlap" data-panel="Recall" data-row="default" data-stage="overlap" data-x="0.0000" data-correct="0" data-total="1063"><title>default, overlap: recall 0.000 (0.00-0.00), 0 of 1063</title></rect>
+<circle class="mark dot s1 hollow" cx="420.68" cy="101.00" r="4" data-series="exact" data-panel="Recall" data-row="PersonNames" data-stage="exact" data-x="0.0461" data-correct="49" data-total="1063"><title>PersonNames, exact: recall 0.046 (0.04-0.06), 49 of 1063</title></circle>
+<rect class="mark dot s2" x="463.15" y="97.00" width="8" height="8" data-series="overlap" data-panel="Recall" data-row="PersonNames" data-stage="overlap" data-x="0.2004" data-correct="213" data-total="1063"><title>PersonNames, overlap: recall 0.200 (0.18-0.23), 213 of 1063</title></rect>
+<circle class="mark dot s1 hollow" cx="440.52" cy="131.00" r="4" data-series="exact" data-panel="Recall" data-row="NER extra" data-stage="exact" data-x="0.1119" data-correct="119" data-total="1063"><title>NER extra, exact: recall 0.112 (0.09-0.13), 119 of 1063</title></circle>
+<rect class="mark dot s2" x="678.78" y="127.00" width="8" height="8" data-series="overlap" data-panel="Recall" data-row="NER extra" data-stage="overlap" data-x="0.9163" data-correct="974" data-total="1063"><title>NER extra, overlap: recall 0.916 (0.90-0.93), 974 of 1063</title></rect>
+<text class="tick panel small" x="224.20" y="46.00" text-anchor="middle">Precision</text>
+<text class="axis-name" x="224.20" y="180.00" text-anchor="middle">Precision (0 to 1)</text>
+<text class="tick panel small" x="557.40" y="46.00" text-anchor="middle">Recall</text>
+<text class="axis-name" x="557.40" y="180.00" text-anchor="middle">Recall (0 to 1)</text>
+<circle class="dot s1 hollow" cx="87.60" cy="16.00" r="5"/>
+<text class="legend" x="109.60" y="20.00" text-anchor="start">exact</text>
+<rect class="dot s2" x="181.60" y="11.00" width="10" height="10"/>
+<text class="legend" x="208.60" y="20.00" text-anchor="start">overlap</text>
+<path class="line s0" d="M285.60 16.00H313.60"/>
+<circle class="dot s0" cx="299.60" cy="16.00" r="5"/>
+<text class="legend" x="321.60" y="20.00" text-anchor="start">95% Wilson interval</text>
+</g>
+</svg>

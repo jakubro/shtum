@@ -88,6 +88,20 @@ loyalty-names loyalty_id name 0.6845
 
 The first line of support is the value detector's, with the share of distinct values it matched; the second is the field detector's signal. Each contribution is a weight times the score or evidence, and the two sum to the fused score that calibration turns into 0.9999. An entity with no weights or calibration curve of its own takes those of the top-level group above it, here `personal`. [The numbers behind a verdict](../how-it-works/numbers.md) explains both.
 
+## From the command
+
+`shtum scan` runs a detector of your own through a [config file](../CONFIG.md): the entity is declared under `[entities]`, and the detector is named by the module and class that hold it, with its constructor's keyword arguments.
+
+```toml
+[entities]
+loyalty_number = ["personal"]
+
+[[detectors]]
+use = "acme_shtum.loyalty:LoyaltyNumbers"
+```
+
+The module is importable where `shtum` runs. A config found by the search runs this code only once `shtum trust` recorded it; `Scanner.from_config(path)` builds the same scanner in Python.
+
 ## What the scanner checks
 
 The scanner refuses a detector's output that breaks the contract and names the detector in the message:

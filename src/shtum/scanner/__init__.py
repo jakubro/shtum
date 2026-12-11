@@ -1,4 +1,4 @@
-"""Run detectors over values and resolve their spans into one set of findings per value."""
+"""Run detectors over values and fields: one set of findings per value, one verdict per field."""
 
 from __future__ import annotations
 
@@ -6,9 +6,12 @@ import os
 import warnings
 from collections.abc import Sequence
 from dataclasses import replace
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeGuard, overload
 
 from ._adjudication import answered, chosen_pick, covering_signals, entities_of, stands
+from ._assembly import assemble, builtin
+from ._config import read
 from ._contract import Detector, check_findings, check_signals, depths, refuse_misfits
 from ._keyed import keyed
 from ._overlaps import explained, merge
@@ -19,9 +22,7 @@ from ..detectors import (
     Adjudicator,
     Credentials,
     FieldDetector,
-    FieldNames,
     Formats,
-    Randomness,
     Rules,
     ValueDetector,
 )
@@ -68,16 +69,12 @@ class Scanner:
         adjudicator: Adjudicator | None = None,
     ) -> None:
         if adjudicator is not None and not isinstance(adjudicator, Adjudicator):
-            message = f"{adjudicator!r} is not an adjudicator: it needs name, limit and settle()"
-
-            raise TypeError(message)
+            raise TypeError(
+                f"{adjudicator!r} is not an adjudicator: it needs name, limit and settle()",
+            )
 
         packs = languages(language) if detectors is None else ()
-        self._detectors = (
-            (*map(FieldNames, packs), Formats(packs), Credentials(), Rules(), Randomness())
-            if detectors is None
-            else tuple(detectors)
-        )
+        self._detectors = builtin(packs) if detectors is None else tuple(detectors)
         refuse_misfits(self._detectors)
         self._taxonomy = Taxonomy() if taxonomy is None else taxonomy
         self._depth = depths(self._detectors, self._taxonomy)
@@ -87,6 +84,22 @@ class Scanner:
         self._adjudicated = self._calibration.adjudication()
         self._weights = Weights.shipped()
         self._adjudicator = adjudicator
+
+    @classmethod
+    def from_config(cls, path: str | os.PathLike[str]) -> Scanner:
+        """Build the scanner the `.shtum.toml` at `path` describes, with no trust check.
+
+        Its `language`, `entities`, `detectors` and `adjudicator` apply, added to the built-in set;
+        `threshold` and `allow` belong to the `shtum` command and are not read here. A
+        `module:Class` it names is imported and called. Raises `FileNotFoundError` for a missing
+        file, and one `ValueError` listing every problem, each naming the file and the key: what
+        the file states, and what building finds - an import, a constructor's arguments, a missing
+        extra or model, an entity a detector reports that nothing declares.
+        """
+
+        parts = assemble(*read(Path(path)))
+
+        return cls(parts.detectors, taxonomy=parts.taxonomy, adjudicator=parts.adjudicator)
 
     @property
     def detectors(self) -> tuple[Detector, ...]:
@@ -397,7 +410,7 @@ class Scanner:
                 mapped = replace(f, start=start, end=end, decoded=(run.encoding, *f.decoded))
                 key = (f.entity, start, end)
 
-                if key not in best or best[key].score < mapped.score:
+                if key not in best or _outranks(mapped, best[key]):
                     best[key] = mapped
 
         return list(best.values())
@@ -460,6 +473,10 @@ def _column(texts: tuple[str, ...], engine: str) -> Column | None:
 
 def _in_engine(detector: ValueDetector) -> TypeGuard[Credentials | Formats | Rules]:
     return type(detector) in _IN_ENGINE
+
+
+def _outranks(finding: Finding, held: Finding) -> bool:
+    return (finding.special_use is None, finding.score) > (held.special_use is None, held.score)
 
 
 def _text(value: object) -> str | None:

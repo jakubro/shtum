@@ -33,6 +33,15 @@ def relative(path: Path) -> str:
             return path.as_posix()
 
 
+def nearby(path: Path) -> str:
+    """Return `path` relative to the working folder, `../` included, else as given."""
+
+    try:
+        return decoded(Path(os.path.relpath(path)).as_posix())
+    except ValueError:
+        return decoded(path.as_posix())
+
+
 def decoded(name: str) -> str:
     """Return a file name as text, a byte that is not UTF-8 replaced."""
 

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" class="plot" role="img">
+<title>The 95% Wilson interval narrows as the count grows</title>
+<desc>The 95% Wilson interval of a precision of 1.0 and of 0.9 as the number of predictions grows from 1 to 1,000, on a logarithmic axis. Both intervals narrow, and 2 correct of 2 predicted has a lower bound of 0.34.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}</style>
+<g class="chart">
+<rect class="surface" width="720" height="400"/>
+<path class="grid" d="M64 303.43H592"/>
+<text class="tick" x="56.00" y="307.43" text-anchor="end">0.4</text>
+<path class="grid" d="M64 262.86H592"/>
+<text class="tick" x="56.00" y="266.86" text-anchor="end">0.5</text>
+<path class="grid" d="M64 222.29H592"/>
+<text class="tick" x="56.00" y="226.29" text-anchor="end">0.6</text>
+<path class="grid" d="M64 181.71H592"/>
+<text class="tick" x="56.00" y="185.71" text-anchor="end">0.7</text>
+<path class="grid" d="M64 141.14H592"/>
+<text class="tick" x="56.00" y="145.14" text-anchor="end">0.8</text>
+<path class="grid" d="M64 100.57H592"/>
+<text class="tick" x="56.00" y="104.57" text-anchor="end">0.9</text>
+<path class="grid" d="M64 60.00H592"/>
+<text class="tick" x="56.00" y="64.00" text-anchor="end">1.0</text>
+<path class="grid" d="M64.00 60V344"/>
+<text class="tick" x="64.00" y="362.00" text-anchor="middle">1</text>
+<path class="grid" d="M240.00 60V344"/>
+<text class="tick" x="240.00" y="362.00" text-anchor="middle">10</text>
+<path class="grid" d="M416.00 60V344"/>
+<text class="tick" x="416.00" y="362.00" text-anchor="middle">100</text>
+<path class="grid" d="M592.00 60V344"/>
+<text class="tick" x="592.00" y="362.00" text-anchor="middle">1,000</text>
+<path class="axis" d="M116.98 344v4M147.97 344v4M169.96 344v4M187.02 344v4M200.95 344v4M212.74 344v4M222.94 344v4M231.95 344v4M292.98 344v4M323.97 344v4M345.96 344v4M363.02 344v4M376.95 344v4M388.74 344v4M398.94 344v4M407.95 344v4M468.98 344v4M499.97 344v4M521.96 344v4M539.02 344v4M552.95 344v4M564.74 344v4M574.94 344v4M583.95 344v4"/>
+<path class="axis" d="M64 344H592"/>
+<text class="axis-name" x="328.00" y="388.00" text-anchor="middle">Predicted, as a count (log scale)</text>
+<text class="axis-name" transform="translate(16 202.00) rotate(-90)" text-anchor="middle">Precision</text>
+<path class="band s1" d="M116.98 60.00L147.97 60.00L169.96 60.00L187.02 60.00L200.95 60.00L212.74 60.00L222.94 60.00L231.95 60.00L240.00 60.00L247.29 60.00L253.94 60.00L260.05 60.00L270.99 60.00L275.93 60.00L284.93 60.00L292.98 60.00L300.27 60.00L306.92 60.00L313.04 60.00L321.38 60.00L328.91 60.00L335.76 60.00L342.04 60.00L349.69 60.00L356.65 60.00L364.53 60.00L371.68 60.00L379.46 60.00L386.52 60.00L394.01 60.00L401.76 60.00L408.79 60.00L416.00 60.00L423.29 60.00L430.57 60.00L437.80 60.00L445.45 60.00L452.87 60.00L460.07 60.00L467.44 60.00L474.51 60.00L481.96 60.00L489.33 60.00L496.59 60.00L503.94 60.00L511.32 60.00L518.64 60.00L526.05 60.00L533.31 60.00L540.68 60.00L547.95 60.00L555.34 60.00L562.63 60.00L570.01 60.00L577.30 60.00L584.71 60.00L592.00 60.00 L592.00 61.55L584.71 61.71L577.30 61.88L570.01 62.07L562.63 62.28L555.34 62.50L547.95 62.75L540.68 63.03L533.31 63.33L526.05 63.66L518.64 64.03L511.32 64.43L503.94 64.87L496.59 65.36L489.33 65.88L481.96 66.47L474.51 67.12L467.44 67.80L460.07 68.57L452.87 69.40L445.45 70.33L437.80 71.39L430.57 72.48L423.29 73.69L416.00 75.01L408.79 76.43L401.76 77.95L394.01 79.77L386.52 81.69L379.46 83.67L371.68 86.04L364.53 88.42L356.65 91.27L349.69 94.00L342.04 97.25L335.76 100.13L328.91 103.48L321.38 107.46L313.04 112.23L306.92 115.98L300.27 120.31L292.98 125.37L284.93 131.36L275.93 138.55L270.99 142.72L260.05 152.54L253.94 158.38L247.29 165.01L240.00 172.60L231.95 181.37L222.94 191.62L212.74 203.76L200.95 218.36L187.02 236.28L169.96 258.76L147.97 287.81L116.98 326.81Z"/>
+<path class="edge s1" d="M116.98 60.00L147.97 60.00L169.96 60.00L187.02 60.00L200.95 60.00L212.74 60.00L222.94 60.00L231.95 60.00L240.00 60.00L247.29 60.00L253.94 60.00L260.05 60.00L270.99 60.00L275.93 60.00L284.93 60.00L292.98 60.00L300.27 60.00L306.92 60.00L313.04 60.00L321.38 60.00L328.91 60.00L335.76 60.00L342.04 60.00L349.69 60.00L356.65 60.00L364.53 60.00L371.68 60.00L379.46 60.00L386.52 60.00L394.01 60.00L401.76 60.00L408.79 60.00L416.00 60.00L423.29 60.00L430.57 60.00L437.80 60.00L445.45 60.00L452.87 60.00L460.07 60.00L467.44 60.00L474.51 60.00L481.96 60.00L489.33 60.00L496.59 60.00L503.94 60.00L511.32 60.00L518.64 60.00L526.05 60.00L533.31 60.00L540.68 60.00L547.95 60.00L555.34 60.00L562.63 60.00L570.01 60.00L577.30 60.00L584.71 60.00L592.00 60.00"/>
+<path class="edge s1" d="M116.98 326.81L147.97 287.81L169.96 258.76L187.02 236.28L200.95 218.36L212.74 203.76L222.94 191.62L231.95 181.37L240.00 172.60L247.29 165.01L253.94 158.38L260.05 152.54L270.99 142.72L275.93 138.55L284.93 131.36L292.98 125.37L300.27 120.31L306.92 115.98L313.04 112.23L321.38 107.46L328.91 103.48L335.76 100.13L342.04 97.25L349.69 94.00L356.65 91.27L364.53 88.42L371.68 86.04L379.46 83.67L386.52 81.69L394.01 79.77L401.76 77.95L408.79 76.43L416.00 75.01L423.29 73.69L430.57 72.48L437.80 71.39L445.45 70.33L452.87 69.40L460.07 68.57L467.44 67.80L474.51 67.12L481.96 66.47L489.33 65.88L496.59 65.36L503.94 64.87L511.32 64.43L518.64 64.03L526.05 63.66L533.31 63.33L540.68 63.03L547.95 62.75L555.34 62.50L562.63 62.28L570.01 62.07L577.30 61.88L584.71 61.71L592.00 61.55"/>
+<path class="band s2" d="M240.00 67.25L292.98 71.31L323.97 74.04L345.96 76.06L363.02 77.64L376.95 78.92L388.74 80.00L398.94 80.91L407.95 81.71L416.00 82.41L423.29 83.03L429.94 83.59L436.05 84.09L446.99 84.97L451.93 85.35L460.93 86.04L468.98 86.64L476.27 87.17L482.92 87.64L489.04 88.06L497.38 88.62L504.91 89.10L511.76 89.53L518.04 89.91L525.69 90.36L532.65 90.76L540.53 91.19L547.68 91.57L555.46 91.97L562.52 92.32L570.01 92.67L577.76 93.02L584.79 93.33L592.00 93.64 L592.00 108.75L584.79 109.17L577.76 109.61L570.01 110.13L562.52 110.65L555.46 111.17L547.68 111.78L540.53 112.38L532.65 113.07L525.69 113.72L518.04 114.48L511.76 115.14L504.91 115.89L497.38 116.77L489.04 117.81L482.92 118.62L476.27 119.54L468.98 120.62L460.93 121.88L451.93 123.40L446.99 124.28L436.05 126.37L429.94 127.63L423.29 129.07L416.00 130.74L407.95 132.72L398.94 135.10L388.74 138.03L376.95 141.75L363.02 146.66L345.96 153.52L323.97 163.95L292.98 182.13L240.00 223.97Z"/>
+<path class="edge s2" d="M240.00 67.25L292.98 71.31L323.97 74.04L345.96 76.06L363.02 77.64L376.95 78.92L388.74 80.00L398.94 80.91L407.95 81.71L416.00 82.41L423.29 83.03L429.94 83.59L436.05 84.09L446.99 84.97L451.93 85.35L460.93 86.04L468.98 86.64L476.27 87.17L482.92 87.64L489.04 88.06L497.38 88.62L504.91 89.10L511.76 89.53L518.04 89.91L525.69 90.36L532.65 90.76L540.53 91.19L547.68 91.57L555.46 91.97L562.52 92.32L570.01 92.67L577.76 93.02L584.79 93.33L592.00 93.64"/>
+<path class="edge s2" d="M240.00 223.97L292.98 182.13L323.97 163.95L345.96 153.52L363.02 146.66L376.95 141.75L388.74 138.03L398.94 135.10L407.95 132.72L416.00 130.74L423.29 129.07L429.94 127.63L436.05 126.37L446.99 124.28L451.93 123.40L460.93 121.88L468.98 120.62L476.27 119.54L482.92 118.62L489.04 117.81L497.38 116.77L504.91 115.89L511.76 115.14L518.04 114.48L525.69 113.72L532.65 113.07L540.53 112.38L547.68 111.78L555.46 111.17L562.52 110.65L570.01 110.13L577.76 109.61L584.79 109.17L592.00 108.75"/>
+<path class="line s1" d="M116.98 60.00L592.00 60.00"/>
+<path class="line s2 dashed" d="M240.00 100.57L592.00 100.57"/>
+<g class="mark s1" data-series="Precision 1.0" data-x="2" data-y="1.0000" data-low="0.3424" data-high="1.0000">
+<title>Precision 1.0: 2 of 2, 1.000 (0.34-1.00)</title>
+<path class="whisker" d="M110.98 60.00V326.81M106.98 60.00H114.98M106.98 326.81H114.98"/>
+<circle class="dot" cx="110.98" cy="60.00" r="5"/>
+</g>
+<g class="mark s1" data-series="Precision 1.0" data-x="20" data-y="1.0000" data-low="0.8389" data-high="1.0000">
+<title>Precision 1.0: 20 of 20, 1.000 (0.84-1.00)</title>
+<path class="whisker" d="M286.98 60.00V125.37M282.98 60.00H290.98M282.98 125.37H290.98"/>
+<circle class="dot" cx="286.98" cy="60.00" r="5"/>
+</g>
+<g class="mark s1" data-series="Precision 1.0" data-x="200" data-y="1.0000" data-low="0.9812" data-high="1.0000">
+<title>Precision 1.0: 200 of 200, 1.000 (0.98-1.00)</title>
+<path class="whisker" d="M462.98 60.00V67.65M458.98 60.00H466.98M458.98 67.65H466.98"/>
+<circle class="dot" cx="462.98" cy="60.00" r="5"/>
+</g>
+<g class="mark s2" data-series="Precision 0.9" data-x="20" data-y="0.9000" data-low="0.6990" data-high="0.9721">
+<title>Precision 0.9: 18 of 20, 0.900 (0.70-0.97)</title>
+<path class="whisker" d="M298.98 71.31V182.13M294.98 71.31H302.98M294.98 182.13H302.98"/>
+<rect class="dot" x="293.98" y="95.57" width="10" height="10"/>
+</g>
+<g class="mark s2" data-series="Precision 0.9" data-x="200" data-y="0.9000" data-low="0.8506" data-high="0.9343">
+<title>Precision 0.9: 180 of 200, 0.900 (0.85-0.93)</title>
+<path class="whisker" d="M474.98 86.64V120.62M470.98 86.64H478.98M470.98 120.62H478.98"/>
+<rect class="dot" x="469.98" y="95.57" width="10" height="10"/>
+</g>
+<g class="mark s2" data-series="Precision 0.9" data-x="1000" data-y="0.9000" data-low="0.8798" data-high="0.9171">
+<title>Precision 0.9: 900 of 1000, 0.900 (0.88-0.92)</title>
+<path class="whisker" d="M598.00 93.64V108.75M594.00 93.64H602.00M594.00 108.75H602.00"/>
+<rect class="dot" x="593.00" y="95.57" width="10" height="10"/>
+</g>
+<text class="direct" x="607.00" y="64.00" text-anchor="start">Precision 1.0</text>
+<text class="direct" x="607.00" y="104.57" text-anchor="start">Precision 0.9</text>
+<path class="line s1" d="M64 16H92"/>
+<circle class="dot s1" cx="78.00" cy="16.00" r="5"/>
+<text class="legend" x="100.00" y="20.00" text-anchor="start">Precision 1.0</text>
+<path class="line s2 dashed" d="M219 16H247"/>
+<rect class="dot s2" x="228.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="255.00" y="20.00" text-anchor="start">Precision 0.9</text>
+<rect class="key" x="374" y="10" width="28" height="12"/>
+<text class="legend" x="410.00" y="20.00" text-anchor="start">95% Wilson interval</text>
+</g>
+</svg>

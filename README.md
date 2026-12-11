@@ -1,245 +1,314 @@
 # shtum
 
-Find sensitive data in values, and classify named fields of structured data.
+[![PyPI](https://img.shields.io/pypi/v/shtum.svg)](https://pypi.org/project/shtum/) [![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://jakubro.github.io/shtum/) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/jakubro/shtum/blob/main/LICENSE) [![Status](https://img.shields.io/badge/status-actively_developed-green.svg)](#)
 
-shtum looks for personal data and credentials alike — a person's name, an email address, a national id, an API key, a password hash — in a string, in each of many values, in the named fields of a table or document, and in files on disk. It reports what it finds, where, and how sure it is. What a caller withholds, masks or publishes is the caller's decision.
+[Example](#example) · [Quickstart](#quickstart) · [Using shtum](#using-shtum) · [Compared with other tools](#compared-with-other-tools) · [Measured accuracy](#measured-accuracy)
 
-## One engine, every way in
+**shtum finds sensitive data in text, in values and in files, and names what each field of a table or document holds.** Personal data and credentials alike: a person's name, an email address, a national id, an API key, a password hash. It reports what it finds, where it sits and how sure it is; what a caller withholds, masks or publishes is the caller's decision.
 
-| You ask | You call | You get |
-|---|---|---|
-| What is sensitive in this text? | `Scanner().scan(text)` | Findings, each an entity, a span in code points, a score and the detector behind it |
-| What is sensitive in each of these values? | `Scanner().scan_values(values)` | Findings per value; a pandas, polars or pyarrow series returns a findings frame of its own library |
-| What does each of these fields hold? | `Scanner().classify(fields)` | One verdict per field: an entity, a score, the runners-up, the evidence behind it and the entities leaked into it, never a value |
-| What do these files hold? | `shtum scan PATH...` | One item per finding or field, masked, with an exit code for CI |
+A value means little without its field, and a field's name means little without its values. Read alone, either one misleads:
 
-Every way in runs the same detectors over the same taxonomy.
+- An email pattern flags `alice@example.com` in a test fixture, though `example.com` is reserved for documentation and the address leaks nothing.
+- A social security number pattern finds the number, but cannot say it sits in a `notes` column otherwise holding plain text.
+- A list of column names does not know `cust_nm`, and calls `notes` harmless whatever its values hold.
 
-```python
-from shtum import Field, Scanner
+A tool that writes sample rows out, a pipeline that shares an export and a job that fails a build on a leaked key each need the same two answers — what a field holds, and which values in it are a problem — and need them without the value being copied into a log.
 
-scanner = Scanner()
+What shtum does, and what it never does:
 
-scanner.scan("Reach Ana at ana.ruiz@example.com or +44 20 7946 0958.")
-# [Finding(entity='email_address', start=13, end=33, score=0.8, detector='formats', special_use='reserved domain', decoded=()),
-#  Finding(entity='phone_number', start=37, end=53, score=0.95, detector='formats', special_use=None, decoded=())]
+- **It reads a field the way a person reads a column.** A verdict weighs the field's name, its siblings' names, its values and its type, lists every piece of evidence it used with what each contributed, and scores the result with the precision measured for evidence like it — `first_name` beside `email` and `phone` is a person's name even when no value is a pattern.
+- **It finds what a standard can prove.** Email addresses, phone numbers, payment cards, IBANs, IP and MAC addresses, national identity and tax numbers, private keys, JWTs, password hashes and the provider keys and tokens of a rule corpus, in one string, in each of many values or in files on disk — and names a value a standard reserves for testing as that, instead of dropping it or counting it.
+- **It reports and never decides, and it never holds a value.** A finding is a span, a verdict holds no value and `shtum scan` prints none, so its log is safe to keep. No detector sends a value off the machine.
 
-scanner.classify(
-    [
-        Field(("crm", "customers", "email"), ("ana.ruiz@example.com", "li.wei@example.org")),
-        Field(("crm", "customers", "first_name"), ("Ana", "Li")),
-        Field(("crm", "customers", "plan"), ("pro", "free")),
-    ]
-)
-# [FieldVerdict(path=('crm', 'customers', 'email'), entity='email_address', score=1.0, ...),
-#  FieldVerdict(path=('crm', 'customers', 'first_name'), entity='person_name', score=0.9375, ...),
-#  FieldVerdict(path=('crm', 'customers', 'plan'), entity=None, score=0.0, ...)]
+> On 105 hand-labelled columns of GitHub tables, shtum's verdicts were right 87.2% of the time and found 71.4% of the labelled columns. On 900 generated lines holding a secret, it found 851. [Measured accuracy](https://jakubro.github.io/shtum/accuracy/#head-to-head) gives every figure beside the other tools' on the same data.
+
+## Example
+
+`shtum scan` on a small invented export, the report a CI job gets before the file is shared:
+
+```sh
+cat > customers.csv <<'EOF'
+email,first_name,notes,plan
+ana.ruiz@example.com,Ana,renewal due,pro
+li.wei@example.org,Li,paid in full,free
+tom.okafor@example.net,Tom,SSN 536-90-4417 on file,pro
+mia.kowal@example.com,Mia,asked for an invoice,free
+omar.haddad@example.org,Omar,upgrade pending,pro
+EOF
+shtum scan customers.csv
 ```
 
-A dataframe goes in as it is: `scanner.classify(df, prefix=("export",))` gives one verdict per column, and `scanner.scan_values(df["email"])` a frame of findings, with the `frames` extra.
-
-## What it promises, and what it does not
-
-shtum promises:
-
-- **It reports and never decides.** A finding or a verdict names an entity, a score and the evidence; withholding, masking and publishing stay with the caller. A value a standard reserves for testing is kept and marked, never dropped.
-- **It never holds a value it found.** A finding is a span and a verdict holds no value, and `shtum scan` never prints one, so its log is safe to keep.
-- **Values never leave the machine.** The base install never touches the network, a local model adjudicator accepts only a loopback address, and nothing asks a provider whether a key is live.
-- **A score is a measured precision.** A score of 0.9 means right about nine times in ten on data like the evaluation's.
-
-shtum does not promise:
-
-- **To find every value.** Each entity's recall, and where it is weak, is on [the accuracy page](https://jakubro.github.io/shtum/accuracy/).
-- **To be right on data unlike the evaluation's.** There a score can overstate precision.
-- **To judge what a finding means.** Whether a value is a leak, whose it is and what a law requires of it are the caller's questions.
-
-## Three uses
-
-A tool that writes sample values out classifies each column, then checks each value it is about to write; what it withholds is its own decision. Here the verdict on `email` names the entity the column holds, and `notes` gets no entity but lists as a leak the address one of its values holds, the value the check flags at index 3:
-
-```python
-from shtum import Field, Scanner
-
-scanner = Scanner()
-
-columns = {
-    "email": ["ana.ruiz@example.com", "li.wei@example.org"],
-    "notes": [
-        "renewal due",
-        "paid in full",
-        "asked for an invoice",
-        "call ana.ruiz@example.com first",
-        "no answer",
-        "upgrade pending",
-        "sent a reminder",
-        "paid in full",
-    ],
-}
-verdicts = scanner.classify(
-    [Field(("crm", "customers", name), values) for name, values in columns.items()]
-)
-
-for verdict, values in zip(verdicts, columns.values()):
-    flagged = [i for i, findings in enumerate(scanner.scan_values(values)) if findings]
-    leaks = [leak.entity for leak in verdict.leaks]
-    print(f"{verdict.path[-1]}: {verdict.entity}, leaks {leaks}, flagged values {flagged}")
-# email: email_address, leaks [], flagged values [0, 1]
-# notes: None, leaks ['email_address'], flagged values [3]
+```text
+LOCATION                  ENTITY         SCORE  EXCERPT     STATUS
+customers.csv:email       email_address  1.00   -           reported
+customers.csv:first_name  person_name    0.94   -           counted
+customers.csv:notes       us_ssn         0.80   in 1 value  counted
+2 counted, 0 accepted and 1 reported at or above 0.5; 1 files scanned, 0 skipped as binary
 ```
 
-A CI job fails when a data file holds something sensitive. `shtum scan` exits `1` when an item counts and `0` when none does, so a step that runs it fails the job:
+Three things here no pattern states:
 
-```yaml
-- run: pip install shtum
-- run: shtum scan tests/fixtures --quiet
+- `first_name` holds person names, though none of its values matches a pattern: its name and its values say so.
+- `notes` is free text, except one value holding a social security number. That value gets an item of its own, and the number is never printed.
+- `email` is `reported`, not `counted`: `example.com` and its siblings are reserved for documentation, so a test address never fails the build.
+
+`plan` holds nothing sensitive and is not listed. The command exits `1`, since two items counted.
+
+The same command runs with nothing installed but [uv](https://docs.astral.sh/uv/), reading the file written above:
+
+```sh
+uvx shtum scan customers.csv
 ```
 
-A log scrubber replaces each finding with its entity, working from the end of the line so that the spans of the earlier findings stay valid:
+## Quickstart
+
+Requires **Python 3.11+**. Install the library, which brings the `shtum` command with it:
+
+```sh
+pip install shtum     # or, for the command alone: uv tool install shtum
+```
+
+The base install needs no model and no network. Everything heavier is an extra, named in the install — `pip install 'shtum[frames,parquet]'`, or `'shtum[all]'` for every extra; [installing and using the extras](https://jakubro.github.io/shtum/guide/extras/) lists the libraries each brings:
+
+```sh
+pip install 'shtum[frames]'     # or [parquet], [yaml], [xlsx], [speed], [ner], [presidio], [kingfisher], [all]
+```
+
+The `ner` extra runs [nvidia/gliner-PII](https://huggingface.co/nvidia/gliner-PII) under the NVIDIA Open Model License, which shtum never downloads on its own: `python -m shtum.extras.ner` fetches its pinned files once. To take the CPU build of PyTorch rather than the CUDA one, install with `pip install "shtum[ner]" --extra-index-url https://download.pytorch.org/whl/cpu`; `all` brings the `ner` extra and takes the same flag.
+
+Scan a string:
 
 ```python
 from shtum import Scanner
 
 scanner = Scanner()
 
-line = "2026-12-07 INFO login ok user=ana.ruiz@example.com from 8.8.8.8 card 4111 1111 1111 1111"
-
-for finding in sorted(scanner.scan(line), key=lambda found: found.start, reverse=True):
-    line = line[: finding.start] + f"[{finding.entity}]" + line[finding.end :]
-
-print(line)
-# 2026-12-07 INFO login ok user=[email_address] from [ip_address] card [payment_card_number]
+scanner.scan("Reach Ana at ana.ruiz@example.com or +44 20 7946 0958.")
 ```
 
-## What it finds
+```text
+[Finding(entity='email_address', start=13, end=33, score=0.8, detector='formats', special_use='reserved domain', decoded=()),
+ Finding(entity='phone_number', start=37, end=53, score=0.95, detector='formats', special_use=None, decoded=())]
+```
+
+Each finding names an entity, the span it covers counted in code points, a score and the detector behind it. The address is at a domain reserved for documentation, so `special_use` says why it is not a leak.
+
+Classify the fields of a table, a dataframe or a document:
+
+```python
+from shtum import Field
+
+verdicts = scanner.classify(
+    [
+        Field(("crm", "customers", "email"), ("ana.ruiz@example.com", "li.wei@example.org")),
+        Field(("crm", "customers", "first_name"), ("Ana", "Li")),
+        Field(("crm", "customers", "plan"), ("pro", "free")),
+    ]
+)
+
+for verdict in verdicts:
+    print(verdict.path[-1], verdict.entity, verdict.score)
+```
+
+```text
+email email_address 1.0
+first_name person_name 0.9375
+plan None 0.0
+```
+
+Fail a CI job when a file holds something sensitive:
+
+```yaml
+- run: pip install shtum
+- run: shtum scan . --quiet
+```
+
+`shtum scan` exits `0` when nothing counts, `1` when an item at or above the threshold counts, and `2` when the run fails, such as a path that cannot be read or a config that is not trusted, so the step fails the job on `1`. No value is printed, so the log never holds one.
+
+## Using shtum
+
+The full documentation is on [the shtum site](https://jakubro.github.io/shtum/).
+
+### What shtum does with data
+
+- **It reads, and keeps nothing.** A scan holds a value only while it reads it. A finding is a span in the text and a verdict names an entity, a score and its evidence, so a result copied into a ticket or a log carries no value.
+- **Values never leave the machine.** The base install never touches the network. The only command that does is the one that fetches the NER model's files, a local model adjudicator accepts only a loopback address, and nothing asks a provider whether a key is live.
+- **It reports and never decides.** A value a standard reserves for testing, such as `127.0.0.1`, `alice@example.com`, a published test card or an example key, is kept and marked in `special_use`. Whether a value is a leak, whose it is and what a law requires of it are the caller's questions.
+
+### What a result looks like
+
+A verdict is a decision with its working shown. For a `customer_email` column of addresses:
+
+```python
+verdict = scanner.classify(
+    [
+        Field(
+            ("crm", "customers", "customer_email"),
+            ("ana.ruiz@example.com", "li.wei@example.org", "tom.okafor@example.net"),
+        )
+    ]
+)[0]
+
+print(verdict.entity, verdict.score)
+
+for piece in verdict.support:
+    print(piece.detector, piece.detail, piece.contribution)
+```
+
+```text
+email_address 1.0
+formats None 0.9853
+names:en email token 0.6303
+```
+
+`entity` is the verdict and `score` the precision measured for evidence like it on the evaluation's labelled columns: 0.9 means right about nine times in ten on data like theirs. `support` lists every piece of evidence with what it contributed — here the field's name and all three values — so a verdict is never a number to trust blind; [the numbers behind a verdict](https://jakubro.github.io/shtum/how-it-works/numbers/) works through a bare `name` column that becomes a person's name only once its siblings add up. `alternates` holds the runners-up, and `leaks` each entity some of the field's values hold that the verdict does not cover, however few, with how many distinct values hold it and never a value: a `notes` field stays without an entity when one of fifty notes holds a social security number, and lists `us_ssn` in one value.
+
+A finding's score differs: its detector sets it and nothing measures it. `Formats` scores 0.95 where a checksum or a numbering plan proves the match, 0.8 where only its structure does and 0.5 for a pattern alone. A card, an IBAN or a social security number that fails its own check is not reported.
+
+### What it finds
 
 Every finding and verdict names an entity from one taxonomy of nested groups, so a caller can act on `contact` or `credential` without listing what lies beneath.
 
 | Group | Holds, for example |
 |---|---|
-| `personal` | person names, dates of birth, ages, gender, contact details (email addresses, phone numbers, postal addresses), government ids (national ids, tax ids, passports), online identifiers, and the special categories of personal data (health, ethnicity, religion, political opinion and the rest) |
+| `personal` | person names, dates of birth, ages, gender, contact details, government ids, online identifiers and the special categories of personal data |
 | `financial` | payment card numbers and security codes, bank account numbers and IBANs, crypto wallet addresses, compensation |
 | `credential` | passwords, password hashes, PINs, private keys, API keys and access tokens, with each provider's keys beneath them, and random-looking secrets no rule explains |
 | `location` | postal addresses, postal codes, geographic coordinates |
 
-A finding whose value a standard reserves or a vendor publishes for testing — `127.0.0.1`, `alice@example.com`, a published test card, an example key — or that fails the checksum or structure its own format defines is kept and names why in `special_use`, so a caller can tell it apart. The full list, with a description of each entity, is [`src/shtum/taxonomy/entities.toml`](https://github.com/jakubro/shtum/blob/main/src/shtum/taxonomy/entities.toml). `Taxonomy().extend("loyalty_number", ["personal"])` adds an entity of your own.
+[Entities](https://jakubro.github.io/shtum/reference/entities/) lists every one with its description, and `Taxonomy().extend("loyalty_number", ["personal"])` adds an entity of your own.
 
-## Names in text
+### Ways in
 
-In text, a name attached to a value — `password: ...`, `dob=1990-04-12`, a JSON key, an `INSERT` column list, a header line — is read as a field's name is, its block's other names as siblings, so `User name: lkernan` holds a username. The value is a finding only when it is plausible for what the name says — a password of four characters or more, a name made of letters — and never when it is a reference such as `${DB_PASSWORD}` or a placeholder such as `<your-token-here>`.
-
-An encoded value — base64, standard or URL-safe, percent-encoding, hex, up to five encodings deep — is decoded and scanned again. A finding inside is reported at the encoded run, names the encodings in `Finding.decoded`, and never shows the decoded value.
-
-## How a field gets its verdict
-
-- **Its name**, read against a vocabulary for its language, glued, abbreviated and numbered names such as `lastname`, `cust_nm` and `street_2` included, with vetoes: `mac_address` is not a postal address, and `company_name` is not a person.
-- **Its values**, each distinct one scanned once. An entity's evidence is its best score times the share of distinct values holding it; a credential's is its best score alone, so one leaked key is never averaged away.
-- **Its words and ranges**: values drawn mostly from one of the language's word lists — gender or ethnicity words — name their entity on their own; education and occupation words, single letters such as `M` and `F`, country names, and numbers within a range, such as a latitude's, only back what the field's name says.
-- **Its siblings**: fields sharing a parent path are context for each other.
-- **Its type**: a numeric, temporal or boolean field holds only what such a type can carry; a boolean field, or an integer one of 20 distinct codes or fewer, may also hold a category its name names, such as `is_female` or `gender_code`.
-- **Its weights**: each kind of evidence — a name, a sibling, value words, a backing, the values, a lowering — counts by a weight fitted per entity on real labelled columns (a lowering keeps its starting weight, which no training column moves), shipped in [`src/shtum/classify/weights.toml`](https://github.com/jakubro/shtum/blob/main/src/shtum/classify/weights.toml), and the evidence adds up. `support` lists every piece with what it contributed: for a `customer_email` column of addresses, `names:en` `email token` +0.63 and `formats` on every value +0.99. A bare `name` column of two-word values beside `email` and `phone` columns is `person_name` from its name, +0.28, and each sibling, +0.12.
-- **Its score** is the precision measured for evidence like it on held-out data: 0.9 means right about nine times in ten on data like the evaluation's.
-- **A dispute** — name and values pointing two ways — can go to a model running on your own machine, through `Scanner(adjudicator=LocalModel(...))`.
-- **What leaked into it**: `leaks` lists each entity some of its values hold that the verdict does not cover, however few, with how many distinct values hold it and its best score. A `notes` field stays without an entity when one of fifty notes holds a social security number, and lists `us_ssn` in one value.
-
-`Scanner()` reads English. `language` takes several language packs at once, shipped codes or pack files in the format [Language packs](https://jakubro.github.io/shtum/packs/) documents, each column judged by the pack that knows it: `Scanner(language=("en", Path("mine.toml")))`. A pack holds a language's column-name vocabulary and vetoes, the words its values hold, and the street addresses and postcodes of its countries. Besides `en`, packs ship for `cs`, `de`, `es`, `fr`, `it`, `nl`, `pl`, `pt` and `sk`, each read only when named, as in `Scanner(language=("en", "de"))`; [Measured accuracy](https://jakubro.github.io/shtum/accuracy/) says what measures each.
-
-## Detectors
-
-| Detector | Finds | Comes with |
-|---|---|---|
-| `FieldNames` | what a field's name says it holds, per language | the base install, in the built-in set |
-| `Formats` | email addresses, phone numbers, payment cards (Luhn), IBANs (mod-97), IP and MAC addresses, US Social Security numbers, the national identity and tax numbers of Germany, France, Spain, Portugal, Italy, the Netherlands, Poland, Czechia, Slovakia, the UK, Ireland, Sweden, Finland, Norway, Denmark, Canada, Australia, Brazil and India by their checks (a bare run of digits only after a word naming it, as in `BSN: 123456782`), coordinates, and the street addresses and postcodes of each language pack the scanner reads: for `en`, of the US, the UK, Canada, Australia and Ireland, and UK and Canadian postcodes | the base install, in the built-in set |
-| `Credentials` | private key blocks, JWTs, password hashes, passwords in URIs, `Bearer` tokens and `Basic` credentials | the base install, in the built-in set |
-| `Rules` | provider keys and tokens, and passwords and keys no provider prefix gives away, from the [Betterleaks](https://github.com/betterleaks/betterleaks) rule corpus and its filters; GitHub and npm tokens are checked against the CRC32 they end in and PyPI tokens against the macaroon they encode, offline | the base install, in the built-in set |
-| `Randomness` | random-looking secrets no rule explains, judged by token efficiency; UUIDs, ULIDs and other ids random by design are left alone, as are digests, base64 text and SSH public keys that declare themselves | the base install, in the built-in set |
-| `PersonNames` | person names in lone values, from lists of given and family names | the base install, opt-in |
-| `shtum.extras.ner.NER` | person names, street addresses and the special categories — health, religion, political opinion, sexual orientation, ethnicity, biometric data — in free text, with a local model | the `ner` extra, opt-in |
-| `shtum.extras.presidio.Presidio` | whatever a [Presidio](https://github.com/data-privacy-stack/presidio) analyzer finds, mapped onto the taxonomy | the `presidio` extra, opt-in |
-| `shtum.extras.kingfisher.Kingfisher` | whatever [Kingfisher](https://github.com/mongodb/kingfisher)'s rules find, never checking a secret with its provider | the `kingfisher` extra, opt-in |
-| `shtum.extras.llm.LocalModel` | settles disputed fields, as the scanner's adjudicator | the base install, opt-in |
-
-A detector is anything with a `name`, the `entities` it may report, and either `detect(texts)` returning findings or `assess(field, siblings)` returning signals about a field. `Scanner([*Scanner().detectors, mine])` adds yours to the built-in set.
-
-## Install
-
-```bash
-pip install shtum
-```
-
-shtum runs on Python 3.11 or newer. The base install depends on `phonenumbers` and `rich-click` — pure Python, with the click and Rich it brings — and never touches the network. Everything heavier is an extra:
-
-| Extra | Adds |
+| Call | What it does |
 |---|---|
-| `frames` | pandas, polars and pyarrow inputs and outputs, through narwhals |
-| `parquet` | Parquet files in `shtum scan` and `shtum.readers` |
-| `yaml` | YAML files, through ruamel.yaml |
-| `xlsx` | XLSX workbooks, through python-calamine |
-| `speed` | tiktoken counts the tokens `Randomness` and the secret rules measure, in place of shtum's own counter, in `shtum scan` and `Scanner` alike; the counts are the same |
-| `ner` | the NER detector |
-| `presidio` | the Presidio adapter |
-| `kingfisher` | the Kingfisher adapter |
+| `Scanner().scan(text)` | Findings in one string |
+| `Scanner().scan_values(values)` | Findings per value; a pandas, polars or pyarrow series returns a findings frame of its own library |
+| `Scanner().classify(fields)` | One verdict per field, from a list of `Field`s or a dataframe |
+| `shtum scan PATH...` | One item per finding or field in the files named, masked, with an exit code for CI |
+| `shtum.readers.read(path)` | The documents `shtum scan` reads from a file, so a tool of your own can classify a file's fields without the command |
 
-The `ner` extra runs [nvidia/gliner-PII](https://huggingface.co/nvidia/gliner-PII), released under the NVIDIA Open Model License. shtum never downloads it on its own: `python -m shtum.extras.ner` fetches its pinned files once. To take the CPU build of PyTorch rather than the CUDA one, install with `pip install "shtum[ner]" --extra-index-url https://download.pytorch.org/whl/cpu`.
+Every way in runs the same detectors over the same taxonomy. Full reference: [the Python API](https://jakubro.github.io/shtum/reference/api/) and [the command line](https://jakubro.github.io/shtum/reference/cli/).
 
-## Readers
+### Dataframes
 
-`shtum.readers.read(path)` turns a file into the documents `shtum scan` reads: one per file, archive member or notebook cell, each with its `fields` when structured or its `text`, so a tool of your own can classify a file's fields without the command.
+A pandas, polars or pyarrow dataframe goes in as it is, with the `frames` extra: one verdict per column, its path prefixed with what you pass.
 
-## `shtum scan`
+```python
+import pandas as pd
 
-The `shtum` command reports the sensitive data in files, before they are shared or in CI. It never prints a value: each item shows where it is, the entity it holds, its score and, for a value, a masked excerpt.
+df = pd.DataFrame(
+    {
+        "email": ["ana.ruiz@example.com", "li.wei@example.org", "tom.okafor@example.net"],
+        "first_name": ["Ana", "Li", "Tom"],
+        "plan": ["pro", "free", "pro"],
+    }
+)
 
-```text
-shtum scan PATH... [--threshold SCORE] [--allow FILE] [--format text|sarif] [--workers N] [--quiet]
+for verdict in scanner.classify(df, prefix=("export",)):
+    print(verdict.path, verdict.entity, verdict.score)
 ```
 
 ```text
-$ shtum scan exports
-LOCATION                  ENTITY         SCORE  EXCERPT          STATUS
-exports/notes.txt:3:5     github_pat     0.95   ghp_…(40 chars)  counted
-exports/people.csv:email  email_address  1.00   -                accepted
-1 counted and 1 accepted at or above 0.5; 2 files scanned, 0 skipped as binary
+('export', 'email') email_address 1.0
+('export', 'first_name') person_name 0.9375
+('export', 'plan') None 0.0
 ```
 
-The text above is the report piped, one item per line, with stderr holding warnings and problems alone. On a terminal the same items are a table, and a progress bar on stderr counts the files scanned; `-q` silences the progress. `shtum --help` and `shtum scan --help` list the options with their exit codes and examples.
+`scanner.scan_values(df["email"])` returns a findings frame of the same library, one row per finding with the index of its value.
 
-### What it reads
+### Scanning files in CI
 
-Each file named, and every file under each directory named, recursively. Inside a git work tree git's ignore rules apply below a directory named, and a repository nested inside it is walked with its own; a directory named is read even when git ignores it, with only the `.gitignore` files inside it applying. Where git cannot list a folder, a warning says so and every file in it is read. Files named on the command line are read first, in the order given, and a file reached by more than one path is read once.
+`shtum scan PATH...` reads every file named and every file under each folder named: CSV, TSV, Parquet, JSON, JSON Lines, YAML, TOML, `.env`, INI, `.properties`, SQL dumps, XLSX and XML as fields, notebooks and archives member by member, and any other UTF-8 file as text. Its text report is one item per line, in the shape shown in [Example](#example), and `--format sarif` writes SARIF 2.1.0 for code scanning:
 
-- **CSV, TSV, Parquet, JSON, JSON Lines, YAML, TOML, `.env`, INI, `.properties`, SQL dumps, XLSX and XML** give one verdict per field: a column, a path of keys such as `users.email` or `db.password`, every value of a repeated key included, a table column of an `INSERT ... VALUES` or `COPY ... FROM stdin` dump such as `customers.email`, a sheet column such as `People.email`, an element path. An entity some of a field's values hold that its verdict does not cover, such as one customer's social security number in a `notes` column, is an item of its own at the field, counted like a finding in text, its excerpt saying in how many distinct values. A column name or key that itself holds sensitive data is an item of its own, shown masked. Parquet needs the `parquet` extra, YAML the `yaml` extra and XLSX the `xlsx` extra. An XML file declaring an entity is refused rather than expanded.
-- **Notebooks** have each cell's source and text outputs scanned as text, located as `analysis.ipynb:cell-3:2:5`; images are skipped.
-- **Archives** — `.zip`, `.tar`, `.tar.gz`, `.tgz` and `.gz` — have each member read by the same rules and located after the archive's name, as `exports.zip:people.csv:email`. A member decompressing past 256 MiB, an archive past 1 GiB or 100,000 members, or archives nested more than three deep are refused rather than read.
-- **Any other file that decodes as UTF-8** gives each finding with its line and column, counted in characters. A binary file, or one that is not UTF-8, is skipped and counted.
+```yaml
+name: shtum
 
-### Exit codes
+on: [push, pull_request]
 
-`0` when nothing counts, `1` when an item at or above the threshold counts — neither accepted nor special-use — `2` when a path named does not exist, a file cannot be read, or a path named gives no file to scan — a folder holding none or one that cannot be looked into, or files that are all binary — whatever the other files hold; each such path is named on stderr with why. A folder found inside a folder named that cannot be looked into is passed over. An error nothing foresaw also exits `2`, with one `shtum: error:` line on stderr that never prints a value; `shtum --debug scan ...` raises its traceback instead.
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install shtum
+      - run: shtum scan . --format sarif > shtum.sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: shtum.sarif
+```
 
-### Threshold
+A fixture holding invented values is accepted in a `.shtum-allow` file, a lower `--threshold` adds what scores lower, and `--workers` reads files in parallel. A `.shtum.toml` adds the opt-in detectors, a local model as adjudicator, languages, and detectors and entities of your own; a scan reads one once `shtum trust` records it, and a CI job passes it with `--config .shtum.toml` ([the config file](https://jakubro.github.io/shtum/config/)). [Scanning files in CI](https://jakubro.github.io/shtum/guide/ci/) covers the exit codes, the allow file, special-use values, SARIF and a scan of only the files a branch changed.
 
-`--threshold` sets the lowest score that counts, 0.5 by default. A field's verdict scores 0.5 at least, so a lower threshold changes only what scores lower: a weaker leak in a field, a finding in a text file and one in a field name.
+### Detectors
 
-### Allow file
+Every way in runs a built-in set: a field-name detector for each language pack, then `Formats` for the values a checksum, a grammar or a numbering plan can prove, `Credentials` for private keys, JWTs, password hashes and passwords in URIs, `Rules` for provider keys and tokens from the [Betterleaks](https://github.com/betterleaks/betterleaks) rule corpus, and `Randomness` for random-looking secrets no rule explains. `PersonNames`, a local model for free text, and adapters over Presidio and Kingfisher are opt-in. A detector is anything with a `name`, the `entities` it may report and a `detect(texts)` or an `assess(field, siblings)`, so `Scanner([*Scanner().detectors, mine])` adds yours. [The detectors reference](https://jakubro.github.io/shtum/reference/detectors/) lists each one, and [adding a detector](https://jakubro.github.io/shtum/guide/detectors/) writes one.
 
-`.shtum-allow` in the working directory, or the file `--allow` names, holds one entry per line. `glob` accepts every item in the files it matches; `glob:field` accepts only the fields it matches, a masked name in its masked form, such as `export.csv:ghp_*`. Paths are matched as the report shows them. A line whose first non-blank character is `#` is a comment; a `#` anywhere else is part of the entry, since a repeated or unnamed column is named like `email#2` or `#5`. An accepted item is shown as accepted and never fails the run.
+### Further features
 
-### Special-use values
+- **Names attached to values.** In text, a name attached to a value — `password: ...`, `dob=1990-04-12`, a JSON key, an `INSERT` column list, a header line — is read as a field's name is, its block's other names as siblings, so `User name: lkernan` holds a username. The value is a finding only when it is plausible for what the name says, and never when it is a reference such as `${DB_PASSWORD}` or a placeholder such as `<your-token-here>`.
+- **Encoded values.** A value in base64, percent-encoding or hex, up to five encodings deep, is decoded and scanned again. A finding inside is reported at the encoded run and names the encodings in `Finding.decoded`; the decoded value is never shown.
+- **Language packs.** `Scanner()` reads English. A pack holds a language's column-name vocabulary and vetoes, the words its values hold and the street addresses and postcodes of its countries, and `Scanner(language=("en", "de"))` reads several at once, each column judged by the pack that knows it. Packs ship for `cs`, `de`, `es`, `fr`, `it`, `nl`, `pl`, `pt` and `sk`, each read only when named, and a pack of your own is one TOML file: [reading other languages](https://jakubro.github.io/shtum/guide/languages/).
+- **Dataframes.** `scanner.classify(df, prefix=("export",))` gives one verdict per column of a pandas, polars or pyarrow frame, and `scanner.scan_values(df["email"])` a findings frame of the same library, with the `frames` extra.
+- **A local model as adjudicator.** A field whose name and values point two ways can go to a model served on your own machine, through `Scanner(adjudicator=LocalModel(...))`, which accepts only a loopback address.
+- **Free text, with a local model.** The `ner` extra adds person names, street addresses and the special categories of personal data — health, religion, political opinion, sexual orientation, ethnicity, biometric data — in running text, which the default install finds only by their formats.
+- **A sample writer and a log scrubber in a few lines.** A tool that writes sample values out classifies each column and checks each value it is about to write; a scrubber replaces each finding with its entity, working from the end of the line so earlier spans stay valid. Both are worked through in [classifying fields](https://jakubro.github.io/shtum/guide/fields/) and [scanning text and values](https://jakubro.github.io/shtum/guide/text-and-values/).
+- **Your own measurements.** `shtum.eval` ships the labelled-data formats and the scorers behind the accuracy page, so shtum can be measured on your own data the same way.
 
-A value a standard reserves or a vendor publishes for testing is shown as `reported` and never counts, whatever the threshold: an address that is not globally routable — loopback, unspecified, private, link-local, documentation and the other special-purpose ranges — an email at `example.com`, `example.net`, `example.org` or under `.example`, `.test`, `.invalid` or `.localhost`, a card number payment processors publish for testing, a key a vendor publishes as an example or marks as a test key, and a token failing the check its own format defines — a GitHub or npm token whose checksum does not hold, a PyPI token that is no macaroon, a private key block whose body does not parse. A field's item is reported when every value matching it is special-use, and counted when any is not; a public address such as `8.8.8.8` counts.
+## Compared with other tools
 
-### Workers
+### Closest neighbours
 
-`--workers` sets how many files are read at once, each in a process of its own; the default is the CPUs usable. `--workers 1` reads them in the command's own process. The report, its order and the exit code are the same for every count. [Measured speed](https://jakubro.github.io/shtum/speed/) times a scan of a public repository beside gitleaks and Betterleaks.
+| Project | What it does | How shtum differs |
+|---|---|---|
+| [Presidio](https://github.com/data-privacy-stack/presidio) | Detects and anonymizes PII in text, images and structured data with pluggable recognizers: patterns with checksums, named-entity models and context words | A framework to build a pipeline from, where shtum is the field-level layer. It runs Presidio as one detector among its own (`shtum.extras.presidio`) and judges a field from its name, siblings and all its values, not from each value alone |
+| [presidio-structured](https://pypi.org/project/presidio-structured/) | Runs Presidio over a dataframe or a JSON document and maps column and key names to the PII entities it detected | Its default strategy names a column by the type found most often among its values' findings. Measured on the same GitHub columns it is right 51.6% of the time, shtum 87.2% |
+| [Betterleaks](https://github.com/betterleaks/betterleaks), [gitleaks](https://github.com/gitleaks/gitleaks), [Kingfisher](https://github.com/mongodb/kingfisher) | Scan code, git history and files for secrets with regex rules; Betterleaks validates a key with its provider on request and Kingfisher by default | Secrets only, with no notion of a field. shtum reads the Betterleaks rule corpus offline, never checks a key with its provider, and adds the personal data a column holds. On CredData gitleaks and Kingfisher are the more precise (0.854 and 0.867 against 0.697), and shtum finds more of the labelled secrets (0.617 against 0.444 and 0.105) |
+| [Snowflake `SYSTEM$CLASSIFY`](https://docs.snowflake.com/en/sql-reference/stored-procedures/system_classify), [Amazon Macie](https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html), [Google Sensitive Data Protection](https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview) | Classify the columns of a table in one vendor's warehouse, the objects in a bucket, or Google Cloud resources and the content sent to its API | They run inside one vendor's service over data kept there. shtum runs where the file is, sends nothing, and works on any data a program can hold as strings |
 
-### SARIF
+![Precision and recall of shtum, Presidio and presidio-structured on hand-labelled GitHub columns](https://github.com/jakubro/shtum/raw/main/docs/accuracy/head-to-head-trl-gittables.svg)
 
-`--format sarif` writes SARIF 2.1.0 for a CI to annotate: one result per item, columns counted in characters, an accepted item marked as suppressed, a special-use one at level `note` with why, and each file's URI percent-encoded from the bytes of its name.
+![Precision and recall of shtum, Betterleaks, gitleaks and Kingfisher on CredData](https://github.com/jakubro/shtum/raw/main/docs/accuracy/head-to-head-creddata.svg)
 
-## Accuracy
+The figures are from [the head-to-head section of the accuracy page](https://jakubro.github.io/shtum/accuracy/), measured on the pinned versions it names; the page publishes every row, shtum's losses included.
 
-[Measured accuracy](https://jakubro.github.io/shtum/accuracy/) publishes what `classify` gets right and wrong, per entity and per dataset, where it is weak as plainly as where it is strong, how far its scores can be trusted, the same data run through pinned versions of Presidio, Betterleaks, gitleaks and Kingfisher, and how much personal data it masks in the free text of PIIMB, the PII Masking Benchmark, scored with PIIMB's own metrics. `shtum.eval` ships the labelled-data formats and scorers behind everything but the PIIMB scores, so you can measure shtum on your own data the same way.
+### What shtum is not
+
+- **Not a redaction tool.** It names what it found and where. Masking, dropping and publishing are the caller's, and a few lines turn its findings into either.
+- **Not a live-key checker.** Nothing asks a provider whether a key is active.
+- **Not a data catalog or a governance platform.** No hosted service, no tags written back to a warehouse, no policy about what to do with a finding.
+- **Not a guarantee of recall.** Names are the weakest class: the default install finds no person name in running text, and a column whose values carry no pattern and whose name says nothing stays without an entity.
+- **Not right on data unlike its evaluation's.** There a score can overstate precision, and the accuracy page says where.
+
+## Measured accuracy
+
+**shtum publishes what it gets right and wrong, per entity and per dataset, its losses beside its wins.** The numbers are measured on columns kept out of the fit that produced the scores, and the page is generated by a script, not written by hand.
+
+[Measured accuracy](https://jakubro.github.io/shtum/accuracy/) holds precision and recall with their 95% intervals for each entity on each dataset, how far a score can be trusted, the same data run through pinned versions of Presidio, Betterleaks, gitleaks and Kingfisher, and how much personal data shtum masks in the free text of PIIMB, the PII Masking Benchmark, scored with PIIMB's own metrics.
+
+The labelled-data formats and the scorers behind everything but the PIIMB scores ship in the package, so shtum can be measured on any data the same way, with no network or model:
+
+```python
+from shtum import Scanner
+from shtum.eval import load_fields, score_fields
+
+scanner = Scanner()
+
+labelled = load_fields("fields.jsonl")
+verdicts = scanner.classify([item.field for item in labelled])
+
+print(score_fields(labelled, verdicts).render())
+```
+
+[Measuring shtum on your own data](https://jakubro.github.io/shtum/guide/measuring/) shows the file format and the report.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](https://github.com/jakubro/shtum/blob/main/LICENSE). Third-party material and its licences, including the Betterleaks rules, Presidio's patterns and the name lists, are listed in [NOTICE](https://github.com/jakubro/shtum/blob/main/NOTICE).
+Copyright 2026 Jakub Roman. Distributed under the [Apache License 2.0](https://github.com/jakubro/shtum/blob/main/LICENSE). Third-party material and its licences, including the Betterleaks rules, Presidio's patterns and the name lists, are listed in [NOTICE](https://github.com/jakubro/shtum/blob/main/NOTICE).

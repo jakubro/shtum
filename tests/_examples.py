@@ -51,9 +51,7 @@ def _generate(tree: Any, rng: random.Random) -> str:
         elif op is constants.BRANCH:
             out.append(_generate(rng.choice(value[1]), rng))
         elif op is not constants.AT:
-            message = f"no generator for {op}"
-
-            raise ValueError(message)
+            raise ValueError(f"no generator for {op}")
 
     return "".join(out)
 
@@ -72,8 +70,6 @@ def _members(items: list[tuple[Any, Any]]) -> list[str]:
         elif op is constants.CATEGORY:
             members.update(CATEGORIES[value])
         else:
-            message = f"no generator for {op} in a class"
-
-            raise ValueError(message)
+            raise ValueError(f"no generator for {op} in a class")
 
     return sorted(set(PRINTABLE) - members) if negated else sorted(members)

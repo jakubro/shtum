@@ -168,6 +168,7 @@ def shipping_band(weight_kg: float, express: bool) -> Band:
 - **Raise for caller errors and structural problems the caller cannot recover from in line;** return a typed outcome when the failure is data the caller aggregates. Match the package's existing split.
 - **Raise the most precise standard-library exception.** A custom class exists only where a handler selects on it, and subclasses the most precise base.
 - **A message is lowercase, actionable and quotes the offending value with `!r`.** A user-facing error embeds its remediation.
+- **The message goes inline in the `raise`.** A variable holds it only when it is built over several statements or read again, such as logged before the raise.
 - **`raise NewError(...) from exc`** whenever wrapping a caught exception.
 - **Catch specifically.** A broad `except Exception` belongs at the seam that fans work out: wrap each unit, log it, keep the partial results and raise the collected group so the run still fails. Inside a computation the only honest outcome is to stop. A deliberate broad catch carries its reason at the site.
 - **Never `except: pass`,** and never a guard against a state the surrounding code guarantees cannot occur.
@@ -186,7 +187,7 @@ String literals are exempt from the ASCII check as a category, drawn from the AS
 
 ### Logging
 
-shtum is a library and stays quiet: no logging, no `print()`. Results are return values; problems are exceptions. A command is the exception: `shtum scan` (`cli/`) writes its report to stdout and its progress, warnings and errors to stderr.
+shtum is a library and stays quiet: no logging, no `print()`. Results are return values; problems are exceptions. A command is the exception: `shtum scan` (`cli/`) writes its report to stdout and its progress, warnings and errors to stderr, and `shtum trust` writes what it recorded to stdout and its problems to stderr.
 
 <!-- shared:js-ts -->
 ## JavaScript

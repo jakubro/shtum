@@ -33,6 +33,12 @@ from shtum.eval import LabelledField, load_fields
 from shtum.extras.llm import LocalModel
 
 
+# Run by path, sys.path[0] is scripts/, so scripts.progress needs the root on the path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import progress
+
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TARGET = REPO_ROOT / "src" / "shtum" / "classify" / "calibration.toml"
 VERSION = 5
@@ -108,11 +114,13 @@ def pairs(
     }
 
     for name, labelled in sets.items():
-        tops = [
-            (item, top)
-            for item, top in zip(labelled, classify(labelled), strict=True)
-            if top is not None
-        ]
+        with progress.step(name):
+            tops = [
+                (item, top)
+                for item, top in zip(labelled, classify(labelled), strict=True)
+                if top is not None
+            ]
+
         lending = [name in synthetic and built_in(entity) in real for _, (entity, _) in tops]
         own = lending.count(False)
 
@@ -269,7 +277,6 @@ def _fused_again(verdict: FieldVerdict, deterministic: FieldVerdict) -> bool:
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(REPO_ROOT))
     from tests.eval._disputed import disputed_fields
     from tests.eval._harness import built_in_entity
     from tests.eval._replay import Endpoint, write
@@ -284,7 +291,10 @@ if __name__ == "__main__":
     fused = Scanner()
     fused._calibration = Calibration()
     training = training_sets()
-    grouped = pairs(training, _top_candidates(fused), built_in_entity, synthetic=SYNTHETIC)
+
+    with progress.run("calibrate", tuple(training)):
+        grouped = pairs(training, _top_candidates(fused), built_in_entity, synthetic=SYNTHETIC)
+
     knots = fit(grouped)
     main = Calibration(
         entities={key: tuple(points) for key, points in knots["entities"].items()},
@@ -300,21 +310,22 @@ if __name__ == "__main__":
         )
         judged._calibration = main
         judged._adjudicated = Calibration()
-        adjudicated = pairs(
-            {**training, "disputed-fields:train": disputed_fields("train")},
-            _top_candidates(judged, deterministic),
-            built_in_entity,
-            per_field=True,
-        )
+        adjudicating = {**training, "disputed-fields:train": disputed_fields("train")}
+
+        with progress.run("calibrate-adjudicated", tuple(adjudicating)):
+            adjudicated = pairs(
+                adjudicating,
+                _top_candidates(judged, deterministic),
+                built_in_entity,
+                per_field=True,
+            )
 
     write(ADJUDICATOR, endpoint.recorded)
 
     if endpoint.missing:
-        message = (
-            f"{len(endpoint.missing)} questions have no recorded answer: run again with --ask URL"
+        raise SystemExit(
+            f"{len(endpoint.missing)} questions have no recorded answer: run again with --ask URL",
         )
-
-        raise SystemExit(message)
 
     fingerprint = hashlib.sha256(
         json.dumps([grouped, adjudicated], sort_keys=True).encode(),

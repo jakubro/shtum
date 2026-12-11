@@ -44,12 +44,45 @@ names:en sibling: email_address 0.1243
 
 No verdict holds a value. [The numbers behind a verdict](../how-it-works/numbers.md) shows how contributions become a score.
 
-## A field with nothing to find
+## Classifying a column, then checking each value
 
-`plan` above holds nothing sensitive: its verdict has no entity and a score of 0.
+A tool that writes sample values out classifies each column, then checks each value it is about to write; what it withholds is its own decision. The verdict on `email` names the entity the column holds. `notes` gets no entity, lists as a leak the address one of its values holds, and the value check flags that value at index 3:
 
 ```python
-verdicts[2]
+columns = {
+    "email": ["ana.ruiz@example.com", "li.wei@example.org"],
+    "notes": [
+        "renewal due",
+        "paid in full",
+        "asked for an invoice",
+        "call ana.ruiz@example.com first",
+        "no answer",
+        "upgrade pending",
+        "sent a reminder",
+        "paid in full",
+    ],
+}
+verdicts = scanner.classify(
+    [Field(("crm", "customers", name), values) for name, values in columns.items()]
+)
+
+for verdict, values in zip(verdicts, columns.values()):
+    flagged = [i for i, findings in enumerate(scanner.scan_values(values)) if findings]
+    leaks = [leak.entity for leak in verdict.leaks]
+    print(f"{verdict.path[-1]}: {verdict.entity}, leaks {leaks}, flagged values {flagged}")
+```
+
+```text
+email: email_address, leaks [], flagged values [0, 1]
+notes: None, leaks ['email_address'], flagged values [3]
+```
+
+## A field with nothing to find
+
+A `plan` column holds nothing sensitive: its verdict has no entity and a score of 0.
+
+```python
+scanner.classify([Field(("crm", "customers", "plan"), ("pro", "free"))])[0]
 ```
 
 ```text

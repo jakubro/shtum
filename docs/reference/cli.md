@@ -4,25 +4,28 @@ The `shtum` command reports the sensitive data in files, before they are shared 
 
 ```text
 shtum [--version] [--debug] [-h | --help] COMMAND
-shtum scan PATH... [--threshold SCORE] [--allow FILE] [--format text|sarif] [--workers N] [-q | --quiet]
+shtum scan PATH... [--threshold SCORE] [--allow FILE] [--format text|sarif] [--config FILE | --no-config] [--workers N] [-q | --quiet]
+shtum trust [FILE] [--revoke]
 ```
 
-`shtum --help` and `shtum scan --help` print the same options with their exit codes and examples.
+`shtum --help`, `shtum scan --help` and `shtum trust --help` print the same options with their exit codes and examples.
 
 ## Options
 
 | Option | Default | Meaning |
 |---|---|---|
 | `PATH...` | required | A file or a folder; at least one |
-| `--threshold SCORE` | `0.5` | The lowest score that counts, from 0 to 1 |
-| `--allow FILE` | `.shtum-allow` in the working folder, when present | The allow file |
+| `--threshold SCORE` | `0.5`, or the config's `threshold` | The lowest score that counts, from 0 to 1 |
+| `--allow FILE` | The config's `allow`, else `.shtum-allow` beside the config, or in the working folder without one, when present | The allow file |
 | `--format text\|sarif` | `text` | The report's format |
-| `--workers N` | the CPUs usable | How many files are read at once, at least 1 |
+| `--config FILE` | the nearest `.shtum.toml`, when trusted | Reads exactly this config, trusted or not; see [Config](#config) |
+| `--no-config` | off | Ignores every config: the built-in detectors and the flags alone |
+| `--workers N` | the CPUs usable, a quarter of them when the config adds `ner` | How many files are read at once, at least 1 |
 | `-q`, `--quiet` | off | Silences the progress on stderr; warnings and problems are still printed |
 | `--debug` | off | Raises the traceback of an unexpected error instead of printing one line; given before the command: `shtum --debug scan ...` |
 | `--version` | | Prints `shtum, version X` and exits |
 
-A bad option or value prints the usage line and an error box naming the option and the value, and exits `2`.
+A bad option or value prints the usage line and an error box naming the option and the value, and exits `2`. `--config` and `--no-config` together are a bad option.
 
 ## What it reads
 
@@ -68,7 +71,7 @@ exports/people.csv:phone  phone_number   1.00   -                counted
 | `accepted` | An item an allow file entry matches, shown and never failing the run |
 | `reported` | An item whose value a standard reserves or a vendor publishes for testing; never fails the run |
 
-The summary line gives the number of items in each status at or above the threshold, how many files were scanned and how many were skipped as binary. Items under the threshold are not listed.
+The summary line gives the number of `counted` and `accepted` items at or above the threshold, and of `reported` ones only when there are any, then how many files were scanned and how many were skipped as binary. With a config it adds the config and how it was read, as `config ../.shtum.toml (trusted)` or `(named)`, and with an adjudicator how many fields it was asked and how many it left unanswered, as `adjudicator llm asked 3 fields, 0 left unanswered`. Items under the threshold are not listed.
 
 No value is ever printed. Every write to stdout and stderr is re-encoded with `backslashreplace`, so a character the stream's encoding cannot hold is escaped, never an error. On a terminal a progress bar on stderr counts the files scanned unless `-q` is given; piped, stderr holds warnings (`shtum: warning: ...`) and problems (`shtum: ...`) alone. Each is masked, so an error never prints a value.
 
@@ -78,17 +81,25 @@ No value is ever printed. Every write to stdout and stderr is re-encoded with `b
 |---|---|
 | `0` | Nothing counts |
 | `1` | An item at or above the threshold counts: neither accepted nor reported |
-| `2` | A usage error; a path named does not exist, a file cannot be read, or a path named gives no file to scan (a folder holding none, a folder that cannot be looked into, or files that are all binary); or an error nothing foresaw |
+| `2` | A usage error; a path named does not exist, a file cannot be read, or a path named gives no file to scan (a folder holding none, a folder that cannot be looked into, or files that are all binary); a config that is not trusted, cannot be read or is invalid, or names a missing extra or model; an allow file named that cannot be read; or an error nothing foresaw |
 
 Code `2` wins over `1` whatever the other files hold, and each such path is named on stderr with why. A missing path is not a usage error: the other paths are still scanned and reported. A folder found inside a folder named that cannot be looked into is passed over. An unforeseen error prints one `shtum: error:` line that never holds a value; `shtum --debug scan ...` raises its traceback instead.
 
+## Config
+
+A `.shtum.toml` adds the opt-in detectors, a local model as adjudicator, detectors and entities of your own, language packs, and a threshold and allow file. `shtum scan` uses the nearest one in the working folder or above it, and only while it is trusted; `--config FILE` reads exactly that file and `--no-config` reads none. Every key, and how a config is validated, is in [the config file](../CONFIG.md).
+
+## Trust
+
+`shtum trust [FILE]` checks what a config states, `FILE` (named `.shtum.toml`) or the nearest, without running any of its code, records its resolved path and the SHA-256 of its bytes under `$XDG_STATE_HOME/shtum/` (`~/.local/state/shtum/` when that is unset), and prints what it runs. `shtum trust --revoke [FILE]` removes the record. A config found by the search that was never trusted, or whose bytes or path differ from its record, makes `shtum scan` refuse before reading any file and exit `2`, naming `shtum trust`, `--config` and `--no-config`. A config named with `--config` needs no record. A module that does not import, a constructor refusing its keys, a missing extra or model and an undeclared entity are found only when a scan builds the scanner, listed with any other problem of the file in one pass; [the config file](../CONFIG.md#validation) lists both checks.
+
 ## Threshold
 
-`--threshold` sets the lowest score that counts, 0.5 by default. A field's verdict scores 0.5 at least, so a lower threshold changes only what scores lower: a weaker leak in a field, a finding in a text file and one in a field name.
+`--threshold` sets the lowest score that counts, 0.5 by default, or the config's `threshold`. A field's verdict scores 0.5 at least, so a lower threshold changes only what scores lower: a weaker leak in a field, a finding in a text file and one in a field name.
 
 ## Allow file
 
-`.shtum-allow` in the working folder, or the file `--allow` names, holds one entry per line.
+`.shtum-allow` beside the config, or in the working folder without one, the config's `allow`, or the file `--allow` names, holds one entry per line; each later source replaces the one before. An absent `.shtum-allow` is skipped; a file the config's `allow` or `--allow` names that cannot be read ends the run with exit code `2` before any file is scanned.
 
 | Entry | Accepts |
 |---|---|
@@ -111,7 +122,7 @@ A field's item is reported when every value matching it is special-use, and coun
 
 ## Workers
 
-`--workers` sets how many files are read at once, each in a process of its own; the default is the CPUs usable. `--workers 1` reads them in the command's own process. The report, its order and the exit code are the same for every count. [Measured speed](../SPEED.md) times a scan of a public repository beside gitleaks and Betterleaks.
+`--workers` sets how many files are read at once, each in a process of its own; the default is the CPUs usable, and a quarter of them when a config adds `ner`, whose model holds about 4 GB in each worker and in the command's own process and runs 4 threads (`OMP_NUM_THREADS` overrides the threads). `--workers 1` reads them in the command's own process. With a config, each worker is a new process that builds its own scanner from the config; without one, workers are forked from the command where the platform allows. The report, its order and the exit code are the same for every count. [Measured speed](../SPEED.md) times a scan of two public repositories, one of source code and one of data files, beside gitleaks and Betterleaks, and at 1, 2, 4, 8, 16 and 32 workers.
 
 ## SARIF
 
@@ -122,7 +133,8 @@ A field's item is reported when every value matching it is special-use, and coun
 - a `suppressions` entry on an accepted item;
 - columns counted in code points (`columnKind: unicodeCodePoints`);
 - a field's item at line 1, with the field as a logical location of kind `member`;
-- each file's URI percent-encoded from the bytes of its name.
+- each file's URI percent-encoded from the bytes of its name;
+- each detector a config added, and its adjudicator, under `tool.extensions` of the run, by name and class.
 
 ## The model download
 

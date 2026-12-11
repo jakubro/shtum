@@ -1,22 +1,26 @@
-"""Run work in chunks across worker processes, keeping each result keyed by its inputs."""
+"""Run work in chunks on one pool of worker processes, keeping each result keyed by its inputs."""
 
 from __future__ import annotations
 
 import hashlib
+import multiprocessing
 import os
 import pickle
-import subprocess
 import sys
-from collections.abc import Callable, Mapping, Sequence
-from functools import cache
+import threading
+from collections.abc import Callable, Generator, Sequence
+from concurrent.futures import Future, ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
+from contextlib import contextmanager
+from functools import cache, partial
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
+from scripts import progress
 from .pins import PINS
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-COMPARE = REPO_ROOT / "scripts" / "compare.py"
 
 
 # The NER extra and Presidio take hours on one process; each worker runs a few threads of its own
@@ -26,6 +30,8 @@ _RETRIES = 5
 _RELEASING = {"MALLOC_MMAP_THRESHOLD_": "1048576", "MALLOC_TRIM_THRESHOLD_": "1048576"}
 # Chunks never depend on the worker count, so work saved under one count resumes under another
 _CHUNK = 100
+# A worker is replaced after this many chunks, so the models and memory it built up are dropped
+_CHUNKS_PER_WORKER = 25
 # Saved results are keyed by these inputs, not this script: raise MEASURED when an edit changes them
 MEASURED = 1
 _INPUTS = (
@@ -38,14 +44,39 @@ WORKERS = int(os.environ.get("SHTUM_COMPARE_WORKERS", "0")) or max(
     1,
     (os.cpu_count() or 4) // THREADS,
 )
+_Result = TypeVar("_Result")
+
+
+@contextmanager
+def workers() -> Generator[None, None, None]:
+    """Run the `parallel` and `offloaded` calls inside, from any thread, on one pool of workers."""
+
+    if _pools:
+        yield
+
+        return
+
+    os.environ.update(_RELEASING)
+    _pools.append(_new_pool())
+
+    try:
+        yield
+    finally:
+        _pools.pop().shutdown(cancel_futures=True)
 
 
 def parallel(
     work: Callable[[list[Any]], list[Any]],
     items: Sequence[Any],
     characters: int | None = None,
+    *,
+    pinned: bool = False,
 ) -> list[Any]:
-    """Return `work` applied to every item, in chunks that worker processes run, keep and retry."""
+    """Return `work` applied to every item, in chunks the workers run, keep and retry.
+
+    Chunks of texts, bounded by `characters`, run on at most half the workers at once. A `pinned`
+    result is keyed by the compared tools' pins and its items, not by shtum's code.
+    """
 
     chunks = [list(items[start : start + _CHUNK]) for start in range(0, len(items), _CHUNK)]
 
@@ -53,26 +84,44 @@ def parallel(
         chunks = [part for chunk in chunks for part in _bounded(chunk, characters)]
 
     name = getattr(work, "__name__", "work")
-    paths = [_saved_path(name, chunk) for chunk in chunks]
-    # A text worker's peak follows its longest window, so text workers are fewer
-    workers = WORKERS if characters is None else max(1, WORKERS // 2)
+    paths = [_saved_path(name, chunk, pinned=pinned) for chunk in chunks]
+    slots = _TEXT_SLOTS if characters is not None else None
+    step = progress.current_step()
+    progress.planned(step, len(chunks), sum(1 for path in paths if path.is_file()))
 
     for _ in range(_RETRIES):
         if todo := [(p, chunk) for p, chunk in zip(paths, chunks, strict=True) if not p.is_file()]:
-            _work_on(name, todo, workers)
+            _run(work, todo, slots, step)
 
     if missing := sum(1 for path in paths if not path.is_file()):
-        message = f"{name}: {missing} chunks failed {_RETRIES} times; run again to retry them"
-
-        raise SystemExit(message)
+        raise SystemExit(
+            f"{name}: {missing} chunks failed {_RETRIES} times; run again to retry them",
+        )
 
     return [result for path in paths for result in pickle.loads(path.read_bytes())]
 
 
-def saved(name: str, inputs: object, compute: Callable[[], Any]) -> Any:
-    """Return the result kept for `name` and `inputs`, made and kept first when there is none."""
+def offloaded(work: Callable[..., _Result], *arguments: Any) -> _Result:
+    """Return `work(*arguments)` run on a worker, run again on a new pool when the pool breaks."""
 
-    path = _saved_path(name, inputs)
+    for _ in range(_RETRIES):
+        pool = _pool()
+
+        try:
+            return pool.submit(work, *arguments).result()
+        except BrokenProcessPool:
+            _renew(pool)
+
+    raise SystemExit(f"{getattr(work, '__name__', 'work')}: its worker died {_RETRIES} times")
+
+
+def saved(name: str, inputs: object, compute: Callable[[], Any], *, pinned: bool = False) -> Any:
+    """Return the result kept for `name` and `inputs`, made and kept first when there is none.
+
+    A `pinned` result is keyed by the compared tools' pins and `inputs`, not by shtum's code.
+    """
+
+    path = _saved_path(name, inputs, pinned=pinned)
 
     if not path.is_file():
         _keep(path, compute())
@@ -80,32 +129,83 @@ def saved(name: str, inputs: object, compute: Callable[[], Any]) -> Any:
     return pickle.loads(path.read_bytes())
 
 
-def run_job(
-    functions: Mapping[str, Callable[[list[Any]], list[Any]]],
-    name: str,
-    job: Path,
+_pools: list[ProcessPoolExecutor] = []
+_renewing = threading.Lock()
+# A text worker's peak follows its longest window, so text chunks run on fewer workers at once
+_TEXT_SLOTS = threading.BoundedSemaphore(max(1, WORKERS // 2))
+
+
+def _run(
+    work: Callable[[list[Any]], list[Any]],
+    todo: list[tuple[Path, list[Any]]],
+    slots: threading.BoundedSemaphore | None,
+    step: str | None,
 ) -> None:
-    """Run each chunk of the job file `job` through the function `name`, keeping its result."""
+    pool = _pool()
+    futures: list[Future[None]] = []
 
-    _started()
+    for path, chunk in todo:
+        if slots is not None:
+            slots.acquire()
 
-    for path, chunk in pickle.loads(job.read_bytes()):
-        if not Path(path).is_file():
-            _keep(Path(path), functions[name](chunk))
+        try:
+            future = pool.submit(_kept, work, path, chunk)
+        except BrokenProcessPool:
+            if slots is not None:
+                slots.release()
+
+            break
+
+        if slots is not None:
+            future.add_done_callback(lambda _: slots.release())
+
+        future.add_done_callback(partial(_advanced, step))
+        futures.append(future)
+
+    for future in futures:
+        if isinstance(error := future.exception(), BrokenProcessPool):
+            _renew(pool)
+        elif error is not None:
+            print(
+                f"{getattr(work, '__name__', 'work')}: a chunk failed: {error!r}",
+                file=sys.stderr,
+            )
+
+    if len(futures) < len(todo):
+        _renew(pool)
 
 
-def _work_on(name: str, todo: list[tuple[Path, list[Any]]], workers: int) -> None:
-    jobs = []
+def _advanced(step: str | None, future: Future[None]) -> None:
+    if not future.cancelled() and future.exception() is None:
+        progress.advanced(step)
 
-    for index in range(min(workers, len(todo))):
-        job = _saved_root() / "jobs" / f"{name}-{os.getpid()}-{index}"
-        _keep(job, [(str(path), chunk) for path, chunk in todo[index::workers]])
-        command = [sys.executable, str(COMPARE), "work", name, str(job)]
-        jobs.append((job, subprocess.Popen(command, env={**os.environ, **_RELEASING})))
 
-    for job, process in jobs:
-        process.wait()
-        job.unlink()
+def _kept(work: Callable[[list[Any]], list[Any]], path: Path, chunk: list[Any]) -> None:
+    if not path.is_file():
+        _keep(path, work(chunk))
+
+
+def _pool() -> ProcessPoolExecutor:
+    if not _pools:
+        raise RuntimeError("parallel work runs inside `workers()`")
+
+    return _pools[0]
+
+
+def _renew(broken: ProcessPoolExecutor) -> None:
+    with _renewing:
+        if _pools and _pools[0] is broken:
+            _pools[0] = _new_pool()
+            broken.shutdown(wait=False, cancel_futures=True)
+
+
+def _new_pool() -> ProcessPoolExecutor:
+    return ProcessPoolExecutor(
+        WORKERS,
+        mp_context=multiprocessing.get_context("spawn"),
+        initializer=_started,
+        max_tasks_per_child=_CHUNKS_PER_WORKER,
+    )
 
 
 def _bounded(texts: list[str], characters: int) -> list[list[str]]:
@@ -120,28 +220,34 @@ def _bounded(texts: list[str], characters: int) -> list[list[str]]:
     return parts
 
 
-def _saved_path(name: str, inputs: object) -> Path:
-    key = hashlib.sha256(_environment().encode() + repr(inputs).encode()).hexdigest()[:32]
+def _saved_path(name: str, inputs: object, *, pinned: bool) -> Path:
+    keyed = _pinned() if pinned else _environment()
+    key = hashlib.sha256(keyed.encode() + repr(inputs).encode()).hexdigest()[:32]
 
     return _saved_root() / name / key
 
 
 def _keep(path: Path, result: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    written = path.with_suffix(".partial")
+    written = path.with_suffix(f".{os.getpid()}.partial")
     written.write_bytes(pickle.dumps(result))
     written.replace(path)
 
 
 @cache
 def _environment() -> str:
-    digest = hashlib.sha256(f"{MEASURED}".encode() + PINS.read_bytes())
+    digest = hashlib.sha256(_pinned().encode())
     files = (path for root in _INPUTS for path in ([root] if root.is_file() else root.rglob("*")))
 
     for path in sorted(p for p in files if p.is_file() and "__pycache__" not in p.parts):
         digest.update(str(path.relative_to(REPO_ROOT)).encode() + path.read_bytes())
 
     return digest.hexdigest()
+
+
+@cache
+def _pinned() -> str:
+    return hashlib.sha256(f"{MEASURED}".encode() + PINS.read_bytes()).hexdigest()
 
 
 @cache

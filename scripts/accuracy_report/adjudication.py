@@ -5,47 +5,53 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from scripts.docs_pages import accuracy_charts
+from scripts.docs_pages.folded import fold
 from .precision import Counts, ratio
 
 
-def adjudication(rows: Sequence[tuple[str, str, int, int, Counts, Counts]]) -> list[str]:
-    """The adjudication section's lines from its rows."""
+def adjudication(
+    rows: Sequence[tuple[str, str, int, int, Counts, Counts]],
+    charts: dict[str, str],
+) -> list[str]:
+    """The adjudication section's lines from its rows, its chart added to `charts`."""
 
     from shtum import classify
 
-    lines = [
-        "",
-        "## Adjudicated verdicts",
-        "",
-        (
-            "With `Scanner(adjudicator=LocalModel(...))`, a field is put to the model when its strongest name "
-            f"signal, at least {classify._NAMED}, and its values' strongest evidence, at least {classify._VALUED}, "
-            f"name unrelated candidates, or when two unrelated candidates score within {classify._MARGIN} of each "
-            f"other and the lower at least {classify._RIVAL}. `disputed-fields` is the hold-out split of tables "
-            "generated so that names and values disagree, labelled by their generator; `natural` is every "
-            "hold-out set above together. Each model's answers were recorded once and are replayed here. "
-            "Precision and recall are micro averages over the set; Answered counts the fields whose verdict "
-            "shows an answer. An answer naming the verdict the evidence already gave leaves it as it is; any "
-            "other fuses the field again, and such verdicts are scored on curves fitted, one pair per field, on "
-            "the training splits' verdicts fused again with Qwen3-4B's answers, whichever model answered; the "
-            'tables under "Do scores mean what they say" hold them, one per model. Where fusing again leaves a '
-            "field without an entity, or leaves a group pick on an entity neither offered nor the deterministic "
-            "verdict's, the deterministic verdict stands, scored as without a model."
-        ),
-        "",
+    note = (
+        "With `Scanner(adjudicator=LocalModel(...))`, a field is put to the model when its strongest name "
+        f"signal, at least {classify._NAMED}, and its values' strongest evidence, at least {classify._VALUED}, "
+        f"name unrelated candidates, or when two unrelated candidates score within {classify._MARGIN} of each "
+        f"other and the lower at least {classify._RIVAL}. `disputed-fields` is the hold-out split of tables "
+        "generated so that names and values disagree, labelled by their generator; `natural` is every "
+        "hold-out set above together. Each model's answers were recorded once and are replayed here. "
+        "Precision and recall are micro averages over the set; Answered counts the fields whose verdict "
+        "shows an answer. An answer naming the verdict the evidence already gave leaves it as it is; any "
+        "other fuses the field again, and such verdicts are scored on curves fitted, one pair per field, on "
+        "the training splits' verdicts fused again with Qwen3-4B's answers, whichever model answered; the "
+        'tables under "Do scores mean what they say" hold them, one per model. Where fusing again leaves a '
+        "field without an entity, or leaves a group pick on an entity neither offered nor the deterministic "
+        "verdict's, the deterministic verdict stands, scored as without a model."
+    )
+    table = [
         "| Set | Model | Fields | Answered | Precision without | Recall without | Precision with | Recall with |",
         "|---|---|---|---|---|---|---|---|",
     ]
 
     for name, model, fields, answered, without, with_model in rows:
-        lines.append(
+        table.append(
             f"| `{name}` | {model} | {fields} | {answered} | "
             f"{ratio(without['correct'], without['predicted'])} | {ratio(without['correct'], without['support'])} | "
             f"{ratio(with_model['correct'], with_model['predicted'])} | "
             f"{ratio(with_model['correct'], with_model['support'])} |",
         )
 
-    return lines
+    return [
+        "",
+        "## Adjudicated verdicts",
+        "",
+        *fold(charts, "adjudicated", accuracy_charts.adjudication(rows), table, [note]),
+    ]
 
 
 def unchanging_curves(calibration: Mapping[str, Any]) -> tuple[list[str], list[str]]:

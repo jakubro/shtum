@@ -379,12 +379,10 @@ def judged_verdicts(
         verdicts = scanner.classify([item.field for item in labelled])
 
     if endpoint.missing:
-        message = (
+        raise AssertionError(
             f"{name}: {len(endpoint.missing)} questions have no recorded answer from {model}; "
-            "run `python scripts/adjudicate.py record`"
+            "run `python scripts/adjudicate.py record`",
         )
-
-        raise AssertionError(message)
 
     built = [replace(v, entity=v.entity and built_in_entity(v.entity)) for v in verdicts]
 

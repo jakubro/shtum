@@ -38,9 +38,9 @@ def address_formats(where: str, item: object) -> Addresses:
     if clash := sorted(
         (set(lists) & set(patterns)) | ((set(lists) | set(patterns)) & set(_BUILT_IN)),
     ):
-        message = f"{where}: {clash[0]!r} names two things; a list, a pattern and a built-in differ"
-
-        raise ValueError(message)
+        raise ValueError(
+            f"{where}: {clash[0]!r} names two things; a list, a pattern and a built-in differ",
+        )
 
     streets = spec["streets"]
     valid = isinstance(streets, list) and streets and all(isinstance(s, str) and s for s in streets)
@@ -51,9 +51,9 @@ def address_formats(where: str, item: object) -> Addresses:
 
     for name in names:
         if name not in patterns:
-            message = f"{where}: postcodes: {name!r} names no pattern under [addresses.patterns]"
-
-            raise ValueError(message)
+            raise ValueError(
+                f"{where}: postcodes: {name!r} names no pattern under [addresses.patterns]",
+            )
 
     expand = _Expansion(where, lists, patterns)
     locality = spec.get("locality")
@@ -95,25 +95,23 @@ class _Expansion:
         groups = _NAMED_GROUP_RE.findall(expanded)
 
         if any(group != _TYPE_GROUP for group in groups) or groups.count(_TYPE_GROUP) > typed:
-            message = f"{self._where}: {key}: a named group may only be `(?P<type>...)`, once, in a street"
-
-            raise ValueError(message)
+            raise ValueError(
+                f"{self._where}: {key}: a named group may only be `(?P<type>...)`, once, in a street",
+            )
 
         try:
             return re.compile(expanded)
         except re.error as error:
-            message = f"{self._where}: {key}: not a regex ({error})"
-
-            raise ValueError(message) from error
+            raise ValueError(f"{self._where}: {key}: not a regex ({error})") from error
 
     def precheck(self, key: str, template: str) -> str:
         def listed(match: re.Match[str]) -> str:
             name, modifier = match.groups()
 
             if name not in self._lists:
-                message = f"{self._where}: {key}: {{{name}}} names no list; a precheck reads lists"
-
-                raise ValueError(message)
+                raise ValueError(
+                    f"{self._where}: {key}: {{{name}}} names no list; a precheck reads lists",
+                )
 
             return _alternation(self._lists[name], upper=modifier == "upper", nested=False)
 
@@ -128,9 +126,9 @@ class _Expansion:
             name, modifier = match.groups()
 
             if modifier not in (None, "upper") or (modifier and name not in self._lists):
-                message = f"{self._where}: {key}: `:{modifier}` follows only a list, as `:upper`"
-
-                raise ValueError(message)
+                raise ValueError(
+                    f"{self._where}: {key}: `:{modifier}` follows only a list, as `:upper`",
+                )
 
             if name in _BUILT_IN:
                 return _BUILT_IN[name]()
@@ -139,14 +137,12 @@ class _Expansion:
                 return _alternation(self._lists[name], upper=modifier == "upper")
 
             if name not in self._patterns:
-                message = f"{self._where}: {key}: {{{name}}} names no list, pattern or built-in"
-
-                raise ValueError(message)
+                raise ValueError(
+                    f"{self._where}: {key}: {{{name}}} names no list, pattern or built-in",
+                )
 
             if name in within:
-                message = f"{self._where}: {key}: pattern {name!r} refers to itself"
-
-                raise ValueError(message)
+                raise ValueError(f"{self._where}: {key}: pattern {name!r} refers to itself")
 
             return f"(?:{self._expand(name, self._patterns[name], (*within, name))})"
 
@@ -154,12 +150,10 @@ class _Expansion:
 
     def _supported(self, key: str, template: str) -> None:
         if found := UNSUPPORTED_RE.search(template):
-            message = (
+            raise ValueError(
                 f"{self._where}: {key}: {found.group()!r} is outside RE2 syntax: "
-                "no lookaround, backreference or conditional"
+                "no lookaround, backreference or conditional",
             )
-
-            raise ValueError(message)
 
 
 def _alternation(words: Sequence[str], *, upper: bool, nested: bool = True) -> str:

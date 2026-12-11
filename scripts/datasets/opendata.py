@@ -61,12 +61,11 @@ def download(source: Path) -> str:
 
         if not any(_pinned(where, target, sha256) for where in (url, snapshot)):
             remove_path(target)
-            message = (
-                f"opendata-languages: neither {url} nor its snapshot {snapshot} matches its pin "
-                f"{sha256}; nothing kept"
-            )
 
-            raise SystemExit(message)
+            raise SystemExit(
+                f"opendata-languages: neither {url} nor its snapshot {snapshot} matches its pin "
+                f"{sha256}; nothing kept",
+            )
 
     return digest()
 

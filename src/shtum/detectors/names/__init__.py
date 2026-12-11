@@ -1,4 +1,4 @@
-"""Signals from the names of a field, its table and its siblings, read from a language pack.
+"""Signals from a field's name, its table, its siblings and its values, read from a language pack.
 
 A pack names an entity, a tier and the token runs that signal it; a field name is split into
 lowercase tokens, so `firstName`, `first_name` and `FIRST-NAME` all read `first name`, and each
@@ -234,9 +234,7 @@ class FieldNames:
 
 def _name_and_table(field: Field) -> tuple[str, str | None]:
     if not field.path:
-        message = "a field's path is empty; its last segment is the field's name"
-
-        raise ValueError(message)
+        raise ValueError("a field's path is empty; its last segment is the field's name")
 
     return field.path[-1], field.path[-2] if len(field.path) > 1 else None
 

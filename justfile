@@ -5,7 +5,7 @@ set allow-duplicate-recipes
 
 NAME := "shtum"
 MEASURE_MINUTES := "90"
-MEASURE_MEMORY_MB := "16384"
+MEASURE_MEMORY_MB := "32768"
 MEASURE_PROCESS_MB := "32768"
 
 import 'harness/python.just'
@@ -28,28 +28,29 @@ baseline:
 calibrate:
     {{ UV_RUN }} python scripts/calibrate.py 2>&1 | tee /tmp/shtum--calibrate.log
 
-# Rewrite docs/ACCURACY.md from the saved measurement of the hold-out sets
+# Rewrite docs/ACCURACY.md and its charts from the saved measurement of the hold-out sets
 accuracy:
     {{ UV_ENV }} nice -n 19 {{ RUN_CAPPED }} {{ MEASURE_MINUTES }} {{ MEASURE_MEMORY_MB }} {{ MEASURE_PROCESS_MB }} -- uv --directory {{ PROJECT_DIR }} run {{ UV_FLAGS }} python scripts/accuracy.py 2>&1 | tee /tmp/shtum--accuracy.log
 
-# Fail unless the saved measurement, dated as docs/ACCURACY.md is, writes it as it stands
+# Fail unless the saved measurement, dated as docs/ACCURACY.md is, reproduces it and its charts
 accuracy-check:
     {{ UV_ENV }} nice -n 19 {{ RUN_CAPPED }} {{ MEASURE_MINUTES }} {{ MEASURE_MEMORY_MB }} {{ MEASURE_PROCESS_MB }} -- uv --directory {{ PROJECT_DIR }} run {{ UV_FLAGS }} python scripts/accuracy.py check 2>&1 | tee /tmp/shtum--accuracy-check.log
 
-# Install the pinned tools into the dev environment and write docs/ACCURACY.md's head-to-head and PIIMB sections
+# Install the pinned tools into the dev environment, measure them, write ACCURACY.md's comparisons
 compare:
     {{ UV_ENV }} uv run --no-sync python scripts/compare.py install 2>&1 | tee /tmp/shtum--compare.log
     {{ UV_ENV }} uv run --no-sync python scripts/compare.py run 2>&1 | tee -a /tmp/shtum--compare.log
 
-# Time shtum scan on a pinned public repository beside gitleaks and Betterleaks and write docs/SPEED.md
-speed:
-    {{ UV_ENV }} uv run --no-sync python scripts/speed.py run 2>&1 | tee /tmp/shtum--speed.log
+# Time shtum scan on the pinned repositories, then redraw docs/SPEED.md; ARGS go to `speed.py run`
+speed *ARGS:
+    {{ UV_ENV }} uv run --no-sync python scripts/speed.py run {{ ARGS }} 2>&1 | tee /tmp/shtum--speed.log
+    {{ UV_ENV }} uv run --no-sync python scripts/pages.py write 2>&1 | tee -a /tmp/shtum--speed.log
 
-# Rewrite the generated regions of the numbers, entities and accuracy-reading pages from the shipped files
+# Rewrite the generated regions and charts of the documentation pages from the shipped files
 pages:
     {{ UV_RUN }} python scripts/pages.py write 2>&1 | tee /tmp/shtum--pages.log
 
-# Fail unless the generated regions of the numbers, entities and accuracy-reading pages match the shipped files
+# Fail unless the generated regions and charts of the documentation pages match the shipped files
 pages-check:
     {{ UV_RUN }} python scripts/pages.py check 2>&1 | tee /tmp/shtum--pages-check.log
 

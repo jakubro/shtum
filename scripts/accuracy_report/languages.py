@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
+from scripts.docs_pages import accuracy_charts
+from scripts.docs_pages.folded import fold
 from .precision import ratio
 
 
@@ -33,30 +35,28 @@ def language_section(
     held_out: Mapping[str, Mapping[str, Mapping[str, int]]] = {},
     sizes: Mapping[str, int] = {},
     named: Mapping[str, tuple[int, int, int, int]] = {},
+    *,
+    charts: dict[str, str],
 ) -> list[str]:
     """Each pack and what measures it: published sets, a language hold-out, dev data or nothing.
 
     `unmeasured` holds the packs no labelled column of their language measures, `held_out` the
     per-entity counts of each language's hold-out set by name and `sizes` its fields. `named` holds,
     per dev set whose columns carry their names, its columns, the files they come from, its
-    sensitive columns and the files those come from.
+    sensitive columns and the files those come from. Each chart is added to `charts`.
     """
 
     published = {name.rsplit("-", 1)[1]: name for name in held_out}
     dev = {name.split(":")[0].rsplit("-", 1)[1]: counts for name, counts in named.items()}
-    lines = [
-        "",
-        "## Language packs",
-        "",
-        (
-            "`Scanner()` reads `en` alone; the sets above measure it. A pack with a hold-out set labelled by "
-            "the data's own markup is measured on it below, on values alone, and on dev data for its column "
-            "names, whose counts are not published; a pack with dev data only publishes no counts; one no "
-            "labelled column of its language reaches is not measured at all. Where a pack's column names have "
-            "dev data, the row gives its size: the labelled columns, the files they come from, and how many "
-            "of those files hold the sensitive ones."
-        ),
-        "",
+    note = (
+        "`Scanner()` reads `en` alone; the sets above measure it. A pack with a hold-out set labelled by "
+        "the data's own markup is measured on it below, on values alone, and on dev data for its column "
+        "names, whose counts are not published; a pack with dev data only publishes no counts; one no "
+        "labelled column of its language reaches is not measured at all. Where a pack's column names have "
+        "dev data, the row gives its size: the labelled columns, the files they come from, and how many "
+        "of those files hold the sensitive ones."
+    )
+    table = [
         "| Pack | Measured on |",
         "|---|---|",
     ]
@@ -76,25 +76,43 @@ def language_section(
         if pack in dev:
             measured += f": {_named(*dev[pack])}"
 
-        lines.append(f"| `{pack}` | {measured} |")
+        table.append(f"| `{pack}` | {measured} |")
+
+    sized = [(pack, dev[pack][0], dev[pack][2]) for pack in packs if pack in dev]
+    lines = ["", "## Language packs", ""]
+    lines += (
+        fold(charts, "packs", accuracy_charts.packs(sized), table, [note])
+        if sized
+        else [note, "", *table]
+    )
 
     for name, counts in held_out.items():
+        description = LANGUAGE_DESCRIPTIONS[name.rsplit("-", 1)[1]].format(fields=sizes[name])
+        table = [
+            "| Entity | Labelled | Predicted | Correct | Precision | Recall |",
+            "|---|---|---|---|---|---|",
+        ]
+        items = sorted(counts.items(), key=lambda kv: (-kv[1]["support"], kv[0]))
+
+        for entity, held in items:
+            support, predicted, correct = held["support"], held["predicted"], held["correct"]
+            table.append(
+                f"| {entity} | {support} | {predicted} | {correct} | "
+                f"{ratio(correct, predicted)} | {ratio(correct, support)} |",
+            )
+
         lines += [
             "",
             f"### {name}",
             "",
-            LANGUAGE_DESCRIPTIONS[name.rsplit("-", 1)[1]].format(fields=sizes[name]),
-            "",
-            "| Entity | Labelled | Predicted | Correct | Precision | Recall |",
-            "|---|---|---|---|---|---|",
+            *fold(
+                charts,
+                f"per-entity-{accuracy_charts.slug(name)}",
+                accuracy_charts.entities(name, items),
+                table,
+                [description],
+            ),
         ]
-
-        for entity, held in sorted(counts.items(), key=lambda kv: (-kv[1]["support"], kv[0])):
-            support, predicted, correct = held["support"], held["predicted"], held["correct"]
-            lines.append(
-                f"| {entity} | {support} | {predicted} | {correct} | "
-                f"{ratio(correct, predicted)} | {ratio(correct, support)} |",
-            )
 
     return lines
 

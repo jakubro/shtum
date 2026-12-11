@@ -91,9 +91,7 @@ def convert(source: Path) -> tuple[Outputs, dict[str, object]]:
     labels = {span["label"] for _, spans in rows for span in spans}
 
     if unmapped := sorted(labels - set(_NEMOTRON_ENTITIES)):
-        message = f"nemotron-pii: labels with no mapping decision: {unmapped}"
-
-        raise SystemExit(message)
+        raise SystemExit(f"nemotron-pii: labels with no mapping decision: {unmapped}")
 
     outputs: Outputs = {"strings": [_nemotron_string(row["text"], spans) for row, spans in rows]}
     outputs |= _nemotron_fields(rows)
@@ -127,9 +125,9 @@ def _nemotron_string(text: str, spans: list[dict[str, Any]]) -> LabelledString:
         start, end = span["start"], span["end"]
 
         if text[start:end].casefold() != str(span["text"]).casefold():
-            message = f"nemotron-pii: span {start}-{end} reads {text[start:end]!r}, labelled {span['text']!r}"
-
-            raise SystemExit(message)
+            raise SystemExit(
+                f"nemotron-pii: span {start}-{end} reads {text[start:end]!r}, labelled {span['text']!r}",
+            )
 
         if (
             kept

@@ -10,6 +10,7 @@ __all__ = ["name_tokens", "normalized"]
 
 _WORDING_RE = re.compile(r"[\W_]+")
 _APOSTROPHES = str.maketrans("", "", "'\u2019")
+_LOOKAHEAD = 2
 
 
 def name_tokens(name: str) -> tuple[str, ...]:
@@ -27,7 +28,11 @@ def name_tokens(name: str) -> tuple[str, ...]:
 
             continue
 
-        if current and char.isupper() and _starts_word(current[-1], text[index + 1 : index + 3]):
+        if (
+            current
+            and char.isupper()
+            and _starts_word(current[-1], text[index + 1 : index + 1 + _LOOKAHEAD])
+        ):
             words.append("".join(current))
             current = []
 
@@ -52,5 +57,8 @@ def _starts_word(previous: str, following: str) -> bool:
         return True
 
     return (
-        previous.isupper() and len(following) == 2 and following.isalpha() and following.islower()
+        previous.isupper()
+        and len(following) == _LOOKAHEAD
+        and following.isalpha()
+        and following.islower()
     )

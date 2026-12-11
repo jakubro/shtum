@@ -22,6 +22,10 @@ _NONE = "none"
 _VALUE_CHARACTERS = 80
 _TAXONOMY = Taxonomy()
 _SIBLINGS = 40
+_LIMIT = 50
+_VALUES = 10
+_TIMEOUT = 60.0
+_MAX_TOKENS = 32
 _DESCRIPTIONS = {
     entity: spec["description"]
     for entity, spec in tomllib.loads(
@@ -59,24 +63,20 @@ class LocalModel:
         url: str = "http://127.0.0.1:8080/v1",
         model: str = "local",
         *,
-        limit: int | None = 50,
-        values: int = 10,
-        timeout: float = 60.0,
+        limit: int | None = _LIMIT,
+        values: int = _VALUES,
+        timeout: float = _TIMEOUT,
     ) -> None:
         parts = urlsplit(url)
 
         if parts.scheme not in ("http", "https") or not _loopback(parts.hostname or ""):
-            message = (
+            raise ValueError(
                 f"{url!r} is not on this machine: the URL must be http or https to localhost, "
-                "127.0.0.0/8 or ::1, so sampled values never leave it"
+                "127.0.0.0/8 or ::1, so sampled values never leave it",
             )
 
-            raise ValueError(message)
-
         if (limit is not None and limit < 0) or values < 0:
-            message = f"limit and values must not be negative, not {limit!r} and {values!r}"
-
-            raise ValueError(message)
+            raise ValueError(f"limit and values must not be negative, not {limit!r} and {values!r}")
 
         self._endpoint = url.rstrip("/") + "/chat/completions"
         self._model = model
@@ -128,7 +128,7 @@ class LocalModel:
         body = {
             "model": self._model,
             "temperature": 0,
-            "max_tokens": 32,
+            "max_tokens": _MAX_TOKENS,
             "messages": [
                 {"role": "system", "content": _INSTRUCTION},
                 {"role": "user", "content": self._question(field, siblings, candidates)},
@@ -157,9 +157,9 @@ class LocalModel:
             with self._opener.open(request, timeout=self._timeout) as response:
                 raw = response.read()
         except http.client.HTTPException as error:
-            message = f"{self._endpoint} sent a broken HTTP reply: {error!r}"
-
-            raise ConnectionError(message) from error
+            raise ConnectionError(
+                f"{self._endpoint} sent a broken HTTP reply: {error!r}",
+            ) from error
 
         try:
             answer = json.loads(json.loads(raw)["choices"][0]["message"]["content"])["entity"]

@@ -122,9 +122,7 @@ def der(length: int, seed: int = 7) -> bytes:
                 + noise(value, 0x01, seed)
             )
 
-    message = f"no integer fills {length} content bytes"
-
-    raise ValueError(message)
+    raise ValueError(f"no integer fills {length} content bytes")
 
 
 def accented_key() -> str:

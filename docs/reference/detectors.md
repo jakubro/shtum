@@ -1,6 +1,6 @@
 # Detectors
 
-A detector is anything with a `name`, the `entities` it may report, and either `detect(texts)` returning findings (a value detector) or `assess(field, siblings)` returning signals about a field (a field detector). The built-in set is a field-name detector per language pack, then `Formats`, `Credentials`, `Rules` and `Randomness`; the others are opt-in. `Scanner([*Scanner().detectors, mine])` adds a detector to the built-in set, and [adding a detector](../guide/detectors.md) writes one.
+A detector is anything with a `name`, the `entities` it may report, and either `detect(texts)` returning findings (a value detector) or `assess(field, siblings)` returning signals about a field (a field detector). The built-in set is a field-name detector per language pack, then `Formats`, `Credentials`, `Rules` and `Randomness`; the others are opt-in. `Scanner([*Scanner().detectors, mine])` adds a detector to the built-in set, [adding a detector](../guide/detectors.md) writes one, and a [config file](../CONFIG.md) adds the opt-in detectors and detectors of your own to `shtum scan`.
 
 | Detector | Kind | Name in a result | Finds | Comes with |
 |---|---|---|---|---|
@@ -30,7 +30,8 @@ Signals what a field holds from its name, its table's name and its siblings' nam
 - Abbreviations, digits and glued words are read as their parts: `cust_nm`, `street1` and `lastname` read `customer name`, `street 1` and `last name`; trailing numbers and qualifier words are set aside, so `street_2` and `fax_no` read `street` and `fax`.
 - A sibling adds a signal to an entity the field's own name already signals, once for each kind of sibling the pack lists for it.
 - Values drawn mostly from one of the pack's word lists signal its entity as strongly as a name; a list that only backs a name, and a numeric range, add to an entity the name signals.
-- A signal below zero is evidence against its entity: `company_name` is not a person.
+- In `en`, the word lists of gender, ethnicity, religion and sexual orientation signal their entity on their own. The lists of education levels, occupations, country names, blood groups, ICD-10 code shapes and the single letters `m`, `f` and `x`, and the numeric ranges of coordinates and ages, only back a field whose name already signals the entity.
+- A signal below zero is evidence against its entity: `company_name` is not a person, and `mac_address` is not a postal address.
 
 ## Formats
 
@@ -54,7 +55,7 @@ Finds the formats a checksum, a grammar or a numbering plan can prove. A card, I
 
 A national identity or tax number is reported alone where its written form makes a chance match rare, and otherwise only within a few characters after a word naming it, as in `BSN: 123456782`. A UK National Insurance number, which carries no check, is found by its issued prefix letters. An identity card number of Germany, Italy or Portugal is found only after a word naming the card.
 
-Scores are 0.95 where a checksum or a numbering plan validates the match, 0.8 where only its structure does, and 0.5 for a pattern alone, such as a phone number written without its country code or a coordinate pair. A pattern-only match overlapping a stronger one is dropped. Street addresses and postcodes score 0.8; for `en` they cover the US, the UK, Canada, Australia and Ireland. A US ZIP code, an Australian postcode or an Eircode is part of an address only.
+Scores are 0.95 where a checksum or a numbering plan validates the match, 0.8 where only its structure does, and 0.5 for a pattern alone, such as a phone number written without its country code or a coordinate pair. A pattern-only match overlapping a stronger one is dropped. Street addresses and postcodes score 0.8; for `en` they cover the US, the UK, Canada, Australia and Ireland. A UK or Canadian postcode is also found on its own, as `postal_code`; a US ZIP code, an Australian postcode or an Eircode is part of an address only.
 
 ## Credentials
 

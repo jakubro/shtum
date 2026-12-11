@@ -1,4 +1,4 @@
-"""Random-looking strings no other detector explains, identifiers random by design aside."""
+"""Random-looking strings, identifiers random by design aside."""
 
 from __future__ import annotations
 
@@ -31,6 +31,8 @@ _MAX_RATIO = 2.1
 _WORD_HEAD = 3
 _WORD_RATIO = 3.0
 _DASHED_PARTS = 3
+_UNREADABLE_SHARE = 0.5
+_TEXT_WORDS = 2
 _BASE64_BLOCK = 4
 _MAX_DIGITS = 0.5
 _ENTROPY_MARGIN = 0.8
@@ -192,8 +194,8 @@ def _plain_text(decoded: bytes) -> bool:
 
     return (
         all(char.isprintable() or char.isspace() for char in text)
-        and len(text.split()) >= 2
-        and len(words) >= 2
+        and len(text.split()) >= _TEXT_WORDS
+        and len(words) >= _TEXT_WORDS
         and letters >= _TEXT_LETTERS * len("".join(text.split()))
     )
 
@@ -323,7 +325,7 @@ def _dashed(segment: str) -> bool:
         len(parts) >= _DASHED_PARTS
         and len({len(part) for part in parts}) == 1
         and len(parts[0]) >= _WORD_HEAD
-        and 2 * unreadable >= len(parts)
+        and unreadable >= _UNREADABLE_SHARE * len(parts)
     )
 
 

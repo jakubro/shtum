@@ -23,6 +23,7 @@ _ENTITIES = frozenset({"person_name"})
 _LONE = 0.3
 _LONE_MIN_CARRIERS = 100
 _MAX_WORDS = 4
+_WHOLE_VALUE_MAX = 100
 _SPACES = frozenset({" ", "\xa0"})
 _STARTS = frozenset({"Lu", "Lt", "Lo"})
 _LOWER = frozenset({"Ll", "Lm"})
@@ -83,7 +84,7 @@ class _Lists:
 def _findings(text: str, lists: _Lists) -> list[Finding]:
     words_re, runs_re = _patterns()
     whole = text.strip()
-    words = _words(words_re, text, 0, len(text)) if len(whole) <= 100 else []
+    words = _words(words_re, text, 0, len(text)) if len(whole) <= _WHOLE_VALUE_MAX else []
 
     if (
         words

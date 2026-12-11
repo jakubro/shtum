@@ -103,9 +103,7 @@ def convert(
     global_filter = read_filter(str(upstream.get("filter", "")))
 
     if isinstance(global_filter, str) or beyond_stop_lists(global_filter):
-        message = f"the global filter is not one the converter evaluates: {global_filter!r}"
-
-        raise ValueError(message)
+        raise ValueError(f"the global filter is not one the converter evaluates: {global_filter!r}")
 
     for spec in upstream["rules"]:
         rule_id = spec["id"]
@@ -394,11 +392,9 @@ def _fetch(source: Mapping[str, str], file: str) -> bytes:
         body = response.read()
 
     if hashlib.sha256(body).hexdigest() != source[f"{file}_sha256"]:
-        message = (
-            f"{url}: sha256 does not match the pinned {source[f'{file}_sha256']}; nothing written"
+        raise SystemExit(
+            f"{url}: sha256 does not match the pinned {source[f'{file}_sha256']}; nothing written",
         )
-
-        raise SystemExit(message)
 
     return body
 

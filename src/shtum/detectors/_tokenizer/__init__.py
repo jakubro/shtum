@@ -24,6 +24,7 @@ _UPSTREAM_PATTERN = (
 # `re`'s \s matches these four control characters and tiktoken's does not, so they keep text off it.
 _SEPARATORS_RE = re.compile("[\x1c-\x1f]")
 _SHORT = 20
+_REMEMBERED = 1 << 16
 
 
 def token_count(text: str) -> int:
@@ -64,7 +65,7 @@ def _encoder() -> Any | None:
     )
 
 
-@lru_cache(maxsize=1 << 16)
+@lru_cache(maxsize=_REMEMBERED)
 def _piece_tokens(piece: bytes) -> int:
     ranks = _ranks()
 

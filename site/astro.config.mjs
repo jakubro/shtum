@@ -1,6 +1,7 @@
-/** The shtum docs site: its sidebar over the scaffold. */
+/** The shtum docs site: its sidebar and its inlined charts over the scaffold. */
 
 import { defineSite } from './harness/define-site.mjs'
+import { inlineCharts } from './src/inlineCharts.mjs'
 
 const SIDEBAR = [
   {
@@ -30,6 +31,7 @@ const SIDEBAR = [
       { label: 'Entities', slug: 'reference/entities' },
       { label: 'Detectors', slug: 'reference/detectors' },
       { label: 'Language pack format', slug: 'packs' },
+      { label: 'Config file format', slug: 'config' },
       { label: 'Measured accuracy', slug: 'accuracy' },
       { label: 'Measured speed', slug: 'speed' },
     ],
@@ -58,4 +60,5 @@ export default defineSite({
   base: '/shtum',
   repository: 'https://github.com/jakubro/shtum',
   sidebar: SIDEBAR,
+  remarkPlugins: [inlineCharts],
 })

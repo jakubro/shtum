@@ -28,6 +28,12 @@ from shtum.classify import KINDS, Calibration, Weights, calibration_group, evide
 from shtum.eval import LabelledField
 
 
+# Run by path, sys.path[0] is scripts/, so scripts.progress needs the root on the path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import progress
+
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TARGET = REPO_ROOT / "src" / "shtum" / "classify" / "weights.toml"
 VERSION = 1
@@ -54,12 +60,13 @@ def pairs(
     }
 
     for name, labelled in sets.items():
-        held = [
-            (item, entity, amounts)
-            for item, weighed in zip(labelled, _evidence(labelled), strict=True)
-            for entity, amounts in weighed.items()
-            if not (name in synthetic and built_in(entity) in real)
-        ]
+        with progress.step(name):
+            held = [
+                (item, entity, amounts)
+                for item, weighed in zip(labelled, _evidence(labelled), strict=True)
+                for entity, amounts in weighed.items()
+                if not (name in synthetic and built_in(entity) in real)
+            ]
 
         for item, entity, amounts in held:
             weight = 1 / len(held) if name in synthetic else 1.0
@@ -253,13 +260,16 @@ def _names(names: Iterable[str]) -> str:
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(REPO_ROOT))
     from tests.eval._harness import built_in_entity
 
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--without", choices=KINDS, action="append", default=[])
     arguments = parser.parse_args()
-    grouped = pairs(_calibrate_script().training_sets(), built_in_entity)
+    training = _calibrate_script().training_sets()
+
+    with progress.run("fit_weights", tuple(training)):
+        grouped = pairs(training, built_in_entity)
+
     fitted, sources = fitted_weights(grouped, [KINDS.index(kind) for kind in arguments.without])
     Weights(
         entities={

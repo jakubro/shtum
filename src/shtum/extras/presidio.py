@@ -85,9 +85,9 @@ def _default_analyzer(language: str) -> AnalyzerEngine:
         from presidio_analyzer.predefined_recognizers import EmailRecognizer
         from presidio_analyzer.recognizer_registry import RecognizerRegistryProvider
     except ImportError as error:
-        message = "the Presidio adapter needs its extra: pip install shtum[presidio]"
-
-        raise ImportError(message) from error
+        raise ImportError(
+            "the Presidio adapter needs its extra: pip install shtum[presidio]",
+        ) from error
 
     suffixes = tldextract.TLDExtract(
         cache_dir=None,

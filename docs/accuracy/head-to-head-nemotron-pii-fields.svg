@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" width="720" height="462" class="plot" role="img">
+<title>Precision and recall of each tool on nemotron-pii:fields</title>
+<desc>3 marks placed by recall across and precision up, with curves of equal F1 at 0.2, 0.4, 0.6, 0.8 behind them; 0 with no precision or recall to place are listed beneath.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.leader{fill:none;stroke:var(--ink-2);stroke-width:.75}</style>
+<g class="chart">
+<rect class="surface" width="720" height="462"/>
+<path class="grid" d="M64.00 410.00H664.00"/>
+<text class="tick" x="58.00" y="413.50" text-anchor="end">0.3</text>
+<path class="grid" d="M64.00 312.86H664.00"/>
+<text class="tick" x="58.00" y="316.36" text-anchor="end">0.5</text>
+<path class="grid" d="M64.00 215.71H664.00"/>
+<text class="tick" x="58.00" y="219.21" text-anchor="end">0.7</text>
+<path class="grid" d="M64.00 118.57H664.00"/>
+<text class="tick" x="58.00" y="122.07" text-anchor="end">0.9</text>
+<path class="grid" d="M64.00 70.00V410.00"/>
+<text class="tick" x="64.00" y="424.00" text-anchor="middle">0.2</text>
+<path class="grid" d="M214.00 70.00V410.00"/>
+<text class="tick" x="214.00" y="424.00" text-anchor="middle">0.4</text>
+<path class="grid" d="M364.00 70.00V410.00"/>
+<text class="tick" x="364.00" y="424.00" text-anchor="middle">0.6</text>
+<path class="grid" d="M514.00 70.00V410.00"/>
+<text class="tick" x="514.00" y="424.00" text-anchor="middle">0.8</text>
+<path class="grid" d="M664.00 70.00V410.00"/>
+<text class="tick" x="664.00" y="424.00" text-anchor="middle">1.0</text>
+<path class="axis" d="M64.00 410.00H664.00"/>
+<rect class="mark bar s1" x="549.08" y="97.85" width="18.98" height="2.00" data-series="shtum" data-row="shtum, with and without the NER extra" data-panel="recall" data-x="0.8599" data-low="0.8468" data-high="0.8721"><title>shtum: precision 0.941 (0.93-0.95), recall 0.860 (0.85-0.87); shtum, NER extra: precision 0.938 (0.93-0.95), recall 0.860 (0.85-0.87)</title></rect>
+<rect class="mark bar s1" x="557.93" y="94.78" width="2.00" height="8.77" data-series="shtum" data-row="shtum, with and without the NER extra" data-panel="precision" data-x="0.9406" data-low="0.9309" data-high="0.9490"><title>shtum: precision 0.941 (0.93-0.95), recall 0.860 (0.85-0.87); shtum, NER extra: precision 0.938 (0.93-0.95), recall 0.860 (0.85-0.87)</title></rect>
+<rect class="mark bar s2" x="157.77" y="352.96" width="25.92" height="2.00" data-series="presidio-structured, default strategy" data-row="presidio-structured, default strategy" data-panel="recall" data-x="0.3421" data-low="0.3250" data-high="0.3596"><title>presidio-structured, default strategy: precision 0.415 (0.40-0.44), recall 0.342 (0.33-0.36)</title></rect>
+<rect class="mark bar s2" x="169.57" y="344.29" width="2.00" height="19.21" data-series="presidio-structured, default strategy" data-row="presidio-structured, default strategy" data-panel="precision" data-x="0.4154" data-low="0.3957" data-high="0.4353"><title>presidio-structured, default strategy: precision 0.415 (0.40-0.44), recall 0.342 (0.33-0.36)</title></rect>
+<rect class="mark bar s3" x="193.67" y="152.39" width="26.66" height="2.00" data-series="Presidio, most values&#x27; finding, field name as context" data-row="Presidio, most values&#x27; finding, field name as context" data-panel="recall" data-x="0.3905" data-low="0.3729" data-high="0.4084"><title>Presidio, most values&#x27; finding, field name as context: precision 0.828 (0.81-0.85), recall 0.391 (0.37-0.41)</title></rect>
+<rect class="mark bar s3" x="205.89" y="144.12" width="2.00" height="19.44" data-series="Presidio, most values&#x27; finding, field name as context" data-row="Presidio, most values&#x27; finding, field name as context" data-panel="precision" data-x="0.8283" data-low="0.8074" data-high="0.8474"><title>Presidio, most values&#x27; finding, field name as context: precision 0.828 (0.81-0.85), recall 0.391 (0.37-0.41)</title></rect>
+<path class="guide" d="M105.25 105.32L109.00 134.76L112.75 159.67L116.50 181.02L120.25 199.52L124.00 215.71L127.75 230.00L131.50 242.70L135.25 254.06L139.00 264.29L142.75 273.54L146.50 281.95L150.25 289.63L154.00 296.67L157.75 303.14L161.50 309.12L165.25 314.66L169.00 319.80L172.75 324.58L176.50 329.05L180.25 333.23L184.00 337.14L187.75 340.82L191.50 344.29L195.25 347.55L199.00 350.63L202.75 353.55L206.50 356.32L210.25 358.94L214.00 361.43L217.75 363.80L221.50 366.05L225.25 368.21L229.00 370.26L232.75 372.22L236.50 374.10L240.25 375.90L244.00 377.62L247.75 379.27L251.50 380.86L255.25 382.38L259.00 383.85L262.75 385.26L266.50 386.61L270.25 387.92L274.00 389.18L277.75 390.40L281.50 391.58L285.25 392.71L289.00 393.81L292.75 394.87L296.50 395.90L300.25 396.89L304.00 397.86L307.75 398.79L311.50 399.70L315.25 400.58L319.00 401.43L322.75 402.26L326.50 403.06L330.25 403.84L334.00 404.60L337.75 405.34L341.50 406.06L345.25 406.76L349.00 407.44L352.75 408.11L356.50 408.75L360.25 409.39L364.00 410.00"/>
+<path class="guide" d="M236.50 73.74L240.25 86.19L244.00 97.76L247.75 108.52L251.50 118.57L255.25 127.97L259.00 136.79L262.75 145.06L266.50 152.86L270.25 160.20L274.00 167.14L277.75 173.71L281.50 179.92L285.25 185.82L289.00 191.43L292.75 196.76L296.50 201.84L300.25 206.68L304.00 211.30L307.75 215.71L311.50 219.94L315.25 223.98L319.00 227.86L322.75 231.57L326.50 235.14L330.25 238.57L334.00 241.87L337.75 245.04L341.50 248.10L345.25 251.04L349.00 253.88L352.75 256.62L356.50 259.26L360.25 261.82L364.00 264.29L367.75 266.67L371.50 268.99L375.25 271.22L379.00 273.39L382.75 275.49L386.50 277.53L390.25 279.51L394.00 281.43L397.75 283.29L401.50 285.10L405.25 286.86L409.00 288.57L412.75 290.23L416.50 291.85L420.25 293.43L424.00 294.96L427.75 296.46L431.50 297.91L435.25 299.33L439.00 300.71L442.75 302.06L446.50 303.38L450.25 304.66L454.00 305.92L457.75 307.14L461.50 308.34L465.25 309.51L469.00 310.65L472.75 311.77L476.50 312.86L480.25 313.92L484.00 314.97L487.75 315.99L491.50 316.99L495.25 317.97L499.00 318.93L502.75 319.87L506.50 320.79L510.25 321.69L514.00 322.57L517.75 323.44L521.50 324.29L525.25 325.12L529.00 325.93L532.75 326.73L536.50 327.52L540.25 328.29L544.00 329.05L547.75 329.79L551.50 330.52L555.25 331.24L559.00 331.94L562.75 332.63L566.50 333.31L570.25 333.98L574.00 334.63L577.75 335.27L581.50 335.91L585.25 336.53L589.00 337.14L592.75 337.74L596.50 338.34L600.25 338.92L604.00 339.49L607.75 340.06L611.50 340.61L615.25 341.16L619.00 341.70L622.75 342.23L626.50 342.75L630.25 343.26L634.00 343.77L637.75 344.26L641.50 344.75L645.25 345.24L649.00 345.71L652.75 346.18L656.50 346.65L660.25 347.10L664.00 347.55"/>
+<path class="guide" d="M416.50 73.60L420.25 78.83L424.00 83.88L427.75 88.75L431.50 93.45L435.25 97.99L439.00 102.38L442.75 106.63L446.50 110.74L450.25 114.72L454.00 118.57L457.75 122.31L461.50 125.93L465.25 129.45L469.00 132.86L472.75 136.17L476.50 139.39L480.25 142.52L484.00 145.56L487.75 148.51L491.50 151.39L495.25 154.19L499.00 156.92L502.75 159.57L506.50 162.16L510.25 164.68L514.00 167.14L517.75 169.54L521.50 171.88L525.25 174.17L529.00 176.39L532.75 178.57L536.50 180.70L540.25 182.78L544.00 184.81L547.75 186.79L551.50 188.73L555.25 190.63L559.00 192.48L562.75 194.30L566.50 196.08L570.25 197.82L574.00 199.52L577.75 201.19L581.50 202.83L585.25 204.43L589.00 206.00L592.75 207.54L596.50 209.05L600.25 210.53L604.00 211.98L607.75 213.40L611.50 214.80L615.25 216.17L619.00 217.51L622.75 218.83L626.50 220.13L630.25 221.40L634.00 222.65L637.75 223.88L641.50 225.09L645.25 226.27L649.00 227.44L652.75 228.58L656.50 229.71L660.25 230.82L664.00 231.90"/>
+<circle class="mark dot s1" cx="558.93" cy="98.85" r="5" data-series="shtum" data-row="shtum, with and without the NER extra" data-x="0.8599" data-y="0.9406"><title>shtum: precision 0.941 (0.93-0.95), recall 0.860 (0.85-0.87); shtum, NER extra: precision 0.938 (0.93-0.95), recall 0.860 (0.85-0.87)</title></circle>
+<rect class="mark dot s2" x="165.57" y="348.96" width="10" height="10" data-series="presidio-structured, default strategy" data-row="presidio-structured, default strategy" data-x="0.3421" data-y="0.4154"><title>presidio-structured, default strategy: precision 0.415 (0.40-0.44), recall 0.342 (0.33-0.36)</title></rect>
+<polygon class="mark dot s3" points="206.89,148.39 211.89,153.39 206.89,158.39 201.89,153.39" data-series="Presidio, most values&#x27; finding, field name as context" data-row="Presidio, most values&#x27; finding, field name as context" data-x="0.3905" data-y="0.8283"><title>Presidio, most values&#x27; finding, field name as context: precision 0.828 (0.81-0.85), recall 0.391 (0.37-0.41)</title></polygon>
+<text class="axis-name" x="364.00" y="444.00" text-anchor="middle">Recall</text>
+<text class="axis-name" transform="translate(16.00 240.00) rotate(-90)" text-anchor="middle">Precision</text>
+<text class="tick small" x="360.00" y="406.00" text-anchor="end">F1 0.4</text>
+<text class="tick small" x="660.00" y="343.55" text-anchor="end">F1 0.6</text>
+<text class="tick small" x="660.00" y="227.90" text-anchor="end">F1 0.8</text>
+<text class="direct small halo" x="549.93" y="102.85" text-anchor="end">shtum, with and without the NER extra</text>
+<text class="direct small halo" x="179.57" y="357.96" text-anchor="start">presidio-structured, default strategy</text>
+<text class="direct small halo" x="215.89" y="157.39" text-anchor="start">Presidio, most values&#x27; finding, field name as context</text>
+<circle class="dot s1" cx="22.00" cy="16.00" r="5"/>
+<text class="legend" x="44.00" y="20.00" text-anchor="start">shtum</text>
+<rect class="dot s2" x="116.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="143.00" y="20.00" text-anchor="start">presidio-structured, default strategy</text>
+<polygon class="dot s3" points="22.00,29.00 27.00,34.00 22.00,39.00 17.00,34.00"/>
+<text class="legend" x="44.00" y="38.00" text-anchor="start">Presidio, most values&#x27; finding, field name as context</text>
+<path class="line s0" d="M443.00 34.00H471.00"/>
+<circle class="dot s0" cx="457.00" cy="34.00" r="5"/>
+<text class="legend" x="479.00" y="38.00" text-anchor="start">95% Wilson interval</text>
+</g>
+</svg>

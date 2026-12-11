@@ -1,5 +1,6 @@
-# Every named number in src/shtum the numbers page lists.
-# [[number]] sets a score, threshold, share, length or reach; [[bound]] is the rest.
+# Every number src/shtum writes that the numbers page lists, one table per row type: named
+# constants, a function's own numbers ([[inline]]), a TOML file's ([[data]]) and any other shipped
+# file ([[file]]).
 
 [[number]]
 label = "Verdict threshold"
@@ -7,6 +8,13 @@ module = "shtum.classify"
 constant = "_THRESHOLD"
 set = "hand"
 meaning = "A candidate is a verdict only when its calibrated score reaches this."
+
+[[number]]
+label = "NER threads per worker"
+module = "shtum.cli._setup"
+constant = "_NER_THREADS"
+set = "hand"
+meaning = "With `ner` in the config, each worker's model runs this many threads, and `shtum scan` reads one file at once per this many usable CPUs when `--workers` is not given."
 
 [[number]]
 label = "Command threshold"
@@ -20,7 +28,14 @@ label = "Binary probe"
 module = "shtum.readers"
 constant = "_BINARY_PROBE"
 set = "hand"
-meaning = "A file is skipped as binary when a NUL character appears among its first this many characters."
+meaning = "A file or archive member that no format reader takes and that is not a notebook is read as text only when it decodes as UTF-8 and has no NUL character among its first this many characters."
+
+[[number]]
+label = "Excerpt share"
+module = "shtum.cli._masking"
+constant = "_EXCERPT_DIVISOR"
+set = "hand"
+meaning = "An excerpt shows at most one in this many of a value's characters."
 
 [[number]]
 label = "Group majority"
@@ -90,7 +105,7 @@ label = "Covered by a pick"
 module = "shtum.scanner._adjudication"
 constant = "_COVERED"
 set = "hand"
-meaning = "An entity under a picked group has its fused score multiplied by one plus this, so the pick halves it."
+meaning = "An entity or group under a picked group has its fused score multiplied by one plus this, so the pick halves it."
 
 [[number]]
 label = "Validated"
@@ -173,6 +188,20 @@ set = "hand"
 meaning = "A word split off the end of a compound name word has at least this many characters."
 
 [[number]]
+label = "Remembered values"
+module = "shtum.detectors.names"
+constant = "_MEMOIZED_VALUES"
+set = "hand"
+meaning = "A field with more than this many values has its value signals read again each time rather than remembered."
+
+[[number]]
+label = "Case-change lookahead"
+module = "shtum.detectors.packs._words"
+constant = "_LOOKAHEAD"
+set = "hand"
+meaning = "A capital after a capital starts a new word of a name only when the next this many characters are lower-case letters."
+
+[[number]]
 label = "Rule confidence: high"
 module = "shtum.detectors.rules"
 constant = "CONFIDENCE"
@@ -202,6 +231,48 @@ module = "shtum.detectors.rules"
 constant = "SPECIFICITY"
 set = "hand"
 meaning = "The specificity of a rule the corpus gives none; a match inside a match of a rule more specific than its own is dropped."
+
+[[number]]
+label = "Filter: joined text"
+module = "shtum.detectors.rules._filter_functions"
+constant = "_JOINED_BELOW"
+set = "hand"
+meaning = "`failsTokenEfficiency` removes the line breaks of a secret under this many bytes before it measures it."
+
+[[number]]
+label = "Filter: long word"
+module = "shtum.detectors.rules._filter_functions"
+constant = "_LONG_WORD"
+set = "hand"
+meaning = "`failsTokenEfficiency` is true for a secret that holds a dictionary word of at least this many characters."
+
+[[number]]
+label = "Filter: short secret"
+module = "shtum.detectors.rules._filter_functions"
+constant = "_SHORT_BELOW"
+set = "hand"
+meaning = "A secret under this many bytes that holds a dictionary word of at least the short word length is held to the short ratio below."
+
+[[number]]
+label = "Filter: short word"
+module = "shtum.detectors.rules._filter_functions"
+constant = "_SHORT_WORD"
+set = "hand"
+meaning = "The length of the dictionary word that holds a short secret to the short ratio."
+
+[[number]]
+label = "Filter: short ratio"
+module = "shtum.detectors.rules._filter_functions"
+constant = "_SHORT_RATIO"
+set = "hand"
+meaning = "`failsTokenEfficiency` is true for a short secret that has at least this many bytes per `cl100k_base` token."
+
+[[number]]
+label = "Filter: ratio"
+module = "shtum.detectors.rules._filter_functions"
+constant = "_RATIO"
+set = "hand"
+meaning = "`failsTokenEfficiency` is true for any other secret that has at least this many bytes per `cl100k_base` token."
 
 [[number]]
 label = "Random-looking run"
@@ -306,14 +377,28 @@ label = "Dashed groups"
 module = "shtum.detectors.randomness"
 constant = "_DASHED_PARTS"
 set = "hand"
-meaning = "A run split at `-`, `_` and `.` into at least this many groups of one length, at least half of them unreadable, is a token rather than words."
+meaning = "A run split at `-`, `_` and `.` into at least this many groups of one length is a token rather than words when enough of them are unreadable..."
+
+[[number]]
+label = "Unreadable groups"
+module = "shtum.detectors.randomness"
+constant = "_UNREADABLE_SHARE"
+set = "hand"
+meaning = "...and at least this share of the groups unreadable."
 
 [[number]]
 label = "Letters of decoded text"
 module = "shtum.detectors.randomness"
 constant = "_TEXT_LETTERS"
 set = "hand"
-meaning = "Base64 decoding to at least this share of letters, outside spaces, in two words or more, is plain text and never flagged."
+meaning = "Base64 decoding to text with at least this share of letters, outside spaces, is plain text and never flagged..."
+
+[[number]]
+label = "Words of decoded text"
+module = "shtum.detectors.randomness"
+constant = "_TEXT_WORDS"
+set = "hand"
+meaning = "...and in at least this many words."
 
 [[number]]
 label = "Shortest run"
@@ -335,6 +420,20 @@ module = "shtum.detectors.credentials"
 constant = "_PEM_MIN_BASE64"
 set = "hand"
 meaning = "A private key block with no closing line is reported only when its body holds at least this many base64 characters."
+
+[[number]]
+label = "DER depth"
+module = "shtum.detectors.credentials"
+constant = "_DER_DEPTH"
+set = "hand"
+meaning = "A private key's DER structure is read at most this many levels deep; a deeper one fails the key's structure check."
+
+[[number]]
+label = "DER length bytes"
+module = "shtum.detectors.credentials"
+constant = "_LENGTH_OCTETS"
+set = "hand"
+meaning = "A DER length written in long form takes at most this many bytes; a longer one fails the key's structure check."
 
 [[number]]
 label = "URI user part reach"
@@ -407,11 +506,221 @@ set = "hand"
 meaning = "A value named as a private key is plausible when it holds a key block's header, or has at least this many characters, no space and no more characters than the plausibility check allows a secret."
 
 [[number]]
+label = "Plausible employee number"
+module = "shtum.scanner._plausible"
+constant = "_ANYTHING_MAX"
+set = "hand"
+meaning = "A value named as an employee number is plausible only when it has at most this many characters."
+
+[[number]]
+label = "Plausible name: words"
+module = "shtum.scanner._plausible"
+constant = "_PERSON_WORDS_MAX"
+set = "hand"
+meaning = "A value named as a person's name is plausible only when it has at most this many words..."
+
+[[number]]
+label = "Plausible name: length"
+module = "shtum.scanner._plausible"
+constant = "_PERSON_MAX"
+set = "hand"
+meaning = "...and at most this many characters."
+
+[[number]]
+label = "Plausible date of birth"
+module = "shtum.scanner._plausible"
+constant = "_DATE_MAX"
+set = "hand"
+meaning = "A value named as a date of birth is plausible only when it has at most this many characters and holds a date or a year."
+
+[[number]]
+label = "Plausible age"
+module = "shtum.scanner._plausible"
+constant = "_AGE_MAX"
+set = "hand"
+meaning = "A value named as an age is plausible only when its first word is a whole number of at most this."
+
+[[number]]
+label = "Plausible username"
+module = "shtum.scanner._plausible"
+constant = "_HANDLE_MAX"
+set = "hand"
+meaning = "A value named as a username or an online identifier is plausible only when it has at most this many characters, no space and a letter."
+
+[[number]]
+label = "Plausible password: shortest"
+module = "shtum.scanner._plausible"
+constant = "_PASSPHRASE_MIN"
+set = "hand"
+meaning = "A value named as a password is plausible only when it has at least this many characters..."
+
+[[number]]
+label = "Plausible password: longest"
+module = "shtum.scanner._plausible"
+constant = "_PASSPHRASE_MAX"
+set = "hand"
+meaning = "...and at most this many."
+
+[[number]]
+label = "Plausible PIN: shortest"
+module = "shtum.scanner._plausible"
+constant = "_PIN_MIN"
+set = "hand"
+meaning = "A value named as a PIN is plausible only when it is digits only, with at least this many..."
+
+[[number]]
+label = "Plausible PIN: longest"
+module = "shtum.scanner._plausible"
+constant = "_PIN_MAX"
+set = "hand"
+meaning = "...and at most this many."
+
+[[number]]
+label = "Plausible secret: shortest"
+module = "shtum.scanner._plausible"
+constant = "_SECRET_MIN"
+set = "hand"
+meaning = "A value named as a credential is plausible only when it has no space and at least this many characters..."
+
+[[number]]
+label = "Plausible secret: longest"
+module = "shtum.scanner._plausible"
+constant = "_SECRET_MAX"
+set = "hand"
+meaning = "...and at most this many. A value named as a private key passes the same check once it has at least the private key length."
+
+[[number]]
+label = "Plausible number: shortest"
+module = "shtum.scanner._plausible"
+constant = "_NUMBERED_MIN"
+set = "hand"
+meaning = "A value named as a government id, a payment card number or a bank account number is plausible only when it has at least this many characters..."
+
+[[number]]
+label = "Plausible number: longest"
+module = "shtum.scanner._plausible"
+constant = "_NUMBERED_MAX"
+set = "hand"
+meaning = "...at most this many..."
+
+[[number]]
+label = "Plausible number: digits"
+module = "shtum.scanner._plausible"
+constant = "_NUMBERED_DIGITS"
+set = "hand"
+meaning = "...and at least this many digits."
+
+[[number]]
+label = "Plausible postal code: shortest"
+module = "shtum.scanner._plausible"
+constant = "_POSTAL_CODE_MIN"
+set = "hand"
+meaning = "A value named as a postal code is plausible only when it has at least this many characters..."
+
+[[number]]
+label = "Plausible postal code: longest"
+module = "shtum.scanner._plausible"
+constant = "_POSTAL_CODE_MAX"
+set = "hand"
+meaning = "...at most this many..."
+
+[[number]]
+label = "Plausible postal code: digits"
+module = "shtum.scanner._plausible"
+constant = "_POSTAL_CODE_DIGITS"
+set = "hand"
+meaning = "...and at least this many digits."
+
+[[number]]
+label = "Plausible address: shortest"
+module = "shtum.scanner._plausible"
+constant = "_ADDRESS_MIN"
+set = "hand"
+meaning = "A value named as a postal address is plausible only when it has at least this many characters..."
+
+[[number]]
+label = "Plausible address: longest"
+module = "shtum.scanner._plausible"
+constant = "_ADDRESS_MAX"
+set = "hand"
+meaning = "...at most this many..."
+
+[[number]]
+label = "Plausible address: words"
+module = "shtum.scanner._plausible"
+constant = "_ADDRESS_WORDS"
+set = "hand"
+meaning = "...a digit and at least this many words."
+
+[[number]]
+label = "Plausible phone number"
+module = "shtum.scanner._plausible"
+constant = "_PHONE_DIGITS"
+set = "hand"
+meaning = "A value named as a phone number is plausible only when it holds at least this many digits and nothing but digits and ` +-().x/`."
+
+[[number]]
+label = "Plausible gender or nationality"
+module = "shtum.scanner._plausible"
+constant = "_WORD_MAX"
+set = "hand"
+meaning = "A value named as a gender or a nationality is plausible only when it has at most this many characters and a word that starts with a letter."
+
+[[number]]
+label = "Plausible category or employment"
+module = "shtum.scanner._plausible"
+constant = "_TEXT_MAX"
+set = "hand"
+meaning = "A value named as a special category, an employment or an education level is plausible only when it has at most this many characters and a word that starts with a letter."
+
+[[number]]
 label = "Context before a national id"
 module = "shtum.detectors.formats._national_ids"
 constant = "_CONTEXT_REACH"
 set = "hand"
 meaning = "A national id whose written form is common is found only when a word naming it appears within this many characters before it."
+
+[[number]]
+label = "National phone run"
+module = "shtum.detectors.formats._phones"
+constant = "_RUN_MIN"
+set = "hand"
+meaning = "A run of digits and separators is read as a national phone number only when it has at least this many characters..."
+
+[[number]]
+label = "National phone digits: fewest"
+module = "shtum.detectors.formats._phones"
+constant = "_DIGITS_MIN"
+set = "hand"
+meaning = "...and a number cut from it has at least this many digits..."
+
+[[number]]
+label = "National phone digits: most"
+module = "shtum.detectors.formats._phones"
+constant = "_DIGITS_MAX"
+set = "hand"
+meaning = "...and at most this many."
+
+[[number]]
+label = "Card number run"
+module = "shtum.detectors.formats._payments"
+constant = "_CARD_RUN_MIN"
+set = "hand"
+meaning = "A run of digits and separators is read as a card number only when it has at least this many characters."
+
+[[number]]
+label = "Card number group: fewest"
+module = "shtum.detectors.formats._payments"
+constant = "_CARD_GROUP_MIN"
+set = "hand"
+meaning = "A card number written in groups has at least this many digits in each group..."
+
+[[number]]
+label = "Card number group: most"
+module = "shtum.detectors.formats._payments"
+constant = "_CARD_GROUP_MAX"
+set = "hand"
+meaning = "...and at most this many."
 
 [[number]]
 label = "Lone given name"
@@ -433,6 +742,13 @@ module = "shtum.detectors.people"
 constant = "_MAX_WORDS"
 set = "hand"
 meaning = "A name holds at most this many words."
+
+[[number]]
+label = "Longest value read as a name"
+module = "shtum.detectors.people"
+constant = "_WHOLE_VALUE_MAX"
+set = "hand"
+meaning = "A value that is longer than this many characters once its surrounding space is stripped is not read as a name."
 
 [[number]]
 label = "Kingfisher confidence: high"
@@ -473,6 +789,34 @@ set = "hand"
 meaning = "At most this many siblings' names are sent to the local model with a field."
 
 [[number]]
+label = "Local model fields"
+module = "shtum.extras.llm"
+constant = "_LIMIT"
+set = "hand"
+meaning = "The most fields a local model is asked about in one `classify` call when `limit` is not given."
+
+[[number]]
+label = "Local model values"
+module = "shtum.extras.llm"
+constant = "_VALUES"
+set = "hand"
+meaning = "The most distinct values of a field sent to the local model when `values` is not given."
+
+[[number]]
+label = "Local model timeout"
+module = "shtum.extras.llm"
+constant = "_TIMEOUT"
+set = "hand"
+meaning = "The seconds a request to the local model may take when `timeout` is not given."
+
+[[number]]
+label = "Local model answer"
+module = "shtum.extras.llm"
+constant = "_MAX_TOKENS"
+set = "hand"
+meaning = "The most tokens the local model may answer with."
+
+[[number]]
 label = "NER window"
 module = "shtum.extras.ner"
 constant = "_WINDOW"
@@ -486,212 +830,781 @@ constant = "_STRIDE"
 set = "hand"
 meaning = "Each window starts this many words after the one before, so neighbouring windows overlap."
 
+[[number]]
+label = "NER batch"
+module = "shtum.extras.ner"
+constant = "_BATCH"
+set = "hand"
+meaning = "The windows the model reads at a time when `batch_size` is not given."
+
 [[bound]]
-module = "shtum.cli"
-constant = "_CLEAN"
+module = "shtum.cli._exit"
+constant = "CLEAN"
+set = "hand"
 meaning = "The exit code of a run where nothing counts"
 
 [[bound]]
-module = "shtum.cli"
-constant = "_FOUND"
+module = "shtum.cli._exit"
+constant = "FOUND"
+set = "hand"
 meaning = "The exit code of a run where an item counts"
 
 [[bound]]
-module = "shtum.cli"
-constant = "_FAILED"
+module = "shtum.cli._exit"
+constant = "FAILED"
+set = "hand"
 meaning = "The exit code of a run that failed"
 
 [[bound]]
 module = "shtum.cli._masking"
 constant = "_EXCERPT"
+set = "hand"
 meaning = "The most characters an excerpt shows before its length"
 
 [[bound]]
 module = "shtum.cli._progress"
 constant = "_REDRAW_SECONDS"
+set = "hand"
 meaning = "How often the progress bar redraws"
+
+[[bound]]
+module = "shtum.cli._sarif"
+constant = "_INDENT"
+set = "hand"
+meaning = "The spaces each level of the SARIF output is indented by"
+
+[[bound]]
+module = "shtum.detectors.rules._filter_syntax"
+constant = "_EXCERPT"
+set = "hand"
+meaning = "The characters of a filter program an error about an unreadable one shows"
 
 [[bound]]
 module = "shtum.readers"
 constant = "MAX_MEMBER"
+set = "hand"
 meaning = "The largest archive member read, in bytes; a larger one is refused"
 
 [[bound]]
 module = "shtum.readers"
 constant = "MAX_ARCHIVE"
+set = "hand"
 meaning = "The most bytes an archive's members decompress to; a larger archive is refused"
 
 [[bound]]
 module = "shtum.readers"
 constant = "MAX_DEPTH"
+set = "hand"
 meaning = "The deepest archives nest; a deeper one is refused"
 
 [[bound]]
 module = "shtum.readers"
 constant = "MAX_MEMBERS"
+set = "hand"
 meaning = "The most members an archive holds; one with more is refused"
 
 [[bound]]
 module = "shtum.readers._formats"
 constant = "_FIELD_LIMIT"
-meaning = "The largest CSV field the reader accepts"
-
-[[bound]]
-module = "shtum.detectors.credentials"
-constant = "_DER_DEPTH"
-meaning = "The deepest a key's DER structure is parsed"
+set = "definition"
+meaning = "The largest CSV field the reader accepts: the largest signed 32-bit integer, so no field is refused for its size"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_BODY"
+set = "format"
 meaning = "The length of a checksummed token's body, as its format defines it"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_CHECKSUM"
+set = "format"
 meaning = "The length of the checksum such a token ends in"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_MACAROON_VERSION"
+set = "format"
 meaning = "The macaroon version a PyPI token encodes"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_LOCATION"
+set = "format"
 meaning = "A macaroon field's tag, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_IDENTIFIER"
+set = "format"
 meaning = "A macaroon field's tag, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_VERIFICATION"
+set = "format"
 meaning = "A macaroon field's tag, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_SIGNATURE"
+set = "format"
 meaning = "A macaroon field's tag, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors._checks"
 constant = "_SIGNATURE_SIZE"
+set = "format"
 meaning = "The length of a macaroon's signature, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors._identifiers"
 constant = "_PESEL_CENTURIES"
+set = "format"
 meaning = "The century a Polish PESEL's month offset encodes, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors.formats._payments"
 constant = "_IBAN_LENGTHS"
+set = "format"
 meaning = "Each country's IBAN length, as the standard defines it"
 
 [[bound]]
 module = "shtum.detectors.formats._emails"
 constant = "_LOCAL_PART_WIDTH"
+set = "format"
 meaning = "The longest local part an email address has, as the standard defines it"
 
 [[bound]]
 module = "shtum.detectors.formats._emails"
 constant = "_BMP"
+set = "definition"
 meaning = "The first code point outside Unicode's basic plane"
 
 [[bound]]
 module = "shtum.detectors.people"
 constant = "_BMP"
+set = "definition"
 meaning = "The first code point outside Unicode's basic plane"
 
 [[bound]]
 module = "shtum.detectors.people"
 constant = "_GEORGIAN"
+set = "definition"
 meaning = "The code points of the Georgian script, written without capitals"
 
 [[bound]]
 module = "shtum.detectors.randomness"
 constant = "_KSUID_EPOCH"
+set = "format"
 meaning = "The epoch a KSUID counts from, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors._runs"
 constant = "_MEMBER"
+set = "hand"
 meaning = "The byte that marks a character of a run in the copy a scan skips through"
 
 [[bound]]
 module = "shtum.detectors._syntax"
 constant = "_OPENINGS"
+set = "hand"
 meaning = "The most openings a pattern's precheck lists"
 
 [[bound]]
 module = "shtum.detectors._syntax"
 constant = "_OPENING_WIDTH"
+set = "hand"
 meaning = "The longest opening a pattern's precheck lists"
 
 [[bound]]
 module = "shtum.detectors.formats._text"
 constant = "_LINES_APART"
+set = "hand"
 meaning = "How close two lines a precheck keeps are merged into one span to scan"
 
 [[bound]]
 module = "shtum.extras.ner.__main__"
 constant = "_CHUNK"
+set = "hand"
 meaning = "The bytes the model download reads at a time"
 
 [[bound]]
 module = "shtum.classify.weights"
 constant = "_UNIT"
+set = "hand"
 meaning = "The weights of a `Weights()` built with none, not the shipped ones"
 
 [[bound]]
 module = "shtum.detectors._decoding"
 constant = "_REMEMBERED"
+set = "hand"
 meaning = "A cache size"
 
 [[bound]]
 module = "shtum.detectors.randomness"
 constant = "_REMEMBERED"
+set = "hand"
 meaning = "A cache size"
 
 [[bound]]
 module = "shtum.scanner._pairs"
 constant = "_REMEMBERED"
+set = "hand"
 meaning = "A cache size"
 
 [[bound]]
 module = "shtum.detectors.names"
 constant = "_REMEMBERED_NAMES"
-meaning = "A cache size"
-
-[[bound]]
-module = "shtum.detectors.names"
-constant = "_MEMOIZED_VALUES"
+set = "hand"
 meaning = "A cache size"
 
 [[bound]]
 module = "shtum.cli._paths"
 constant = "_ABSENT_ON_WINDOWS"
+set = "format"
 meaning = "The Windows error codes that mean a path is absent"
 
 [[bound]]
 module = "shtum.detectors._identifiers"
 constant = "_NIR_NO_MONTH"
+set = "format"
 meaning = "The month digits a French NIR may not hold, as the format defines it"
 
 [[bound]]
 module = "shtum.detectors._identifiers"
 constant = "_TFN_WEIGHTS"
+set = "format"
 meaning = "The check weights of an Australian tax file number, by its length, as the format defines them"
 
 [[bound]]
 module = "shtum.detectors._identifiers"
 constant = "_VERHOEFF_STEP"
+set = "format"
 meaning = "The permutation of the Verhoeff check digit algorithm"
 
 [[bound]]
 module = "shtum.detectors.credentials"
 constant = "_PGP_SECRET_KEY_TAGS"
+set = "format"
 meaning = "The OpenPGP packet tags of a secret key, as the format defines them"
+
+[[bound]]
+module = "shtum.detectors._tokenizer"
+constant = "_REMEMBERED"
+set = "hand"
+meaning = "A cache size"
+
+[[bound]]
+module = "shtum.detectors._identifiers"
+constant = "_HETU_CENTURIES"
+set = "format"
+meaning = "The century each separator of a Finnish personal identity code encodes, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._identifiers"
+constant = "_CF_ODD"
+set = "format"
+meaning = "The value of each character in an odd position of an Italian codice fiscale, as the format defines it"
+
+[[bound]]
+module = "shtum.detectors._identifiers"
+constant = "_VERHOEFF_PRODUCT"
+set = "format"
+meaning = "The multiplication table of the dihedral group the Verhoeff check digit algorithm computes in"
+
+[[bound]]
+module = "shtum.detectors.formats._payments"
+constant = "_CARD_NETWORKS"
+set = "format"
+meaning = "Each card network's number prefixes and lengths, as the network defines them"
+
+[[bound]]
+module = "shtum.detectors.formats._text"
+constant = "_CLASSES"
+set = "hand"
+meaning = "The table that reads every digit as `0` and every capital as `A` in the copy of an ASCII text a precheck matches"
+
+[[bound]]
+module = "shtum.detectors.formats._text"
+constant = "_WIDE_CLASSES"
+set = "hand"
+meaning = "The same table for a text past ASCII, where `?`, which stands for a character past U+00FF, also reads as a digit"
+
+[[bound]]
+module = "shtum.detectors.formats._text"
+constant = "_HEX_CLASSES"
+set = "hand"
+meaning = "The table that reads every hex digit as `h` and a hyphen as `:` in the copy a precheck matches"
+
+[[bound]]
+module = "shtum.extras.kingfisher"
+constant = "_WIDE"
+set = "format"
+meaning = "The bytes per character of each wide encoding in which a Kingfisher finding's offsets count decoded characters"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_aadhaar" = [8] }
+set = "format"
+meaning = "The eight rows the Verhoeff permutation table cycles through, for an Indian Aadhaar number"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_birth_number" = [2, 2, 4, 4, 6, 9, 9, 10, 11, 11, 20, 20, 50, 50, 54, 1900, 2000] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Czech or Slovak birth number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_bsn" = [8, 8, 9, 11] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Dutch citizen service number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_cartao_cidadao" = [2, 2, 2, 4, 9, 10, 36] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Portuguese citizen card number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_codice_fiscale" = [2, 2, 9, 11, 15, 15, 15, 26, 31, 41, 71] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of an Italian codice fiscale and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_cpf" = [9, 9, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Brazilian CPF and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_cpr" = [2, 2, 4, 4, 6, 1900, 2000] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Danish CPR number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_dihedral" = [5, 5, 5, 5, 5, 5, 5, 5, 5] }
+set = "format"
+meaning = "The order of the rotations in the dihedral group the Verhoeff check digit algorithm computes in"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_dni" = [23] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Spanish DNI and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_fodselsnummer" = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 8, 9, 9, 9, 9, 10, 10, 10, 40, 40, 40, 40, 1900, 2000] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Norwegian national identity number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_hetu" = [2, 2, 4, 4, 6, 6, 6, 7, 10, 10, 31] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Finnish personal identity code and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_icao" = [3, 3, 7, 9, 9, 10, 36] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of an ICAO 9303 document number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_mod11_check" = [11, 11, 11] }
+set = "format"
+meaning = "The modulus of a mod 11 check digit"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_nif" = [2, 8, 8, 9, 11, 11] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Portuguese tax number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_nino" = [2] }
+set = "format"
+meaning = "The length of the two-letter prefix of a UK National Insurance number"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_nir" = [3, 5, 5, 5, 7, 7, 13, 13, 97, 97] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a French NIR and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_pan" = [3] }
+set = "format"
+meaning = "The position of the letter that tells a taxpayer type in an Indian PAN"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_permutations" = [7, 10, 10] }
+set = "format"
+meaning = "The rows and the digits of the Verhoeff permutation table"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_personnummer" = [-10, 2, 2, 4, 4, 6, 60, 60, 1900, 2000] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Swedish personal identity number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_pesel" = [2, 2, 3, 3, 3, 4, 4, 6, 7, 7, 9, 9, 10, 10, 10, 10, 20, 20] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a Polish PESEL and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_ppsn" = [7, 7, 8, 8, 8, 9, 9, 23] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of an Irish PPSN and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_steuer_id" = [2, 3, 3, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11] }
+set = "format"
+meaning = "The positions, weights, moduli and date offsets of a German tax identification number and its check, as its issuer defines them"
+
+[[inline]]
+places = { "detectors/_identifiers.py:_tfn" = [11] }
+set = "format"
+meaning = "The modulus of an Australian tax file number's check"
+
+[[inline]]
+places = { "detectors/_identifiers.py:luhn" = [2, 2, 9, 9, 10] }
+set = "format"
+meaning = "The positions, doubling and modulus of the Luhn check"
+
+[[inline]]
+places = { "detectors/_checks.py:_macaroon" = [4], "detectors/_decoding.py:_base64" = [4], "detectors/credentials.py:_user_and_password" = [4], "detectors/randomness.py:_decoded" = [4] }
+set = "format"
+meaning = "The four characters of a base64 group, to which padding rounds a run up"
+
+[[inline]]
+places = { "detectors/_checks.py:_macaroon_v2" = [2] }
+set = "format"
+meaning = "The end-of-section byte and the signature's tag that come before the signature's length in a version 2 macaroon"
+
+[[inline]]
+places = { "detectors/_checks.py:_varint" = [7, 127, 128] }
+set = "format"
+meaning = "The bits a byte of a variable-length integer carries, their mask and the continuation bit"
+
+[[inline]]
+places = { "detectors/_runs.py:_table" = [256] }
+set = "definition"
+meaning = "The number of byte values a run's lookup table covers"
+
+[[inline]]
+places = { "detectors/_syntax.py:_item" = [2, 3, 3], "detectors/_syntax.py:_line_local" = [2, 2, 3] }
+set = "layout"
+meaning = "The positions of the arguments in the tuples Python's regular-expression parser returns"
+
+[[inline]]
+places = { "detectors/rules/_filters.py:_State.evaluate" = [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3], "detectors/rules/_filters.py:_callee" = [2], "detectors/rules/_filters.py:_check" = [2, 2, 2, 2] }
+set = "layout"
+meaning = "The positions of a filter program's node's children in the tuple the parser builds, and the length of a node holding a pattern list"
+
+[[inline]]
+places = { "scanner/_overlaps.py:merge" = [2, 2, 3, 3] }
+set = "layout"
+meaning = "The positions of the end and the winning finding in the record of a merged span"
+
+[[inline]]
+places = { "detectors/credentials.py:_children" = [32] }
+set = "format"
+meaning = "The bit of a DER tag that marks an element as constructed"
+
+[[inline]]
+places = { "detectors/credentials.py:_declares" = [4, 128] }
+set = "format"
+meaning = "The four characters of a base64 group, and the bit every OpenPGP packet's first byte sets"
+
+[[inline]]
+places = { "detectors/credentials.py:_der_key" = [2, 4, 48, 48] }
+set = "format"
+meaning = "The DER tags of an INTEGER, an OCTET STRING and a SEQUENCE"
+
+[[inline]]
+places = { "detectors/credentials.py:_is_jose" = [5] }
+set = "format"
+meaning = "The segments of a JWE, the compact serialisation whose header names an `enc`"
+
+[[inline]]
+places = { "detectors/credentials.py:_jwts" = [3, 5] }
+set = "format"
+meaning = "The segments of a JWS and of a JWE"
+
+[[inline]]
+places = { "detectors/credentials.py:_pgp_tag" = [2, 15, 63, 64] }
+set = "format"
+meaning = "The bit that marks an OpenPGP packet header as new-format, and the masks and shift that read its tag in either format"
+
+[[inline]]
+places = { "detectors/credentials.py:_tlv" = [2, 2, 2, 2, 2, 2, 127, 128] }
+set = "format"
+meaning = "The tag and length bytes that open a DER element, the bit that marks a length as long-form and the mask that reads how many bytes it takes"
+
+[[inline]]
+places = { "detectors/credentials.py:_ends" = [2] }
+set = "layout"
+meaning = "The slice that reads the character after a full stop"
+
+[[inline]]
+places = { "detectors/formats/_national_ids.py:_ssns" = [3, 3, 3, 5, 5, 6] }
+set = "format"
+meaning = "The ends of the area and the group of a US social security number, and the positions of its two separators"
+
+[[inline]]
+places = { "detectors/formats/_national_ids.py:_national_ids" = [2], "detectors/formats/_text.py:_starts_cleanly" = [2] }
+set = "layout"
+meaning = "The position of the character before the separator just before a match"
+
+[[inline]]
+places = { "detectors/formats/_networks.py:_ipv6s" = [2, 2] }
+set = "format"
+meaning = "The fewest colons an IPv6 address holds"
+
+[[inline]]
+places = { "detectors/formats/_networks.py:_macs" = [12, 12] }
+set = "format"
+meaning = "The hex digits of a MAC address, all zeros or all F of which is refused"
+
+[[inline]]
+places = { "detectors/formats/_payments.py:_ibans" = [2] }
+set = "format"
+meaning = "The length of the country code an IBAN opens with"
+
+[[inline]]
+places = { "detectors/formats/_payments.py:_mod97" = [4, 4, 36, 97] }
+set = "format"
+meaning = "The characters moved to the end, the base of letters and the modulus of the IBAN check"
+
+[[inline]]
+places = { "detectors/formats/_places.py:_coordinates" = [2, 90, 180] }
+set = "definition"
+meaning = "The degrees a latitude and a longitude may reach, and the number of the longitude's group in the pattern"
+
+[[inline]]
+places = { "detectors/_tokenizer/__init__.py:_merged" = [2] }
+set = "format"
+meaning = "The two adjacent parts a byte-pair merge joins"
+
+[[inline]]
+places = { "detectors/names/__init__.py:_glued" = [2] }
+set = "definition"
+meaning = "The fewest pieces a glued word splits into"
+
+[[inline]]
+places = { "detectors/names/__init__.py:_name_and_table" = [-2], "detectors/names/__init__.py:_trimmed" = [-2] }
+set = "layout"
+meaning = "The element before the last: a field path's table segment, the word before a name's last"
+
+[[inline]]
+places = { "detectors/names/__init__.py:_table_words" = [2] }
+set = "layout"
+meaning = "The part after the last dot of a dotted table name"
+
+[[inline]]
+places = { "detectors/packs/_addresses.py:_letters" = [1114112] }
+set = "definition"
+meaning = "The number of Unicode code points, 0x110000"
+
+[[inline]]
+places = { "detectors/packs/_parse.py:parse" = [2] }
+set = "definition"
+meaning = "The fewest tokens a part of a rule's name holds; a single token is a word"
+
+[[inline]]
+places = { "detectors/people/__init__.py:_full_name" = [2, 2] }
+set = "layout"
+meaning = "The position of a word's text in its (start, end, text) record"
+
+[[inline]]
+places = { "detectors/people/__init__.py:_whole_value" = [2, 2, 2, 2, 2] }
+set = "layout"
+meaning = "The position of a word's text in its (start, end, text) record, and the two words of `Family, Given` before its initials and suffixes"
+
+[[inline]]
+places = { "detectors/randomness.py:_declared" = [4, 4, 4, 4] }
+set = "format"
+meaning = "The bytes of the length that prefixes an SSH key's algorithm name"
+
+[[inline]]
+places = { "detectors/randomness.py:_identified" = [1000] }
+set = "definition"
+meaning = "The milliseconds in a second"
+
+[[inline]]
+places = { "detectors/randomness.py:_identities" = [8, 10, 12, 16, 16, 24, 32, 128, 160] }
+set = "format"
+meaning = "The characters and bits of a UUID, an ObjectId, a KSUID and a ULID, and the base of a hex time"
+
+[[inline]]
+places = { "detectors/rules/_dialects.py:_class_end" = [2, 2], "detectors/rules/_dialects.py:_engine_class" = [2, 2], "detectors/rules/_dialects.py:_escape" = [2, 2], "detectors/rules/_dialects.py:python_pattern" = [2, 2, 2, 2] }
+set = "layout"
+meaning = "The width of a two-character escape, of `\\\\b{` and of a character class's `[:` and `:]`"
+
+[[inline]]
+places = { "readers/__init__.py:_Budget.read" = [20, 20] }
+set = "definition"
+meaning = "The bits that turn bytes into MiB in a refusal's message"
+
+[[inline]]
+places = { "cli/_scanning.py:_field_items" = [2] }
+set = "layout"
+meaning = "The shortest path whose parent paths are checked as names, its first segment being the document's"
+
+[[inline]]
+places = { "eval/scoring.py:Metrics.f1" = [2] }
+set = "definition"
+meaning = "The 2 of the F1 formula, twice precision times recall over their sum"
+
+[[inline]]
+places = { "extras/ner/__init__.py:NER.detect" = [2] }
+set = "layout"
+meaning = "The position of a window's text in its record"
+
+[[inline]]
+places = { "scanner/__init__.py:Scanner.classify" = [2] }
+set = "definition"
+meaning = "The stack level a warning is attributed to: the caller of `classify`"
+
+[[inline]]
+places = { "scanner/_pairs.py:_lines" = [-2] }
+set = "layout"
+meaning = "A line number two before the first, so the first line never continues a block"
+
+[[inline]]
+places = { "scanner/_pairs.py:_quoted_value" = [2] }
+set = "definition"
+meaning = "The two quotes around a quoted value"
+
+[[data]]
+label = "NER confidence floor"
+file = "extras/ner.toml"
+key = "model.threshold"
+set = "hand"
+meaning = "A model finding scores the model's confidence and is reported only at or above this."
+
+[[data]]
+label = "NER file sizes"
+file = "extras/ner.toml"
+key = "files[].size"
+set = "fetched"
+meaning = "The size in bytes of each file of the default model, which the fetch checks."
+
+[[data]]
+label = "Coded categories"
+file = "classify/kinds.toml"
+key = "categories.codes"
+set = "file"
+meaning = "A boolean field, or an integer field of at most this many distinct values, may hold a category its name names."
+
+[[data]]
+label = "Numeric ranges: lowest"
+file = "detectors/packs/en.toml"
+key = "ranges[].low"
+set = "file"
+meaning = "The lowest number a range of the language pack allows: one range for geo coordinates, one for age."
+
+[[data]]
+label = "Numeric ranges: highest"
+file = "detectors/packs/en.toml"
+key = "ranges[].high"
+set = "file"
+meaning = "The highest number a range allows."
+
+[[data]]
+label = "Numeric ranges: decimals"
+file = "detectors/packs/en.toml"
+key = "ranges[].decimals"
+set = "file"
+meaning = "The decimals a number of the range's entity carries, which backs a name when more than the value-words share of a field's numbers carry them."
+
+[[data]]
+label = "Carriers of a listed name"
+file = "detectors/people/source.toml"
+key = "min_carriers"
+set = "fetched"
+meaning = "A name is on the person-name lists only when at least this many people with a Wikidata entry carry it."
+
+[[data]]
+label = "Given names listed"
+file = "detectors/people/source.toml"
+key = "given_names"
+set = "fetched"
+meaning = "How many given names the list holds when it was fetched."
+
+[[data]]
+label = "Family names listed"
+file = "detectors/people/source.toml"
+key = "family_names"
+set = "fetched"
+meaning = "How many family names the list holds when it was fetched."
+
+[[data]]
+label = "Tokenizer ranks"
+file = "detectors/_tokenizer/source.toml"
+key = "tokens"
+set = "fetched"
+meaning = "How many tokens the vendored `cl100k_base` ranks hold."
+
+[[data]]
+label = "Rule score"
+file = "detectors/rules/corpus/rules.toml"
+key = "rules[].score"
+set = "corpus"
+meaning = "The score of a match of the rule, when its filter program sets no confidence."
+
+[[data]]
+label = "Rule entropy floor"
+file = "detectors/rules/corpus/rules.toml"
+key = "rules[].min_entropy"
+set = "corpus"
+meaning = "A match is kept only when its secret's entropy, in bits per byte, reaches this, or passes it for a rule whose `min_entropy_exclusive` is true."
+
+[[data]]
+label = "Rule token ratio"
+file = "detectors/rules/corpus/rules.toml"
+key = "rules[].max_token_ratio"
+set = "corpus"
+meaning = "A match is kept only when its secret has fewer than this many bytes per `cl100k_base` token."
+
+[[data]]
+label = "Rule secret group"
+file = "detectors/rules/corpus/rules.toml"
+key = "rules[].secret_group"
+set = "corpus"
+meaning = "The capture group of the rule's pattern that holds the secret."
+
+[[data]]
+label = "Rule specificity"
+file = "detectors/rules/corpus/rules.toml"
+key = "rules[].specificity"
+set = "corpus"
+meaning = "The specificity the rule gives itself; a match inside a match of a rule more specific than its own is dropped."
+
+[[file]]
+path = "py.typed"
+set = "none"
+meaning = "The marker that the package ships type hints"
+
+[[file]]
+path = "detectors/_tokenizer/LICENSE"
+set = "none"
+meaning = "The licence of the vendored tokenizer ranks"
+
+[[file]]
+path = "detectors/rules/corpus/LICENSE"
+set = "none"
+meaning = "The licence of the vendored rule file and word list"
+
+[[file]]
+path = "detectors/rules/corpus/words.txt.gz"
+set = "none"
+meaning = "The dictionary words the token-efficiency filter looks for, one per line"
+
+[[file]]
+path = "detectors/people/family.txt.gz"
+set = "none"
+meaning = "The family names a name may end with, one per line"
+
+[[file]]
+path = "detectors/people/given.tsv.gz"
+set = "fetched"
+column = 2
+meaning = "Each given name with the number of people with a Wikidata entry carrying it; a lone given name is a finding only when that number reaches the carriers of a lone name"
+
+[[file]]
+path = "detectors/_tokenizer/cl100k_base.bin.gz"
+set = "fetched"
+meaning = "`cl100k_base`'s byte sequences in the order of their ranks, each after a byte giving its length; the ranks set how many tokens a text takes"

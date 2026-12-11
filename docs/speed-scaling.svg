@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" width="720" height="310" class="plot" role="img">
+<title>Wall time, speedup and CPU time of a scan as workers are added</title>
+<desc>A scan of each corpus at 1, 2, 4, 8, 16, 32 workers: on source code wall seconds fall from 14.72 s at one worker to 10.78 s at 32, a speedup of 1.4 against an ideal of 32; on data files wall seconds fall from 64.19 s at one worker to 36.36 s at 32, a speedup of 1.8 against an ideal of 32. Each panel marks every run, their median and the ideal.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="310"/>
+<path class="grid" d="M44.00 264.00H234.67"/>
+<text class="tick small" x="38.00" y="267.50" text-anchor="end">0.3</text>
+<path class="grid" d="M44.00 222.55H234.67"/>
+<text class="tick small" x="38.00" y="226.05" text-anchor="end">1.0</text>
+<path class="grid" d="M44.00 184.73H234.67"/>
+<text class="tick small" x="38.00" y="188.23" text-anchor="end">3.0</text>
+<path class="grid" d="M44.00 143.27H234.67"/>
+<text class="tick small" x="38.00" y="146.77" text-anchor="end">10.0</text>
+<path class="grid" d="M44.00 105.45H234.67"/>
+<text class="tick small" x="38.00" y="108.95" text-anchor="end">30.0</text>
+<path class="grid" d="M44.00 64.00H234.67"/>
+<text class="tick small" x="38.00" y="67.50" text-anchor="end">100.0</text>
+<path class="grid" d="M56.54 64.00V264.00"/>
+<text class="tick small" x="56.54" y="278.00" text-anchor="middle">1</text>
+<path class="grid" d="M89.65 64.00V264.00"/>
+<text class="tick small" x="89.65" y="278.00" text-anchor="middle">2</text>
+<path class="grid" d="M122.77 64.00V264.00"/>
+<text class="tick small" x="122.77" y="278.00" text-anchor="middle">4</text>
+<path class="grid" d="M155.89 64.00V264.00"/>
+<text class="tick small" x="155.89" y="278.00" text-anchor="middle">8</text>
+<path class="grid" d="M189.01 64.00V264.00"/>
+<text class="tick small" x="189.01" y="278.00" text-anchor="middle">16</text>
+<path class="grid" d="M222.13 64.00V264.00"/>
+<text class="tick small" x="222.13" y="278.00" text-anchor="middle">32</text>
+<path class="axis" d="M44.00 264.00H234.67"/>
+<path class="rule" d="M89.65 64.00V264.00"/>
+<path class="guide" d="M56.54 129.97L89.65 153.83L122.77 177.70L155.89 201.56L189.01 225.42L222.13 249.29"/>
+<path class="line s1" d="M53.30 129.97L86.42 147.85L119.54 145.06L152.66 143.69L185.78 141.39L218.90 140.70"/>
+<path class="guide" d="M56.54 79.27L89.65 103.13L122.77 126.99L155.89 150.86L189.01 174.72L222.13 198.59"/>
+<path class="line s2 dashed" d="M59.77 79.27L92.89 106.40L126.01 101.02L159.13 99.29L192.24 99.17L225.36 98.83"/>
+<circle class="mark dot s1" cx="53.30" cy="130.12" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="1" data-y="14.6529"><title>scikit-learn, 1 workers, round 1: 14.65 s</title></circle>
+<circle class="mark dot s1" cx="53.30" cy="129.97" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="1" data-y="14.7179"><title>scikit-learn, 1 workers, round 2: 14.72 s</title></circle>
+<circle class="mark dot s1" cx="53.30" cy="129.96" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="1" data-y="14.7207"><title>scikit-learn, 1 workers, round 3: 14.72 s</title></circle>
+<circle class="mark dot s1" cx="86.42" cy="145.02" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="2" data-y="9.5054"><title>scikit-learn, 2 workers, round 1: 9.51 s</title></circle>
+<circle class="mark dot s1" cx="86.42" cy="147.85" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="2" data-y="8.7553"><title>scikit-learn, 2 workers, round 2: 8.76 s</title></circle>
+<circle class="mark dot s1" cx="86.42" cy="147.87" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="2" data-y="8.7509"><title>scikit-learn, 2 workers, round 3: 8.75 s</title></circle>
+<circle class="mark dot s1" cx="119.54" cy="145.13" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="4" data-y="9.4743"><title>scikit-learn, 4 workers, round 1: 9.47 s</title></circle>
+<circle class="mark dot s1" cx="119.54" cy="144.11" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="4" data-y="9.7608"><title>scikit-learn, 4 workers, round 2: 9.76 s</title></circle>
+<circle class="mark dot s1" cx="119.54" cy="145.06" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="4" data-y="9.4958"><title>scikit-learn, 4 workers, round 3: 9.50 s</title></circle>
+<circle class="mark dot s1" cx="152.66" cy="143.69" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="8" data-y="9.8810"><title>scikit-learn, 8 workers, round 1: 9.88 s</title></circle>
+<circle class="mark dot s1" cx="152.66" cy="143.92" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="8" data-y="9.8146"><title>scikit-learn, 8 workers, round 2: 9.81 s</title></circle>
+<circle class="mark dot s1" cx="152.66" cy="141.99" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="8" data-y="10.3814"><title>scikit-learn, 8 workers, round 3: 10.38 s</title></circle>
+<circle class="mark dot s1" cx="185.78" cy="140.68" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="16" data-y="10.7827"><title>scikit-learn, 16 workers, round 1: 10.78 s</title></circle>
+<circle class="mark dot s1" cx="185.78" cy="143.23" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="16" data-y="10.0131"><title>scikit-learn, 16 workers, round 2: 10.01 s</title></circle>
+<circle class="mark dot s1" cx="185.78" cy="141.39" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="16" data-y="10.5615"><title>scikit-learn, 16 workers, round 3: 10.56 s</title></circle>
+<circle class="mark dot s1" cx="218.90" cy="140.70" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="32" data-y="10.7760"><title>scikit-learn, 32 workers, round 1: 10.78 s</title></circle>
+<circle class="mark dot s1" cx="218.90" cy="140.98" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="32" data-y="10.6906"><title>scikit-learn, 32 workers, round 2: 10.69 s</title></circle>
+<circle class="mark dot s1" cx="218.90" cy="140.02" r="3" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="32" data-y="10.9909"><title>scikit-learn, 32 workers, round 3: 10.99 s</title></circle>
+<circle class="mark dot s1" cx="53.30" cy="129.97" r="5" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="median" data-x="1" data-y="14.7179"><title>scikit-learn, 1 workers, median of 3: 14.72 s</title></circle>
+<circle class="mark dot s1" cx="86.42" cy="147.85" r="5" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="median" data-x="2" data-y="8.7553"><title>scikit-learn, 2 workers, median of 3: 8.76 s</title></circle>
+<circle class="mark dot s1" cx="119.54" cy="145.06" r="5" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="median" data-x="4" data-y="9.4958"><title>scikit-learn, 4 workers, median of 3: 9.50 s</title></circle>
+<circle class="mark dot s1" cx="152.66" cy="143.69" r="5" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="median" data-x="8" data-y="9.8810"><title>scikit-learn, 8 workers, median of 3: 9.88 s</title></circle>
+<circle class="mark dot s1" cx="185.78" cy="141.39" r="5" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="median" data-x="16" data-y="10.5615"><title>scikit-learn, 16 workers, median of 3: 10.56 s</title></circle>
+<circle class="mark dot s1" cx="218.90" cy="140.70" r="5" data-series="source code" data-panel="wall" data-corpus="scikit-learn" data-role="median" data-x="32" data-y="10.7760"><title>scikit-learn, 32 workers, median of 3: 10.78 s</title></circle>
+<rect class="mark dot s2" x="56.77" y="81.74" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="1" data-y="54.7526"><title>vega-datasets, 1 workers, round 1: 54.75 s</title></rect>
+<rect class="mark dot s2" x="56.77" y="76.27" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="1" data-y="64.1856"><title>vega-datasets, 1 workers, round 2: 64.19 s</title></rect>
+<rect class="mark dot s2" x="56.77" y="74.65" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="1" data-y="67.2674"><title>vega-datasets, 1 workers, round 3: 67.27 s</title></rect>
+<rect class="mark dot s2" x="89.89" y="103.40" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="2" data-y="29.1822"><title>vega-datasets, 2 workers, round 1: 29.18 s</title></rect>
+<rect class="mark dot s2" x="89.89" y="102.88" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="2" data-y="29.6270"><title>vega-datasets, 2 workers, round 2: 29.63 s</title></rect>
+<rect class="mark dot s2" x="89.89" y="104.45" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="2" data-y="28.3075"><title>vega-datasets, 2 workers, round 3: 28.31 s</title></rect>
+<rect class="mark dot s2" x="123.01" y="98.02" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="4" data-y="34.1189"><title>vega-datasets, 4 workers, round 1: 34.12 s</title></rect>
+<rect class="mark dot s2" x="123.01" y="96.64" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="4" data-y="35.5138"><title>vega-datasets, 4 workers, round 2: 35.51 s</title></rect>
+<rect class="mark dot s2" x="123.01" y="99.06" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="4" data-y="33.1010"><title>vega-datasets, 4 workers, round 3: 33.10 s</title></rect>
+<rect class="mark dot s2" x="156.13" y="96.29" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="8" data-y="35.8753"><title>vega-datasets, 8 workers, round 1: 35.88 s</title></rect>
+<rect class="mark dot s2" x="156.13" y="97.46" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="8" data-y="34.6807"><title>vega-datasets, 8 workers, round 2: 34.68 s</title></rect>
+<rect class="mark dot s2" x="156.13" y="95.70" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="8" data-y="36.5026"><title>vega-datasets, 8 workers, round 3: 36.50 s</title></rect>
+<rect class="mark dot s2" x="189.24" y="96.17" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="16" data-y="36.0079"><title>vega-datasets, 16 workers, round 1: 36.01 s</title></rect>
+<rect class="mark dot s2" x="189.24" y="96.13" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="16" data-y="36.0468"><title>vega-datasets, 16 workers, round 2: 36.05 s</title></rect>
+<rect class="mark dot s2" x="189.24" y="96.82" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="16" data-y="35.3261"><title>vega-datasets, 16 workers, round 3: 35.33 s</title></rect>
+<rect class="mark dot s2" x="222.36" y="94.72" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="32" data-y="37.5517"><title>vega-datasets, 32 workers, round 1: 37.55 s</title></rect>
+<rect class="mark dot s2" x="222.36" y="97.46" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="32" data-y="34.6790"><title>vega-datasets, 32 workers, round 2: 34.68 s</title></rect>
+<rect class="mark dot s2" x="222.36" y="95.83" width="6" height="6" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="32" data-y="36.3623"><title>vega-datasets, 32 workers, round 3: 36.36 s</title></rect>
+<rect class="mark dot s2" x="54.77" y="74.27" width="10" height="10" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="median" data-x="1" data-y="64.1856"><title>vega-datasets, 1 workers, median of 3: 64.19 s</title></rect>
+<rect class="mark dot s2" x="87.89" y="101.40" width="10" height="10" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="median" data-x="2" data-y="29.1822"><title>vega-datasets, 2 workers, median of 3: 29.18 s</title></rect>
+<rect class="mark dot s2" x="121.01" y="96.02" width="10" height="10" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="median" data-x="4" data-y="34.1189"><title>vega-datasets, 4 workers, median of 3: 34.12 s</title></rect>
+<rect class="mark dot s2" x="154.13" y="94.29" width="10" height="10" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="median" data-x="8" data-y="35.8753"><title>vega-datasets, 8 workers, median of 3: 35.88 s</title></rect>
+<rect class="mark dot s2" x="187.24" y="94.17" width="10" height="10" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="median" data-x="16" data-y="36.0079"><title>vega-datasets, 16 workers, median of 3: 36.01 s</title></rect>
+<rect class="mark dot s2" x="220.36" y="93.83" width="10" height="10" data-series="data files" data-panel="wall" data-corpus="vega-datasets" data-role="median" data-x="32" data-y="36.3623"><title>vega-datasets, 32 workers, median of 3: 36.36 s</title></rect>
+<path class="grid" d="M280.67 264.00H471.33"/>
+<text class="tick small" x="274.67" y="267.50" text-anchor="end">0.5</text>
+<path class="grid" d="M280.67 230.67H471.33"/>
+<text class="tick small" x="274.67" y="234.17" text-anchor="end">1.0</text>
+<path class="grid" d="M280.67 197.33H471.33"/>
+<text class="tick small" x="274.67" y="200.83" text-anchor="end">2.0</text>
+<path class="grid" d="M280.67 164.00H471.33"/>
+<text class="tick small" x="274.67" y="167.50" text-anchor="end">4.0</text>
+<path class="grid" d="M280.67 130.67H471.33"/>
+<text class="tick small" x="274.67" y="134.17" text-anchor="end">8.0</text>
+<path class="grid" d="M280.67 97.33H471.33"/>
+<text class="tick small" x="274.67" y="100.83" text-anchor="end">16.0</text>
+<path class="grid" d="M280.67 64.00H471.33"/>
+<text class="tick small" x="274.67" y="67.50" text-anchor="end">32.0</text>
+<path class="grid" d="M293.20 64.00V264.00"/>
+<text class="tick small" x="293.20" y="278.00" text-anchor="middle">1</text>
+<path class="grid" d="M326.32 64.00V264.00"/>
+<text class="tick small" x="326.32" y="278.00" text-anchor="middle">2</text>
+<path class="grid" d="M359.44 64.00V264.00"/>
+<text class="tick small" x="359.44" y="278.00" text-anchor="middle">4</text>
+<path class="grid" d="M392.56 64.00V264.00"/>
+<text class="tick small" x="392.56" y="278.00" text-anchor="middle">8</text>
+<path class="grid" d="M425.68 64.00V264.00"/>
+<text class="tick small" x="425.68" y="278.00" text-anchor="middle">16</text>
+<path class="grid" d="M458.80 64.00V264.00"/>
+<text class="tick small" x="458.80" y="278.00" text-anchor="middle">32</text>
+<path class="axis" d="M280.67 264.00H471.33"/>
+<path class="rule" d="M326.32 64.00V264.00"/>
+<path class="guide" d="M293.20 230.67L326.32 197.33L359.44 164.00L392.56 130.67L425.68 97.33L458.80 64.00"/>
+<path class="line s1" d="M289.97 230.67L323.09 205.69L356.21 209.59L389.33 211.51L422.45 214.71L455.56 215.67"/>
+<path class="guide" d="M293.20 230.67L326.32 197.33L359.44 164.00L392.56 130.67L425.68 97.33L458.80 64.00"/>
+<path class="line s2 dashed" d="M296.44 230.67L329.55 192.76L362.67 200.28L395.79 202.69L428.91 202.87L462.03 203.34"/>
+<circle class="mark dot s1" cx="289.97" cy="230.45" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="1" data-y="1.0044"><title>scikit-learn, 1 workers, round 1: 1.00 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="289.97" cy="230.67" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="1" data-y="1.0000"><title>scikit-learn, 1 workers, round 2: 1.00 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="289.97" cy="230.68" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="1" data-y="0.9998"><title>scikit-learn, 1 workers, round 3: 1.00 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="323.09" cy="209.64" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="2" data-y="1.5484"><title>scikit-learn, 2 workers, round 1: 1.55 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="323.09" cy="205.69" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="2" data-y="1.6810"><title>scikit-learn, 2 workers, round 2: 1.68 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="323.09" cy="205.66" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="2" data-y="1.6819"><title>scikit-learn, 2 workers, round 3: 1.68 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="356.21" cy="209.48" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="4" data-y="1.5535"><title>scikit-learn, 4 workers, round 1: 1.55 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="356.21" cy="210.92" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="4" data-y="1.5079"><title>scikit-learn, 4 workers, round 2: 1.51 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="356.21" cy="209.59" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="4" data-y="1.5499"><title>scikit-learn, 4 workers, round 3: 1.55 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="389.33" cy="211.51" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="8" data-y="1.4895"><title>scikit-learn, 8 workers, round 1: 1.49 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="389.33" cy="211.18" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="8" data-y="1.4996"><title>scikit-learn, 8 workers, round 2: 1.50 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="389.33" cy="213.88" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="8" data-y="1.4177"><title>scikit-learn, 8 workers, round 3: 1.42 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="422.45" cy="215.70" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="16" data-y="1.3650"><title>scikit-learn, 16 workers, round 1: 1.36 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="422.45" cy="212.14" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="16" data-y="1.4699"><title>scikit-learn, 16 workers, round 2: 1.47 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="422.45" cy="214.71" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="16" data-y="1.3935"><title>scikit-learn, 16 workers, round 3: 1.39 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="455.56" cy="215.67" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="32" data-y="1.3658"><title>scikit-learn, 32 workers, round 1: 1.37 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="455.56" cy="215.29" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="32" data-y="1.3767"><title>scikit-learn, 32 workers, round 2: 1.38 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="455.56" cy="216.62" r="3" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="32" data-y="1.3391"><title>scikit-learn, 32 workers, round 3: 1.34 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="289.97" cy="230.67" r="5" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="median" data-x="1" data-y="1.0000"><title>scikit-learn, 1 workers, median of 3: 1.00 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="323.09" cy="205.69" r="5" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="median" data-x="2" data-y="1.6810"><title>scikit-learn, 2 workers, median of 3: 1.68 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="356.21" cy="209.59" r="5" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="median" data-x="4" data-y="1.5499"><title>scikit-learn, 4 workers, median of 3: 1.55 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="389.33" cy="211.51" r="5" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="median" data-x="8" data-y="1.4895"><title>scikit-learn, 8 workers, median of 3: 1.49 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="422.45" cy="214.71" r="5" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="median" data-x="16" data-y="1.3935"><title>scikit-learn, 16 workers, median of 3: 1.39 times the one-worker median</title></circle>
+<circle class="mark dot s1" cx="455.56" cy="215.67" r="5" data-series="source code" data-panel="speedup" data-corpus="scikit-learn" data-role="median" data-x="32" data-y="1.3658"><title>scikit-learn, 32 workers, median of 3: 1.37 times the one-worker median</title></circle>
+<rect class="mark dot s2" x="293.44" y="220.02" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="1" data-y="1.1723"><title>vega-datasets, 1 workers, round 1: 1.17 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="293.44" y="227.67" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="1" data-y="1.0000"><title>vega-datasets, 1 workers, round 2: 1.00 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="293.44" y="229.92" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="1" data-y="0.9542"><title>vega-datasets, 1 workers, round 3: 0.95 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="326.55" y="189.76" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="2" data-y="2.1995"><title>vega-datasets, 2 workers, round 1: 2.20 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="326.55" y="190.49" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="2" data-y="2.1665"><title>vega-datasets, 2 workers, round 2: 2.17 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="326.55" y="188.30" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="2" data-y="2.2674"><title>vega-datasets, 2 workers, round 3: 2.27 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="359.67" y="197.28" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="4" data-y="1.8812"><title>vega-datasets, 4 workers, round 1: 1.88 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="359.67" y="199.20" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="4" data-y="1.8073"><title>vega-datasets, 4 workers, round 2: 1.81 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="359.67" y="195.82" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="4" data-y="1.9391"><title>vega-datasets, 4 workers, round 3: 1.94 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="392.79" y="199.69" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="8" data-y="1.7891"><title>vega-datasets, 8 workers, round 1: 1.79 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="392.79" y="198.06" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="8" data-y="1.8508"><title>vega-datasets, 8 workers, round 2: 1.85 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="392.79" y="200.53" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="8" data-y="1.7584"><title>vega-datasets, 8 workers, round 3: 1.76 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="425.91" y="199.87" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="16" data-y="1.7825"><title>vega-datasets, 16 workers, round 1: 1.78 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="425.91" y="199.92" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="16" data-y="1.7806"><title>vega-datasets, 16 workers, round 2: 1.78 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="425.91" y="198.95" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="16" data-y="1.8169"><title>vega-datasets, 16 workers, round 3: 1.82 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="459.03" y="201.89" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="32" data-y="1.7093"><title>vega-datasets, 32 workers, round 1: 1.71 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="459.03" y="198.06" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="32" data-y="1.8508"><title>vega-datasets, 32 workers, round 2: 1.85 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="459.03" y="200.34" width="6" height="6" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="32" data-y="1.7652"><title>vega-datasets, 32 workers, round 3: 1.77 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="291.44" y="225.67" width="10" height="10" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="median" data-x="1" data-y="1.0000"><title>vega-datasets, 1 workers, median of 3: 1.00 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="324.55" y="187.76" width="10" height="10" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="median" data-x="2" data-y="2.1995"><title>vega-datasets, 2 workers, median of 3: 2.20 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="357.67" y="195.28" width="10" height="10" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="median" data-x="4" data-y="1.8812"><title>vega-datasets, 4 workers, median of 3: 1.88 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="390.79" y="197.69" width="10" height="10" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="median" data-x="8" data-y="1.7891"><title>vega-datasets, 8 workers, median of 3: 1.79 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="423.91" y="197.87" width="10" height="10" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="median" data-x="16" data-y="1.7825"><title>vega-datasets, 16 workers, median of 3: 1.78 times the one-worker median</title></rect>
+<rect class="mark dot s2" x="457.03" y="198.34" width="10" height="10" data-series="data files" data-panel="speedup" data-corpus="vega-datasets" data-role="median" data-x="32" data-y="1.7652"><title>vega-datasets, 32 workers, median of 3: 1.77 times the one-worker median</title></rect>
+<path class="grid" d="M517.33 264.00H708.00"/>
+<text class="tick small" x="511.33" y="267.50" text-anchor="end">0</text>
+<path class="grid" d="M517.33 214.00H708.00"/>
+<text class="tick small" x="511.33" y="217.50" text-anchor="end">20</text>
+<path class="grid" d="M517.33 164.00H708.00"/>
+<text class="tick small" x="511.33" y="167.50" text-anchor="end">40</text>
+<path class="grid" d="M517.33 114.00H708.00"/>
+<text class="tick small" x="511.33" y="117.50" text-anchor="end">60</text>
+<path class="grid" d="M517.33 64.00H708.00"/>
+<text class="tick small" x="511.33" y="67.50" text-anchor="end">80</text>
+<path class="grid" d="M529.87 64.00V264.00"/>
+<text class="tick small" x="529.87" y="278.00" text-anchor="middle">1</text>
+<path class="grid" d="M562.99 64.00V264.00"/>
+<text class="tick small" x="562.99" y="278.00" text-anchor="middle">2</text>
+<path class="grid" d="M596.11 64.00V264.00"/>
+<text class="tick small" x="596.11" y="278.00" text-anchor="middle">4</text>
+<path class="grid" d="M629.23 64.00V264.00"/>
+<text class="tick small" x="629.23" y="278.00" text-anchor="middle">8</text>
+<path class="grid" d="M662.35 64.00V264.00"/>
+<text class="tick small" x="662.35" y="278.00" text-anchor="middle">16</text>
+<path class="grid" d="M695.46 64.00V264.00"/>
+<text class="tick small" x="695.46" y="278.00" text-anchor="middle">32</text>
+<path class="axis" d="M517.33 264.00H708.00"/>
+<path class="rule" d="M562.99 64.00V264.00"/>
+<path class="guide" d="M529.87 227.42L562.99 227.42L596.11 227.42L629.23 227.42L662.35 227.42L695.46 227.42"/>
+<path class="line s1" d="M526.64 227.42L559.76 223.47L592.87 218.76L625.99 216.78L659.11 213.43L692.23 212.44"/>
+<path class="guide" d="M529.87 105.03L562.99 105.03L596.11 105.03L629.23 105.03L662.35 105.03L695.46 105.03"/>
+<path class="line s2 dashed" d="M533.10 105.03L566.22 120.98L599.34 124.49L632.46 126.08L665.58 128.06L698.70 123.49"/>
+<circle class="mark dot s1" cx="526.64" cy="227.57" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="1" data-y="14.5709"><title>scikit-learn, 1 workers, round 1: 14.6 CPU s</title></circle>
+<circle class="mark dot s1" cx="526.64" cy="227.40" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="1" data-y="14.6408"><title>scikit-learn, 1 workers, round 2: 14.6 CPU s</title></circle>
+<circle class="mark dot s1" cx="526.64" cy="227.42" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="1" data-y="14.6305"><title>scikit-learn, 1 workers, round 3: 14.6 CPU s</title></circle>
+<circle class="mark dot s1" cx="559.76" cy="222.01" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="2" data-y="16.7973"><title>scikit-learn, 2 workers, round 1: 16.8 CPU s</title></circle>
+<circle class="mark dot s1" cx="559.76" cy="223.47" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="2" data-y="16.2133"><title>scikit-learn, 2 workers, round 2: 16.2 CPU s</title></circle>
+<circle class="mark dot s1" cx="559.76" cy="224.03" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="2" data-y="15.9886"><title>scikit-learn, 2 workers, round 3: 16.0 CPU s</title></circle>
+<circle class="mark dot s1" cx="592.87" cy="218.76" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="4" data-y="18.0958"><title>scikit-learn, 4 workers, round 1: 18.1 CPU s</title></circle>
+<circle class="mark dot s1" cx="592.87" cy="217.63" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="4" data-y="18.5462"><title>scikit-learn, 4 workers, round 2: 18.5 CPU s</title></circle>
+<circle class="mark dot s1" cx="592.87" cy="218.86" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="4" data-y="18.0547"><title>scikit-learn, 4 workers, round 3: 18.1 CPU s</title></circle>
+<circle class="mark dot s1" cx="625.99" cy="216.78" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="8" data-y="18.8872"><title>scikit-learn, 8 workers, round 1: 18.9 CPU s</title></circle>
+<circle class="mark dot s1" cx="625.99" cy="217.22" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="8" data-y="18.7103"><title>scikit-learn, 8 workers, round 2: 18.7 CPU s</title></circle>
+<circle class="mark dot s1" cx="625.99" cy="214.12" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="8" data-y="19.9517"><title>scikit-learn, 8 workers, round 3: 20.0 CPU s</title></circle>
+<circle class="mark dot s1" cx="659.11" cy="212.64" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="16" data-y="20.5423"><title>scikit-learn, 16 workers, round 1: 20.5 CPU s</title></circle>
+<circle class="mark dot s1" cx="659.11" cy="216.05" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="16" data-y="19.1810"><title>scikit-learn, 16 workers, round 2: 19.2 CPU s</title></circle>
+<circle class="mark dot s1" cx="659.11" cy="213.43" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="16" data-y="20.2294"><title>scikit-learn, 16 workers, round 3: 20.2 CPU s</title></circle>
+<circle class="mark dot s1" cx="692.23" cy="212.44" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="1" data-x="32" data-y="20.6242"><title>scikit-learn, 32 workers, round 1: 20.6 CPU s</title></circle>
+<circle class="mark dot s1" cx="692.23" cy="212.86" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="2" data-x="32" data-y="20.4560"><title>scikit-learn, 32 workers, round 2: 20.5 CPU s</title></circle>
+<circle class="mark dot s1" cx="692.23" cy="211.44" r="3" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="run" data-round="3" data-x="32" data-y="21.0241"><title>scikit-learn, 32 workers, round 3: 21.0 CPU s</title></circle>
+<circle class="mark dot s1" cx="526.64" cy="227.42" r="5" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="median" data-x="1" data-y="14.6305"><title>scikit-learn, 1 workers, median of 3: 14.6 CPU s</title></circle>
+<circle class="mark dot s1" cx="559.76" cy="223.47" r="5" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="median" data-x="2" data-y="16.2133"><title>scikit-learn, 2 workers, median of 3: 16.2 CPU s</title></circle>
+<circle class="mark dot s1" cx="592.87" cy="218.76" r="5" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="median" data-x="4" data-y="18.0958"><title>scikit-learn, 4 workers, median of 3: 18.1 CPU s</title></circle>
+<circle class="mark dot s1" cx="625.99" cy="216.78" r="5" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="median" data-x="8" data-y="18.8872"><title>scikit-learn, 8 workers, median of 3: 18.9 CPU s</title></circle>
+<circle class="mark dot s1" cx="659.11" cy="213.43" r="5" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="median" data-x="16" data-y="20.2294"><title>scikit-learn, 16 workers, median of 3: 20.2 CPU s</title></circle>
+<circle class="mark dot s1" cx="692.23" cy="212.44" r="5" data-series="source code" data-panel="cpu" data-corpus="scikit-learn" data-role="median" data-x="32" data-y="20.6242"><title>scikit-learn, 32 workers, median of 3: 20.6 CPU s</title></circle>
+<rect class="mark dot s2" x="530.10" y="124.67" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="1" data-y="54.5313"><title>vega-datasets, 1 workers, round 1: 54.5 CPU s</title></rect>
+<rect class="mark dot s2" x="530.10" y="102.03" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="1" data-y="63.5899"><title>vega-datasets, 1 workers, round 2: 63.6 CPU s</title></rect>
+<rect class="mark dot s2" x="530.10" y="90.90" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="1" data-y="68.0393"><title>vega-datasets, 1 workers, round 3: 68.0 CPU s</title></rect>
+<rect class="mark dot s2" x="563.22" y="117.98" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="2" data-y="57.2096"><title>vega-datasets, 2 workers, round 1: 57.2 CPU s</title></rect>
+<rect class="mark dot s2" x="563.22" y="115.65" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="2" data-y="58.1420"><title>vega-datasets, 2 workers, round 2: 58.1 CPU s</title></rect>
+<rect class="mark dot s2" x="563.22" y="121.59" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="2" data-y="55.7646"><title>vega-datasets, 2 workers, round 3: 55.8 CPU s</title></rect>
+<rect class="mark dot s2" x="596.34" y="126.13" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="4" data-y="53.9493"><title>vega-datasets, 4 workers, round 1: 53.9 CPU s</title></rect>
+<rect class="mark dot s2" x="596.34" y="120.32" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="4" data-y="56.2717"><title>vega-datasets, 4 workers, round 2: 56.3 CPU s</title></rect>
+<rect class="mark dot s2" x="596.34" y="121.49" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="4" data-y="55.8042"><title>vega-datasets, 4 workers, round 3: 55.8 CPU s</title></rect>
+<rect class="mark dot s2" x="629.46" y="124.51" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="8" data-y="54.5964"><title>vega-datasets, 8 workers, round 1: 54.6 CPU s</title></rect>
+<rect class="mark dot s2" x="629.46" y="123.08" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="8" data-y="55.1665"><title>vega-datasets, 8 workers, round 2: 55.2 CPU s</title></rect>
+<rect class="mark dot s2" x="629.46" y="122.60" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="8" data-y="55.3590"><title>vega-datasets, 8 workers, round 3: 55.4 CPU s</title></rect>
+<rect class="mark dot s2" x="662.58" y="125.06" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="16" data-y="54.3756"><title>vega-datasets, 16 workers, round 1: 54.4 CPU s</title></rect>
+<rect class="mark dot s2" x="662.58" y="123.80" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="16" data-y="54.8794"><title>vega-datasets, 16 workers, round 2: 54.9 CPU s</title></rect>
+<rect class="mark dot s2" x="662.58" y="125.06" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="16" data-y="54.3770"><title>vega-datasets, 16 workers, round 3: 54.4 CPU s</title></rect>
+<rect class="mark dot s2" x="695.70" y="120.49" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="1" data-x="32" data-y="56.2022"><title>vega-datasets, 32 workers, round 1: 56.2 CPU s</title></rect>
+<rect class="mark dot s2" x="695.70" y="129.35" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="2" data-x="32" data-y="52.6590"><title>vega-datasets, 32 workers, round 2: 52.7 CPU s</title></rect>
+<rect class="mark dot s2" x="695.70" y="115.46" width="6" height="6" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="run" data-round="3" data-x="32" data-y="58.2158"><title>vega-datasets, 32 workers, round 3: 58.2 CPU s</title></rect>
+<rect class="mark dot s2" x="528.10" y="100.03" width="10" height="10" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="median" data-x="1" data-y="63.5899"><title>vega-datasets, 1 workers, median of 3: 63.6 CPU s</title></rect>
+<rect class="mark dot s2" x="561.22" y="115.98" width="10" height="10" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="median" data-x="2" data-y="57.2096"><title>vega-datasets, 2 workers, median of 3: 57.2 CPU s</title></rect>
+<rect class="mark dot s2" x="594.34" y="119.49" width="10" height="10" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="median" data-x="4" data-y="55.8042"><title>vega-datasets, 4 workers, median of 3: 55.8 CPU s</title></rect>
+<rect class="mark dot s2" x="627.46" y="121.08" width="10" height="10" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="median" data-x="8" data-y="55.1665"><title>vega-datasets, 8 workers, median of 3: 55.2 CPU s</title></rect>
+<rect class="mark dot s2" x="660.58" y="123.06" width="10" height="10" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="median" data-x="16" data-y="54.3770"><title>vega-datasets, 16 workers, median of 3: 54.4 CPU s</title></rect>
+<rect class="mark dot s2" x="693.70" y="118.49" width="10" height="10" data-series="data files" data-panel="cpu" data-corpus="vega-datasets" data-role="median" data-x="32" data-y="56.2022"><title>vega-datasets, 32 workers, median of 3: 56.2 CPU s</title></rect>
+<text class="tick panel small" x="139.33" y="52.00" text-anchor="middle">Wall seconds (log scale)</text>
+<text class="tick panel small" x="376.00" y="52.00" text-anchor="middle">Speedup over one worker (log scale)</text>
+<text class="tick panel small" x="612.67" y="52.00" text-anchor="middle">CPU seconds</text>
+<text class="axis-name" x="376.00" y="300.00" text-anchor="middle">Workers (log scale)</text>
+<path class="line s1" d="M44.00 16.00H72.00"/>
+<circle class="dot s1" cx="58.00" cy="16.00" r="5"/>
+<text class="legend" x="80.00" y="20.00" text-anchor="start">source code</text>
+<path class="line s2 dashed" d="M185.00 16.00H213.00"/>
+<rect class="dot s2" x="194.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="221.00" y="20.00" text-anchor="start">data files</text>
+<path class="guide" d="M319.00 16.00H347.00"/>
+<text class="legend" x="355.00" y="20.00" text-anchor="start">ideal</text>
+<path class="rule" d="M418.00 16.00H446.00"/>
+<text class="legend" x="454.00" y="20.00" text-anchor="start">CPUs usable</text>
+</g>
+</svg>

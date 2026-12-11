@@ -69,9 +69,7 @@ def _documents(data: bytes, filename: str, name: str, depth: int) -> Iterator[Do
 
     if archive is not None:
         if depth >= MAX_DEPTH:
-            message = f"archives nested more than {MAX_DEPTH} deep"
-
-            raise ValueError(message)
+            raise ValueError(f"archives nested more than {MAX_DEPTH} deep")
 
         for member, content in _members(data, archive, filename):
             yield from _documents(
@@ -132,21 +130,17 @@ class _Budget:
         self._members += 1
 
         if self._members > MAX_MEMBERS:
-            message = f"{self._archive} holds more than {MAX_MEMBERS} members"
-
-            raise ValueError(message)
+            raise ValueError(f"{self._archive} holds more than {MAX_MEMBERS} members")
 
     def read(self, handle: io.BufferedIOBase | Any) -> bytes:
         content = handle.read(MAX_MEMBER + 1)
         self._total += len(content)
 
         if len(content) > MAX_MEMBER or self._total > MAX_ARCHIVE:
-            message = (
+            raise ValueError(
                 f"{self._archive} decompresses past {MAX_MEMBER >> 20} MiB a member or "
-                f"{MAX_ARCHIVE >> 20} MiB in all, so it is refused rather than read"
+                f"{MAX_ARCHIVE >> 20} MiB in all, so it is refused rather than read",
             )
-
-            raise ValueError(message)
 
         return content
 
@@ -167,9 +161,7 @@ def _notebook(data: bytes, name: str) -> Iterator[Document]:
     try:
         notebook = json.loads(decoded(data))
     except json.JSONDecodeError as error:
-        message = f"not a notebook: {error}"
-
-        raise ValueError(message) from error
+        raise ValueError(f"not a notebook: {error}") from error
 
     for number, cell in enumerate(notebook.get("cells", []), 1):
         parts = [_joined(cell.get("source", ""))]

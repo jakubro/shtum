@@ -182,32 +182,24 @@ def _check(
 
     if kind == "name":
         if node[1] not in known:
-            message = f"filter: no name {node[1]!r} is bound"
-
-            raise ValueError(message)
+            raise ValueError(f"filter: no name {node[1]!r} is bound")
 
         return
 
     if kind == "member":
-        message = "filter: a member is read only as a function of `filter`"
-
-        raise ValueError(message)
+        raise ValueError("filter: a member is read only as a function of `filter`")
 
     if kind == "call":
         name = _callee(node[1])
 
         if name not in _KNOWN:
-            message = f"filter: no function {name!r} in the language here"
-
-            raise ValueError(message)
+            raise ValueError(f"filter: no function {name!r} in the language here")
 
         if name in _REGEX_FUNCTIONS:
             patterns = node[2][1] if len(node[2]) == 2 else None
 
             if patterns is None or patterns[0] != "value":
-                message = f"filter: {name} takes its regular expressions as a literal"
-
-                raise ValueError(message)
+                raise ValueError(f"filter: {name} takes its regular expressions as a literal")
 
             listed = patterns[1] if isinstance(patterns[1], tuple) else (patterns[1],)
             regexes[listed] = compile_pattern("|".join(f"(?:{p})" for p in listed))
@@ -234,9 +226,7 @@ def _callee(node: Any) -> str:
 
 def _confidence(value: str) -> str:
     if value not in CONFIDENCES:
-        message = f"filter: confidence {value!r} is none of {sorted(CONFIDENCES)}"
-
-        raise ValueError(message)
+        raise ValueError(f"filter: confidence {value!r} is none of {sorted(CONFIDENCES)}")
 
     return value
 

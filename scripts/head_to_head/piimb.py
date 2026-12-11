@@ -1,38 +1,44 @@
-"""The PIIMB section of `docs/ACCURACY.md`: its masking counts, its stamp, its check and text."""
+"""The PIIMB section of `docs/ACCURACY.md`: its stamp, check and text, drawn from its recorded figures."""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import re
-from collections.abc import Mapping
-from datetime import UTC, datetime
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 from scripts.accuracy_report.document import PIIMB, kept_section, with_kept_section
 from scripts.datasets.piimb import ENGLISH_TASKS, MAPA, TASKS
-from tests.eval._masking import masking_scores
-from .rows import NER_CHARACTERS, Counts
-from .section import BASELINE, NER_EXTRA, TARGET
-from .tools import ner_sentences
-from .work import parallel
+from scripts.docs_pages import compare_charts
+from scripts.docs_pages.folded import CHART_FOLDER, fold
+from .bootstrap import AVERAGE, METRICS
+from .recorded import PIIMB as RECORDED
+from .recorded import load
+from .section import BASELINE, COMPUTING, NER_EXTRA, TARGET
+from .sentences import CONFIGURATIONS
 
 
 _SETS = tuple(f"piimb:{task}" for task in TASKS)
-_ENTITY = "pii"
-_METRICS = ("precision", "recall", "f1", "f2", "fpr")
-_ORDER = (*ENGLISH_TASKS, "English average", *(task for task in TASKS if task not in ENGLISH_TASKS))
+_ORDER = (*ENGLISH_TASKS, AVERAGE, *(task for task in TASKS if task not in ENGLISH_TASKS))
+_PLACES = (3, 3, 3, 3, 4)
+REGION = "piimb"
+CHARTS = (
+    f"{CHART_FOLDER}/piimb-tasks.svg",
+    f"{CHART_FOLDER}/piimb-default-install.svg",
+    f"{CHART_FOLDER}/piimb-ner-extra.svg",
+)
 
 
 def stamp() -> str:
-    """The sha256 of the PIIMB counts the section repeats and of the NER extra it measures."""
+    """The sha256 of the PIIMB counts the section repeats, the NER extra and the code measuring."""
 
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     digest = hashlib.sha256(
         json.dumps({name: baseline[name] for name in _SETS}, sort_keys=True).encode(),
     )
 
-    for path in NER_EXTRA:
+    for path in (*NER_EXTRA, *COMPUTING):
         digest.update(path.read_bytes())
 
     return digest.hexdigest()
@@ -51,8 +57,8 @@ def check() -> int:
 
     if recorded.group(1) != stamp():
         print(
-            f"{TARGET.name}'s PIIMB section was measured against other shtum counts or another "
-            "NER extra; run `python scripts/compare.py run` again",
+            f"{TARGET.name}'s PIIMB section was measured against other shtum counts, another "
+            "NER extra or other measuring code; run `python scripts/compare.py run` again",
         )
 
         return 1
@@ -60,47 +66,59 @@ def check() -> int:
     return 0
 
 
-def rows() -> dict[str, Counts]:
-    """Return each PIIMB task's masking counts of the default detectors with the NER extra added."""
+def section(data: Mapping[str, Any]) -> list[str]:
+    """Return the lines of the PIIMB section, its generated region holding the text drawn from `data`."""
 
-    from tests.eval._harness import piimb_counts, piimb_lines
-
-    return {
-        task: piimb_counts(
-            task,
-            parallel(ner_sentences, [row["text"] for row in piimb_lines(task)], NER_CHARACTERS),
-        )
-        for task in TASKS
-    }
-
-
-def default_rows() -> dict[str, Counts]:
-    """Return the default install's masking counts per PIIMB task, as the baseline records them."""
-
-    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
-
-    return {task: baseline[f"piimb:{task}"][_ENTITY] for task in TASKS}
-
-
-def section(
-    default: Mapping[str, Counts],
-    ner: Mapping[str, Counts],
-    provenance: Mapping[str, Any],
-) -> list[str]:
-    """Return the lines of the PIIMB section from each task's counts under both configurations."""
-
-    tasks = provenance["tasks"]
-    dropped = provenance["dropped"][MAPA]
-    lines = [
+    return [
         PIIMB,
         "",
         f"<!-- piimb: {stamp()} -->",
         "",
+        f"<!-- generated:{REGION} -->",
+        body(data),
+        f"<!-- /generated:{REGION} -->",
+    ]
+
+
+def body(data: Mapping[str, Any]) -> str:
+    """Return the text of the section's generated region: its prose, each task's chart and table."""
+
+    return _drawn(data)[0]
+
+
+def charts(data: Mapping[str, Any]) -> dict[str, str]:
+    """Return the SVG of each chart of the section by its path beside `docs/ACCURACY.md`."""
+
+    return _drawn(data)[1]
+
+
+def region() -> str:
+    """Return the region's text as `docs/piimb.json` gives it."""
+
+    return body(load(RECORDED))
+
+
+def write(lines: list[str]) -> None:
+    """Write `lines` into `docs/ACCURACY.md` in place of its PIIMB section."""
+
+    text = TARGET.read_text(encoding="utf-8")
+    TARGET.write_text(
+        with_kept_section(text, PIIMB, "\n".join(lines) + "\n\n"),
+        encoding="utf-8",
+    )
+
+
+def _drawn(data: Mapping[str, Any]) -> tuple[str, dict[str, str]]:
+    tasks = data["tasks"]
+    dropped = data["dropped"]
+    bounds = data.get("intervals", {})
+    drawn: dict[str, str] = {}
+    lines = [
         (
             "How much personal data shtum masks in the sentences of PIIMB, the PII Masking Benchmark, scored "
-            f"with PIIMB's own metrics by `scripts/compare.py` on {datetime.now(UTC).date().isoformat()}. "
-            f"The data is revision `{provenance['revision'][:12]}` of piimb/pii-masking-benchmark under the licence "
-            f"{provenance['license']}: it is fetched to be measured on, never packaged, and no text of it is "
+            f"with PIIMB's own metrics by `scripts/compare.py` on {data['measured_on']}. "
+            f"The data is revision `{data['revision'][:12]}` of piimb/pii-masking-benchmark under the licence "
+            f"{data['license']}: it is fetched to be measured on, never packaged, and no text of it is "
             "published here. Its test sets are public and the benchmark runs on an honour system."
         ),
         "",
@@ -121,19 +139,21 @@ def section(
             "adjusted to those."
         ),
         "",
+        *_bootstrap_prose(data.get("bootstrap")),
         "### Tasks",
         "",
+    ]
+    table = [
         "| Task | Source | Labelled by | Sentences | Characters | Characters to mask |",
         "|---|---|---|---|---|---|",
-    ]
-
-    for task in TASKS:
-        held = tasks[task]
-        lines.append(
+        *(
             f"| {_name(task)} | {held['source']} | {held['labelled_by']} | {held['sentences']} | "
-            f"{held['characters']} | {default[task]['support']} |",
-        )
-
+            f"{held['characters']} | {held['support']} |"
+            for task, held in tasks.items()
+        ),
+    ]
+    chart = compare_charts.tasks([(_name(task), held) for task, held in tasks.items()])
+    lines += fold(drawn, "piimb-tasks", chart, table)
     lines += [
         "",
         (
@@ -149,42 +169,83 @@ def section(
             "distribution. shtum's calibration was fitted on Nemotron-PII's training split."
         ),
     ]
+    held = {name: _marks(data["scores"][name]) for name in CONFIGURATIONS}
 
-    for heading, counts in (("Default install", default), ("NER extra", ner)):
-        lines += ["", f"### {heading}", "", *_table(counts)]
+    for name in CONFIGURATIONS:
+        title = f"Precision and recall of each PIIMB task, {name.lower()}"
+        before = held["Default install"] if name == "NER extra" else ()
+        named = {_name(task): each for task, each in bounds.get(name, {}).items()}
+        chart = compare_charts.scores(title, held[name], before, named or None)
+        lines += [
+            "",
+            f"### {name}",
+            "",
+            *fold(
+                drawn,
+                f"piimb-{_slug(name)}",
+                chart,
+                _table(data["scores"][name], bounds.get(name)),
+            ),
+        ]
 
-    return lines
+    return "\n".join(lines), drawn
 
 
-def write(lines: list[str]) -> None:
-    """Write `lines` into `docs/ACCURACY.md` in place of its PIIMB section."""
-
-    text = TARGET.read_text(encoding="utf-8")
-    TARGET.write_text(
-        with_kept_section(text, PIIMB, "\n".join(lines) + "\n\n"),
-        encoding="utf-8",
-    )
+def _marks(scores: Mapping[str, Mapping[str, float]]) -> list[tuple[str, str, Mapping[str, float]]]:
+    return [(_name(task), _group(task), scores[task]) for task in _ORDER]
 
 
-def _table(counts: Mapping[str, Counts]) -> list[str]:
-    scores = {task: masking_scores(held) for task, held in counts.items()}
-    scores["English average"] = {
-        metric: sum(scores[task][metric] for task in ENGLISH_TASKS) / len(ENGLISH_TASKS)
-        for metric in _METRICS
-    }
+def _group(task: str) -> str:
+    if task in ENGLISH_TASKS:
+        return "English tasks"
+
+    return "average" if task == AVERAGE else "mapa" if task == MAPA else "multilingual"
+
+
+def _slug(heading: str) -> str:
+    return heading.lower().replace(" ", "-")
+
+
+def _table(
+    scores: Mapping[str, Mapping[str, float]],
+    bounds: Mapping[str, Mapping[str, Sequence[float]]] | None,
+) -> list[str]:
     lines = [
         "| Task | Precision | Recall | F1 | F2 | False-positive rate |",
         "|---|---|---|---|---|---|",
     ]
 
     for task in _ORDER:
-        held = scores[task]
-        lines.append(
-            f"| {_name(task)} | {held['precision']:.3f} | {held['recall']:.3f} | {held['f1']:.3f} | "
-            f"{held['f2']:.3f} | {held['fpr']:.4f} |",
-        )
+        cells = [
+            _cell(scores[task][metric], bounds[task][metric] if bounds else None, places)
+            for metric, places in zip(METRICS, _PLACES, strict=True)
+        ]
+        lines.append(f"| {_name(task)} | {' | '.join(cells)} |")
 
     return lines
+
+
+def _cell(value: float, bounds: Sequence[float] | None, places: int) -> str:
+    shown = f"{value:.{places}f}"
+
+    return shown if bounds is None else f"{shown} ({bounds[0]:.{places}f}-{bounds[1]:.{places}f})"
+
+
+def _bootstrap_prose(bootstrap: Mapping[str, Any] | None) -> list[str]:
+    if bootstrap is None:
+        return []
+
+    return [
+        (
+            f"A figure in the tables below is followed by its {bootstrap['level']:.0%} interval: the 2.5th to the "
+            f"97.5th percentile of the score over {bootstrap['resamples']} resamples of the task's sentences, each "
+            "drawn with replacement to the task's size by numpy's default generator, seeded "
+            f"{bootstrap['seed']} and spawned once per task in the order of the tasks table. Both configurations "
+            "score the same draws, and the English average is the mean of its four tasks over each draw. The "
+            "interval measures which sentences were drawn and leaves out the labels' own errors."
+        ),
+        "",
+    ]
 
 
 def _name(task: str) -> str:

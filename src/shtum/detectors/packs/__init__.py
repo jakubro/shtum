@@ -47,22 +47,18 @@ def languages(
         return (language,)
 
     if not isinstance(language, Sequence) or isinstance(language, bytes | bytearray):
-        message = f"language takes a code, a pack path or a sequence of them, not {language!r}"
-
-        raise TypeError(message)
+        raise TypeError(
+            f"language takes a code, a pack path or a sequence of them, not {language!r}",
+        )
 
     packs = tuple(language)
 
     for item in packs:
         if not isinstance(item, str | os.PathLike):
-            message = f"language holds {item!r}, which is neither a code nor a pack path"
-
-            raise TypeError(message)
+            raise TypeError(f"language holds {item!r}, which is neither a code nor a pack path")
 
     if not packs:
-        message = "language names no pack; pass a code such as 'en'"
-
-        raise ValueError(message)
+        raise ValueError("language names no pack; pass a code such as 'en'")
 
     return packs
 
@@ -96,11 +92,9 @@ def _shipped_pack(language: str) -> Pack:
     found: Traversable = resources.files(__name__).joinpath(f"{language}.toml")
 
     if not _LANGUAGE_RE.fullmatch(language) or not found.is_file():
-        message = (
+        raise ValueError(
             f"no shipped field-name pack for {language!r}; shipped: {shipped()}; "
-            "pass a pathlib.Path to load a pack file"
+            "pass a pathlib.Path to load a pack file",
         )
-
-        raise ValueError(message)
 
     return parse(found.read_text(encoding="utf-8"), str(found))

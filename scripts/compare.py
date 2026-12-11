@@ -2,19 +2,26 @@
 
 `run` measures shtum with the NER extra and every tool `tests/eval/compared.toml` pins on
 each dataset ACCURACY.md publishes, and writes its "Head to head" section; it refuses to run when an
-installed tool is not at its pin. It then measures shtum with the NER extra on PIIMB and writes the
-"PIIMB" section, the default install's rows beside it; `piimb` writes that section alone.
+installed tool is not at its pin. It also measures shtum with the NER extra on PIIMB and writes the
+"PIIMB" section, the default install's rows beside it; `piimb` writes that section alone. Each section
+is drawn from the figures `run` records in `docs/head-to-head.json` and `docs/piimb.json`, which
+`scripts/pages.py` draws it from again, and its charts are written under `docs/accuracy/`. Those figures include
+a paired test of shtum against each other tool on every dataset, from each scanner's per-item outcomes, and
+a bootstrap interval for every PIIMB score, from each sentence's counts; `run` keeps both under the names
+`items-<dataset>` and `sentences-piimb`.
 `install [DIR]` installs the pinned Python packages into
 this interpreter's environment and the pinned scanners into DIR, by default beside the interpreter,
 each archive checked against its sha256.
 `check` reads only this repository's files and fails when either section is missing, or was measured
-against other shtum counts, another NER extra or other pins than those committed. `run` keeps each
+against other shtum counts, another NER extra, other measuring code or other pins than those committed. `run` keeps each
 dataset's rows, each chunk of work and each scanner's pass under the dataset cache's `compare`
-folder, or `SHTUM_COMPARE` when set, keyed by everything they were measured from, so a run that
-stops or is killed resumes where it stopped. `SHTUM_COMPARE_WORKERS` and `SHTUM_COMPARE_THREADS` set
-how many processes it runs at once and how many threads each uses; `1` and `1` run it serially.
+folder, or `SHTUM_COMPARE` when set, keyed by everything they were measured from, Presidio's results
+and the secret scanners' by their pins and inputs alone, so a run that stops or is killed resumes
+where it stopped. Every dataset and PIIMB are measured at once, their chunks of work sharing one
+pool of worker processes; `SHTUM_COMPARE_WORKERS` and `SHTUM_COMPARE_THREADS` set how many workers
+it keeps and how many threads each uses.
 
-Usage: python scripts/compare.py run | piimb | install [DIR] | check   (`work` is what `run`'s workers run)
+Usage: python scripts/compare.py run | piimb | install [DIR] | check
 """
 
 from __future__ import annotations
@@ -22,6 +29,7 @@ from __future__ import annotations
 import json
 import sys
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import partial
 from pathlib import Path
 
@@ -29,26 +37,28 @@ from pathlib import Path
 # Run by path, sys.path[0] is scripts/, so scripts.head_to_head needs the root on the path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from scripts import progress
 from scripts.datasets.piimb import TASKS as PIIMB_TASKS
-from scripts.head_to_head import piimb
+from scripts.head_to_head import piimb, piimb_figures
+from scripts.head_to_head.paired import paired_tests
 from scripts.head_to_head.pins import install, required_pins
+from scripts.head_to_head.recorded import HEAD_TO_HEAD, PIIMB, save, save_charts
 from scripts.head_to_head.rows import (
     FIELD_SETS,
+    Measured,
+    Outcomes,
     Rows,
     bench_rows,
     creddata_rows,
     field_rows,
     tab_rows,
 )
-from scripts.head_to_head.section import BASELINE, TARGET, check, section, write
-from scripts.head_to_head.tools import (
-    ner_findings,
-    ner_sentences,
-    ner_verdicts,
-    presidio_findings,
-    presidio_verdicts,
-)
-from scripts.head_to_head.work import run_job, saved
+from scripts.head_to_head.rows import steps as dataset_steps
+from scripts.head_to_head.section import BASELINE, TARGET, check, record, section, write
+from scripts.head_to_head.section import charts as head_to_head_charts
+from scripts.head_to_head.sentences import STEPS as PIIMB_STEPS
+from scripts.head_to_head.sentences import Sentences, sentence_counts
+from scripts.head_to_head.work import saved, workers
 
 
 def run() -> None:
@@ -59,39 +69,58 @@ def run() -> None:
     from tests.eval import _harness
 
     if tuple(_harness.FIELD_SETS) != FIELD_SETS:
-        message = f"the evaluation's field sets are {tuple(_harness.FIELD_SETS)}; FIELD_SETS here lists {FIELD_SETS}"
-
-        raise SystemExit(message)
+        raise SystemExit(
+            f"the evaluation's field sets are {tuple(_harness.FIELD_SETS)}; FIELD_SETS here lists {FIELD_SETS}",
+        )
 
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
-    measures: dict[str, Callable[[], Rows]] = {
+    measures: dict[str, Callable[[], Measured]] = {
         **{name: partial(field_rows, name, baseline[name]) for name in FIELD_SETS},
         "tab": partial(tab_rows, baseline["tab"]["person_name"]),
         "creddata": creddata_rows,
         "secrets-bench": bench_rows,
     }
     tables: dict[str, Rows] = {}
+    outcomes: dict[str, Outcomes] = {}
 
-    for name, measure in measures.items():
-        tables[name] = saved(f"rows-{name}", baseline[name], measure)
-        print(f"{name}: measured", flush=True)
+    steps = (*(step for name in measures for step in dataset_steps(name)), *PIIMB_STEPS)
 
-    write(section(tables, pins))
-    print(f"wrote the head-to-head section of {TARGET}")
-    run_piimb()
+    with (
+        progress.run("compare", steps, overlapping=True),
+        ThreadPoolExecutor(len(measures) + 1) as threads,
+        workers(),
+    ):
+        sentences = threads.submit(_piimb_sentences)
+        measuring = {
+            threads.submit(saved, f"items-{name}", baseline[name], measure): name
+            for name, measure in measures.items()
+        }
+
+        for future in as_completed(measuring):
+            name = measuring[future]
+            tables[name], outcomes[name] = future.result()
+            progress.settled(dataset_steps(name))
+
+        data = record(tables, pins, paired_tests(outcomes))
+        save(HEAD_TO_HEAD, data)
+        write(section(data))
+        save_charts(head_to_head_charts(data))
+        print(
+            f"wrote the head-to-head section of {TARGET}, its figures to {HEAD_TO_HEAD} and its charts",
+        )
+        held = sentences.result()
+        progress.settled(PIIMB_STEPS)
+        _write_piimb(held)
 
 
 def run_piimb() -> None:
     """Measure the NER extra on PIIMB and write the PIIMB section, default install rows included."""
 
-    from tests.eval._harness import fetch_script
+    with progress.run("piimb", PIIMB_STEPS, overlapping=True), workers():
+        sentences = _piimb_sentences()
+        progress.settled(PIIMB_STEPS)
 
-    provenance = json.loads(
-        (fetch_script().cache_root() / "piimb" / "provenance.json").read_text(encoding="utf-8"),
-    )
-    ner = saved("rows-piimb", PIIMB_TASKS, piimb.rows)
-    piimb.write(piimb.section(piimb.default_rows(), ner, provenance))
-    print(f"wrote the PIIMB section of {TARGET}")
+    _write_piimb(sentences)
 
 
 def check_both() -> int:
@@ -107,21 +136,24 @@ COMMANDS: dict[str, Callable[[list[str]], int | None]] = {
     ),
     "piimb": lambda _: run_piimb(),
     "check": lambda _: check_both(),
-    "work": lambda arguments: run_job(
-        {
-            f.__name__: f
-            for f in (
-                ner_verdicts,
-                ner_findings,
-                ner_sentences,
-                presidio_verdicts,
-                presidio_findings,
-            )
-        },
-        arguments[0],
-        Path(arguments[1]),
-    ),
 }
+
+
+def _piimb_sentences() -> Sentences:
+    return saved("sentences-piimb", PIIMB_TASKS, sentence_counts)
+
+
+def _write_piimb(sentences: Sentences) -> None:
+    from tests.eval._harness import fetch_script
+
+    provenance = json.loads(
+        (fetch_script().cache_root() / "piimb" / "provenance.json").read_text(encoding="utf-8"),
+    )
+    data = piimb_figures.record(sentences, provenance)
+    save(PIIMB, data)
+    piimb.write(piimb.section(data))
+    save_charts(piimb.charts(data))
+    print(f"wrote the PIIMB section of {TARGET}, its figures to {PIIMB} and its charts")
 
 
 if __name__ == "__main__":

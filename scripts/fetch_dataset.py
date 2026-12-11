@@ -109,12 +109,10 @@ def cached(name: str, output: str) -> Path:
     """
 
     if not _is_current(name, DATASETS[name]) or not output_path(name, output).is_file():
-        message = (
+        raise FileNotFoundError(
             f"public dataset {name!r} at {cache_root() / name} is missing, or was converted from "
-            "another pin or by another version of the fetch script; run `just fetch-data`"
+            "another pin or by another version of the fetch script; run `just fetch-data`",
         )
-
-        raise FileNotFoundError(message)
 
     return output_path(name, output)
 
@@ -155,11 +153,10 @@ def fetch(name: str, dataset: Dataset) -> Path:
 
     if digest != dataset.sha256:
         remove_path(source)
-        message = (
-            f"{name}: sha256 {digest} does not match the pinned {dataset.sha256}; nothing kept"
-        )
 
-        raise SystemExit(message)
+        raise SystemExit(
+            f"{name}: sha256 {digest} does not match the pinned {dataset.sha256}; nothing kept",
+        )
 
     provenance_path.unlink(missing_ok=True)
     outputs, conversion = dataset.convert(source)
@@ -205,9 +202,8 @@ def _is_current(name: str, dataset: Dataset) -> bool:
         isinstance(provenance, dict)
         and provenance.get("sha256") == dataset.sha256
         and provenance.get("converted_by") == converter_fingerprint()
-        and all(
-            output_path(name, output).is_file() for output in provenance.get("outputs", ["strings"])
-        )
+        and isinstance(outputs := provenance.get("outputs"), dict)
+        and all(output_path(name, output).is_file() for output in outputs)
     )
 
 

@@ -18,6 +18,9 @@ _DIGIT_RUN_RE = re.compile(r"\d(?:[ -]?\d)*")
 _IBAN_RE = re.compile(r"(?=([A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}))")
 _CARD_GATE = re.compile(rb"0(?:[ -]?0){12}")
 _IBAN_GATE = re.compile(rb"AA00")
+_CARD_RUN_MIN = 13
+_CARD_GROUP_MIN = 3
+_CARD_GROUP_MAX = 6
 
 
 _CARD_NETWORKS: dict[str, tuple[tuple[str, str, frozenset[int]], ...]] = {
@@ -61,7 +64,7 @@ _IBAN_LENGTHS = {
 def _cards(text: str) -> Iterator[Finding]:
     for run in gated(_DIGIT_RUN_RE, text, gate_lines(text, char_classes(text), _CARD_GATE)):
         if (
-            len(run.group()) < 13
+            len(run.group()) < _CARD_RUN_MIN
             or _decimal_at(text, run.start() - 1)
             or _decimal_at(text, run.end())
         ):
@@ -82,7 +85,10 @@ def _cards_in(text: str, start: int, number: str, glued: bool) -> Iterator[Findi
     if separator != " ":
         if (
             not glued
-            and (not separator or all(3 <= len(group) <= 6 for group in groups))
+            and (
+                not separator
+                or all(_CARD_GROUP_MIN <= len(group) <= _CARD_GROUP_MAX for group in groups)
+            )
             and not alnum_at(text, start - 1)
             and _is_card("".join(groups))
         ):
@@ -107,7 +113,9 @@ def _cards_in(text: str, start: int, number: str, glued: bool) -> Iterator[Findi
         for count in range(complete - first, 0, -1):
             kept = groups[first : first + count]
 
-            grouped = count == 1 or all(3 <= len(group) <= 6 for group in kept)
+            grouped = count == 1 or all(
+                _CARD_GROUP_MIN <= len(group) <= _CARD_GROUP_MAX for group in kept
+            )
 
             if grouped and _is_card("".join(kept)):
                 next_first = first + count

@@ -34,6 +34,7 @@ from shtum.extras.llm import LocalModel
 # Run by path, sys.path[0] is scripts/, so scripts.recording needs the root on the path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from scripts import progress
 from scripts.recording.questions import Question, Questions
 from scripts.recording.rescanning import Rescanning
 
@@ -44,6 +45,8 @@ SETTINGS = list(
 WEIGHTS = (0.5, 0.7, 0.9, 1.0)
 WORKERS = 4
 TIMEOUT = 1800.0
+_ASKING = "asking the model"
+_UNADJUDICATED = "without adjudication"
 
 
 @contextmanager
@@ -76,34 +79,39 @@ def record(url: str, model: str, *, holdout_only: bool) -> None:
     questions: dict[Question, tuple[Field, list[Field], tuple[str, ...]]] = {}
     sets = _holdout_sets() if holdout_only else {**_holdout_sets(), **_training_sets()}
 
-    for labelled in sets.values():
-        fields = [item.field for item in labelled]
-        scanner = Rescanning()
+    with progress.run("adjudicate-record", (*sets, _ASKING)):
+        for name, labelled in sets.items():
+            with progress.step(name):
+                fields = [item.field for item in labelled]
+                scanner = Rescanning()
 
-        for setting in SETTINGS:
-            asker = Questions()
-            scanner._adjudicator = asker
+                for setting in SETTINGS:
+                    asker = Questions()
+                    scanner._adjudicator = asker
 
-            with selection(*setting):
-                scanner.classify(fields)
+                    with selection(*setting):
+                        scanner.classify(fields)
 
-            questions |= asker.asked
+                    questions |= asker.asked
 
-    print(f"{len(questions)} distinct questions", flush=True)
+        print(f"{len(questions)} distinct questions", flush=True)
 
-    with Endpoint(model, upstream=url) as endpoint:
+        with Endpoint(model, upstream=url) as endpoint, progress.step(_ASKING):
 
-        def ask(question: tuple[Field, list[Field], tuple[str, ...]]) -> None:
-            LocalModel(endpoint.url, model, limit=None, timeout=TIMEOUT).settle(*question)
+            def ask(question: tuple[Field, list[Field], tuple[str, ...]]) -> None:
+                LocalModel(endpoint.url, model, limit=None, timeout=TIMEOUT).settle(*question)
 
-        try:
-            with ThreadPoolExecutor(WORKERS) as pool:
-                for done, _ in enumerate(pool.map(ask, questions.values()), 1):
-                    if done % 100 == 0:
-                        write(model, endpoint.recorded)
-                        print(f"{done} asked, {len(endpoint.recorded)} new", flush=True)
-        finally:
-            write(model, endpoint.recorded)
+            try:
+                with ThreadPoolExecutor(WORKERS) as pool:
+                    for done, _ in enumerate(pool.map(ask, questions.values()), 1):
+                        if done % 100 == 0:
+                            write(model, endpoint.recorded)
+                            print(
+                                f"{done} of {len(questions)} asked, {len(endpoint.recorded)} new",
+                                flush=True,
+                            )
+            finally:
+                write(model, endpoint.recorded)
 
     print(f"{len(endpoint.recorded)} answers recorded under {model}")
 
@@ -121,16 +129,20 @@ def sweep(model: str) -> None:
     folds = _folds(_training_sets())
     scanners = {(index, name): Rescanning() for index, fold in enumerate(folds) for name in fold}
 
-    with Endpoint(model) as endpoint:
+    rows = (_UNADJUDICATED, *map(str, SETTINGS), *(f"weight {w}" for w in WEIGHTS))
+
+    with Endpoint(model) as endpoint, progress.run("adjudicate-sweep", rows):
 
         def adjudicator() -> LocalModel:
             return LocalModel(endpoint.url, model, limit=None)
 
         print("setting (named, valued, rival, margin) | asked | all P R | disputed P R")
-        print(f"without adjudication | {_crossed(folds, scanners, lambda: None)}", flush=True)
+
+        with progress.step(_UNADJUDICATED):
+            print(f"{_UNADJUDICATED} | {_crossed(folds, scanners, lambda: None)}", flush=True)
 
         for setting in SETTINGS:
-            with selection(*setting):
+            with selection(*setting), progress.step(str(setting)):
                 print(f"{setting} | {_crossed(folds, scanners, adjudicator)}", flush=True)
 
         print("weight of the pick | asked | all P R | disputed P R")
@@ -138,7 +150,9 @@ def sweep(model: str) -> None:
 
         for weight in WEIGHTS:
             _weigh(weight)
-            print(f"{weight} | {_crossed(folds, scanners, adjudicator)}", flush=True)
+
+            with progress.step(f"weight {weight}"):
+                print(f"{weight} | {_crossed(folds, scanners, adjudicator)}", flush=True)
 
         _weigh(held)
 

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" width="720" height="462" class="plot" role="img">
+<title>Precision and recall of each tool on CredData</title>
+<desc>4 marks placed by recall across and precision up, with curves of equal F1 at 0.2, 0.4, 0.6, 0.8 behind them; 0 with no precision or recall to place are listed beneath.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.leader{fill:none;stroke:var(--ink-2);stroke-width:.75}</style>
+<g class="chart">
+<rect class="surface" width="720" height="462"/>
+<path class="grid" d="M64.00 410.00H664.00"/>
+<text class="tick" x="58.00" y="413.50" text-anchor="end">0.6</text>
+<path class="grid" d="M64.00 325.00H664.00"/>
+<text class="tick" x="58.00" y="328.50" text-anchor="end">0.7</text>
+<path class="grid" d="M64.00 240.00H664.00"/>
+<text class="tick" x="58.00" y="243.50" text-anchor="end">0.8</text>
+<path class="grid" d="M64.00 155.00H664.00"/>
+<text class="tick" x="58.00" y="158.50" text-anchor="end">0.9</text>
+<path class="grid" d="M64.00 70.00H664.00"/>
+<text class="tick" x="58.00" y="73.50" text-anchor="end">1.0</text>
+<path class="grid" d="M64.00 70.00V410.00"/>
+<text class="tick" x="64.00" y="424.00" text-anchor="middle">0.0</text>
+<path class="grid" d="M184.00 70.00V410.00"/>
+<text class="tick" x="184.00" y="424.00" text-anchor="middle">0.2</text>
+<path class="grid" d="M304.00 70.00V410.00"/>
+<text class="tick" x="304.00" y="424.00" text-anchor="middle">0.4</text>
+<path class="grid" d="M424.00 70.00V410.00"/>
+<text class="tick" x="424.00" y="424.00" text-anchor="middle">0.6</text>
+<path class="grid" d="M544.00 70.00V410.00"/>
+<text class="tick" x="544.00" y="424.00" text-anchor="middle">0.8</text>
+<path class="grid" d="M664.00 70.00V410.00"/>
+<text class="tick" x="664.00" y="424.00" text-anchor="middle">1.0</text>
+<path class="axis" d="M64.00 410.00H664.00"/>
+<rect class="mark bar s1" x="429.84" y="326.95" width="9.11" height="2.00" data-series="shtum" data-row="shtum, with and without the NER extra" data-panel="recall" data-x="0.6173" data-low="0.6097" data-high="0.6249"><title>shtum: precision 0.697 (0.69-0.70), recall 0.617 (0.61-0.62); shtum, NER extra: precision 0.697 (0.69-0.70), recall 0.617 (0.61-0.62)</title></rect>
+<rect class="mark bar s1" x="433.41" y="321.51" width="2.00" height="12.96" data-series="shtum" data-row="shtum, with and without the NER extra" data-panel="precision" data-x="0.6965" data-low="0.6889" data-high="0.7041"><title>shtum: precision 0.697 (0.69-0.70), recall 0.617 (0.61-0.62); shtum, NER extra: precision 0.697 (0.69-0.70), recall 0.617 (0.61-0.62)</title></rect>
+<rect class="mark bar s2" x="384.83" y="327.89" width="9.33" height="2.00" data-series="Betterleaks" data-row="Betterleaks" data-panel="recall" data-x="0.5425" data-low="0.5347" data-high="0.5503"><title>Betterleaks: precision 0.695 (0.69-0.70), recall 0.542 (0.53-0.55)</title></rect>
+<rect class="mark bar s2" x="388.50" y="322.03" width="2.00" height="13.83" data-series="Betterleaks" data-row="Betterleaks" data-panel="precision" data-x="0.6954" data-low="0.6872" data-high="0.7035"><title>Betterleaks: precision 0.695 (0.69-0.70), recall 0.542 (0.53-0.55)</title></rect>
+<rect class="mark bar s3" x="325.70" y="192.96" width="9.31" height="2.00" data-series="gitleaks" data-row="gitleaks" data-panel="recall" data-x="0.4439" data-low="0.4362" data-high="0.4517"><title>gitleaks: precision 0.854 (0.85-0.86), recall 0.444 (0.44-0.45)</title></rect>
+<rect class="mark bar s3" x="329.35" y="187.61" width="2.00" height="13.00" data-series="gitleaks" data-row="gitleaks" data-panel="precision" data-x="0.8542" data-low="0.8463" data-high="0.8616"><title>gitleaks: precision 0.854 (0.85-0.86), recall 0.444 (0.44-0.45)</title></rect>
+<rect class="mark bar s0" x="124.00" y="182.07" width="5.74" height="2.00" data-series="Kingfisher" data-row="Kingfisher" data-panel="recall" data-x="0.1047" data-low="0.1000" data-high="0.1096"><title>Kingfisher: precision 0.867 (0.85-0.88), recall 0.105 (0.10-0.11)</title></rect>
+<rect class="mark bar s0" x="125.81" y="170.72" width="2.00" height="25.95" data-series="Kingfisher" data-row="Kingfisher" data-panel="precision" data-x="0.8670" data-low="0.8510" data-high="0.8815"><title>Kingfisher: precision 0.867 (0.85-0.88), recall 0.105 (0.10-0.11)</title></rect>
+<path class="guide" d="M133.00 268.33L136.00 410.00"/>
+<path class="guide" d="M217.00 131.82L220.00 183.33L223.00 226.92L226.00 264.29L229.00 296.67L232.00 325.00L235.00 350.00L238.00 372.22L241.00 392.11L244.00 410.00"/>
+<path class="guide" d="M322.00 76.54L325.00 98.33L328.00 118.57L331.00 137.41L334.00 155.00L337.00 171.45L340.00 186.88L343.00 201.36L346.00 215.00L349.00 227.86L352.00 240.00L355.00 251.49L358.00 262.37L361.00 272.69L364.00 282.50L367.00 291.83L370.00 300.71L373.00 309.19L376.00 317.27L379.00 325.00L382.00 332.39L385.00 339.47L388.00 346.25L391.00 352.76L394.00 359.00L397.00 365.00L400.00 370.77L403.00 376.32L406.00 381.67L409.00 386.82L412.00 391.79L415.00 396.58L418.00 401.21L421.00 405.68L424.00 410.00"/>
+<path class="guide" d="M466.00 76.30L469.00 85.45L472.00 94.29L475.00 102.81L478.00 111.03L481.00 118.98L484.00 126.67L487.00 134.10L490.00 141.29L493.00 148.25L496.00 155.00L499.00 161.54L502.00 167.88L505.00 174.03L508.00 180.00L511.00 185.80L514.00 191.43L517.00 196.90L520.00 202.22L523.00 207.40L526.00 212.43L529.00 217.33L532.00 222.11L535.00 226.75L538.00 231.28L541.00 235.70L544.00 240.00L547.00 244.20L550.00 248.29L553.00 252.29L556.00 256.19L559.00 260.00L562.00 263.72L565.00 267.36L568.00 270.91L571.00 274.38L574.00 277.78L577.00 281.10L580.00 284.35L583.00 287.53L586.00 290.64L589.00 293.68L592.00 296.67L595.00 299.59L598.00 302.45L601.00 305.25L604.00 308.00L607.00 310.69L610.00 313.33L613.00 315.92L616.00 318.46L619.00 320.95L622.00 323.40L625.00 325.79L628.00 328.15L631.00 330.46L634.00 332.73L637.00 334.95L640.00 337.14L643.00 339.29L646.00 341.40L649.00 343.48L652.00 345.52L655.00 347.52L658.00 349.49L661.00 351.43L664.00 353.33"/>
+<circle class="mark dot s1" cx="434.41" cy="327.95" r="5" data-series="shtum" data-row="shtum, with and without the NER extra" data-x="0.6173" data-y="0.6965"><title>shtum: precision 0.697 (0.69-0.70), recall 0.617 (0.61-0.62); shtum, NER extra: precision 0.697 (0.69-0.70), recall 0.617 (0.61-0.62)</title></circle>
+<rect class="mark dot s2" x="384.50" y="323.89" width="10" height="10" data-series="Betterleaks" data-row="Betterleaks" data-x="0.5425" data-y="0.6954"><title>Betterleaks: precision 0.695 (0.69-0.70), recall 0.542 (0.53-0.55)</title></rect>
+<polygon class="mark dot s3" points="330.35,188.96 335.35,193.96 330.35,198.96 325.35,193.96" data-series="gitleaks" data-row="gitleaks" data-x="0.4439" data-y="0.8542"><title>gitleaks: precision 0.854 (0.85-0.86), recall 0.444 (0.44-0.45)</title></polygon>
+<circle class="mark dot s0" cx="126.81" cy="183.07" r="5" data-series="Kingfisher" data-row="Kingfisher" data-x="0.1047" data-y="0.8670"><title>Kingfisher: precision 0.867 (0.85-0.88), recall 0.105 (0.10-0.11)</title></circle>
+<text class="axis-name" x="364.00" y="444.00" text-anchor="middle">Recall</text>
+<text class="axis-name" transform="translate(16.00 240.00) rotate(-90)" text-anchor="middle">Precision</text>
+<text class="tick small" x="132.00" y="406.00" text-anchor="end">F1 0.2</text>
+<text class="tick small" x="240.00" y="406.00" text-anchor="end">F1 0.4</text>
+<text class="tick small" x="420.00" y="406.00" text-anchor="end">F1 0.6</text>
+<text class="tick small" x="660.00" y="349.33" text-anchor="end">F1 0.8</text>
+<text class="direct small halo" x="443.41" y="331.95" text-anchor="start">shtum, with and without the NER extra</text>
+<text class="direct small halo" x="380.50" y="332.89" text-anchor="end">Betterleaks</text>
+<text class="direct small halo" x="339.35" y="197.96" text-anchor="start">gitleaks</text>
+<text class="direct small halo" x="135.81" y="187.07" text-anchor="start">Kingfisher</text>
+<circle class="dot s1" cx="22.00" cy="16.00" r="5"/>
+<text class="legend" x="44.00" y="20.00" text-anchor="start">shtum</text>
+<rect class="dot s2" x="116.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="143.00" y="20.00" text-anchor="start">Betterleaks</text>
+<polygon class="dot s3" points="262.00,11.00 267.00,16.00 262.00,21.00 257.00,16.00"/>
+<text class="legend" x="284.00" y="20.00" text-anchor="start">gitleaks</text>
+<circle class="dot s0" cx="382.00" cy="16.00" r="5"/>
+<text class="legend" x="404.00" y="20.00" text-anchor="start">Kingfisher</text>
+<path class="line s0" d="M8.00 34.00H36.00"/>
+<circle class="dot s0" cx="22.00" cy="34.00" r="5"/>
+<text class="legend" x="44.00" y="38.00" text-anchor="start">95% Wilson interval</text>
+</g>
+</svg>

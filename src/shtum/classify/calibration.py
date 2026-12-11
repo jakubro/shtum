@@ -54,9 +54,9 @@ class Calibration:
             if any(high[0] <= low[0] or high[1] < low[1] for low, high in pairwise(points)) or any(
                 not (0.0 <= fitted <= 1.0 and math.isfinite(raw)) for raw, fitted in points
             ):
-                message = f"calibration curve {name!r} has knots out of order or range: {points}"
-
-                raise ValueError(message)
+                raise ValueError(
+                    f"calibration curve {name!r} has knots out of order or range: {points}",
+                )
 
     @classmethod
     def shipped(cls) -> Calibration:

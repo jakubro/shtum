@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="720" height="382" class="plot" role="img">
+<title>Synthetic hold-out: precision and recall as the verdict threshold rises</title>
+<desc>Precision and recall of the verdicts scoring at least each of 11 thresholds from 0.5 to 1, each with its 95% Wilson interval, the shipped threshold 0.5 marked.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}</style>
+<g class="chart">
+<rect class="surface" width="720" height="382"/>
+<path class="grid" d="M64.00 332.00H696.00"/>
+<text class="tick small" x="58.00" y="335.50" text-anchor="end">0.0</text>
+<path class="grid" d="M64.00 276.00H696.00"/>
+<text class="tick small" x="58.00" y="279.50" text-anchor="end">0.2</text>
+<path class="grid" d="M64.00 220.00H696.00"/>
+<text class="tick small" x="58.00" y="223.50" text-anchor="end">0.4</text>
+<path class="grid" d="M64.00 164.00H696.00"/>
+<text class="tick small" x="58.00" y="167.50" text-anchor="end">0.6</text>
+<path class="grid" d="M64.00 108.00H696.00"/>
+<text class="tick small" x="58.00" y="111.50" text-anchor="end">0.8</text>
+<path class="grid" d="M64.00 52.00H696.00"/>
+<text class="tick small" x="58.00" y="55.50" text-anchor="end">1.0</text>
+<path class="grid" d="M121.45 52.00V332.00"/>
+<text class="tick small" x="121.45" y="346.00" text-anchor="middle">0.5</text>
+<path class="grid" d="M236.36 52.00V332.00"/>
+<text class="tick small" x="236.36" y="346.00" text-anchor="middle">0.6</text>
+<path class="grid" d="M351.27 52.00V332.00"/>
+<text class="tick small" x="351.27" y="346.00" text-anchor="middle">0.7</text>
+<path class="grid" d="M466.18 52.00V332.00"/>
+<text class="tick small" x="466.18" y="346.00" text-anchor="middle">0.8</text>
+<path class="grid" d="M581.09 52.00V332.00"/>
+<text class="tick small" x="581.09" y="346.00" text-anchor="middle">0.9</text>
+<path class="grid" d="M696.00 52.00V332.00"/>
+<text class="tick small" x="696.00" y="346.00" text-anchor="middle">1.0</text>
+<path class="axis" d="M64.00 332.00H696.00"/>
+<path class="rule" d="M121.45 52.00V332.00"/>
+<rect class="mark bar s1" x="120.45" y="78.02" width="2.00" height="6.01" data-series="Precision" data-row="0.50" data-panel="precision" data-x="0.8968" data-low="0.8856" data-high="0.9071"><title>Precision at threshold 0.50: 2773 of 3092, 0.897 (0.89-0.91)</title></rect>
+<rect class="mark bar s1" x="177.91" y="78.02" width="2.00" height="6.01" data-series="Precision" data-row="0.55" data-panel="precision" data-x="0.8968" data-low="0.8856" data-high="0.9071"><title>Precision at threshold 0.55: 2773 of 3092, 0.897 (0.89-0.91)</title></rect>
+<rect class="mark bar s1" x="235.36" y="75.96" width="2.00" height="5.84" data-series="Precision" data-row="0.60" data-panel="precision" data-x="0.9045" data-low="0.8936" data-high="0.9144"><title>Precision at threshold 0.60: 2766 of 3058, 0.905 (0.89-0.91)</title></rect>
+<rect class="mark bar s1" x="292.82" y="75.88" width="2.00" height="5.83" data-series="Precision" data-row="0.65" data-panel="precision" data-x="0.9048" data-low="0.8939" data-high="0.9147"><title>Precision at threshold 0.65: 2766 of 3057, 0.905 (0.89-0.91)</title></rect>
+<rect class="mark bar s1" x="350.27" y="72.81" width="2.00" height="5.63" data-series="Precision" data-row="0.70" data-panel="precision" data-x="0.9162" data-low="0.9055" data-high="0.9257"><title>Precision at threshold 0.70: 2677 of 2922, 0.916 (0.91-0.93)</title></rect>
+<rect class="mark bar s1" x="407.73" y="72.95" width="2.00" height="5.72" data-series="Precision" data-row="0.75" data-panel="precision" data-x="0.9155" data-low="0.9048" data-high="0.9252"><title>Precision at threshold 0.75: 2612 of 2853, 0.916 (0.90-0.93)</title></rect>
+<rect class="mark bar s1" x="465.18" y="72.59" width="2.00" height="5.69" data-series="Precision" data-row="0.80" data-panel="precision" data-x="0.9168" data-low="0.9061" data-high="0.9264"><title>Precision at threshold 0.80: 2602 of 2838, 0.917 (0.91-0.93)</title></rect>
+<rect class="mark bar s1" x="522.64" y="71.40" width="2.00" height="5.59" data-series="Precision" data-row="0.85" data-panel="precision" data-x="0.9213" data-low="0.9107" data-high="0.9307"><title>Precision at threshold 0.85: 2576 of 2796, 0.921 (0.91-0.93)</title></rect>
+<rect class="mark bar s1" x="580.09" y="71.30" width="2.00" height="5.64" data-series="Precision" data-row="0.90" data-panel="precision" data-x="0.9216" data-low="0.9109" data-high="0.9311"><title>Precision at threshold 0.90: 2527 of 2742, 0.922 (0.91-0.93)</title></rect>
+<rect class="mark bar s1" x="637.55" y="59.88" width="2.00" height="4.59" data-series="Precision" data-row="0.95" data-panel="precision" data-x="0.9646" data-low="0.9555" data-high="0.9719"><title>Precision at threshold 0.95: 1906 of 1976, 0.965 (0.96-0.97)</title></rect>
+<rect class="mark bar s1" x="695.00" y="58.61" width="2.00" height="5.35" data-series="Precision" data-row="1.00" data-panel="precision" data-x="0.9682" data-low="0.9573" data-high="0.9764"><title>Precision at threshold 1.00: 1279 of 1321, 0.968 (0.96-0.98)</title></rect>
+<rect class="mark bar s2" x="120.45" y="63.70" width="2.00" height="4.40" data-series="Recall" data-row="0.50" data-panel="recall" data-x="0.9510" data-low="0.9425" data-high="0.9582"><title>Recall at threshold 0.50: 2773 of 2916, 0.951 (0.94-0.96)</title></rect>
+<rect class="mark bar s2" x="177.91" y="63.70" width="2.00" height="4.40" data-series="Recall" data-row="0.55" data-panel="recall" data-x="0.9510" data-low="0.9425" data-high="0.9582"><title>Recall at threshold 0.55: 2773 of 2916, 0.951 (0.94-0.96)</title></rect>
+<rect class="mark bar s2" x="235.36" y="64.32" width="2.00" height="4.50" data-series="Recall" data-row="0.60" data-panel="recall" data-x="0.9486" data-low="0.9399" data-high="0.9560"><title>Recall at threshold 0.60: 2766 of 2916, 0.949 (0.94-0.96)</title></rect>
+<rect class="mark bar s2" x="292.82" y="64.32" width="2.00" height="4.50" data-series="Recall" data-row="0.65" data-panel="recall" data-x="0.9486" data-low="0.9399" data-high="0.9560"><title>Recall at threshold 0.65: 2766 of 2916, 0.949 (0.94-0.96)</title></rect>
+<rect class="mark bar s2" x="350.27" y="72.31" width="2.00" height="5.58" data-series="Recall" data-row="0.70" data-panel="recall" data-x="0.9180" data-low="0.9075" data-high="0.9275"><title>Recall at threshold 0.70: 2677 of 2916, 0.918 (0.91-0.93)</title></rect>
+<rect class="mark bar s2" x="407.73" y="78.23" width="2.00" height="6.21" data-series="Recall" data-row="0.75" data-panel="recall" data-x="0.8957" data-low="0.8841" data-high="0.9063"><title>Recall at threshold 0.75: 2612 of 2916, 0.896 (0.88-0.91)</title></rect>
+<rect class="mark bar s2" x="465.18" y="79.14" width="2.00" height="6.30" data-series="Recall" data-row="0.80" data-panel="recall" data-x="0.8923" data-low="0.8805" data-high="0.9031"><title>Recall at threshold 0.80: 2602 of 2916, 0.892 (0.88-0.90)</title></rect>
+<rect class="mark bar s2" x="522.64" y="81.53" width="2.00" height="6.53" data-series="Recall" data-row="0.85" data-panel="recall" data-x="0.8834" data-low="0.8712" data-high="0.8945"><title>Recall at threshold 0.85: 2576 of 2916, 0.883 (0.87-0.89)</title></rect>
+<rect class="mark bar s2" x="580.09" y="86.03" width="2.00" height="6.91" data-series="Recall" data-row="0.90" data-panel="recall" data-x="0.8666" data-low="0.8538" data-high="0.8785"><title>Recall at threshold 0.90: 2527 of 2916, 0.867 (0.85-0.88)</title></rect>
+<rect class="mark bar s2" x="637.55" y="144.21" width="2.00" height="9.67" data-series="Recall" data-row="0.95" data-panel="recall" data-x="0.6536" data-low="0.6362" data-high="0.6707"><title>Recall at threshold 0.95: 1906 of 2916, 0.654 (0.64-0.67)</title></rect>
+<rect class="mark bar s2" x="695.00" y="204.13" width="2.00" height="10.08" data-series="Recall" data-row="1.00" data-panel="recall" data-x="0.4386" data-low="0.4207" data-high="0.4567"><title>Recall at threshold 1.00: 1279 of 2916, 0.439 (0.42-0.46)</title></rect>
+<path class="line s1" d="M121.45 80.89L178.91 80.89L236.36 78.74L293.82 78.65L351.27 75.48L408.73 75.65L466.18 75.28L523.64 74.03L581.09 73.95L638.55 61.92L696.00 60.90"/>
+<path class="line s2 dashed" d="M121.45 65.73L178.91 65.73L236.36 66.40L293.82 66.40L351.27 74.95L408.73 81.19L466.18 82.15L523.64 84.65L581.09 89.35L638.55 148.98L696.00 209.19"/>
+<circle class="mark dot s1" cx="121.45" cy="80.89" r="5" data-series="Precision" data-row="0.50" data-panel="precision" data-x="0.50" data-y="0.8968"><title>Precision at threshold 0.50: 2773 of 3092, 0.897 (0.89-0.91)</title></circle>
+<circle class="mark dot s1" cx="178.91" cy="80.89" r="5" data-series="Precision" data-row="0.55" data-panel="precision" data-x="0.55" data-y="0.8968"><title>Precision at threshold 0.55: 2773 of 3092, 0.897 (0.89-0.91)</title></circle>
+<circle class="mark dot s1" cx="236.36" cy="78.74" r="5" data-series="Precision" data-row="0.60" data-panel="precision" data-x="0.60" data-y="0.9045"><title>Precision at threshold 0.60: 2766 of 3058, 0.905 (0.89-0.91)</title></circle>
+<circle class="mark dot s1" cx="293.82" cy="78.65" r="5" data-series="Precision" data-row="0.65" data-panel="precision" data-x="0.65" data-y="0.9048"><title>Precision at threshold 0.65: 2766 of 3057, 0.905 (0.89-0.91)</title></circle>
+<circle class="mark dot s1" cx="351.27" cy="75.48" r="5" data-series="Precision" data-row="0.70" data-panel="precision" data-x="0.70" data-y="0.9162"><title>Precision at threshold 0.70: 2677 of 2922, 0.916 (0.91-0.93)</title></circle>
+<circle class="mark dot s1" cx="408.73" cy="75.65" r="5" data-series="Precision" data-row="0.75" data-panel="precision" data-x="0.75" data-y="0.9155"><title>Precision at threshold 0.75: 2612 of 2853, 0.916 (0.90-0.93)</title></circle>
+<circle class="mark dot s1" cx="466.18" cy="75.28" r="5" data-series="Precision" data-row="0.80" data-panel="precision" data-x="0.80" data-y="0.9168"><title>Precision at threshold 0.80: 2602 of 2838, 0.917 (0.91-0.93)</title></circle>
+<circle class="mark dot s1" cx="523.64" cy="74.03" r="5" data-series="Precision" data-row="0.85" data-panel="precision" data-x="0.85" data-y="0.9213"><title>Precision at threshold 0.85: 2576 of 2796, 0.921 (0.91-0.93)</title></circle>
+<circle class="mark dot s1" cx="581.09" cy="73.95" r="5" data-series="Precision" data-row="0.90" data-panel="precision" data-x="0.90" data-y="0.9216"><title>Precision at threshold 0.90: 2527 of 2742, 0.922 (0.91-0.93)</title></circle>
+<circle class="mark dot s1" cx="638.55" cy="61.92" r="5" data-series="Precision" data-row="0.95" data-panel="precision" data-x="0.95" data-y="0.9646"><title>Precision at threshold 0.95: 1906 of 1976, 0.965 (0.96-0.97)</title></circle>
+<circle class="mark dot s1" cx="696.00" cy="60.90" r="5" data-series="Precision" data-row="1.00" data-panel="precision" data-x="1.00" data-y="0.9682"><title>Precision at threshold 1.00: 1279 of 1321, 0.968 (0.96-0.98)</title></circle>
+<rect class="mark dot s2" x="116.45" y="60.73" width="10" height="10" data-series="Recall" data-row="0.50" data-panel="recall" data-x="0.50" data-y="0.9510"><title>Recall at threshold 0.50: 2773 of 2916, 0.951 (0.94-0.96)</title></rect>
+<rect class="mark dot s2" x="173.91" y="60.73" width="10" height="10" data-series="Recall" data-row="0.55" data-panel="recall" data-x="0.55" data-y="0.9510"><title>Recall at threshold 0.55: 2773 of 2916, 0.951 (0.94-0.96)</title></rect>
+<rect class="mark dot s2" x="231.36" y="61.40" width="10" height="10" data-series="Recall" data-row="0.60" data-panel="recall" data-x="0.60" data-y="0.9486"><title>Recall at threshold 0.60: 2766 of 2916, 0.949 (0.94-0.96)</title></rect>
+<rect class="mark dot s2" x="288.82" y="61.40" width="10" height="10" data-series="Recall" data-row="0.65" data-panel="recall" data-x="0.65" data-y="0.9486"><title>Recall at threshold 0.65: 2766 of 2916, 0.949 (0.94-0.96)</title></rect>
+<rect class="mark dot s2" x="346.27" y="69.95" width="10" height="10" data-series="Recall" data-row="0.70" data-panel="recall" data-x="0.70" data-y="0.9180"><title>Recall at threshold 0.70: 2677 of 2916, 0.918 (0.91-0.93)</title></rect>
+<rect class="mark dot s2" x="403.73" y="76.19" width="10" height="10" data-series="Recall" data-row="0.75" data-panel="recall" data-x="0.75" data-y="0.8957"><title>Recall at threshold 0.75: 2612 of 2916, 0.896 (0.88-0.91)</title></rect>
+<rect class="mark dot s2" x="461.18" y="77.15" width="10" height="10" data-series="Recall" data-row="0.80" data-panel="recall" data-x="0.80" data-y="0.8923"><title>Recall at threshold 0.80: 2602 of 2916, 0.892 (0.88-0.90)</title></rect>
+<rect class="mark dot s2" x="518.64" y="79.65" width="10" height="10" data-series="Recall" data-row="0.85" data-panel="recall" data-x="0.85" data-y="0.8834"><title>Recall at threshold 0.85: 2576 of 2916, 0.883 (0.87-0.89)</title></rect>
+<rect class="mark dot s2" x="576.09" y="84.35" width="10" height="10" data-series="Recall" data-row="0.90" data-panel="recall" data-x="0.90" data-y="0.8666"><title>Recall at threshold 0.90: 2527 of 2916, 0.867 (0.85-0.88)</title></rect>
+<rect class="mark dot s2" x="633.55" y="143.98" width="10" height="10" data-series="Recall" data-row="0.95" data-panel="recall" data-x="0.95" data-y="0.6536"><title>Recall at threshold 0.95: 1906 of 2916, 0.654 (0.64-0.67)</title></rect>
+<rect class="mark dot s2" x="691.00" y="204.19" width="10" height="10" data-series="Recall" data-row="1.00" data-panel="recall" data-x="1.00" data-y="0.4386"><title>Recall at threshold 1.00: 1279 of 2916, 0.439 (0.42-0.46)</title></rect>
+<text class="direct small" x="125.45" y="321.60" text-anchor="start">shipped 0.5</text>
+<text class="axis-name" transform="translate(16.00 192.00) rotate(-90)" text-anchor="middle">Share, 95% Wilson interval</text>
+<text class="axis-name" x="380.00" y="372.00" text-anchor="middle">Verdict threshold: only verdicts scoring at least this are kept</text>
+<path class="line s1" d="M64.00 16.00H92.00"/>
+<circle class="dot s1" cx="78.00" cy="16.00" r="5"/>
+<text class="legend" x="100.00" y="20.00" text-anchor="start">Precision</text>
+<path class="line s2 dashed" d="M191.00 16.00H219.00"/>
+<rect class="dot s2" x="200.00" y="11.00" width="10" height="10"/>
+<text class="legend" x="227.00" y="20.00" text-anchor="start">Recall</text>
+<path class="rule" d="M297.00 16.00H325.00"/>
+<text class="legend" x="333.00" y="20.00" text-anchor="start">shipped threshold 0.5</text>
+</g>
+</svg>

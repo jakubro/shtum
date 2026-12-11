@@ -1,4 +1,4 @@
-"""The readers of each file format: the fields a file's bytes hold, by its name's suffix."""
+"""The readers of each file format: the fields a file's bytes hold, chosen by the file's name."""
 
 from __future__ import annotations
 
@@ -98,9 +98,7 @@ def _parquet(data: bytes, stem: str) -> Iterator[Field]:
     try:
         import pyarrow.parquet
     except ImportError as error:
-        message = "reading Parquet needs its extra: pip install shtum[parquet]"
-
-        raise ImportError(message) from error
+        raise ImportError("reading Parquet needs its extra: pip install shtum[parquet]") from error
 
     from ..frames import frame_fields
 
@@ -114,16 +112,12 @@ def _yaml(data: bytes, stem: str) -> Iterator[Field]:
         from ruamel.yaml import YAML
         from ruamel.yaml.error import YAMLError
     except ImportError as error:
-        message = "reading YAML needs its extra: pip install shtum[yaml]"
-
-        raise ImportError(message) from error
+        raise ImportError("reading YAML needs its extra: pip install shtum[yaml]") from error
 
     try:
         documents = list(YAML(typ="safe").load_all(decoded(data)))
     except YAMLError as error:
-        message = f"not YAML: {error}"
-
-        raise ValueError(message) from error
+        raise ValueError(f"not YAML: {error}") from error
 
     yield from _fields(stem, [_pairs_of(document) for document in documents])
 
@@ -171,9 +165,7 @@ def _ini(data: bytes, stem: str) -> Iterator[Field]:
     try:
         parser.read_string(decoded(data))
     except configparser.Error as error:
-        message = f"not INI: {error}"
-
-        raise ValueError(message) from error
+        raise ValueError(f"not INI: {error}") from error
 
     for section in parser.sections():
         for key, value in parser.items(section):
@@ -283,9 +275,7 @@ def _xlsx(data: bytes, stem: str) -> Iterator[Field]:
     try:
         from python_calamine import CalamineWorkbook
     except ImportError as error:
-        message = "reading XLSX needs its extra: pip install shtum[xlsx]"
-
-        raise ImportError(message) from error
+        raise ImportError("reading XLSX needs its extra: pip install shtum[xlsx]") from error
 
     workbook = CalamineWorkbook.from_filelike(io.BytesIO(data))
 
@@ -309,9 +299,7 @@ def _xml(data: bytes, stem: str) -> Iterator[Field]:
     texts: list[list[str]] = []
 
     def refuse(*_: object) -> int:
-        message = "an XML file declaring an entity is refused rather than expanded"
-
-        raise ValueError(message)
+        raise ValueError("an XML file declaring an entity is refused rather than expanded")
 
     def start(name: str, attributes: dict[str, str]) -> None:
         path.append(name)
@@ -339,9 +327,7 @@ def _xml(data: bytes, stem: str) -> Iterator[Field]:
     try:
         parser.Parse(data, True)
     except expat.ExpatError as error:
-        message = f"not XML: {error}"
-
-        raise ValueError(message) from error
+        raise ValueError(f"not XML: {error}") from error
 
     yield from (Field((stem, *key), tuple(values)) for key, values in columns.items())
 

@@ -19,6 +19,7 @@ _TOKEN_RE = re.compile(
     re.DOTALL,
 )
 _LEVELS = (("||",), ("&&",), ("==", "!=", "<", "<=", ">", ">="), ("+", "-"))
+_EXCERPT = 20
 
 
 def tokenize(source: str) -> list[tuple[str, Any]]:
@@ -31,9 +32,7 @@ def tokenize(source: str) -> list[tuple[str, Any]]:
         match = _TOKEN_RE.match(source, position)
 
         if match is None:
-            message = f"filter: unreadable at {source[position : position + 20]!r}"
-
-            raise ValueError(message)
+            raise ValueError(f"filter: unreadable at {source[position : position + _EXCERPT]!r}")
 
         position = match.end()
         kind, text = match.lastgroup, match.group()
@@ -76,9 +75,7 @@ class Parser:
         token = self.take()
 
         if token[0] != kind or (value is not None and token[1] != value):
-            message = f"filter: expected {value or kind}, found {token[1]!r}"
-
-            raise ValueError(message)
+            raise ValueError(f"filter: expected {value or kind}, found {token[1]!r}")
 
         return token[1]
 
@@ -189,15 +186,13 @@ class Parser:
 
             return ("list", tuple(items))
 
-        message = f"filter: unexpected {value!r}"
-
-        raise ValueError(message)
+        raise ValueError(f"filter: unexpected {value!r}")
 
 
 def _string(literal: str) -> str:
     try:
         return json.loads(literal)
     except ValueError as error:
-        message = f"filter: string {literal!r} holds an escape the language here does not read"
-
-        raise ValueError(message) from error
+        raise ValueError(
+            f"filter: string {literal!r} holds an escape the language here does not read",
+        ) from error

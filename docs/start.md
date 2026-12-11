@@ -106,7 +106,7 @@ exports/people.csv:phone  phone_number   1.00   -                counted
 
 The CSV gives one verdict per column, so its items name a column; the text file gives each finding with its line and column. An item is `reported` when its value is reserved for documentation or testing, and `counted` otherwise; the command exits `1` because three items counted. No value is ever printed: the excerpt of a text finding shows its first characters and its length.
 
-[Scanning files in CI](guide/ci.md) covers the threshold, the allow file and SARIF output, and the [command line reference](reference/cli.md) lists every option.
+[Scanning files in CI](guide/ci.md) covers the threshold, the allow file and SARIF output, [the config file](CONFIG.md) adds detectors, languages and entities to a scan, and the [command line reference](reference/cli.md) lists every option.
 
 ## Related pages
 

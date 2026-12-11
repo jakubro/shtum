@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import zlib
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -21,6 +22,12 @@ def b64(text: str) -> str:
     """`text` in standard base64."""
 
     return base64.b64encode(text.encode()).decode()
+
+
+def hexed(text: str) -> str:
+    """`text` in hex."""
+
+    return text.encode().hex()
 
 
 def found(text: str) -> list[tuple[str, str, tuple[str, ...]]]:
@@ -106,6 +113,27 @@ class TestDecoded:
         (verdict,) = SCANNER.classify([Field(("export", "c4"), values)])
 
         assert verdict.entity == "email_address"
+
+    @pytest.mark.parametrize(
+        ("addresses", "encode", "reason"),
+        [
+            ("ana.ruiz@example.com omar.haddad@mail.io", b64, None),
+            ("omar.haddad@mail.io ana.ruiz@example.com", b64, None),
+            ("ana.ruiz@example.com li.wei@example.org", b64, "reserved domain"),
+            ("ana.ruiz@example.com omar.haddad@mail.io", hexed, None),
+        ],
+    )
+    def test_a_real_address_in_a_run_beside_a_reserved_one_is_not_marked(
+        self,
+        addresses: str,
+        encode: Callable[[str], str],
+        reason: str | None,
+    ) -> None:
+        run = encode(f"contacts: {addresses}")
+
+        assert [(f.entity, f.special_use) for f in SCANNER.scan(f"blob {run}")] == [
+            ("email_address", reason),
+        ]
 
     def test_a_finding_in_text_as_given_names_no_encoding(self) -> None:
         assert found("write to ana.ruiz@mail.test") == [("email_address", "ana.ruiz@mail.test", ())]

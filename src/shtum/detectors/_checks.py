@@ -117,18 +117,14 @@ def _section(data: bytes, position: int) -> int:
 
     while (kind := data[position]) != 0:
         if kind not in (_LOCATION, _IDENTIFIER, _VERIFICATION):
-            message = f"macaroon field type {kind} is none of version 2's"
-
-            raise ValueError(message)
+            raise ValueError(f"macaroon field type {kind} is none of version 2's")
 
         size, position = _varint(data, position + 1)
         position += size
         identified = identified or kind == _IDENTIFIER
 
     if not identified:
-        message = "a macaroon section holds no identifier"
-
-        raise ValueError(message)
+        raise ValueError("a macaroon section holds no identifier")
 
     return position + 1
 

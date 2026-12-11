@@ -26,3 +26,20 @@ def code(names: Iterable[str]) -> str:
     """Return `names` as code spans separated by commas."""
 
     return ", ".join(f"`{name}`" for name in names)
+
+
+def figure(title: str, chart: str, summary: str, body: str) -> str:
+    """Return the chart's image, then `body` folded under `summary`."""
+
+    return "\n".join(
+        [
+            f"![{title}]({chart})",
+            "",
+            "<details>",
+            f"<summary>{summary}</summary>",
+            "",
+            body,
+            "",
+            "</details>",
+        ],
+    )

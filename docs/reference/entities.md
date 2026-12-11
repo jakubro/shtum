@@ -108,4 +108,4 @@ A provider's entity sits under the group that names the kind of secret it is, so
 
 ## Adding an entity
 
-`Taxonomy().extend("loyalty_number", ["personal"])` returns a taxonomy that also knows a caller-defined entity under the groups named. A detector that reports it, and a `Scanner` built with that taxonomy, make it part of every result; [adding a detector](../guide/detectors.md) shows the whole path. A built-in entity cannot be extended again, and a parent chain that loops is refused.
+`Taxonomy().extend("loyalty_number", ["personal"])` returns a taxonomy that also knows a caller-defined entity under the groups named. A detector that reports it, and a `Scanner` built with that taxonomy, make it part of every result; [adding a detector](../guide/detectors.md) shows the whole path. A built-in entity cannot be extended again, and a parent chain that loops is refused. For `shtum scan`, the `[entities]` table of a [config file](../CONFIG.md#entities) declares entities the same way.

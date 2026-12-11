@@ -156,9 +156,8 @@ def frame_fields(frame: Any, prefix: Sequence[str]) -> tuple[list[Field], str | 
 
     if isinstance(table, nw.LazyFrame):
         name = type(frame).__name__
-        message = f"classify reads an eager frame, not a lazy {name}; materialise it first"
 
-        raise TypeError(message)
+        raise TypeError(f"classify reads an eager frame, not a lazy {name}; materialise it first")
 
     fields = []
 
@@ -287,8 +286,6 @@ def _narwhals() -> ModuleType:
     try:
         import narwhals.stable.v2 as narwhals
     except ImportError as error:
-        message = "dataframe input needs narwhals: pip install shtum[frames]"
-
-        raise ImportError(message) from error
+        raise ImportError("dataframe input needs narwhals: pip install shtum[frames]") from error
 
     return narwhals

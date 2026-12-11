@@ -100,9 +100,9 @@ def _records(path: Path) -> Iterable[tuple[dict[str, object], str]]:
         try:
             line = raw.decode("utf-8")
         except UnicodeDecodeError as error:
-            message = f"{where}: not UTF-8 text ({error.reason} at byte {error.start})"
-
-            raise ValueError(message) from error
+            raise ValueError(
+                f"{where}: not UTF-8 text ({error.reason} at byte {error.start})",
+            ) from error
 
         if not line.strip():
             continue
@@ -110,9 +110,7 @@ def _records(path: Path) -> Iterable[tuple[dict[str, object], str]]:
         try:
             record = json.loads(line)
         except json.JSONDecodeError as error:
-            message = f"{where}: not a JSON object ({error.msg})"
-
-            raise ValueError(message) from error
+            raise ValueError(f"{where}: not a JSON object ({error.msg})") from error
 
         yield _typed(record, dict, "each line must be a JSON object", where), where
 
@@ -122,9 +120,7 @@ def _field(record: dict[str, object], where: str) -> LabelledField:
     path = _typed(record["path"], list, "`path` must be a list", where)
 
     if not path or not all(isinstance(segment, str) for segment in path):
-        message = f"{where}: `path` must be a non-empty list of strings"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: `path` must be a non-empty list of strings")
 
     field = Field(
         path=tuple(path),
@@ -157,9 +153,9 @@ def _span(item: object, text: str, where: str) -> Span:
         and not isinstance(end, bool)
         and 0 <= start < end <= len(text)
     ):
-        message = f"{where}: span {start!r}-{end!r} is not inside a text of {len(text)} code points"
-
-        raise ValueError(message)
+        raise ValueError(
+            f"{where}: span {start!r}-{end!r} is not inside a text of {len(text)} code points",
+        )
 
     return Span(start=start, end=end, entity=entity)
 
@@ -168,9 +164,7 @@ def _typed(value: object, kind: type[_T], requirement: str, where: str) -> _T:
     if isinstance(value, kind):
         return value
 
-    message = f"{where}: {requirement}"
-
-    raise ValueError(message)
+    raise ValueError(f"{where}: {requirement}")
 
 
 def _optional_string(value: object, key: str, where: str) -> str | None:
@@ -184,14 +178,10 @@ def _require_keys(
     where: str,
 ) -> None:
     if unknown := sorted(set(record) - allowed):
-        message = f"{where}: unknown keys {unknown!r}; expected some of {sorted(allowed)!r}"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: unknown keys {unknown!r}; expected some of {sorted(allowed)!r}")
 
     if missing := sorted(required - set(record)):
-        message = f"{where}: missing keys {missing!r}"
-
-        raise ValueError(message)
+        raise ValueError(f"{where}: missing keys {missing!r}")
 
 
 def _write(records: Iterable[Mapping[str, object]], path: Path) -> None:

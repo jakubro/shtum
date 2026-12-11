@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 514" width="720" height="514" class="plot" role="img">
+<title>CredData categories by precision and recall</title>
+<desc>20 marks placed by recall across and precision up, with curves of equal F1 at 0.2, 0.4, 0.6, 0.8 behind them; 5 with no precision or recall to place are listed beneath.</desc>
+<style>.chart{--surface:#faf8f8;--ink:#46393a;--ink-2:#5a5050;--grid:#e1dddd;--s1:#257de0;--s2:#d9601f;--s3:#00977a;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}}
+:root[data-theme="dark"] .chart{--surface:#121111;--ink:#c9b9b9;--ink-2:#978c8c;--grid:#2e2a2a;--s1:#338ced;--s2:#e76624;--s3:#00a888;}
+.surface{fill:var(--surface)}
+.chart text{font:12px system-ui,sans-serif;fill:var(--ink)}
+.tick,.legend{fill:var(--ink-2)}
+.direct{font-weight:600}
+.grid{stroke:var(--grid);stroke-width:1;fill:none}
+.axis{stroke:var(--ink-2);stroke-width:1;fill:none}
+.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}
+.band{fill:var(--c);fill-opacity:.16;stroke:none}
+.key{fill:var(--ink-2);fill-opacity:.25}
+.edge{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1}
+.line{fill:none;stroke:var(--c);stroke-width:2}
+.dashed{stroke-dasharray:6 4}
+.whisker{fill:none;stroke:var(--c);stroke-width:1.5}
+.dot{fill:var(--c);stroke:var(--surface);stroke-width:2}
+.plot{max-width:100%;height:auto}
+.s0{--c:var(--ink-2)}
+.chart text.small{font-size:10px}
+.chart text.panel{font-weight:600}
+.rule{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
+.guide{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:5 3}
+.bar{fill:var(--c);stroke:var(--surface);stroke-width:1}
+.hollow{fill:var(--surface);stroke:var(--c);stroke-width:1.5}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.leader{fill:none;stroke:var(--ink-2);stroke-width:.75}</style>
+<g class="chart">
+<rect class="surface" width="720" height="514"/>
+<path class="grid" d="M64.00 392.00H664.00"/>
+<text class="tick" x="58.00" y="395.50" text-anchor="end">0.3</text>
+<path class="grid" d="M64.00 294.86H664.00"/>
+<text class="tick" x="58.00" y="298.36" text-anchor="end">0.5</text>
+<path class="grid" d="M64.00 197.71H664.00"/>
+<text class="tick" x="58.00" y="201.21" text-anchor="end">0.7</text>
+<path class="grid" d="M64.00 100.57H664.00"/>
+<text class="tick" x="58.00" y="104.07" text-anchor="end">0.9</text>
+<path class="grid" d="M64.00 52.00V392.00"/>
+<text class="tick" x="64.00" y="406.00" text-anchor="middle">0.0</text>
+<path class="grid" d="M184.00 52.00V392.00"/>
+<text class="tick" x="184.00" y="406.00" text-anchor="middle">0.2</text>
+<path class="grid" d="M304.00 52.00V392.00"/>
+<text class="tick" x="304.00" y="406.00" text-anchor="middle">0.4</text>
+<path class="grid" d="M424.00 52.00V392.00"/>
+<text class="tick" x="424.00" y="406.00" text-anchor="middle">0.6</text>
+<path class="grid" d="M544.00 52.00V392.00"/>
+<text class="tick" x="544.00" y="406.00" text-anchor="middle">0.8</text>
+<path class="grid" d="M664.00 52.00V392.00"/>
+<text class="tick" x="664.00" y="406.00" text-anchor="middle">1.0</text>
+<path class="axis" d="M64.00 392.00H664.00"/>
+<path class="guide" d="M133.00 165.33L136.00 246.29L139.00 294.86L142.00 327.24L145.00 350.37L148.00 367.71L151.00 381.21L154.00 392.00"/>
+<path class="guide" d="M217.00 87.32L220.00 116.76L223.00 141.67L226.00 163.02L229.00 181.52L232.00 197.71L235.00 212.00L238.00 224.70L241.00 236.06L244.00 246.29L247.00 255.54L250.00 263.95L253.00 271.63L256.00 278.67L259.00 285.14L262.00 291.12L265.00 296.66L268.00 301.80L271.00 306.58L274.00 311.05L277.00 315.23L280.00 319.14L283.00 322.82L286.00 326.29L289.00 329.55L292.00 332.63L295.00 335.55L298.00 338.32L301.00 340.94L304.00 343.43L307.00 345.80L310.00 348.05L313.00 350.21L316.00 352.26L319.00 354.22L322.00 356.10L325.00 357.90L328.00 359.62L331.00 361.27L334.00 362.86L337.00 364.38L340.00 365.85L343.00 367.26L346.00 368.61L349.00 369.92L352.00 371.18L355.00 372.40L358.00 373.58L361.00 374.71L364.00 375.81L367.00 376.87L370.00 377.90L373.00 378.89L376.00 379.86L379.00 380.79L382.00 381.70L385.00 382.58L388.00 383.43L391.00 384.26L394.00 385.06L397.00 385.84L400.00 386.60L403.00 387.34L406.00 388.06L409.00 388.76L412.00 389.44L415.00 390.11L418.00 390.75L421.00 391.39L424.00 392.00"/>
+<path class="guide" d="M322.00 55.74L325.00 68.19L328.00 79.76L331.00 90.52L334.00 100.57L337.00 109.97L340.00 118.79L343.00 127.06L346.00 134.86L349.00 142.20L352.00 149.14L355.00 155.71L358.00 161.92L361.00 167.82L364.00 173.43L367.00 178.76L370.00 183.84L373.00 188.68L376.00 193.30L379.00 197.71L382.00 201.94L385.00 205.98L388.00 209.86L391.00 213.57L394.00 217.14L397.00 220.57L400.00 223.87L403.00 227.04L406.00 230.10L409.00 233.04L412.00 235.88L415.00 238.62L418.00 241.26L421.00 243.82L424.00 246.29L427.00 248.67L430.00 250.99L433.00 253.22L436.00 255.39L439.00 257.49L442.00 259.53L445.00 261.51L448.00 263.43L451.00 265.29L454.00 267.10L457.00 268.86L460.00 270.57L463.00 272.23L466.00 273.85L469.00 275.43L472.00 276.96L475.00 278.46L478.00 279.91L481.00 281.33L484.00 282.71L487.00 284.06L490.00 285.38L493.00 286.66L496.00 287.92L499.00 289.14L502.00 290.34L505.00 291.51L508.00 292.65L511.00 293.77L514.00 294.86L517.00 295.92L520.00 296.97L523.00 297.99L526.00 298.99L529.00 299.97L532.00 300.93L535.00 301.87L538.00 302.79L541.00 303.69L544.00 304.57L547.00 305.44L550.00 306.29L553.00 307.12L556.00 307.93L559.00 308.73L562.00 309.52L565.00 310.29L568.00 311.05L571.00 311.79L574.00 312.52L577.00 313.24L580.00 313.94L583.00 314.63L586.00 315.31L589.00 315.98L592.00 316.63L595.00 317.27L598.00 317.91L601.00 318.53L604.00 319.14L607.00 319.74L610.00 320.34L613.00 320.92L616.00 321.49L619.00 322.06L622.00 322.61L625.00 323.16L628.00 323.70L631.00 324.23L634.00 324.75L637.00 325.26L640.00 325.77L643.00 326.26L646.00 326.75L649.00 327.24L652.00 327.71L655.00 328.18L658.00 328.65L661.00 329.10L664.00 329.55"/>
+<path class="guide" d="M466.00 55.60L469.00 60.83L472.00 65.88L475.00 70.75L478.00 75.45L481.00 79.99L484.00 84.38L487.00 88.63L490.00 92.74L493.00 96.72L496.00 100.57L499.00 104.31L502.00 107.93L505.00 111.45L508.00 114.86L511.00 118.17L514.00 121.39L517.00 124.52L520.00 127.56L523.00 130.51L526.00 133.39L529.00 136.19L532.00 138.92L535.00 141.57L538.00 144.16L541.00 146.68L544.00 149.14L547.00 151.54L550.00 153.88L553.00 156.17L556.00 158.39L559.00 160.57L562.00 162.70L565.00 164.78L568.00 166.81L571.00 168.79L574.00 170.73L577.00 172.63L580.00 174.48L583.00 176.30L586.00 178.08L589.00 179.82L592.00 181.52L595.00 183.19L598.00 184.83L601.00 186.43L604.00 188.00L607.00 189.54L610.00 191.05L613.00 192.53L616.00 193.98L619.00 195.40L622.00 196.80L625.00 198.17L628.00 199.51L631.00 200.83L634.00 202.13L637.00 203.40L640.00 204.65L643.00 205.88L646.00 207.09L649.00 208.27L652.00 209.44L655.00 210.58L658.00 211.71L661.00 212.82L664.00 213.90"/>
+<circle class="mark dot s1" cx="580.96" cy="141.47" r="14" data-series="category" data-row="Key" data-x="0.8616" data-y="0.8158"><title>Key: precision 0.816 (0.80-0.83), recall 0.862 (0.85-0.87)</title></circle>
+<circle class="mark dot s1" cx="530.95" cy="346.58" r="12.0117" data-series="category" data-row="Password" data-x="0.7783" data-y="0.3935"><title>Password: precision 0.394 (0.38-0.41), recall 0.778 (0.76-0.79)</title></circle>
+<circle class="mark dot s1" cx="111.26" cy="61.52" r="11.6593" data-series="category" data-row="UUID" data-x="0.0788" data-y="0.9804"><title>UUID: precision 0.980 (0.95-0.99), recall 0.079 (0.07-0.09)</title></circle>
+<circle class="mark dot s1" cx="554.16" cy="77.43" r="10.0707" data-series="category" data-row="Secret" data-x="0.8169" data-y="0.9476"><title>Secret: precision 0.948 (0.93-0.96), recall 0.817 (0.80-0.84)</title></circle>
+<circle class="mark dot s1" cx="474.62" cy="80.20" r="9.43828" data-series="category" data-row="Auth" data-x="0.6844" data-y="0.9419"><title>Auth: precision 0.942 (0.93-0.96), recall 0.684 (0.66-0.71)</title></circle>
+<circle class="mark dot s1" cx="387.34" cy="130.24" r="9.28311" data-series="category" data-row="Token" data-x="0.5389" data-y="0.8389"><title>Token: precision 0.839 (0.81-0.86), recall 0.539 (0.51-0.57)</title></circle>
+<circle class="mark dot s1" cx="662.99" cy="61.99" r="9.25021" data-series="category" data-row="PEM Private Key" data-x="0.9983" data-y="0.9794"><title>PEM Private Key: precision 0.979 (0.97-0.99), recall 0.998 (0.99-1.00)</title></circle>
+<circle class="mark dot s1" cx="664.00" cy="52.00" r="7.99861" data-series="category" data-row="Basic Authorization" data-x="1.0000" data-y="1.0000"><title>Basic Authorization: precision 1.000 (0.99-1.00), recall 1.000 (0.99-1.00)</title></circle>
+<circle class="mark dot s1" cx="287.16" cy="205.28" r="7.22092" data-series="category" data-row="categories with fewer than 50 true rows" data-x="0.3719" data-y="0.6844"><title>categories with fewer than 50 true rows: precision 0.684 (0.62-0.74), recall 0.372 (0.33-0.42)</title></circle>
+<circle class="mark dot s1" cx="439.78" cy="52.00" r="6.58408" data-series="category" data-row="Bearer Authorization" data-x="0.6263" data-y="1.0000"><title>Bearer Authorization: precision 1.000 (0.98-1.00), recall 0.626 (0.57-0.68)</title></circle>
+<circle class="mark dot s1" cx="296.41" cy="168.72" r="6.41778" data-series="category" data-row="API" data-x="0.3874" data-y="0.7597"><title>API: precision 0.760 (0.68-0.83), recall 0.387 (0.33-0.45)</title></circle>
+<circle class="mark dot s1" cx="658.74" cy="370.12" r="6.29522" data-series="category" data-row="URL Credentials" data-x="0.9912" data-y="0.3450"><title>URL Credentials: precision 0.345 (0.31-0.38), recall 0.991 (0.97-1.00)</title></circle>
+<circle class="mark dot s1" cx="373.86" cy="52.00" r="6.21843" data-series="category" data-row="AWS Client ID" data-x="0.5164" data-y="1.0000"><title>AWS Client ID: precision 1.000 (0.97-1.00), recall 0.516 (0.45-0.58)</title></circle>
+<circle class="mark dot s1" cx="660.70" cy="117.07" r="6.05065" data-series="category" data-row="JSON Web Token" data-x="0.9945" data-y="0.8660"><title>JSON Web Token: precision 0.866 (0.81-0.91), recall 0.995 (0.97-1.00)</title></circle>
+<circle class="mark dot s1" cx="104.45" cy="52.00" r="6.02799" data-series="category" data-row="Nonce" data-x="0.0674" data-y="1.0000"><title>Nonce: precision 1.000 (0.76-1.00), recall 0.067 (0.04-0.11)</title></circle>
+<circle class="mark dot s1" cx="464.00" cy="99.89" r="5.48933" data-series="category" data-row="Credential" data-x="0.6667" data-y="0.9014"><title>Credential: precision 0.901 (0.81-0.95), recall 0.667 (0.57-0.75)</title></circle>
+<circle class="mark dot s1" cx="77.33" cy="294.86" r="5.44204" data-series="category" data-row="Salt" data-x="0.0222" data-y="0.5000"><title>Salt: precision 0.500 (0.15-0.85), recall 0.022 (0.01-0.08)</title></circle>
+<circle class="mark dot s1" cx="404.54" cy="63.30" r="5.30759" data-series="category" data-row="Dropbox App secret" data-x="0.5676" data-y="0.9767"><title>Dropbox App secret: precision 0.977 (0.88-1.00), recall 0.568 (0.45-0.67)</title></circle>
+<circle class="mark dot s1" cx="251.50" cy="52.00" r="5.21604" data-series="category" data-row="OTP / 2FA Secret" data-x="0.3125" data-y="1.0000"><title>OTP / 2FA Secret: precision 1.000 (0.84-1.00), recall 0.312 (0.21-0.43)</title></circle>
+<circle class="mark dot s1" cx="74.00" cy="52.00" r="5.17742" data-series="category" data-row="NKEY Seed" data-x="0.0167" data-y="1.0000"><title>NKEY Seed: precision 1.000 (0.21-1.00), recall 0.017 (0.00-0.09)</title></circle>
+<text class="axis-name" x="364.00" y="426.00" text-anchor="middle">Recall</text>
+<text class="axis-name" transform="translate(16.00 222.00) rotate(-90)" text-anchor="middle">Precision</text>
+<text class="tick small" x="150.00" y="388.00" text-anchor="end">F1 0.2</text>
+<text class="tick small" x="420.00" y="388.00" text-anchor="end">F1 0.4</text>
+<text class="tick small" x="660.00" y="325.55" text-anchor="end">F1 0.6</text>
+<text class="tick small" x="660.00" y="209.90" text-anchor="end">F1 0.8</text>
+<text class="direct small halo" x="598.96" y="145.47" text-anchor="start">Key</text>
+<text class="direct small halo" x="546.97" y="350.58" text-anchor="start">Password</text>
+<text class="direct small halo" x="126.92" y="65.52" text-anchor="start">UUID</text>
+<text class="direct small halo" x="568.23" y="81.43" text-anchor="start">Secret</text>
+<text class="direct small halo" x="488.06" y="84.20" text-anchor="start">Auth</text>
+<text class="direct small halo" x="400.63" y="134.24" text-anchor="start">Token</text>
+<text class="direct small halo" x="662.99" y="85.24" text-anchor="middle">PEM Private Key</text>
+<text class="direct small halo" x="626.20" y="98.00" text-anchor="end">Basic Authorization</text>
+<path class="leader" d="M658.21 57.52L626.20 88.00"/>
+<text class="tick small" x="64.00" y="438.00" text-anchor="start">Not placed, nothing predicted: NTLM Token</text>
+<text class="tick small" x="64.00" y="452.00" text-anchor="start">Not placed, nothing predicted: AWS S3 Bucket</text>
+<text class="tick small" x="64.00" y="466.00" text-anchor="start">Not placed, nothing predicted: JWK</text>
+<text class="tick small" x="64.00" y="480.00" text-anchor="start">Not placed, nothing predicted: PASERK Keys</text>
+<text class="tick small" x="64.00" y="494.00" text-anchor="start">Not placed, nothing predicted: PASETO Token</text>
+<circle class="dot s0" cx="22.00" cy="16.00" r="5"/>
+<text class="legend" x="44.00" y="20.00" text-anchor="start">area: true rows</text>
+</g>
+</svg>

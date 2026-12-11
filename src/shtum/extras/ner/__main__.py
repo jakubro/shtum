@@ -35,9 +35,8 @@ def _fetch(directory: Path) -> Path:
 
         if partial.stat().st_size != size or _sha256(partial) != digest:
             partial.unlink()
-            message = f"{url} did not match its pinned size and SHA-256; nothing was kept"
 
-            raise ValueError(message)
+            raise ValueError(f"{url} did not match its pinned size and SHA-256; nothing was kept")
 
         partial.replace(target)
 

@@ -54,9 +54,7 @@ def python_pattern(pattern: str) -> str:
             escape = pattern[index : index + 2]
 
             if escape[1:] in {"p", "P", "Q", "C"}:
-                message = f"no Python equivalent for {escape}"
-
-                raise ValueError(message)
+                raise ValueError(f"no Python equivalent for {escape}")
 
             out.append("\\Z" if escape == "\\z" and not in_class else escape)
             index += 2
@@ -66,9 +64,7 @@ def python_pattern(pattern: str) -> str:
                 name = pattern[index + 2 : end]
 
                 if name not in _POSIX_CLASSES:
-                    message = f"no Python equivalent for [:{name}:]"
-
-                    raise ValueError(message)
+                    raise ValueError(f"no Python equivalent for [:{name}:]")
 
                 out.append(_POSIX_CLASSES[name])
                 index = end + 2
@@ -88,9 +84,7 @@ def python_pattern(pattern: str) -> str:
                 index += 1
         elif flags := _INLINE_FLAGS_RE.match(pattern, index):
             if "U" in flags.group(1):
-                message = "no Python equivalent for the ungreedy flag"
-
-                raise ValueError(message)
+                raise ValueError("no Python equivalent for the ungreedy flag")
 
             # Go's flags hold to the end of the enclosing group; Python takes them only up front.
             if index == 0:
