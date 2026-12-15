@@ -1,6 +1,6 @@
 # The numbers behind a verdict
 
-A field's verdict rests on two kinds of number. Fitted numbers, which two files shipped with the package hold, are the weight of each kind of evidence and the curves that turn a sum of evidence into a score; a third shipped file, kept by hand, says what a field of each type may hold. Fixed numbers sit in the code and in the other files shipped with the package: thresholds and tiers set by hand or chosen from a sweep. This page lists every fitted number with how it was fitted and on which data, what the hand-kept file says each kind of field may hold, and every number the package's Python and TOML files write as a literal, each with what it is and how it was set; the package's other files are listed with the numbers they hold as a count and a range. Left out are 0, 1 and -1, a count inside the text of a regular expression, a number inside a message or a docstring, and a table the code computes from numbers it lists. Worked examples follow three columns through the numbers. Every chart and table below is drawn from the shipped files and the code, and the worked examples are run live, so they follow a refit.
+A field's verdict rests on two kinds of number. Fitted numbers, which two files shipped with the package hold, are the weight of each kind of evidence and the curves that turn a sum of evidence into a score; a third shipped file, kept by hand, says what a field of each type may hold. Fixed numbers sit in the code and in the other files shipped with the package: thresholds and tiers set by hand or chosen from a sweep. This page lists every fitted number with how it was fitted and on which data, what the hand-kept file says each kind of field may hold, and the numbers the package's Python and TOML files write in the forms [What the check reads](#what-the-check-reads) names, each with what it is and how it was set; the package's other files are listed with the numbers they hold as a count and a range. That section also names the forms the check run by `just lint` leaves out. Worked examples follow three columns through the numbers. Every chart and table below is drawn from the shipped files and the code, and the worked examples are run live, so they follow a refit.
 
 ## From evidence to a score
 
@@ -36,9 +36,11 @@ The pairs come from the sets the calibration is fitted on, weighed the same way:
 | Weights | rounds | 200 | The most rounds of coordinate descent a fit runs |
 | Weights | tolerance | 1e-06 | The fit stops before its last round once no weight moves by as much as this in a round |
 | Calibration | pairs for a curve of its own | 50 | An entity or group gets a curve of its own only from this many pairs; with fewer it reads the wider curve |
-| Calibration | seeds of the generated tables | 20 | The generated tables of the synthetic training set come from this many seeds |
+| Calibration | seeds of the generated tables | 1 to 20 | The synthetic training set holds the generated tables of each seed in this range |
 | Weights | file version | 1 | The version the fit writes into the weights file it rewrites; it moves no verdict |
+| Weights | version in the shipped file | 1 | The version `weights.toml` carries; it moves no verdict |
 | Calibration | file version | 5 | The version the fit writes into the calibration file it rewrites; it moves no verdict |
+| Calibration | version in the shipped file | 5 | The version `calibration.toml` carries; it moves no verdict |
 <!-- /generated:fit-settings -->
 
 ### Fitted weights
@@ -216,21 +218,20 @@ A boolean field, or an integer field of at most 20 distinct values, may also hol
 
 The remaining numbers are written in the code and in the other shipped files. The tables below hold them: the named numbers that set a score, a threshold, a share, a length or a reach that the scanner, a detector, the adjudicator, the file reader or the command applies; the numbers in the shipped TOML files; the package's other files; the other named numbers, with every value of each named collection folded beneath them; and the numbers written inside functions. The sweep that chose the numbers marked as chosen from it is the one `scripts/adjudicate.py` prints: it replays a local model's recorded answers over the training splits of the evaluation and, by two-fold cross-validation with the adjudicated curves fitted on the other fold, prints for each setting of the dispute rule and each weight of an adjudicator's pick how many fields were asked and the micro precision and recall. The numbers were read off it and typed in.
 
-A number belongs on a table when the package's Python or TOML files write it as a literal: a module constant of any value, also inside a module-level `if` or `try`, a number inside a function or a class, a default argument, a decorator's argument, a value in a TOML file. Every value the tables show is read from the code and the files, so a changed value fails `just lint` until `just pages` rewrites the page, and a number written where no row lists it, or a row whose number is gone, fails it until the row is written or removed. A function's row lists each number as often as the function writes it. A key that repeats in a TOML file, such as a rule's score, is listed as each value with the number of entries carrying it, not entry by entry. The package's other files are listed with the count and the range of the numbers they hold, so a number changed within that range is not seen; a file added fails the check until it has a row. The fitted files are listed by the tables above. Left out are 0, 1 and -1, a count inside the text of a regular expression such as the `{8,12}` of a pattern, a number inside a message or a docstring, and a table the code computes from numbers it lists, such as the Verhoeff permutation table.
-
 <!-- generated:fixed -->
 | Number | Value | How it was set | Where | What it does |
 |---|---|---|---|---|
 | Verdict threshold | `0.5` | set by hand | `_THRESHOLD` in `classify/__init__.py` | A candidate is a verdict only when its calibrated score reaches this. |
-| NER threads per worker | `4` | set by hand | `_NER_THREADS` in `cli/_setup.py` | With `ner` in the config, each worker's model runs this many threads, and `shtum scan` reads one file at once per this many usable CPUs when `--workers` is not given. |
-| Command threshold | `0.5` | set by hand | `_THRESHOLD` in `cli/__init__.py` | `shtum scan` counts an item at or above this when `--threshold` is not given. |
+| NER threads per worker | `4` | set by hand | `_NER_THREADS` in `cli/_setup.py` | With `ner` in the config, each worker's model runs this many threads unless `OMP_NUM_THREADS` is already set, and `shtum scan` reads one file at once per this many usable CPUs when `--workers` is not given. |
+| NER memory per worker | `4294967296` | set by hand | `_NER_WORKER_MEMORY` in `cli/_setup.py` | With `ner` in the config, each worker's model is counted as this many bytes, and `shtum scan` reads no more files at once than the memory available holds when `--workers` is not given. |
+| Command threshold | `0.5` | set by hand | `_THRESHOLD` in `cli/__init__.py` | `shtum scan` counts an item at or above this when neither `--threshold` nor the config's `threshold` is given. |
 | Binary probe | `8192` | set by hand | `_BINARY_PROBE` in `readers/__init__.py` | A file or archive member that no format reader takes and that is not a notebook is read as text only when it decodes as UTF-8 and has no NUL character among its first this many characters. |
 | Excerpt share | `4` | set by hand | `_EXCERPT_DIVISOR` in `cli/_masking.py` | An excerpt shows at most one in this many of a value's characters. |
-| Group majority | `0.5` | set by hand | `_MAJORITY` in `classify/__init__.py` | A group is a candidate when the entities under it hold more than this share of the field's distinct values. |
+| Group majority | `0.5` | set by hand | `_MAJORITY` in `classify/__init__.py` | A group is a candidate when the entities under it hold more than this share of the field's distinct values; an entity the field's name names stays above a group it belongs to when it holds more than this share of the group's values. |
 | Group dominance | `0.8` | set by hand | `_DOMINANT` in `classify/__init__.py` | A group is a candidate only when no entity or group directly under it holds this share or more of the values the group holds. |
 | Backing | `0.5` | set by hand | `_BACKING` in `classify/__init__.py` | A value-word signal scoring this or less counts as backing a name; a higher one counts as words that name the entity themselves. |
 | Decimal places | `4` | set by hand | `_PLACES` in `classify/__init__.py` | Contributions and fused scores are rounded to this many places, the places calibration knots are fitted at. |
-| Dispute: name | `0.4` | chosen from the adjudication sweep over the training splits and typed in | `_NAMED` in `classify/__init__.py` | A field is disputed when its strongest name signal scores at least this and its values name an unrelated entity. |
+| Dispute: name | `0.4` | chosen from the adjudication sweep over the training splits and typed in | `_NAMED` in `classify/__init__.py` | A field is disputed when its strongest signal from a field detector scores at least this and its values name an unrelated entity. |
 | Dispute: values | `0.3` | chosen from the adjudication sweep over the training splits and typed in | `_VALUED` in `classify/__init__.py` | ...and the values' strongest evidence is at least this. |
 | Dispute: rival | `0.3` | chosen from the adjudication sweep over the training splits and typed in | `_RIVAL` in `classify/__init__.py` | A field is also disputed when the top candidate and the next unrelated one are close and the lower scores at least this. |
 | Dispute: margin | `0.1` | chosen from the adjudication sweep over the training splits and typed in | `_MARGIN` in `classify/__init__.py` | ...and the two are within this of each other. |
@@ -241,9 +242,9 @@ A number belongs on a table when the package's Python or TOML files write it as 
 | Pattern | `0.5` | set by hand | `PATTERN` in `detectors/_tiers.py` | The score of a finding a pattern alone supports. |
 | Pack rule: strong | `0.9` | set by hand | `SCORES` in `detectors/packs/_pack.py` | The signal a pack rule of tier `strong` gives its entity, and the signal of values drawn mostly from a word list that names its entity on its own. |
 | Pack rule: weak | `0.4` | set by hand | `SCORES` in `detectors/packs/_pack.py` | The signal a rule of tier `weak` gives. |
-| Pack rule: lowers | `-0.9` | set by hand | `SCORES` in `detectors/packs/_pack.py` | The signal a rule of tier `lowers` gives against its entity. |
+| Pack rule: lowers | `-0.9` | set by hand | `SCORES` in `detectors/packs/_pack.py` | The signal a rule of tier `lowers` gives against its entity, and the signal a rule of any tier gives against it when a word of its `not_after` precedes the name or, with no word before the name, a word of its `not_in_table` names the table. |
 | Sibling | `0.2` | set by hand | `_SIBLING_SCORE` in `detectors/names/__init__.py` | The signal a sibling's name, a value list that only backs a name, or a numeric range gives an entity the field's own name already signals. |
-| Value words | `0.5` | set by hand | `MOSTLY` in `detectors/packs/_pack.py` | A word list names its entity when more than this share of a field's values lie within it, and a numeric range backs a name when more than this share of its numbers carry the range's decimals. |
+| Value words | `0.5` | set by hand | `MOSTLY` in `detectors/packs/_pack.py` | A word list names its entity, or only backs a name, when more than this share of a field's distinct values lie within it, and a numeric range backs a name when more than this share of the field's distinct numbers carry the range's decimals. |
 | Shortest token text | `20` | set by hand | `_SHORT` in `detectors/_tokenizer/__init__.py` | A text under this many bytes has its line breaks removed before its bytes per token are measured. |
 | Glued word piece | `2` | set by hand | `_MIN_PIECE` in `detectors/names/__init__.py` | Each part a glued or compound name word splits into has at least this many characters. |
 | Compound word tail | `3` | set by hand | `_MIN_TAIL` in `detectors/names/__init__.py` | A word split off the end of a compound name word has at least this many characters. |
@@ -263,7 +264,7 @@ A number belongs on a table when the package's Python or TOML files write it as 
 | Hex run | `0.2` | set by hand | `_HEX` in `detectors/randomness.py` | The score of a run of hex digits, which a digest and a secret share. |
 | Bytes per token | `2.1` | set by hand | `_MAX_RATIO` in `detectors/randomness.py` | A run is random-looking only when `cl100k_base` needs a token for fewer than this many of its bytes. |
 | Digits | `0.5` | set by hand | `_MAX_DIGITS` in `detectors/randomness.py` | ...and under this share of it is digits. |
-| Entropy margin | `0.8` | set by hand | `_ENTROPY_MARGIN` in `detectors/randomness.py` | ...and its entropy is within this many bits of a random string of its length over the alphabet below. |
+| Entropy margin | `0.8` | set by hand | `_ENTROPY_MARGIN` in `detectors/randomness.py` | ...and its entropy is no more than this many bits below that of a random string of its length over the alphabet below. |
 | Random alphabet | `62` | set by hand | `_ALPHABET` in `detectors/randomness.py` | The number of symbols the entropy of a random string of a candidate's length is measured over. |
 | Base64 block | `4` | set by hand | `_BASE64_BLOCK` in `detectors/randomness.py` | A stretch of a path-like run is judged whole as one base64 value only when its length is a multiple of this. |
 | Declaring context | `64` | set by hand | `_DECLARING` in `detectors/randomness.py` | A candidate is never flagged when the text at most this many characters before it declares it a digest or an SSH key. |
@@ -271,7 +272,7 @@ A number belongs on a table when the package's Python or TOML files write it as 
 | Earliest KSUID | `1483228800` | set by hand | `_KSUID_EARLIEST` in `detectors/randomness.py` | ...and a KSUID's from this time on, in seconds since 1970. |
 | Earliest ULID | `1262304000000` | set by hand | `_ULID_EARLIEST` in `detectors/randomness.py` | ...a ULID's from this time on, in milliseconds since 1970. |
 | Earliest ObjectId | `1230768000` | set by hand | `_OBJECTID_EARLIEST` in `detectors/randomness.py` | ...and an ObjectId's from this time on, in seconds since 1970; a plausible time makes the candidate an identifier, never flagged. |
-| Readable word head | `3` | set by hand | `_WORD_HEAD` in `detectors/randomness.py` | A word inside a candidate reads as a word only when its first part has at least this many characters. |
+| Readable word head | `3` | set by hand | `_WORD_HEAD` in `detectors/randomness.py` | A word inside a candidate reads as a word only when its first part has at least this many characters; a dashed group is a token only when its groups are at least this long. |
 | Readable word ratio | `3` | set by hand | `_WORD_RATIO` in `detectors/randomness.py` | ...and `cl100k_base` reads that part as one token, or needs a token for more than this many of its bytes. |
 | Dashed groups | `3` | set by hand | `_DASHED_PARTS` in `detectors/randomness.py` | A run split at `-`, `_` and `.` into at least this many groups of one length is a token rather than words when enough of them are unreadable... |
 | Unreadable groups | `0.5` | set by hand | `_UNREADABLE_SHARE` in `detectors/randomness.py` | ...and at least this share of the groups unreadable. |
@@ -291,8 +292,8 @@ A number belongs on a table when the package's Python or TOML files write it as 
 | Sibling reach in text | `32` | set by hand | `_BLOCK_REACH` in `scanner/_keyed.py` | A name attached to a value in text takes as siblings at most this many names of its block on each side. |
 | Inline pair value | `60` | set by hand | `_MID_LINE` in `scanner/_pairs.py` | A `key: value` pair inside a line is read only when its value has at most this many characters. |
 | Object key reach | `256` | set by hand | `_KEY_WINDOW` in `scanner/_pairs.py` | The key naming a JSON object, which gives the pairs inside it their parent path, is looked for at most this many characters before its opening brace. |
-| Private key length | `40` | set by hand | `_KEY_MATERIAL` in `scanner/_plausible.py` | A value named as a private key is plausible when it holds a key block's header, or has at least this many characters, no space and no more characters than the plausibility check allows a secret. |
-| Plausible employee number | `120` | set by hand | `_ANYTHING_MAX` in `scanner/_plausible.py` | A value named as an employee number is plausible only when it has at most this many characters. |
+| Private key length | `40` | set by hand | `_KEY_MATERIAL` in `scanner/_plausible.py` | A value named as a private key is plausible when it holds `-----BEGIN`, or has at least this many characters, no space and no more characters than the plausibility check allows a secret. |
+| Plausible value: longest, for an entity with no shape of its own | `120` | set by hand | `_ANYTHING_MAX` in `scanner/_plausible.py` | A value named as an entity with no plausibility shape of its own, nor on any ancestor's, such as an employee number, a marital status or a card security code, is plausible only when it has at most this many characters. |
 | Plausible name: words | `5` | set by hand | `_PERSON_WORDS_MAX` in `scanner/_plausible.py` | A value named as a person's name is plausible only when it has at most this many words... |
 | Plausible name: length | `60` | set by hand | `_PERSON_MAX` in `scanner/_plausible.py` | ...and at most this many characters. |
 | Plausible date of birth | `40` | set by hand | `_DATE_MAX` in `scanner/_plausible.py` | A value named as a date of birth is plausible only when it has at most this many characters and holds a date or a year. |
@@ -316,7 +317,7 @@ A number belongs on a table when the package's Python or TOML files write it as 
 | Plausible phone number | `7` | set by hand | `_PHONE_DIGITS` in `scanner/_plausible.py` | A value named as a phone number is plausible only when it holds at least this many digits and nothing but digits and ` +-().x/`. |
 | Plausible gender or nationality | `40` | set by hand | `_WORD_MAX` in `scanner/_plausible.py` | A value named as a gender or a nationality is plausible only when it has at most this many characters and a word that starts with a letter. |
 | Plausible category or employment | `200` | set by hand | `_TEXT_MAX` in `scanner/_plausible.py` | A value named as a special category, an employment or an education level is plausible only when it has at most this many characters and a word that starts with a letter. |
-| Context before a national id | `32` | set by hand | `_CONTEXT_REACH` in `detectors/formats/_national_ids.py` | A national id whose written form is common is found only when a word naming it appears within this many characters before it. |
+| Context before a national id | `32` | set by hand | `_CONTEXT_REACH` in `detectors/formats/_national_ids.py` | A national id written in a form that is not distinctive is found only when a word naming it appears within this many characters before it. |
 | National phone run | `12` | set by hand | `_RUN_MIN` in `detectors/formats/_phones.py` | A run of digits and separators is read as a national phone number only when it has at least this many characters... |
 | National phone digits: fewest | `10` | set by hand | `_DIGITS_MIN` in `detectors/formats/_phones.py` | ...and a number cut from it has at least this many digits... |
 | National phone digits: most | `15` | set by hand | `_DIGITS_MAX` in `detectors/formats/_phones.py` | ...and at most this many. |
@@ -326,7 +327,7 @@ A number belongs on a table when the package's Python or TOML files write it as 
 | Lone given name | `0.3` | set by hand | `_LONE` in `detectors/people/__init__.py` | The score of a given name that is the whole value; a name of two words up to the longest name below scores as a pattern does. |
 | Carriers of a lone name | `100` | set by hand | `_LONE_MIN_CARRIERS` in `detectors/people/__init__.py` | A lone given name is a finding only when at least this many people carry it. |
 | Longest name | `4` | set by hand | `_MAX_WORDS` in `detectors/people/__init__.py` | A name holds at most this many words. |
-| Longest value read as a name | `100` | set by hand | `_WHOLE_VALUE_MAX` in `detectors/people/__init__.py` | A value that is longer than this many characters once its surrounding space is stripped is not read as a name. |
+| Longest value read as a name | `100` | set by hand | `_WHOLE_VALUE_MAX` in `detectors/people/__init__.py` | A value longer than this many characters once its surrounding space is stripped is not read as one whole name; only the full names inside it are read. |
 | Kingfisher confidence: high | `0.9` | set by hand | `_SCORES` in `extras/kingfisher.py` | The score of a Kingfisher finding of `high` confidence. |
 | Kingfisher confidence: medium | `0.7` | set by hand | `_SCORES` in `extras/kingfisher.py` | The score of a Kingfisher finding of `medium` confidence. |
 | Kingfisher confidence: low | `0.5` | set by hand | `_SCORES` in `extras/kingfisher.py` | The score of a Kingfisher finding of `low` confidence. |
@@ -348,7 +349,7 @@ These sit in the shipped TOML files other than the two fitted ones: the default 
 <!-- generated:data -->
 | Number | Values | How it was set | Where | What it does |
 |---|---|---|---|---|
-| NER confidence floor | `0.5` | set by hand | `model.threshold` in `extras/ner.toml` | A model finding scores the model's confidence and is reported only at or above this. |
+| NER confidence floor | `0.5` | set by hand | `model.threshold` in `extras/ner.toml` | A model finding scores the model's confidence and is reported only when that is above this. |
 | NER file sizes | `86, 970, 1912, 3290, 2464616, 8649571, 1782000995` | written by the script that fetched the file | `files[].size` in `extras/ner.toml` | The size in bytes of each file of the default model, which the fetch checks. |
 | Coded categories | `20` | hand-kept file | `categories.codes` in `classify/kinds.toml` | A boolean field, or an integer field of at most this many distinct values, may hold a category its name names. |
 | Numeric ranges: lowest | `-180, 0` | hand-kept file | `ranges[].low` in `detectors/packs/en.toml` | The lowest number a range of the language pack allows: one range for geo coordinates, one for age. |
@@ -373,8 +374,8 @@ These are the shipped files that are neither Python nor TOML. A file holding num
 | File | Numbers it holds | How they were set | What it holds |
 |---|---|---|---|
 | `py.typed` | none | - | The marker that the package ships type hints |
-| `detectors/_tokenizer/LICENSE` | none | - | The licence of the vendored tokenizer ranks |
-| `detectors/rules/corpus/LICENSE` | none | - | The licence of the vendored rule file and word list |
+| `detectors/_tokenizer/LICENSE` | `1 value, 2022` | written in the licence by its licensor | The licence of the vendored tokenizer ranks, with its copyright year |
+| `detectors/rules/corpus/LICENSE` | `1 value, 2026` | written in the licence by its licensor | The licence of the vendored rule file and word list, with its copyright year |
 | `detectors/rules/corpus/words.txt.gz` | none | - | The dictionary words the token-efficiency filter looks for, one per line |
 | `detectors/people/family.txt.gz` | none | - | The family names a name may end with, one per line |
 | `detectors/people/given.tsv.gz` | `31263 values, 10 to 146624` | written by the script that fetched the file | Each given name with the number of people with a Wikidata entry carrying it; a lone given name is a finding only when that number reaches the carriers of a lone name |
@@ -388,18 +389,19 @@ These restate what a format or a standard defines, limit the input a scan accept
 <!-- generated:bounds -->
 | Constant | Value | How it was set | What it is |
 |---|---|---|---|
-| `CLEAN` in `cli/_exit.py` | `0` | set by hand | The exit code of a run where nothing counts |
-| `FOUND` in `cli/_exit.py` | `1` | set by hand | The exit code of a run where an item counts |
+| `CLEAN` in `cli/_exit.py` | `0` | set by hand | The exit code of a run where nothing counts and no problem was reported |
+| `FOUND` in `cli/_exit.py` | `1` | set by hand | The exit code of a run where an item counts and no problem was reported |
 | `FAILED` in `cli/_exit.py` | `2` | set by hand | The exit code of a run that failed |
 | `_EXCERPT` in `cli/_masking.py` | `4` | set by hand | The most characters an excerpt shows before its length |
-| `_REDRAW_SECONDS` in `cli/_progress.py` | `0.1` | set by hand | How often the progress bar redraws |
+| `_KIB` in `cli/_memory.py` | `1024` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The bytes in a kibibyte, the unit `/proc/meminfo` reports memory in |
+| `_REDRAW_SECONDS` in `cli/_progress.py` | `0.1` | set by hand | The fewest seconds between two redraws of the progress bar; it redraws when a file finishes |
 | `_INDENT` in `cli/_sarif.py` | `2` | set by hand | The spaces each level of the SARIF output is indented by |
 | `_EXCERPT` in `detectors/rules/_filter_syntax.py` | `20` | set by hand | The characters of a filter program an error about an unreadable one shows |
 | `MAX_MEMBER` in `readers/__init__.py` | `268435456` | set by hand | The largest archive member read, in bytes; a larger one is refused |
 | `MAX_ARCHIVE` in `readers/__init__.py` | `1073741824` | set by hand | The most bytes an archive's members decompress to; a larger archive is refused |
 | `MAX_DEPTH` in `readers/__init__.py` | `3` | set by hand | The deepest archives nest; a deeper one is refused |
-| `MAX_MEMBERS` in `readers/__init__.py` | `100000` | set by hand | The most members an archive holds; one with more is refused |
-| `_FIELD_LIMIT` in `readers/_formats.py` | `2147483647` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The largest CSV field the reader accepts: the largest signed 32-bit integer, so no field is refused for its size |
+| `MAX_MEMBERS` in `readers/__init__.py` | `100000` | set by hand | The most file members an archive holds; one with more is refused |
+| `_FIELD_LIMIT` in `readers/_formats.py` | `2147483647` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The most characters a CSV or TSV field may hold: the largest signed 32-bit integer; a longer field fails the read |
 | `_BODY` in `detectors/_checks.py` | `30` | as the format, standard or issuer defines it | The length of a checksummed token's body, as its format defines it |
 | `_CHECKSUM` in `detectors/_checks.py` | `6` | as the format, standard or issuer defines it | The length of the checksum such a token ends in |
 | `_MACAROON_VERSION` in `detectors/_checks.py` | `2` | as the format, standard or issuer defines it | The macaroon version a PyPI token encodes |
@@ -413,13 +415,13 @@ These restate what a format or a standard defines, limit the input a scan accept
 | `_LOCAL_PART_WIDTH` in `detectors/formats/_emails.py` | `64` | as the format, standard or issuer defines it | The longest local part an email address has, as the standard defines it |
 | `_BMP` in `detectors/formats/_emails.py` | `65536` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The first code point outside Unicode's basic plane |
 | `_BMP` in `detectors/people/__init__.py` | `65536` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The first code point outside Unicode's basic plane |
-| `_GEORGIAN` in `detectors/people/__init__.py` | `4304 to 4351` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The code points of the Georgian script, written without capitals |
+| `_GEORGIAN` in `detectors/people/__init__.py` | `4304 to 4351` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The Georgian code points written without capitals, `U+10D0` to `U+10FF` |
 | `_KSUID_EPOCH` in `detectors/randomness.py` | `1400000000` | as the format, standard or issuer defines it | The epoch a KSUID counts from, as the format defines it |
 | `_MEMBER` in `detectors/_runs.py` | `1` | set by hand | The byte that marks a character of a run in the copy a scan skips through |
 | `_OPENINGS` in `detectors/_syntax.py` | `64` | set by hand | The most openings a pattern's precheck lists |
 | `_OPENING_WIDTH` in `detectors/_syntax.py` | `8` | set by hand | The longest opening a pattern's precheck lists |
-| `_LINES_APART` in `detectors/formats/_text.py` | `256` | set by hand | How close two lines a precheck keeps are merged into one span to scan |
-| `_CHUNK` in `extras/ner/__main__.py` | `1048576` | set by hand | The bytes the model download reads at a time |
+| `_LINES_APART` in `detectors/formats/_text.py` | `256` | set by hand | The most characters between two lines a precheck keeps for them to be merged into one span to scan |
+| `_CHUNK` in `extras/ner/__main__.py` | `1048576` | set by hand | The bytes the model download and the checksum of its files read at a time |
 | `_UNIT` in `classify/weights.py` | `6 entries` | set by hand | The weights of a `Weights()` built with none, not the shipped ones |
 | `_REMEMBERED` in `detectors/_decoding.py` | `16384` | set by hand | A cache size |
 | `_REMEMBERED` in `detectors/randomness.py` | `16384` | set by hand | A cache size |
@@ -470,7 +472,7 @@ These restate what a format or a standard defines, limit the input a scan accept
 
 ### Numbers written inside functions
 
-A number shtum chose is a named constant above. The numbers below are not choices: a position, a weight, a modulus or a date offset that a format or an issuer's check defines, a bit mask of a binary format, a position or a width in a record the code reads, or a number a definition fixes. Each row lists the numbers each of its functions writes, as often as it writes them.
+The numbers below are written inside functions, not as named constants, and none is a choice of shtum's: a position, a weight, a modulus or a date offset that a format or an issuer's check defines, a bit mask of a binary format, a position or a width in a record the code reads, or a number a definition fixes. Each row lists the numbers each of its functions writes, as often as it writes them.
 
 <!-- generated:inline -->
 <details>
@@ -479,35 +481,35 @@ A number shtum chose is a named constant above. The numbers below are not choice
 | Where, with its numbers | How it was set | What they are |
 |---|---|---|
 | `_aadhaar` in `detectors/_identifiers.py`: `8` | as the format, standard or issuer defines it | The eight rows the Verhoeff permutation table cycles through, for an Indian Aadhaar number |
-| `_birth_number` in `detectors/_identifiers.py`: `2 x2, 4 x2, 6, 9 x2, 10, 11 x2, 20 x2, 50 x2, 54, 1900, 2000` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Czech or Slovak birth number and its check, as its issuer defines them |
-| `_bsn` in `detectors/_identifiers.py`: `8 x2, 9, 11` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Dutch citizen service number and its check, as its issuer defines them |
-| `_cartao_cidadao` in `detectors/_identifiers.py`: `2 x3, 4, 9, 10, 36` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Portuguese citizen card number and its check, as its issuer defines them |
-| `_codice_fiscale` in `detectors/_identifiers.py`: `2 x2, 9, 11, 15 x3, 26, 31, 41, 71` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of an Italian codice fiscale and its check, as its issuer defines them |
-| `_cpf` in `detectors/_identifiers.py`: `9 x2, 10 x7, 11 x3` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Brazilian CPF and its check, as its issuer defines them |
-| `_cpr` in `detectors/_identifiers.py`: `2 x2, 4 x2, 6, 1900, 2000` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Danish CPR number and its check, as its issuer defines them |
+| `_birth_number` in `detectors/_identifiers.py`: `2 x2, 4 x2, 6, 9 x2, 10, 11 x2, 20 x2, 50 x2, 54, 1900, 2000` | as the format, standard or issuer defines it | The numbers of a Czech or Slovak birth number and its check, as its issuer defines them |
+| `_bsn` in `detectors/_identifiers.py`: `8 x2, 9, 11` | as the format, standard or issuer defines it | The numbers of a Dutch citizen service number and its check, as its issuer defines them |
+| `_cartao_cidadao` in `detectors/_identifiers.py`: `2 x3, 4, 9, 10, 36` | as the format, standard or issuer defines it | The numbers of a Portuguese citizen card number and its check, as its issuer defines them |
+| `_codice_fiscale` in `detectors/_identifiers.py`: `2 x2, 9, 11, 15 x3, 26, 31, 41, 71` | as the format, standard or issuer defines it | The numbers of an Italian codice fiscale and its check, as its issuer defines them |
+| `_cpf` in `detectors/_identifiers.py`: `9 x2, 10 x7, 11 x3` | as the format, standard or issuer defines it | The numbers of a Brazilian CPF and its check, as its issuer defines them |
+| `_cpr` in `detectors/_identifiers.py`: `2 x2, 4 x2, 6, 1900, 2000` | as the format, standard or issuer defines it | The positions of the day, month and year of a Danish CPR number, and the two centuries its year is read in, as its issuer defines them |
 | `_dihedral` in `detectors/_identifiers.py`: `5 x9` | as the format, standard or issuer defines it | The order of the rotations in the dihedral group the Verhoeff check digit algorithm computes in |
-| `_dni` in `detectors/_identifiers.py`: `23` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Spanish DNI and its check, as its issuer defines them |
-| `_fodselsnummer` in `detectors/_identifiers.py`: `2 x4, 3 x4, 4 x4, 5 x3, 6 x3, 7 x2, 8, 9 x4, 10 x3, 40 x4, 1900, 2000` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Norwegian national identity number and its check, as its issuer defines them |
-| `_hetu` in `detectors/_identifiers.py`: `2 x2, 4 x2, 6 x3, 7, 10 x2, 31` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Finnish personal identity code and its check, as its issuer defines them |
-| `_icao` in `detectors/_identifiers.py`: `3 x2, 7, 9 x2, 10, 36` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of an ICAO 9303 document number and its check, as its issuer defines them |
+| `_dni` in `detectors/_identifiers.py`: `23` | as the format, standard or issuer defines it | The modulus of a Spanish DNI's check letter, as its issuer defines it |
+| `_fodselsnummer` in `detectors/_identifiers.py`: `2 x4, 3 x4, 4 x4, 5 x3, 6 x3, 7 x2, 8, 9 x4, 10 x3, 40 x4, 1900, 2000` | as the format, standard or issuer defines it | The numbers of a Norwegian national identity number and its check, as its issuer defines them |
+| `_hetu` in `detectors/_identifiers.py`: `2 x2, 4 x2, 6 x3, 7, 10 x2, 31` | as the format, standard or issuer defines it | The numbers of a Finnish personal identity code and its check, as its issuer defines them |
+| `_icao` in `detectors/_identifiers.py`: `3 x2, 7, 9 x2, 10, 36` | as the format, standard or issuer defines it | The numbers of an ICAO 9303 document number and its check, as its issuer defines them |
 | `_mod11_check` in `detectors/_identifiers.py`: `11 x3` | as the format, standard or issuer defines it | The modulus of a mod 11 check digit |
-| `_nif` in `detectors/_identifiers.py`: `2, 8 x2, 9, 11 x2` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Portuguese tax number and its check, as its issuer defines them |
+| `_nif` in `detectors/_identifiers.py`: `2, 8 x2, 9, 11 x2` | as the format, standard or issuer defines it | The numbers of a Portuguese tax number and its check, as its issuer defines them |
 | `_nino` in `detectors/_identifiers.py`: `2` | as the format, standard or issuer defines it | The length of the two-letter prefix of a UK National Insurance number |
-| `_nir` in `detectors/_identifiers.py`: `3, 5 x3, 7 x2, 13 x2, 97 x2` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a French NIR and its check, as its issuer defines them |
+| `_nir` in `detectors/_identifiers.py`: `3, 5 x3, 7 x2, 13 x2, 97 x2` | as the format, standard or issuer defines it | The numbers of a French NIR and its check, as its issuer defines them |
 | `_pan` in `detectors/_identifiers.py`: `3` | as the format, standard or issuer defines it | The position of the letter that tells a taxpayer type in an Indian PAN |
-| `_permutations` in `detectors/_identifiers.py`: `7, 10 x2` | as the format, standard or issuer defines it | The rows and the digits of the Verhoeff permutation table |
-| `_personnummer` in `detectors/_identifiers.py`: `-10, 2 x2, 4 x2, 6, 60 x2, 1900, 2000` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Swedish personal identity number and its check, as its issuer defines them |
+| `_permutations` in `detectors/_identifiers.py`: `7, 10 x2` | as the format, standard or issuer defines it | The eight rows of the Verhoeff permutation table, the identity row and seven more, and its ten digits |
+| `_personnummer` in `detectors/_identifiers.py`: `-10, 2 x2, 4 x2, 6, 60 x2, 1900, 2000` | as the format, standard or issuer defines it | The numbers of a Swedish personal identity number and its check, as its issuer defines them |
 | `_pesel` in `detectors/_identifiers.py`: `2 x2, 3 x3, 4 x2, 6, 7 x2, 9 x2, 10 x4, 20 x2` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a Polish PESEL and its check, as its issuer defines them |
-| `_ppsn` in `detectors/_identifiers.py`: `7 x2, 8 x3, 9 x2, 23` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of an Irish PPSN and its check, as its issuer defines them |
-| `_steuer_id` in `detectors/_identifiers.py`: `2, 3 x2, 10 x8, 11 x2` | as the format, standard or issuer defines it | The positions, weights, moduli and date offsets of a German tax identification number and its check, as its issuer defines them |
+| `_ppsn` in `detectors/_identifiers.py`: `7 x2, 8 x3, 9 x2, 23` | as the format, standard or issuer defines it | The numbers of an Irish PPSN and its check, as its issuer defines them |
+| `_steuer_id` in `detectors/_identifiers.py`: `2, 3 x2, 10 x8, 11 x2` | as the format, standard or issuer defines it | The numbers of a German tax identification number and its check, as its issuer defines them |
 | `_tfn` in `detectors/_identifiers.py`: `11` | as the format, standard or issuer defines it | The modulus of an Australian tax file number's check |
 | `luhn` in `detectors/_identifiers.py`: `2 x2, 9 x2, 10` | as the format, standard or issuer defines it | The positions, doubling and modulus of the Luhn check |
 | `_macaroon` in `detectors/_checks.py`: `4`; `_base64` in `detectors/_decoding.py`: `4`; `_user_and_password` in `detectors/credentials.py`: `4`; `_decoded` in `detectors/randomness.py`: `4` | as the format, standard or issuer defines it | The four characters of a base64 group, to which padding rounds a run up |
 | `_macaroon_v2` in `detectors/_checks.py`: `2` | as the format, standard or issuer defines it | The end-of-section byte and the signature's tag that come before the signature's length in a version 2 macaroon |
 | `_varint` in `detectors/_checks.py`: `7, 127, 128` | as the format, standard or issuer defines it | The bits a byte of a variable-length integer carries, their mask and the continuation bit |
 | `_table` in `detectors/_runs.py`: `256` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The number of byte values a run's lookup table covers |
-| `_item` in `detectors/_syntax.py`: `2, 3 x2`; `_line_local` in `detectors/_syntax.py`: `2 x2, 3` | follows from the layout of what the code reads: a position, a slice bound or a width | The positions of the arguments in the tuples Python's regular-expression parser returns |
-| `_State.evaluate` in `detectors/rules/_filters.py`: `2 x8, 3 x3`; `_callee` in `detectors/rules/_filters.py`: `2`; `_check` in `detectors/rules/_filters.py`: `2 x4` | follows from the layout of what the code reads: a position, a slice bound or a width | The positions of a filter program's node's children in the tuple the parser builds, and the length of a node holding a pattern list |
+| `_item` in `detectors/_syntax.py`: `2, 3 x2`; `_line_local` in `detectors/_syntax.py`: `2 x2, 3` | follows from the layout of what the code reads: a position, a slice bound or a width | The positions of the arguments in the tuples Python's regular-expression parser returns, and of the pairs in this module's own summary of a pattern |
+| `_State.evaluate` in `detectors/rules/_filters.py`: `2 x8, 3 x3`; `_callee` in `detectors/rules/_filters.py`: `2`; `_check` in `detectors/rules/_filters.py`: `2 x4` | follows from the layout of what the code reads: a position, a slice bound or a width | The positions of a filter program's node's children in the tuple the parser builds, and the number of arguments a filter's regular-expression function takes |
 | `merge` in `scanner/_overlaps.py`: `2 x2, 3 x2` | follows from the layout of what the code reads: a position, a slice bound or a width | The positions of the end and the winning finding in the record of a merged span |
 | `_children` in `detectors/credentials.py`: `32` | as the format, standard or issuer defines it | The bit of a DER tag that marks an element as constructed |
 | `_declares` in `detectors/credentials.py`: `4, 128` | as the format, standard or issuer defines it | The four characters of a base64 group, and the bit every OpenPGP packet's first byte sets |
@@ -531,13 +533,13 @@ A number shtum chose is a named constant above. The numbers below are not choice
 | `_letters` in `detectors/packs/_addresses.py`: `1114112` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The number of Unicode code points, 0x110000 |
 | `parse` in `detectors/packs/_parse.py`: `2` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The fewest tokens a part of a rule's name holds; a single token is a word |
 | `_full_name` in `detectors/people/__init__.py`: `2 x2` | follows from the layout of what the code reads: a position, a slice bound or a width | The position of a word's text in its (start, end, text) record |
-| `_whole_value` in `detectors/people/__init__.py`: `2 x5` | follows from the layout of what the code reads: a position, a slice bound or a width | The position of a word's text in its (start, end, text) record, and the two words of `Family, Given` before its initials and suffixes |
+| `_whole_value` in `detectors/people/__init__.py`: `2 x5` | follows from the layout of what the code reads: a position, a slice bound or a width | The position of a word's text in its (start, end, text) record, and the two words of `Family, Given` that come before any further words |
 | `_declared` in `detectors/randomness.py`: `4 x4` | as the format, standard or issuer defines it | The bytes of the length that prefixes an SSH key's algorithm name |
 | `_identified` in `detectors/randomness.py`: `1000` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The milliseconds in a second |
 | `_identities` in `detectors/randomness.py`: `8, 10, 12, 16 x2, 24, 32, 128, 160` | as the format, standard or issuer defines it | The characters and bits of a UUID, an ObjectId, a KSUID and a ULID, and the base of a hex time |
-| `_class_end` in `detectors/rules/_dialects.py`: `2 x2`; `_engine_class` in `detectors/rules/_dialects.py`: `2 x2`; `_escape` in `detectors/rules/_dialects.py`: `2 x2`; `python_pattern` in `detectors/rules/_dialects.py`: `2 x4` | follows from the layout of what the code reads: a position, a slice bound or a width | The width of a two-character escape, of `\\b{` and of a character class's `[:` and `:]` |
+| `_class_end` in `detectors/rules/_dialects.py`: `2 x2`; `_engine_class` in `detectors/rules/_dialects.py`: `2 x2`; `_escape` in `detectors/rules/_dialects.py`: `2 x2`; `python_pattern` in `detectors/rules/_dialects.py`: `2 x4` | follows from the layout of what the code reads: a position, a slice bound or a width | The width of a two-character escape, of the `\b` before a `{`, and of a character class's `[:`, `:]` and `[^` |
 | `_Budget.read` in `readers/__init__.py`: `20 x2` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The bits that turn bytes into MiB in a refusal's message |
-| `_field_items` in `cli/_scanning.py`: `2` | follows from the layout of what the code reads: a position, a slice bound or a width | The shortest path whose parent paths are checked as names, its first segment being the document's |
+| `_field_items` in `cli/_scanning.py`: `2` | follows from the layout of what the code reads: a position, a slice bound or a width | Where the first slice of a field's path checked as a name ends: it takes the segment after the document's, and later slices take each segment after it up to the whole path |
 | `Metrics.f1` in `eval/scoring.py`: `2` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The 2 of the F1 formula, twice precision times recall over their sum |
 | `NER.detect` in `extras/ner/__init__.py`: `2` | follows from the layout of what the code reads: a position, a slice bound or a width | The position of a window's text in its record |
 | `Scanner.classify` in `scanner/__init__.py`: `2` | follows from a definition: a formula, a unit, the size of a character set or an integer type | The stack level a warning is attributed to: the caller of `classify` |
@@ -546,6 +548,33 @@ A number shtum chose is a named constant above. The numbers below are not choice
 
 </details>
 <!-- /generated:inline -->
+
+### What the check reads
+
+`just lint` runs `scripts/pages.py check`, which rebuilds this page from the code and the shipped files and fails when the rebuilt page differs from the committed one; `just pages` rewrites it. A number the page has no row for also stops the rebuild, naming the number, until a row is written.
+
+The check reads these forms of number. A number of one of them whose value is changed, or that is added or removed, fails it:
+
+- A module constant named in upper case whose value is written with a number, also inside a module-level `if`, `try`, `with`, `match` or loop. The page shows the value the constant holds after import, every element of a collection and the step of a range included, so a rewrite that leaves the value as it is, such as `3 * 4` for `12`, passes.
+- Any other number but 0, 1 and -1 written in a module of the package: in a function's or a class's body; in what a function or a class writes outside its body, such as an annotation, a default argument, a decorator, a base class or a class keyword; in a constant's annotation; and in any module-level statement other than an assignment to upper-case names. A function's numbers are compared as a sorted list with repeats, so a number moved to another function fails.
+- A number in a shipped TOML file other than the two fitted ones, by its key path, as each value with the number of entries carrying it.
+- The weight of each kind of evidence in every fit, every knot of every curve, and the `version` of the two fitted files.
+- A module constant of `scripts/fit_weights.py` and `scripts/calibrate.py` written with a number.
+- A shipped file that is neither Python nor TOML: its presence, and the count and the range of the numbers it holds. A text file's numbers, read after unzipping where its name ends in `.gz`, are its runs of the digits 0 to 9, where a run, a point and a second run read as one number; the numbers of `detectors/_tokenizer/cl100k_base.bin.gz` are the bytes that give each sequence's length.
+
+The check does not read these. A change that leaves a number in one of these forms passes it:
+
+- A number written as text: a digit string such as the card prefix `"51"`, the US social security number area `"000"` or the French NIR's Corsica code `"19"`, the text of a regular expression such as the `{2,12}` of a pattern, a format specification such as the `.3f` of `{:.3f}`, a message, a docstring or a comment.
+- 0, 1 and -1 written anywhere but in the value of an upper-case module constant, and a constant whose value holds no number but a 0 or 1 used as an index, as in `parents[1]`.
+- `True`, `False` and a complex number such as `2j`.
+- The order of a function's numbers, and which expression holds each: two numbers swapped inside one function pass.
+- A constant assigned more than once in a module: only the value it holds after import shows.
+- A number in the two fit scripts other than in their upper-case module constants.
+- Any other key of the two fitted files.
+- In another shipped file: a sign before a number, the bytes of each sequence in `cl100k_base.bin.gz`, and a number changed inside the file's range, so a change that keeps the count, the smallest and the largest number passes.
+- A table the code computes from numbers it lists, such as the Verhoeff permutation table.
+- A Python file outside the package other than the two fit scripts, and every other file outside the package.
+
 
 ## A worked example
 

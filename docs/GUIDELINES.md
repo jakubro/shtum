@@ -177,7 +177,7 @@ def shipping_band(weight_kg: float, express: bool) -> Band:
 
 ### Version and dependencies
 
-- **Python 3.11 is the oldest supported version, and the one development runs on.** `.python-version` pins it, so a construct newer than 3.11 (a `type` statement, PEP 695 generics, `typing.override`) fails the suite here rather than on a user's machine. Before a release the suite also runs on 3.14, the newest Python shtum allows, in a venv of its own (`just test-newest`), so a change in a newer Python's standard library or Unicode tables fails there too.
+- **Python 3.11 is the oldest supported version, and the one development runs on.** `.python-version` pins it, so a construct newer than 3.11 (a `type` statement, PEP 695 generics, `typing.override`) fails the suite here rather than on a user's machine. Before a release the suite also runs on 3.15, the newest Python shtum allows, in a venv of its own (`just test-newest`), so a change in a newer Python's standard library or Unicode tables fails there too.
 - **Packages depend downward only.** `[tool.importlinter]` in `pyproject.toml` layers the packages, and `lint` fails on an import from a higher layer, made inside a function or not. A new package takes its place in the layers in the change that adds it.
 - **The base install stays pure Python and offline.** A runtime dependency is a design decision, and anything heavy arrives through an extra. `deptry` fails `lint` on a package imported but not declared, or declared but imported by nothing.
 

@@ -36,8 +36,8 @@ accuracy:
 accuracy-check:
     {{ UV_ENV }} nice -n 19 {{ RUN_CAPPED }} {{ MEASURE_MINUTES }} {{ MEASURE_MEMORY_MB }} {{ MEASURE_PROCESS_MB }} -- uv --directory {{ PROJECT_DIR }} run {{ UV_FLAGS }} python scripts/accuracy.py check 2>&1 | tee /tmp/shtum--accuracy-check.log
 
-# Install the pinned tools into the dev environment, measure them, write ACCURACY.md's comparisons
-compare:
+# Sync the dev environment to the lock, install the pinned tools, measure them, write ACCURACY.md's comparisons
+compare: install-python
     {{ UV_ENV }} uv run --no-sync python scripts/compare.py install 2>&1 | tee /tmp/shtum--compare.log
     {{ UV_ENV }} uv run --no-sync python scripts/compare.py run 2>&1 | tee -a /tmp/shtum--compare.log
 

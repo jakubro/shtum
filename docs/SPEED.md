@@ -3,7 +3,7 @@
 How long `shtum scan` takes to read two public repositories, one of source code and one of data files, beside the two secret scanners that read one fastest, and how its time falls as workers are added. `just speed` times every configuration and saves every run; `just pages` redraws this page's charts and tables from the saved runs.
 
 <!-- generated:measurement -->
-**These figures come from a short probe run, not from the measurement `just speed` makes.** The probe ran 3 rounds where the measurement runs 5, paused 0 s before each run where it pauses 60 s, had 2 of the 36 CPUs usable and ran at nice 19, behind other work on the machine. Workers beyond 2 share those CPUs, so the times at more than 2 workers show the CPUs running out, not how a scan scales. `just speed` with no arguments, on every CPU and at nice 0, measures again and redraws this page from its runs.
+
 <!-- /generated:measurement -->
 
 ## Corpora
@@ -41,16 +41,16 @@ Every file git tracks, read from a clone of the tag. `shtum scan` reads tables a
 <!-- generated:conditions -->
 | Condition | Value |
 |---|---|
-| Date | 2026-12-08 |
+| Date | 2026-12-15 |
 | Processor | Intel(R) Core(TM) i9-10980XE CPU @ 3.00GHz |
 | Logical CPUs | 36 |
-| CPUs usable | 2 |
-| Python | 3.11.18 |
-| shtum | 0.1.0 |
+| CPUs usable | 36 |
+| Python | 3.11.13 |
+| shtum | 0.3.0 |
 | System | Linux 5.14.0-687.66.1.el9_8.x86_64 |
-| Scheduling priority | nice 19 |
-| Rounds | 3 |
-| Pause before each run | 0 s |
+| Scheduling priority | nice 0 |
+| Rounds | 5 |
+| Pause before each run | 60 s |
 | `GOMAXPROCS` | 8 |
 <!-- /generated:conditions -->
 
@@ -68,83 +68,119 @@ The median and range of each configuration on each repository:
 
 | Repository | Tool | Setting | Seconds | Range | CPU seconds | Load |
 |---|---|---|---|---|---|---|
-| scikit-learn | shtum, base install | 1 worker | 14.72 | 14.65-14.72 | 14.6 | 16.6-20.2 |
-| scikit-learn | shtum, base install | 2 workers | 8.76 | 8.75-9.51 | 16.2 | 13.3-15.0 |
-| scikit-learn | shtum, base install | 4 workers | 9.50 | 9.47-9.76 | 18.1 | 13.8-18.6 |
-| scikit-learn | shtum, base install | 8 workers | 9.88 | 9.81-10.38 | 18.9 | 13.0-16.9 |
-| scikit-learn | shtum, base install | 16 workers | 10.56 | 10.01-10.78 | 20.2 | 13.1-15.6 |
-| scikit-learn | shtum, base install | 32 workers | 10.78 | 10.69-10.99 | 20.6 | 14.1-16.8 |
-| scikit-learn | shtum, `speed` extra | 8 workers | 10.04 | 9.36-10.09 | 19.0 | 17.0-22.3 |
-| scikit-learn | gitleaks 8.30.1 | 8 threads | 2.13 | 2.11-2.43 | 3.3 | 15.0-17.8 |
-| scikit-learn | Betterleaks 1.9.0 | 8 threads | 1.34 | 1.15-1.44 | 2.3 | 15.0-17.4 |
-| vega-datasets | shtum, base install | 1 worker | 64.19 | 54.75-67.27 | 63.6 | 15.2-20.5 |
-| vega-datasets | shtum, base install | 2 workers | 29.18 | 28.31-29.63 | 57.2 | 12.5-14.2 |
-| vega-datasets | shtum, base install | 4 workers | 34.12 | 33.10-35.51 | 55.8 | 13.9-17.6 |
-| vega-datasets | shtum, base install | 8 workers | 35.88 | 34.68-36.50 | 55.2 | 13.9-17.4 |
-| vega-datasets | shtum, base install | 16 workers | 36.01 | 35.33-36.05 | 54.4 | 15.5-17.3 |
-| vega-datasets | shtum, base install | 32 workers | 36.36 | 34.68-37.55 | 56.2 | 18.2-20.6 |
-| vega-datasets | shtum, `speed` extra | 8 workers | 37.77 | 34.74-41.01 | 57.9 | 16.7-21.2 |
-| vega-datasets | gitleaks 8.30.1 | 8 threads | 2.46 | 2.31-2.54 | 3.4 | 15.0-17.4 |
-| vega-datasets | Betterleaks 1.9.0 | 8 threads | 1.42 | 1.36-1.45 | 2.1 | 15.0-17.4 |
+| scikit-learn | shtum, base install | 1 worker | 12.53 | 11.99-18.29 | 12.5 | 2.9-37.5 |
+| scikit-learn | shtum, base install | 2 workers | 6.45 | 6.36-6.90 | 12.7 | 3.5-6.0 |
+| scikit-learn | shtum, base install | 4 workers | 3.80 | 3.64-4.59 | 14.0 | 3.1-11.4 |
+| scikit-learn | shtum, base install | 8 workers | 2.32 | 2.25-2.76 | 15.0 | 3.3-14.2 |
+| scikit-learn | shtum, base install | 16 workers | 1.53 | 1.48-1.76 | 17.0 | 2.9-12.1 |
+| scikit-learn | shtum, base install | 32 workers | 1.50 | 1.42-1.61 | 28.2 | 3.2-34.0 |
+| scikit-learn | shtum, `speed` extra | 8 workers | 2.30 | 2.21-3.20 | 14.3 | 3.0-42.7 |
+| scikit-learn | gitleaks 8.30.1 | 8 threads | 0.90 | 0.89-0.91 | 3.5 | 3.4-9.1 |
+| scikit-learn | Betterleaks 1.9.0 | 8 threads | 0.34 | 0.31-0.40 | 1.8 | 3.0-7.3 |
+| vega-datasets | shtum, base install | 1 worker | 45.93 | 43.14-46.57 | 48.9 | 2.9-15.4 |
+| vega-datasets | shtum, base install | 2 workers | 21.85 | 21.73-22.94 | 51.6 | 3.1-6.0 |
+| vega-datasets | shtum, base install | 4 workers | 19.99 | 19.53-24.13 | 53.7 | 2.7-14.0 |
+| vega-datasets | shtum, base install | 8 workers | 19.55 | 19.54-22.61 | 55.0 | 3.4-14.0 |
+| vega-datasets | shtum, base install | 16 workers | 20.01 | 19.33-20.97 | 52.5 | 3.1-26.5 |
+| vega-datasets | shtum, base install | 32 workers | 19.98 | 19.31-22.07 | 58.1 | 2.8-38.4 |
+| vega-datasets | shtum, `speed` extra | 8 workers | 19.72 | 19.42-20.55 | 51.2 | 3.1-24.8 |
+| vega-datasets | gitleaks 8.30.1 | 8 threads | 1.36 | 1.32-1.45 | 2.7 | 3.3-8.8 |
+| vega-datasets | Betterleaks 1.9.0 | 8 threads | 0.79 | 0.74-0.82 | 2.1 | 3.1-6.4 |
 
 Every run, with the one-minute load average when it started and its place in the order the runs were timed:
 
 | Repository | Configuration | Round | Run | Seconds | Against median | CPU seconds | Load |
 |---|---|---|---|---|---|---|---|
-| scikit-learn | shtum, 1 worker | 1 | 1 | 14.65 | -0.4% | 14.6 | 20.2 |
-| scikit-learn | shtum, 1 worker | 2 | 35 | 14.72 | +0.0% | 14.6 | 17.5 |
-| scikit-learn | shtum, 1 worker | 3 | 51 | 14.72 | +0.0% | 14.6 | 16.6 |
-| scikit-learn | shtum, 2 workers | 1 | 3 | 9.51 | +8.6% | 16.8 | 14.8 |
-| scikit-learn | shtum, 2 workers | 2 | 19 | 8.76 | +0.0% | 16.2 | 15.0 |
-| scikit-learn | shtum, 2 workers | 3 | 53 | 8.75 | -0.1% | 16.0 | 13.3 |
-| scikit-learn | shtum, 4 workers | 1 | 5 | 9.47 | -0.2% | 18.1 | 13.8 |
-| scikit-learn | shtum, 4 workers | 2 | 21 | 9.76 | +2.8% | 18.5 | 13.8 |
-| scikit-learn | shtum, 4 workers | 3 | 37 | 9.50 | +0.0% | 18.1 | 18.6 |
-| scikit-learn | shtum, 8 workers | 1 | 7 | 9.88 | +0.0% | 18.9 | 13.0 |
-| scikit-learn | shtum, 8 workers | 2 | 23 | 9.81 | -0.7% | 18.7 | 14.7 |
-| scikit-learn | shtum, 8 workers | 3 | 39 | 10.38 | +5.1% | 20.0 | 16.9 |
-| scikit-learn | shtum, 16 workers | 1 | 9 | 10.78 | +2.1% | 20.5 | 13.1 |
-| scikit-learn | shtum, 16 workers | 2 | 25 | 10.01 | -5.2% | 19.2 | 13.7 |
-| scikit-learn | shtum, 16 workers | 3 | 41 | 10.56 | +0.0% | 20.2 | 15.6 |
-| scikit-learn | shtum, 32 workers | 1 | 11 | 10.78 | +0.0% | 20.6 | 14.1 |
-| scikit-learn | shtum, 32 workers | 2 | 27 | 10.69 | -0.8% | 20.5 | 16.8 |
-| scikit-learn | shtum, 32 workers | 3 | 43 | 10.99 | +2.0% | 21.0 | 16.3 |
-| scikit-learn | shtum speed extra, 8 workers | 1 | 13 | 10.09 | +0.5% | 19.0 | 17.0 |
-| scikit-learn | shtum speed extra, 8 workers | 2 | 29 | 9.36 | -6.7% | 17.7 | 22.3 |
-| scikit-learn | shtum speed extra, 8 workers | 3 | 45 | 10.04 | +0.0% | 19.2 | 18.5 |
-| scikit-learn | gitleaks 8.30.1, 8 threads | 1 | 15 | 2.11 | -0.7% | 3.3 | 15.0 |
-| scikit-learn | gitleaks 8.30.1, 8 threads | 2 | 31 | 2.43 | +14.3% | 3.8 | 17.8 |
-| scikit-learn | gitleaks 8.30.1, 8 threads | 3 | 47 | 2.13 | +0.0% | 3.3 | 16.6 |
-| scikit-learn | Betterleaks 1.9.0, 8 threads | 1 | 17 | 1.15 | -13.8% | 1.9 | 15.0 |
-| scikit-learn | Betterleaks 1.9.0, 8 threads | 2 | 33 | 1.34 | +0.0% | 2.4 | 17.4 |
-| scikit-learn | Betterleaks 1.9.0, 8 threads | 3 | 49 | 1.44 | +7.3% | 2.3 | 16.3 |
-| vega-datasets | shtum, 1 worker | 1 | 2 | 54.75 | -14.7% | 54.5 | 20.5 |
-| vega-datasets | shtum, 1 worker | 2 | 36 | 64.19 | +0.0% | 63.6 | 15.7 |
-| vega-datasets | shtum, 1 worker | 3 | 52 | 67.27 | +4.8% | 68.0 | 15.2 |
-| vega-datasets | shtum, 2 workers | 1 | 4 | 29.18 | +0.0% | 57.2 | 14.2 |
-| vega-datasets | shtum, 2 workers | 2 | 20 | 29.63 | +1.5% | 58.1 | 14.2 |
-| vega-datasets | shtum, 2 workers | 3 | 54 | 28.31 | -3.0% | 55.8 | 12.5 |
-| vega-datasets | shtum, 4 workers | 1 | 6 | 34.12 | +0.0% | 53.9 | 14.0 |
-| vega-datasets | shtum, 4 workers | 2 | 22 | 35.51 | +4.1% | 56.3 | 13.9 |
-| vega-datasets | shtum, 4 workers | 3 | 38 | 33.10 | -3.0% | 55.8 | 17.6 |
-| vega-datasets | shtum, 8 workers | 1 | 8 | 35.88 | +0.0% | 54.6 | 13.9 |
-| vega-datasets | shtum, 8 workers | 2 | 24 | 34.68 | -3.3% | 55.2 | 15.1 |
-| vega-datasets | shtum, 8 workers | 3 | 40 | 36.50 | +1.7% | 55.4 | 17.4 |
-| vega-datasets | shtum, 16 workers | 1 | 10 | 36.01 | +0.0% | 54.4 | 15.5 |
-| vega-datasets | shtum, 16 workers | 2 | 26 | 36.05 | +0.1% | 54.9 | 16.1 |
-| vega-datasets | shtum, 16 workers | 3 | 42 | 35.33 | -1.9% | 54.4 | 17.3 |
-| vega-datasets | shtum, 32 workers | 1 | 12 | 37.55 | +3.3% | 56.2 | 18.2 |
-| vega-datasets | shtum, 32 workers | 2 | 28 | 34.68 | -4.6% | 52.7 | 20.6 |
-| vega-datasets | shtum, 32 workers | 3 | 44 | 36.36 | +0.0% | 58.2 | 20.1 |
-| vega-datasets | shtum speed extra, 8 workers | 1 | 14 | 37.77 | +0.0% | 57.9 | 16.7 |
-| vega-datasets | shtum speed extra, 8 workers | 2 | 30 | 34.74 | -8.0% | 53.6 | 21.2 |
-| vega-datasets | shtum speed extra, 8 workers | 3 | 46 | 41.01 | +8.6% | 60.5 | 20.5 |
-| vega-datasets | gitleaks 8.30.1, 8 threads | 1 | 16 | 2.31 | -6.3% | 3.2 | 15.0 |
-| vega-datasets | gitleaks 8.30.1, 8 threads | 2 | 32 | 2.54 | +3.1% | 3.5 | 17.4 |
-| vega-datasets | gitleaks 8.30.1, 8 threads | 3 | 48 | 2.46 | +0.0% | 3.4 | 16.3 |
-| vega-datasets | Betterleaks 1.9.0, 8 threads | 1 | 18 | 1.36 | -4.1% | 2.0 | 15.0 |
-| vega-datasets | Betterleaks 1.9.0, 8 threads | 2 | 34 | 1.42 | +0.0% | 2.1 | 17.4 |
-| vega-datasets | Betterleaks 1.9.0, 8 threads | 3 | 50 | 1.45 | +2.6% | 2.2 | 16.3 |
+| scikit-learn | shtum, 1 worker | 1 | 1 | 18.29 | +46.0% | 17.4 | 37.5 |
+| scikit-learn | shtum, 1 worker | 2 | 35 | 12.53 | +0.0% | 12.5 | 5.6 |
+| scikit-learn | shtum, 1 worker | 3 | 51 | 12.21 | -2.5% | 12.2 | 2.9 |
+| scikit-learn | shtum, 1 worker | 4 | 67 | 11.99 | -4.3% | 11.9 | 3.4 |
+| scikit-learn | shtum, 1 worker | 5 | 83 | 12.94 | +3.3% | 12.9 | 7.4 |
+| scikit-learn | shtum, 2 workers | 1 | 3 | 6.44 | -0.3% | 12.7 | 5.1 |
+| scikit-learn | shtum, 2 workers | 2 | 19 | 6.45 | +0.0% | 12.7 | 3.6 |
+| scikit-learn | shtum, 2 workers | 3 | 53 | 6.79 | +5.2% | 13.4 | 3.5 |
+| scikit-learn | shtum, 2 workers | 4 | 69 | 6.36 | -1.5% | 12.5 | 3.7 |
+| scikit-learn | shtum, 2 workers | 5 | 85 | 6.90 | +7.0% | 13.6 | 6.0 |
+| scikit-learn | shtum, 4 workers | 1 | 5 | 3.65 | -3.7% | 13.4 | 3.3 |
+| scikit-learn | shtum, 4 workers | 2 | 21 | 3.64 | -4.0% | 13.5 | 3.1 |
+| scikit-learn | shtum, 4 workers | 3 | 37 | 4.59 | +20.8% | 16.9 | 9.5 |
+| scikit-learn | shtum, 4 workers | 4 | 71 | 3.80 | +0.0% | 14.0 | 3.5 |
+| scikit-learn | shtum, 4 workers | 5 | 87 | 4.20 | +10.6% | 15.6 | 11.4 |
+| scikit-learn | shtum, 8 workers | 1 | 7 | 2.32 | +0.0% | 15.0 | 3.4 |
+| scikit-learn | shtum, 8 workers | 2 | 23 | 2.25 | -3.3% | 14.8 | 3.3 |
+| scikit-learn | shtum, 8 workers | 3 | 39 | 2.62 | +12.7% | 17.2 | 13.4 |
+| scikit-learn | shtum, 8 workers | 4 | 55 | 2.26 | -2.9% | 14.5 | 4.6 |
+| scikit-learn | shtum, 8 workers | 5 | 89 | 2.76 | +18.8% | 18.6 | 14.2 |
+| scikit-learn | shtum, 16 workers | 1 | 9 | 1.53 | +0.0% | 17.0 | 4.7 |
+| scikit-learn | shtum, 16 workers | 2 | 25 | 1.56 | +1.5% | 17.2 | 3.2 |
+| scikit-learn | shtum, 16 workers | 3 | 41 | 1.76 | +14.8% | 20.2 | 12.1 |
+| scikit-learn | shtum, 16 workers | 4 | 57 | 1.50 | -2.3% | 16.1 | 3.7 |
+| scikit-learn | shtum, 16 workers | 5 | 73 | 1.48 | -3.5% | 16.2 | 2.9 |
+| scikit-learn | shtum, 32 workers | 1 | 11 | 1.42 | -5.3% | 27.9 | 3.7 |
+| scikit-learn | shtum, 32 workers | 2 | 27 | 1.50 | +0.0% | 28.2 | 3.2 |
+| scikit-learn | shtum, 32 workers | 3 | 43 | 1.61 | +7.0% | 29.3 | 34.0 |
+| scikit-learn | shtum, 32 workers | 4 | 59 | 1.53 | +1.9% | 28.6 | 4.1 |
+| scikit-learn | shtum, 32 workers | 5 | 75 | 1.46 | -2.5% | 28.2 | 4.8 |
+| scikit-learn | shtum speed extra, 8 workers | 1 | 13 | 2.31 | +0.4% | 14.3 | 4.6 |
+| scikit-learn | shtum speed extra, 8 workers | 2 | 29 | 2.27 | -1.5% | 14.1 | 3.0 |
+| scikit-learn | shtum speed extra, 8 workers | 3 | 45 | 3.20 | +38.7% | 20.3 | 42.7 |
+| scikit-learn | shtum speed extra, 8 workers | 4 | 61 | 2.21 | -4.1% | 14.1 | 3.0 |
+| scikit-learn | shtum speed extra, 8 workers | 5 | 77 | 2.30 | +0.0% | 14.5 | 4.7 |
+| scikit-learn | gitleaks 8.30.1, 8 threads | 1 | 15 | 0.91 | +0.4% | 3.5 | 4.3 |
+| scikit-learn | gitleaks 8.30.1, 8 threads | 2 | 31 | 0.91 | +0.6% | 3.6 | 4.5 |
+| scikit-learn | gitleaks 8.30.1, 8 threads | 3 | 47 | 0.89 | -1.8% | 3.5 | 9.1 |
+| scikit-learn | gitleaks 8.30.1, 8 threads | 4 | 63 | 0.89 | -1.5% | 3.5 | 3.6 |
+| scikit-learn | gitleaks 8.30.1, 8 threads | 5 | 79 | 0.90 | +0.0% | 3.5 | 3.4 |
+| scikit-learn | Betterleaks 1.9.0, 8 threads | 1 | 17 | 0.34 | +0.0% | 1.7 | 3.2 |
+| scikit-learn | Betterleaks 1.9.0, 8 threads | 2 | 33 | 0.36 | +5.6% | 1.8 | 7.3 |
+| scikit-learn | Betterleaks 1.9.0, 8 threads | 3 | 49 | 0.33 | -1.9% | 2.0 | 4.0 |
+| scikit-learn | Betterleaks 1.9.0, 8 threads | 4 | 65 | 0.40 | +20.1% | 2.4 | 3.0 |
+| scikit-learn | Betterleaks 1.9.0, 8 threads | 5 | 81 | 0.31 | -7.9% | 1.7 | 3.1 |
+| vega-datasets | shtum, 1 worker | 1 | 2 | 45.93 | +0.0% | 50.1 | 15.4 |
+| vega-datasets | shtum, 1 worker | 2 | 36 | 46.30 | +0.8% | 48.9 | 6.4 |
+| vega-datasets | shtum, 1 worker | 3 | 52 | 43.14 | -6.1% | 46.2 | 2.9 |
+| vega-datasets | shtum, 1 worker | 4 | 68 | 43.52 | -5.3% | 48.5 | 3.8 |
+| vega-datasets | shtum, 1 worker | 5 | 84 | 46.57 | +1.4% | 57.1 | 6.4 |
+| vega-datasets | shtum, 2 workers | 1 | 4 | 21.73 | -0.6% | 48.6 | 3.4 |
+| vega-datasets | shtum, 2 workers | 2 | 20 | 21.88 | +0.1% | 51.6 | 3.2 |
+| vega-datasets | shtum, 2 workers | 3 | 54 | 21.85 | +0.0% | 47.4 | 3.1 |
+| vega-datasets | shtum, 2 workers | 4 | 70 | 21.79 | -0.3% | 53.1 | 3.6 |
+| vega-datasets | shtum, 2 workers | 5 | 86 | 22.94 | +5.0% | 57.3 | 6.0 |
+| vega-datasets | shtum, 4 workers | 1 | 6 | 19.53 | -2.3% | 49.3 | 3.2 |
+| vega-datasets | shtum, 4 workers | 2 | 22 | 19.99 | +0.0% | 53.7 | 3.5 |
+| vega-datasets | shtum, 4 workers | 3 | 38 | 24.13 | +20.7% | 76.5 | 14.0 |
+| vega-datasets | shtum, 4 workers | 4 | 72 | 19.62 | -1.9% | 52.7 | 2.7 |
+| vega-datasets | shtum, 4 workers | 5 | 88 | 22.83 | +14.2% | 67.8 | 11.1 |
+| vega-datasets | shtum, 8 workers | 1 | 8 | 19.54 | -0.0% | 49.8 | 3.7 |
+| vega-datasets | shtum, 8 workers | 2 | 24 | 19.55 | +0.0% | 55.0 | 3.4 |
+| vega-datasets | shtum, 8 workers | 3 | 40 | 21.72 | +11.1% | 62.5 | 14.0 |
+| vega-datasets | shtum, 8 workers | 4 | 56 | 19.54 | -0.0% | 48.7 | 4.3 |
+| vega-datasets | shtum, 8 workers | 5 | 90 | 22.61 | +15.6% | 73.8 | 13.6 |
+| vega-datasets | shtum, 16 workers | 1 | 10 | 19.62 | -1.9% | 51.6 | 3.8 |
+| vega-datasets | shtum, 16 workers | 2 | 26 | 20.11 | +0.5% | 53.2 | 3.1 |
+| vega-datasets | shtum, 16 workers | 3 | 42 | 20.97 | +4.8% | 63.0 | 26.5 |
+| vega-datasets | shtum, 16 workers | 4 | 58 | 19.33 | -3.4% | 49.1 | 3.5 |
+| vega-datasets | shtum, 16 workers | 5 | 74 | 20.01 | +0.0% | 52.5 | 3.9 |
+| vega-datasets | shtum, 32 workers | 1 | 12 | 19.88 | -0.5% | 57.4 | 6.2 |
+| vega-datasets | shtum, 32 workers | 2 | 28 | 19.31 | -3.4% | 57.1 | 2.8 |
+| vega-datasets | shtum, 32 workers | 3 | 44 | 22.07 | +10.5% | 65.4 | 38.4 |
+| vega-datasets | shtum, 32 workers | 4 | 60 | 20.01 | +0.2% | 58.4 | 3.6 |
+| vega-datasets | shtum, 32 workers | 5 | 76 | 19.98 | +0.0% | 58.1 | 4.7 |
+| vega-datasets | shtum speed extra, 8 workers | 1 | 14 | 19.84 | +0.6% | 53.8 | 4.1 |
+| vega-datasets | shtum speed extra, 8 workers | 2 | 30 | 19.72 | +0.0% | 51.2 | 3.1 |
+| vega-datasets | shtum speed extra, 8 workers | 3 | 46 | 19.62 | -0.5% | 47.9 | 24.8 |
+| vega-datasets | shtum speed extra, 8 workers | 4 | 62 | 20.55 | +4.2% | 52.0 | 4.4 |
+| vega-datasets | shtum speed extra, 8 workers | 5 | 78 | 19.42 | -1.5% | 50.8 | 4.4 |
+| vega-datasets | gitleaks 8.30.1, 8 threads | 1 | 16 | 1.34 | -1.6% | 2.7 | 3.7 |
+| vega-datasets | gitleaks 8.30.1, 8 threads | 2 | 32 | 1.45 | +6.9% | 2.9 | 8.8 |
+| vega-datasets | gitleaks 8.30.1, 8 threads | 3 | 48 | 1.39 | +2.3% | 2.8 | 4.8 |
+| vega-datasets | gitleaks 8.30.1, 8 threads | 4 | 64 | 1.32 | -3.1% | 2.7 | 3.9 |
+| vega-datasets | gitleaks 8.30.1, 8 threads | 5 | 80 | 1.36 | +0.0% | 2.7 | 3.3 |
+| vega-datasets | Betterleaks 1.9.0, 8 threads | 1 | 18 | 0.74 | -6.4% | 1.9 | 3.1 |
+| vega-datasets | Betterleaks 1.9.0, 8 threads | 2 | 34 | 0.81 | +2.3% | 2.1 | 6.4 |
+| vega-datasets | Betterleaks 1.9.0, 8 threads | 3 | 50 | 0.79 | -0.1% | 2.4 | 3.5 |
+| vega-datasets | Betterleaks 1.9.0, 8 threads | 4 | 66 | 0.82 | +4.1% | 2.2 | 3.7 |
+| vega-datasets | Betterleaks 1.9.0, 8 threads | 5 | 82 | 0.79 | +0.0% | 2.1 | 3.6 |
 
 </details>
 <!-- /generated:runs -->
@@ -163,59 +199,83 @@ The median and range at each worker count on each repository:
 
 | Repository | Workers | Seconds | Range | Ideal seconds | Speedup | Ideal speedup | CPU seconds |
 |---|---|---|---|---|---|---|---|
-| scikit-learn | 1 | 14.72 | 14.65-14.72 | 14.72 | 1.00 | 1 | 14.6 |
-| scikit-learn | 2 | 8.76 | 8.75-9.51 | 7.36 | 1.68 | 2 | 16.2 |
-| scikit-learn | 4 | 9.50 | 9.47-9.76 | 3.68 | 1.55 | 4 | 18.1 |
-| scikit-learn | 8 | 9.88 | 9.81-10.38 | 1.84 | 1.49 | 8 | 18.9 |
-| scikit-learn | 16 | 10.56 | 10.01-10.78 | 0.92 | 1.39 | 16 | 20.2 |
-| scikit-learn | 32 | 10.78 | 10.69-10.99 | 0.46 | 1.37 | 32 | 20.6 |
-| vega-datasets | 1 | 64.19 | 54.75-67.27 | 64.19 | 1.00 | 1 | 63.6 |
-| vega-datasets | 2 | 29.18 | 28.31-29.63 | 32.09 | 2.20 | 2 | 57.2 |
-| vega-datasets | 4 | 34.12 | 33.10-35.51 | 16.05 | 1.88 | 4 | 55.8 |
-| vega-datasets | 8 | 35.88 | 34.68-36.50 | 8.02 | 1.79 | 8 | 55.2 |
-| vega-datasets | 16 | 36.01 | 35.33-36.05 | 4.01 | 1.78 | 16 | 54.4 |
-| vega-datasets | 32 | 36.36 | 34.68-37.55 | 2.01 | 1.77 | 32 | 56.2 |
+| scikit-learn | 1 | 12.53 | 11.99-18.29 | 12.53 | 1.00 | 1 | 12.5 |
+| scikit-learn | 2 | 6.45 | 6.36-6.90 | 6.27 | 1.94 | 2 | 12.7 |
+| scikit-learn | 4 | 3.80 | 3.64-4.59 | 3.13 | 3.30 | 4 | 14.0 |
+| scikit-learn | 8 | 2.32 | 2.25-2.76 | 1.57 | 5.39 | 8 | 15.0 |
+| scikit-learn | 16 | 1.53 | 1.48-1.76 | 0.78 | 8.17 | 16 | 17.0 |
+| scikit-learn | 32 | 1.50 | 1.42-1.61 | 0.39 | 8.35 | 32 | 28.2 |
+| vega-datasets | 1 | 45.93 | 43.14-46.57 | 45.93 | 1.00 | 1 | 48.9 |
+| vega-datasets | 2 | 21.85 | 21.73-22.94 | 22.97 | 2.10 | 2 | 51.6 |
+| vega-datasets | 4 | 19.99 | 19.53-24.13 | 11.48 | 2.30 | 4 | 53.7 |
+| vega-datasets | 8 | 19.55 | 19.54-22.61 | 5.74 | 2.35 | 8 | 55.0 |
+| vega-datasets | 16 | 20.01 | 19.33-20.97 | 2.87 | 2.30 | 16 | 52.5 |
+| vega-datasets | 32 | 19.98 | 19.31-22.07 | 1.44 | 2.30 | 32 | 58.1 |
 
 Every run, its speedup the median one-worker time over the run's own time:
 
 | Repository | Workers | Round | Seconds | Speedup | CPU seconds |
 |---|---|---|---|---|---|
-| scikit-learn | 1 | 1 | 14.65 | 1.00 | 14.6 |
-| scikit-learn | 1 | 2 | 14.72 | 1.00 | 14.6 |
-| scikit-learn | 1 | 3 | 14.72 | 1.00 | 14.6 |
-| scikit-learn | 2 | 1 | 9.51 | 1.55 | 16.8 |
-| scikit-learn | 2 | 2 | 8.76 | 1.68 | 16.2 |
-| scikit-learn | 2 | 3 | 8.75 | 1.68 | 16.0 |
-| scikit-learn | 4 | 1 | 9.47 | 1.55 | 18.1 |
-| scikit-learn | 4 | 2 | 9.76 | 1.51 | 18.5 |
-| scikit-learn | 4 | 3 | 9.50 | 1.55 | 18.1 |
-| scikit-learn | 8 | 1 | 9.88 | 1.49 | 18.9 |
-| scikit-learn | 8 | 2 | 9.81 | 1.50 | 18.7 |
-| scikit-learn | 8 | 3 | 10.38 | 1.42 | 20.0 |
-| scikit-learn | 16 | 1 | 10.78 | 1.36 | 20.5 |
-| scikit-learn | 16 | 2 | 10.01 | 1.47 | 19.2 |
-| scikit-learn | 16 | 3 | 10.56 | 1.39 | 20.2 |
-| scikit-learn | 32 | 1 | 10.78 | 1.37 | 20.6 |
-| scikit-learn | 32 | 2 | 10.69 | 1.38 | 20.5 |
-| scikit-learn | 32 | 3 | 10.99 | 1.34 | 21.0 |
-| vega-datasets | 1 | 1 | 54.75 | 1.17 | 54.5 |
-| vega-datasets | 1 | 2 | 64.19 | 1.00 | 63.6 |
-| vega-datasets | 1 | 3 | 67.27 | 0.95 | 68.0 |
-| vega-datasets | 2 | 1 | 29.18 | 2.20 | 57.2 |
-| vega-datasets | 2 | 2 | 29.63 | 2.17 | 58.1 |
-| vega-datasets | 2 | 3 | 28.31 | 2.27 | 55.8 |
-| vega-datasets | 4 | 1 | 34.12 | 1.88 | 53.9 |
-| vega-datasets | 4 | 2 | 35.51 | 1.81 | 56.3 |
-| vega-datasets | 4 | 3 | 33.10 | 1.94 | 55.8 |
-| vega-datasets | 8 | 1 | 35.88 | 1.79 | 54.6 |
-| vega-datasets | 8 | 2 | 34.68 | 1.85 | 55.2 |
-| vega-datasets | 8 | 3 | 36.50 | 1.76 | 55.4 |
-| vega-datasets | 16 | 1 | 36.01 | 1.78 | 54.4 |
-| vega-datasets | 16 | 2 | 36.05 | 1.78 | 54.9 |
-| vega-datasets | 16 | 3 | 35.33 | 1.82 | 54.4 |
-| vega-datasets | 32 | 1 | 37.55 | 1.71 | 56.2 |
-| vega-datasets | 32 | 2 | 34.68 | 1.85 | 52.7 |
-| vega-datasets | 32 | 3 | 36.36 | 1.77 | 58.2 |
+| scikit-learn | 1 | 1 | 18.29 | 0.69 | 17.4 |
+| scikit-learn | 1 | 2 | 12.53 | 1.00 | 12.5 |
+| scikit-learn | 1 | 3 | 12.21 | 1.03 | 12.2 |
+| scikit-learn | 1 | 4 | 11.99 | 1.05 | 11.9 |
+| scikit-learn | 1 | 5 | 12.94 | 0.97 | 12.9 |
+| scikit-learn | 2 | 1 | 6.44 | 1.95 | 12.7 |
+| scikit-learn | 2 | 2 | 6.45 | 1.94 | 12.7 |
+| scikit-learn | 2 | 3 | 6.79 | 1.85 | 13.4 |
+| scikit-learn | 2 | 4 | 6.36 | 1.97 | 12.5 |
+| scikit-learn | 2 | 5 | 6.90 | 1.82 | 13.6 |
+| scikit-learn | 4 | 1 | 3.65 | 3.43 | 13.4 |
+| scikit-learn | 4 | 2 | 3.64 | 3.44 | 13.5 |
+| scikit-learn | 4 | 3 | 4.59 | 2.73 | 16.9 |
+| scikit-learn | 4 | 4 | 3.80 | 3.30 | 14.0 |
+| scikit-learn | 4 | 5 | 4.20 | 2.98 | 15.6 |
+| scikit-learn | 8 | 1 | 2.32 | 5.39 | 15.0 |
+| scikit-learn | 8 | 2 | 2.25 | 5.57 | 14.8 |
+| scikit-learn | 8 | 3 | 2.62 | 4.78 | 17.2 |
+| scikit-learn | 8 | 4 | 2.26 | 5.55 | 14.5 |
+| scikit-learn | 8 | 5 | 2.76 | 4.54 | 18.6 |
+| scikit-learn | 16 | 1 | 1.53 | 8.17 | 17.0 |
+| scikit-learn | 16 | 2 | 1.56 | 8.05 | 17.2 |
+| scikit-learn | 16 | 3 | 1.76 | 7.12 | 20.2 |
+| scikit-learn | 16 | 4 | 1.50 | 8.36 | 16.1 |
+| scikit-learn | 16 | 5 | 1.48 | 8.47 | 16.2 |
+| scikit-learn | 32 | 1 | 1.42 | 8.81 | 27.9 |
+| scikit-learn | 32 | 2 | 1.50 | 8.35 | 28.2 |
+| scikit-learn | 32 | 3 | 1.61 | 7.80 | 29.3 |
+| scikit-learn | 32 | 4 | 1.53 | 8.19 | 28.6 |
+| scikit-learn | 32 | 5 | 1.46 | 8.56 | 28.2 |
+| vega-datasets | 1 | 1 | 45.93 | 1.00 | 50.1 |
+| vega-datasets | 1 | 2 | 46.30 | 0.99 | 48.9 |
+| vega-datasets | 1 | 3 | 43.14 | 1.06 | 46.2 |
+| vega-datasets | 1 | 4 | 43.52 | 1.06 | 48.5 |
+| vega-datasets | 1 | 5 | 46.57 | 0.99 | 57.1 |
+| vega-datasets | 2 | 1 | 21.73 | 2.11 | 48.6 |
+| vega-datasets | 2 | 2 | 21.88 | 2.10 | 51.6 |
+| vega-datasets | 2 | 3 | 21.85 | 2.10 | 47.4 |
+| vega-datasets | 2 | 4 | 21.79 | 2.11 | 53.1 |
+| vega-datasets | 2 | 5 | 22.94 | 2.00 | 57.3 |
+| vega-datasets | 4 | 1 | 19.53 | 2.35 | 49.3 |
+| vega-datasets | 4 | 2 | 19.99 | 2.30 | 53.7 |
+| vega-datasets | 4 | 3 | 24.13 | 1.90 | 76.5 |
+| vega-datasets | 4 | 4 | 19.62 | 2.34 | 52.7 |
+| vega-datasets | 4 | 5 | 22.83 | 2.01 | 67.8 |
+| vega-datasets | 8 | 1 | 19.54 | 2.35 | 49.8 |
+| vega-datasets | 8 | 2 | 19.55 | 2.35 | 55.0 |
+| vega-datasets | 8 | 3 | 21.72 | 2.11 | 62.5 |
+| vega-datasets | 8 | 4 | 19.54 | 2.35 | 48.7 |
+| vega-datasets | 8 | 5 | 22.61 | 2.03 | 73.8 |
+| vega-datasets | 16 | 1 | 19.62 | 2.34 | 51.6 |
+| vega-datasets | 16 | 2 | 20.11 | 2.28 | 53.2 |
+| vega-datasets | 16 | 3 | 20.97 | 2.19 | 63.0 |
+| vega-datasets | 16 | 4 | 19.33 | 2.38 | 49.1 |
+| vega-datasets | 16 | 5 | 20.01 | 2.30 | 52.5 |
+| vega-datasets | 32 | 1 | 19.88 | 2.31 | 57.4 |
+| vega-datasets | 32 | 2 | 19.31 | 2.38 | 57.1 |
+| vega-datasets | 32 | 3 | 22.07 | 2.08 | 65.4 |
+| vega-datasets | 32 | 4 | 20.01 | 2.29 | 58.4 |
+| vega-datasets | 32 | 5 | 19.98 | 2.30 | 58.1 |
 
 </details>
 <!-- /generated:scaling -->

@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import os
 import tomllib
-from importlib import resources
 from pathlib import Path
+
+from ... import _data
 
 
 __all__ = ["COMMAND", "FILES", "LABELS", "MODEL", "default_directory"]
 
-_SPEC = tomllib.loads(
-    resources.files("shtum.extras").joinpath("ner.toml").read_text(encoding="utf-8"),
-)
+_SPEC = tomllib.loads(_data.read_text("extras/ner.toml"))
 MODEL = _SPEC["model"]
 LABELS: dict[str, str] = _SPEC["labels"]
 FILES: list[dict[str, object]] = _SPEC["files"]

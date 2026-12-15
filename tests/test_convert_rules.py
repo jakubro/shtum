@@ -290,6 +290,35 @@ class TestOutput:
             False,
         ]
 
+    def test_an_allowlisted_example_key_is_written_so_no_rule_matches_it_and_still_stops_it(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        example = "qk_" + "abcdefghij" * 2 + "wxyz"
+        corpus = convert(
+            spec("quokka-api-key", filter=f"matchesAny({SECRET}, [`{example}`, `^qk_0+$`])"),
+        )
+        source = {
+            "name": "Testleaks",
+            "version": "v0",
+            "commit": "0",
+            "url": "",
+            "license": "MIT",
+            "rules_sha256": "0",
+        }
+        rules = tmp_path / "rules.toml"
+        rules.write_text(CONVERTER.render_rules(corpus, source, "f" * 64), encoding="utf-8")
+        written = tomllib.loads(rules.read_text(encoding="utf-8"))
+        taxonomy = Taxonomy().extend("quokka_api_key", ["api_key"])
+        detector = Rules(rules, taxonomy=taxonomy)
+
+        assert example not in rules.read_text(encoding="utf-8")
+        assert "^qk_0+$" in written["rules"][0]["stop_patterns"]
+        assert [bool(findings) for findings in detector.detect([example, "qk_" + "z" * 24])] == [
+            False,
+            True,
+        ]
+
 
 class TestUpdate:
     def test_a_version_bump_moves_the_rules_the_version_and_the_licence_together(

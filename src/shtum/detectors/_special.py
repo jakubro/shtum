@@ -6,8 +6,8 @@ import ipaddress
 import tomllib
 from dataclasses import dataclass, replace
 from functools import cache
-from importlib import resources
 
+from .. import _data
 from ..taxonomy import Taxonomy
 from ..types import Finding
 
@@ -86,12 +86,8 @@ def _address(value: str, lists: _Lists) -> str | None:
 
 @cache
 def _lists() -> _Lists:
-    special = tomllib.loads(
-        resources.files("shtum.detectors").joinpath("special_use.toml").read_text(encoding="utf-8"),
-    )
-    examples = tomllib.loads(
-        resources.files("shtum.detectors").joinpath("examples.toml").read_text(encoding="utf-8"),
-    )
+    special = tomllib.loads(_data.read_text("detectors/special_use.toml"))
+    examples = tomllib.loads(_data.read_text("detectors/examples.toml"))
 
     return _Lists(
         domains=frozenset(special["email"]["domains"]),

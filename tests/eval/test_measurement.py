@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -233,6 +234,7 @@ def test_every_repository_module_and_package_a_measurement_imports_is_part_of_th
     out = subprocess.run(
         [sys.executable, "-c", script],
         cwd=REPO_ROOT,
+        env={k: v for k, v in os.environ.items() if not k.startswith("COVERAGE_PROCESS_")},
         capture_output=True,
         text=True,
         check=True,

@@ -7,7 +7,7 @@ commit = "81aff7a638638aae3a659845d089043e1d8fe9ac"
 url = "https://github.com/betterleaks/betterleaks"
 license = "MIT"
 sha256 = "a8f553eb634ac3c5c1ca3f0dc95e2b8abdea7d14b622604c5af07f30ce7926ef"
-converted_by = "33457820f37cb67ad565f8043a5d71ee6b8a008aa2decf2e82c28fa894f40752"
+converted_by = "d56fd17ea7f12e5f52acd249ebaabc5bd1bad316d9f9fbebe4094ef0eaca0210"
 
 [filter]
 stop_patterns = ["(?i)^true|false|null$", "^(?i:a+|b+|c+|d+|e+|f+|g+|h+|i+|j+|k+|l+|m+|n+|o+|p+|q+|r+|s+|t+|u+|v+|w+|x+|y+|z+|\\*+|\\.+)$", "^\\$(?:\\d+|{\\d+})$", "^\\$(?:[A-Z_]+|[a-z_]+)$", "^\\${(?:[A-Z_]+|[a-z_]+)}$", "^\\{\\{[ \\t]*[\\w ().|]+[ \\t]*}}$", "^\\$\\{\\{[ \\t]*(?:(?:env|github|secrets|vars)(?:\\.[A-Za-z]\\w+)+[\\w \"'&./=|]*)[ \\t]*}}$", "^%(?:[A-Z_]+|[a-z_]+)%$", "^%[+\\-# 0]?[bcdeEfFgGoOpqstTUvxX]$", "^\\{\\d{0,2}}$", "^@(?:[A-Z_]+|[a-z_]+)@$", "^/Users/(?i)[a-z0-9]+/[\\w .-/]+$", "^/(?:bin|etc|home|opt|tmp|usr|var)/[\\w ./-]+$"]
@@ -1260,7 +1260,7 @@ keywords = ["aiza"]
 score = 0.9
 min_entropy = 4.0
 min_entropy_exclusive = true
-stop_patterns = ["AIzaSyabcdefghijklmnopqrstuvwxyz1234567", "AIzaSyAnLA7NfeLquW1tJFpx_eQCxoX-oo6YyIs", "AIzaSyCkEhVjf3pduRDt6d1yKOMitrUEke8agEM", "AIzaSyDMAScliyLx7F0NPDEJi1QmyCgHIAODrlU", "AIzaSyD3asb-2pEZVqMkmL6M9N6nHZRR_znhrh0", "AIzayDNSXIbFmlXbIE6mCzDLQAqITYefhixbX4A", "AIzaSyAdOS2zB6NCsk1pCdZ4-P6GBdi_UUPwX7c", "AIzaSyASWm6HmTMdYWpgMnjRBjxcQ9CKctWmLd4", "AIzaSyANUvH9H9BsUccjsu2pCmEkOPjjaXeDQgY", "AIzaSyA5_iVawFQ8ABuTZNUdcwERLJv_a_p4wtM", "AIzaSyA4UrcGxgwQFTfaI3no3t7Lt1sjmdnP5sQ", "AIzaSyDSb51JiIcB6OJpwwMicseKRhhrOq1cS7g", "AIzaSyBF2RrAIm4a0mO64EShQfqfd2AFnzAvvuU", "AIzaSyBcE-OOIbhjyR83gm4r2MFCu4MJmprNXsw", "AIzaSyB8qGxt4ec15vitgn44duC5ucxaOi4FmqE", "AIzaSyA8vmApnrHNFE0bApF4hoZ11srVL_n0nvY"]
+stop_patterns = ["\\x41IzaSyabcdefghijklmnopqrstuvwxyz1234567", "\\x41IzaSyAnLA7NfeLquW1tJFpx_eQCxoX-oo6YyIs", "\\x41IzaSyCkEhVjf3pduRDt6d1yKOMitrUEke8agEM", "\\x41IzaSyDMAScliyLx7F0NPDEJi1QmyCgHIAODrlU", "\\x41IzaSyD3asb-2pEZVqMkmL6M9N6nHZRR_znhrh0", "\\x41IzayDNSXIbFmlXbIE6mCzDLQAqITYefhixbX4A", "\\x41IzaSyAdOS2zB6NCsk1pCdZ4-P6GBdi_UUPwX7c", "\\x41IzaSyASWm6HmTMdYWpgMnjRBjxcQ9CKctWmLd4", "\\x41IzaSyANUvH9H9BsUccjsu2pCmEkOPjjaXeDQgY", "\\x41IzaSyA5_iVawFQ8ABuTZNUdcwERLJv_a_p4wtM", "\\x41IzaSyA4UrcGxgwQFTfaI3no3t7Lt1sjmdnP5sQ", "\\x41IzaSyDSb51JiIcB6OJpwwMicseKRhhrOq1cS7g", "\\x41IzaSyBF2RrAIm4a0mO64EShQfqfd2AFnzAvvuU", "\\x41IzaSyBcE-OOIbhjyR83gm4r2MFCu4MJmprNXsw", "\\x41IzaSyB8qGxt4ec15vitgn44duC5ucxaOi4FmqE", "\\x41IzaSyA8vmApnrHNFE0bApF4hoZ11srVL_n0nvY"]
 
 [[rules]]
 id = "gcp-application-default-credentials"

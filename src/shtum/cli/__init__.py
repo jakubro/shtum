@@ -12,10 +12,11 @@ from typing import Any
 import rich_click as click
 from click.exceptions import Exit
 
-from ._allow import ALLOW_FILE, accepted, allow_entries
+from ._allow import ALLOW_FILE, accepted, allow_entries, locate, rebase
 from ._exit import CLEAN, FAILED, FOUND
 from ._files import find_files, find_targets, why_unread
 from ._masking import redacted, refused
+from ._memory import available_memory
 from ._paths import shown
 from ._progress import progress
 from ._report import report, write
@@ -94,7 +95,7 @@ def group(ctx: click.Context, debug: bool) -> None:
     **Terms:**
 
     - **config**: a `.shtum.toml` choosing the detectors, languages, entities, threshold and allow
-      file a scan uses; `shtum scan` finds the nearest one above the working folder, and reads it
+      file a scan uses; `shtum scan` finds the nearest one above the paths it scans, and reads it
       only once `shtum trust` has recorded it.
     - **entity**: the kind of data an item holds, as `email_address` or `github_pat`.
     - **score**: how sure shtum is, from 0 to 1.
@@ -152,8 +153,10 @@ def group(ctx: click.Context, debug: bool) -> None:
     type=click.Path(path_type=Path),
     help=(
         f"A file of lines of `glob` or `glob:field` to accept; `#` starts a comment only as a "
-        f"line's first non-blank character. Default: the config's `allow`, else `{ALLOW_FILE}` "
-        "beside the config, or in the working folder without one, when present."
+        f"line's first non-blank character. Globs match paths relative to the working folder. "
+        f"Default: the config's `allow`, else `{ALLOW_FILE}` beside the config, or without one the "
+        "nearest above the paths scanned, or in the working folder with `--no-config`, when "
+        "present; its globs then match paths relative to its folder."
     ),
 )
 @click.option(
@@ -168,7 +171,7 @@ def group(ctx: click.Context, debug: bool) -> None:
     "--workers",
     type=click.IntRange(min=1),
     default=None,
-    show_default="the CPUs usable, a quarter of them with the config's ner",
+    show_default="the CPUs usable; with the config's ner, a quarter of them or what memory holds",
     metavar="N",
     help=(
         "Files read at once, in as many processes. 1 reads them in this process; the report is "
@@ -218,11 +221,17 @@ def scan_command(
     vendor publishes for testing is reported, never counted.
 
     The built-in detectors run in English unless a config adds more: the nearest `.shtum.toml`
-    in the working folder or above it, read only while `shtum trust` has recorded its path and
-    bytes - otherwise the scan refuses before reading any file. `--config FILE` reads exactly that
-    file with no record needed, and `--no-config` reads none. An invalid config is refused with
-    every problem in one pass, each naming the file and the key, those found by building its
-    detectors included.
+    above the paths named - a folder from itself, a file from its folder, wherever the scan is
+    started - read only while `shtum trust` has recorded its path and bytes, otherwise the scan
+    refuses before reading any file. Paths reaching different configs, or some a config and some
+    none, are refused the same way: pass `--config FILE`, `--no-config`, or run once per config.
+    `--config FILE` reads exactly that file with no record needed, and `--no-config` reads none.
+    An invalid config is refused with every problem in one pass, each naming the file and the key,
+    those found by building its detectors included.
+
+    The allow file's globs match paths relative to the config's folder, or without a config to
+    the folder of the `.shtum-allow` found the same way, and paths reaching different ones are
+    refused; a file `--allow` names matches relative to the working folder.
 
     Nothing is printed until every file is scanned. Then the report goes to stdout and each
     warning and problem to stderr, masked so that an error never prints a value. On a terminal
@@ -240,8 +249,9 @@ def scan_command(
     - `2`: a path named does not exist, a file cannot be read, or a path named gives no file
       to scan - a folder holding none, one that cannot be looked into, or files that are all
       binary. It wins over `1`, and each such path is named on stderr with why. Before any file
-      is read: a discovered config that is not trusted or changed since it was trusted, or a
-      config that cannot be read, is invalid, or names a missing extra or model
+      is read: paths reaching different configs or allow files, a config found that is not
+      trusted or changed since it was trusted, or a config that cannot be read, is invalid, or
+      names a missing extra or model
 
     **Examples:**
 
@@ -257,42 +267,39 @@ def scan_command(
 
     problems: list[str] = []
     notes: list[str] = []
+    targets = find_targets(paths, problems)
 
     try:
-        setup = prepare(config_file, no_config)
+        setup = prepare(config_file, no_config, targets)
+        where = locate(allow, setup.config, no_config, targets)
     except (OSError, ValueError, ImportError) as error:
         write(sys.stderr, refused(ctx.meta["scanner"], error))
         ctx.exit(FAILED)
 
     config = setup.config
-    beside = None if config is None else config.source.parent
 
     if threshold is None:
         threshold = config.threshold if config and config.threshold is not None else _THRESHOLD
 
-    if allow is None and config is not None:
-        allow = config.allow
-
     try:
-        allowed = allow_entries(allow, beside)
+        allowed = allow_entries(where.file)
     except (OSError, ValueError) as error:
         write(sys.stderr, f"shtum: cannot read the allow file: {error}\n")
         ctx.exit(FAILED)
 
-    workers = workers or default_workers(config, _usable_cpus())
+    workers = workers or default_workers(config, _usable_cpus(), available_memory())
     scanner, counter, added = setup.built
     ctx.meta["scanner"] = scanner
     asked = unanswered = 0
     items = []
     scanned = skipped = 0
-    targets = find_targets(paths, problems)
     read: set[int] = set()
     failed: set[int] = set()
     files = find_files(targets, notes)
 
     try:
         with progress(len(files), quiet) as advance:
-            for (_, origins), outcome in zip(
+            for (file, origins), outcome in zip(
                 files,
                 outcomes(
                     scanner,
@@ -312,7 +319,8 @@ def scan_command(
                 else:
                     scanned += 1
                     read |= origins
-                    items += [accepted(item, allowed) for item in outcome.items]
+                    rebased = rebase(file, where.base)
+                    items += [accepted(item, allowed, rebased) for item in outcome.items]
 
                 asked += outcome.asked
                 unanswered += outcome.unanswered

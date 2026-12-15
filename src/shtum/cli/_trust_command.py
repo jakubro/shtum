@@ -11,7 +11,8 @@ from ._exit import FAILED
 from ._masking import redacted
 from ._paths import nearby
 from ._report import write
-from ._trust import discover, fingerprint, revoke, trust
+from ._search import nearest
+from ._trust import fingerprint, revoke, trust
 from ..scanner import Scanner
 from ..scanner._config import CONFIG_FILE, Config, parse
 
@@ -32,15 +33,15 @@ _UNCHECKED = (
     "revoking",
     is_flag=True,
     default=False,
-    help="Remove the trust record of the config, so a run that discovers it refuses again.",
+    help="Remove the trust record of the config, so a run that finds it refuses again.",
 )
 @click.pass_context
 def trust_command(ctx: click.Context, file: Path | None, revoking: bool) -> None:
     """Trust a config, so `shtum scan` reads it where it finds it.
 
-    A `.shtum.toml` that `shtum scan` discovers in the working folder or above it names detectors by
-    import path, and importing one runs its code. `shtum scan` reads a discovered config only while
-    its path and the SHA-256 of its bytes are the ones recorded here, and otherwise refuses.
+    A `.shtum.toml` that `shtum scan` finds above the files it scans names detectors by import path,
+    and importing one runs its code. `shtum scan` reads a config it finds only while its path and
+    the SHA-256 of its bytes are the ones recorded here, and otherwise refuses.
     `shtum trust` checks the config, records both under `$XDG_STATE_HOME/shtum`
     (`~/.local/state/shtum` when that is unset) and prints what the config runs. Nothing is recorded
     for an invalid config. Trust checks what the file states - keys, types, language codes, pack
@@ -52,7 +53,7 @@ def trust_command(ctx: click.Context, file: Path | None, revoking: bool) -> None
 
     **Arguments:**
 
-    - `FILE`: a `.shtum.toml` to trust; default: the nearest one, as `shtum scan` finds it
+    - `FILE`: a `.shtum.toml` to trust; default: the nearest one in the working folder or above it
 
     **Exit codes:**
 
@@ -67,7 +68,7 @@ def trust_command(ctx: click.Context, file: Path | None, revoking: bool) -> None
     - `shtum trust --revoke`: remove the nearest config's trust
     """
 
-    path = file if file is not None else discover()
+    path = file if file is not None else nearest(CONFIG_FILE, Path.cwd())
 
     try:
         if path is None:

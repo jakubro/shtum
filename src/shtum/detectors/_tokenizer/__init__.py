@@ -6,8 +6,9 @@ import gzip
 import re
 from collections.abc import Mapping
 from functools import cache, lru_cache
-from importlib import resources
 from typing import Any
+
+from ... import _data
 
 
 __all__ = ["token_count", "token_ratio"]
@@ -92,7 +93,7 @@ def _merged(piece: bytes, ranks: Mapping[bytes, int]) -> int:
 
 @cache
 def _ranks() -> Mapping[bytes, int]:
-    data = gzip.decompress(resources.files(__name__).joinpath("cl100k_base.bin.gz").read_bytes())
+    data = gzip.decompress(_data.read_bytes("detectors/_tokenizer/cl100k_base.bin.gz"))
     ranks: dict[bytes, int] = {}
     offset = 0
 

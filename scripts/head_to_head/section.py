@@ -1,13 +1,9 @@
-"""The head-to-head section of `docs/ACCURACY.md`: its recorded figures, stamp, check and text."""
+"""The head-to-head section of `docs/ACCURACY.md`: its stamp, check and text, drawn from its recorded figures."""
 
 from __future__ import annotations
 
-import hashlib
-import json
 import re
 from collections.abc import Mapping, Sequence
-from datetime import UTC, datetime
-from pathlib import Path
 from typing import Any
 
 from scripts.accuracy_report.document import HEAD_TO_HEAD, kept_section, with_kept_section
@@ -15,32 +11,17 @@ from scripts.accuracy_report.precision import ratio
 from scripts.docs_pages import compare_charts
 from scripts.docs_pages.compare_charts import p_value
 from scripts.docs_pages.folded import CHART_FOLDER, fold
-from .pins import PINS
+from . import stamped
 from .recorded import HEAD_TO_HEAD as RECORDED
 from .recorded import load
 from .rows import COMPARED, FIELD_SETS, Rows
+from .stamped import ROOT
 
 
 def _file(name: str) -> str:
     return f"head-to-head-{name.replace(':', '-')}"
 
 
-HERE = Path(__file__).resolve().parent
-EXTRAS = Path(__file__).resolve().parents[2] / "src" / "shtum" / "extras"
-NER_EXTRA = (*sorted((EXTRAS / "ner").glob("*.py")), EXTRAS / "ner.toml")
-ROOT = Path(__file__).resolve().parents[2]
-COMPUTING = (
-    *(
-        HERE / f"{name}.py"
-        for name in ("rows", "tools", "paired", "bootstrap", "sentences", "piimb_figures")
-    ),
-    *(
-        ROOT / "tests" / "eval" / f"{name}.py"
-        for name in ("_harness", "_masking", "_bench", "_synthetic")
-    ),
-    ROOT / "src" / "shtum" / "eval" / "scoring.py",
-)
-BASELINE = ROOT / "tests" / "eval" / "baseline.json"
 TARGET = ROOT / "docs" / "ACCURACY.md"
 REGION = "head-to-head"
 CHARTS = tuple(f"{CHART_FOLDER}/{_file(name)}.svg" for name in COMPARED)
@@ -58,22 +39,13 @@ PAIRED_PROSE = (
 
 
 def stamp() -> str:
-    """The sha256 of the shtum counts the section compares, the NER extra, the code measuring and the tools' pins."""
+    """The sha256 of the shtum counts the section compares and of every file the comparison imports or reads."""
 
-    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
-    digest = hashlib.sha256(
-        json.dumps({name: baseline[name] for name in COMPARED}, sort_keys=True).encode(),
-    )
-    digest.update(PINS.read_bytes())
-
-    for path in (*NER_EXTRA, *COMPUTING):
-        digest.update(path.read_bytes())
-
-    return digest.hexdigest()
+    return stamped.stamp(COMPARED)
 
 
 def check() -> int:
-    """0 when the section was measured against the committed counts, NER extra, measuring code and pins, else 1."""
+    """0 when the section was measured against the committed counts and the files the comparison runs, else 1."""
 
     text = TARGET.read_text(encoding="utf-8")
     recorded = re.search(r"<!-- head-to-head: ([0-9a-f]{64}) -->", text)
@@ -85,31 +57,13 @@ def check() -> int:
 
     if recorded.group(1) != stamp():
         print(
-            f"{TARGET.name}'s head-to-head section was measured against other shtum counts, another "
-            "NER extra, other measuring code or other pinned tools; run `python scripts/compare.py run` again",
+            f"{TARGET.name}'s head-to-head section was measured against other shtum counts or other "
+            "files the comparison runs; run `python scripts/compare.py run` again",
         )
 
         return 1
 
     return 0
-
-
-def record(
-    tables: Mapping[str, Rows],
-    pins: Mapping[str, str],
-    paired: Sequence[Mapping[str, Any]],
-) -> dict[str, Any]:
-    """Return what the section is written from: the date, the tools' pins, each dataset's rows and its paired tests."""
-
-    return {
-        "measured_on": datetime.now(UTC).date().isoformat(),
-        "pins": dict(pins),
-        "tables": {
-            name: [{"scanner": label, "counts": dict(counts)} for label, counts in rows]
-            for name, rows in tables.items()
-        },
-        "paired": [dict(test) for test in paired],
-    }
 
 
 def section(data: Mapping[str, Any]) -> list[str]:

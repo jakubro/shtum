@@ -18,9 +18,9 @@ What shtum does, and what it never does:
 
 - **It reads a field the way a person reads a column.** A verdict weighs the field's name, its siblings' names, its values and its type, lists every piece of evidence it used with what each contributed, and scores the result with the precision measured for evidence like it — `first_name` beside `email` and `phone` is a person's name even when no value is a pattern.
 - **It finds what a standard can prove.** Email addresses, phone numbers, payment cards, IBANs, IP and MAC addresses, national identity and tax numbers, private keys, JWTs, password hashes and the provider keys and tokens of a rule corpus, in one string, in each of many values or in files on disk — and names a value a standard reserves for testing as that, instead of dropping it or counting it.
-- **It reports and never decides, and it never holds a value.** A finding is a span, a verdict holds no value and `shtum scan` prints none, so its log is safe to keep. No detector sends a value off the machine.
+- **It reports and never decides, and it never holds a value.** A finding is a span, a verdict holds no value and `shtum scan` prints none, so its log is safe to keep. No value leaves the machine: the base install never touches the network, the one command that does fetches the NER model's files, and a local model adjudicator accepts only a loopback address.
 
-> On 105 hand-labelled columns of GitHub tables, shtum's verdicts were right 87.2% of the time and found 71.4% of the labelled columns. On 900 generated lines holding a secret, it found 851. [Measured accuracy](https://jakubro.github.io/shtum/accuracy/#head-to-head) gives every figure beside the other tools' on the same data.
+> On 105 hand-labelled columns of GitHub tables, shtum's verdicts were right 83.8% of the time and found 88.6% of the labelled columns. On 900 generated lines holding a secret, it found 857. [Measured accuracy](https://jakubro.github.io/shtum/accuracy/#head-to-head) gives every figure beside the other tools' on the same data.
 
 ## Example
 
@@ -128,12 +128,6 @@ Fail a CI job when a file holds something sensitive:
 ## Using shtum
 
 The full documentation is on [the shtum site](https://jakubro.github.io/shtum/).
-
-### What shtum does with data
-
-- **It reads, and keeps nothing.** A scan holds a value only while it reads it. A finding is a span in the text and a verdict names an entity, a score and its evidence, so a result copied into a ticket or a log carries no value.
-- **Values never leave the machine.** The base install never touches the network. The only command that does is the one that fetches the NER model's files, a local model adjudicator accepts only a loopback address, and nothing asks a provider whether a key is live.
-- **It reports and never decides.** A value a standard reserves for testing, such as `127.0.0.1`, `alice@example.com`, a published test card or an example key, is kept and marked in `special_use`. Whether a value is a leak, whose it is and what a law requires of it are the caller's questions.
 
 ### What a result looks like
 
@@ -256,11 +250,9 @@ Every way in runs a built-in set: a field-name detector for each language pack, 
 - **Names attached to values.** In text, a name attached to a value — `password: ...`, `dob=1990-04-12`, a JSON key, an `INSERT` column list, a header line — is read as a field's name is, its block's other names as siblings, so `User name: lkernan` holds a username. The value is a finding only when it is plausible for what the name says, and never when it is a reference such as `${DB_PASSWORD}` or a placeholder such as `<your-token-here>`.
 - **Encoded values.** A value in base64, percent-encoding or hex, up to five encodings deep, is decoded and scanned again. A finding inside is reported at the encoded run and names the encodings in `Finding.decoded`; the decoded value is never shown.
 - **Language packs.** `Scanner()` reads English. A pack holds a language's column-name vocabulary and vetoes, the words its values hold and the street addresses and postcodes of its countries, and `Scanner(language=("en", "de"))` reads several at once, each column judged by the pack that knows it. Packs ship for `cs`, `de`, `es`, `fr`, `it`, `nl`, `pl`, `pt` and `sk`, each read only when named, and a pack of your own is one TOML file: [reading other languages](https://jakubro.github.io/shtum/guide/languages/).
-- **Dataframes.** `scanner.classify(df, prefix=("export",))` gives one verdict per column of a pandas, polars or pyarrow frame, and `scanner.scan_values(df["email"])` a findings frame of the same library, with the `frames` extra.
 - **A local model as adjudicator.** A field whose name and values point two ways can go to a model served on your own machine, through `Scanner(adjudicator=LocalModel(...))`, which accepts only a loopback address.
 - **Free text, with a local model.** The `ner` extra adds person names, street addresses and the special categories of personal data — health, religion, political opinion, sexual orientation, ethnicity, biometric data — in running text, which the default install finds only by their formats.
 - **A sample writer and a log scrubber in a few lines.** A tool that writes sample values out classifies each column and checks each value it is about to write; a scrubber replaces each finding with its entity, working from the end of the line so earlier spans stay valid. Both are worked through in [classifying fields](https://jakubro.github.io/shtum/guide/fields/) and [scanning text and values](https://jakubro.github.io/shtum/guide/text-and-values/).
-- **Your own measurements.** `shtum.eval` ships the labelled-data formats and the scorers behind the accuracy page, so shtum can be measured on your own data the same way.
 
 ## Compared with other tools
 
@@ -269,8 +261,8 @@ Every way in runs a built-in set: a field-name detector for each language pack, 
 | Project | What it does | How shtum differs |
 |---|---|---|
 | [Presidio](https://github.com/data-privacy-stack/presidio) | Detects and anonymizes PII in text, images and structured data with pluggable recognizers: patterns with checksums, named-entity models and context words | A framework to build a pipeline from, where shtum is the field-level layer. It runs Presidio as one detector among its own (`shtum.extras.presidio`) and judges a field from its name, siblings and all its values, not from each value alone |
-| [presidio-structured](https://pypi.org/project/presidio-structured/) | Runs Presidio over a dataframe or a JSON document and maps column and key names to the PII entities it detected | Its default strategy names a column by the type found most often among its values' findings. Measured on the same GitHub columns it is right 51.6% of the time, shtum 87.2% |
-| [Betterleaks](https://github.com/betterleaks/betterleaks), [gitleaks](https://github.com/gitleaks/gitleaks), [Kingfisher](https://github.com/mongodb/kingfisher) | Scan code, git history and files for secrets with regex rules; Betterleaks validates a key with its provider on request and Kingfisher by default | Secrets only, with no notion of a field. shtum reads the Betterleaks rule corpus offline, never checks a key with its provider, and adds the personal data a column holds. On CredData gitleaks and Kingfisher are the more precise (0.854 and 0.867 against 0.697), and shtum finds more of the labelled secrets (0.617 against 0.444 and 0.105) |
+| [presidio-structured](https://pypi.org/project/presidio-structured/) | Runs Presidio over a dataframe or a JSON document and maps column and key names to the PII entities it detected | Its default strategy names a column by the type found most often among its values' findings. Measured on the same GitHub columns it is right 52.2% of the time, shtum 83.8% |
+| [Betterleaks](https://github.com/betterleaks/betterleaks), [gitleaks](https://github.com/gitleaks/gitleaks), [Kingfisher](https://github.com/mongodb/kingfisher) | Scan code, git history and files for secrets with regex rules; Betterleaks validates a key with its provider on request and Kingfisher by default | Secrets only, with no notion of a field. shtum reads the Betterleaks rule corpus offline, never checks a key with its provider, and adds the personal data a column holds. On CredData all three are more precise (0.695, 0.854 and 0.867 against 0.683), and shtum finds more of the labelled secrets (0.652 against 0.542, 0.444 and 0.105) |
 | [Snowflake `SYSTEM$CLASSIFY`](https://docs.snowflake.com/en/sql-reference/stored-procedures/system_classify), [Amazon Macie](https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html), [Google Sensitive Data Protection](https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview) | Classify the columns of a table in one vendor's warehouse, the objects in a bucket, or Google Cloud resources and the content sent to its API | They run inside one vendor's service over data kept there. shtum runs where the file is, sends nothing, and works on any data a program can hold as strings |
 
 ![Precision and recall of shtum, Presidio and presidio-structured on hand-labelled GitHub columns](https://github.com/jakubro/shtum/raw/main/docs/accuracy/head-to-head-trl-gittables.svg)

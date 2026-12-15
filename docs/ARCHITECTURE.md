@@ -12,24 +12,27 @@ Every module under `src/shtum/` is listed with the first line of its docstring; 
 | Module | Holds | Imported by, when internal |
 |---|---|---|
 | `__init__.py` | shtum — find sensitive data in values, and classify named fields of structured data. |  |
+| `_data.py` | The one way package code reads the data files shipped inside the package. | `classify/_kinds.py`, `classify/calibration.py`, `classify/weights.py`, `detectors/_special.py`, `detectors/_tokenizer/`, `detectors/packs/`, `detectors/people/`, `detectors/rules/`, `detectors/rules/_filter_functions.py`, `extras/kingfisher.py`, `extras/llm.py`, `extras/ner/_model.py`, `extras/presidio.py`, `taxonomy/` |
 | `classify/` | One verdict per field, from its field detectors' signals and its distinct values' findings. |  |
 | `classify/_kinds.py` | What a field's type permits: the kind its hint or values give it, and the entities it allows. | `classify/` |
 | `classify/calibration.py` | Maps a candidate's fused score to the precision it measured, per entity and top-level group. |  |
 | `classify/weights.py` | How much each kind of evidence counts toward a candidate, fitted per entity and group. |  |
 | `cli/` | The `shtum` command: report the sensitive data in files, before they are shared or in CI. |  |
-| `cli/_allow.py` | The allow file: which items a run accepts, read from `.shtum-allow` or the file named. | `cli/` |
+| `cli/_allow.py` | The allow file: which items a run accepts, and the folder its globs are relative to. | `cli/` |
 | `cli/_counting.py` | An adjudicator that counts the fields put to it and the ones it left unanswered. | `cli/_scanning.py`, `cli/_setup.py` |
 | `cli/_exit.py` | The exit codes of `shtum`: an item counts, nothing counts, the run failed. | `cli/`, `cli/_trust_command.py` |
-| `cli/_files.py` | Which files a run reads: the paths named, the files under each folder, and why one gave none. | `cli/` |
+| `cli/_files.py` | Which files a run reads: the paths named, the files under each folder, and why one gave none. | `cli/`, `cli/_allow.py`, `cli/_search.py`, `cli/_setup.py` |
 | `cli/_item.py` | One item of the report: where a finding or a field verdict sits, what it is and how it stands. | `cli/_allow.py`, `cli/_report.py`, `cli/_sarif.py`, `cli/_scanning.py` |
 | `cli/_masking.py` | Mask a value so a report never prints it: its excerpt, and the text a finding is cut from. | `cli/`, `cli/_scanning.py`, `cli/_trust_command.py` |
-| `cli/_paths.py` | How a path is named and examined: its display form, its mode, whether it is a regular file. | `cli/`, `cli/_allow.py`, `cli/_files.py`, `cli/_report.py`, `cli/_scanning.py`, `cli/_setup.py`, `cli/_trust.py`, `cli/_trust_command.py` |
+| `cli/_memory.py` | The memory a run can still use: what the host has available, bounded by any cgroup v2 limit. | `cli/` |
+| `cli/_paths.py` | How a path is named and examined: its display form, its mode, whether it is a regular file. | `cli/`, `cli/_allow.py`, `cli/_files.py`, `cli/_report.py`, `cli/_scanning.py`, `cli/_search.py`, `cli/_setup.py`, `cli/_trust_command.py` |
 | `cli/_progress.py` | The progress of a run on stderr: files scanned of all, drawn only on a terminal. | `cli/` |
 | `cli/_report.py` | The text report: its table and summary line, plain text piped and a Rich table on a terminal. | `cli/`, `cli/_trust_command.py` |
 | `cli/_sarif.py` | The SARIF report: one result per item, as SARIF 2.1.0 JSON. | `cli/` |
 | `cli/_scanning.py` | Scan the files of a run, one process or several, into the items the report lists. | `cli/` |
+| `cli/_search.py` | Find the nearest file of a name above the paths a run scans; refuse when they reach several. | `cli/_allow.py`, `cli/_setup.py`, `cli/_trust_command.py` |
 | `cli/_setup.py` | What a run scans with: the config it reads, if any, and the scanner built from it. | `cli/`, `cli/_scanning.py` |
-| `cli/_trust.py` | Which config a run reads, and whether it is trusted: discovery, fingerprint, trust record. | `cli/_setup.py`, `cli/_trust_command.py` |
+| `cli/_trust.py` | Whether a config is trusted: its fingerprint and the trust record kept under the state folder. | `cli/_setup.py`, `cli/_trust_command.py` |
 | `cli/_trust_command.py` | The `shtum trust` command: record a config as trusted, or remove its record. | `cli/` |
 | `detectors/` | The detector and adjudicator contracts a scanner takes, and the detectors needing no extra. |  |
 | `detectors/_checks.py` | Offline checks a provider token's format defines: a checksum, or a structure that must parse. | `scanner/` |
@@ -70,6 +73,7 @@ Every module under `src/shtum/` is listed with the first line of its docstring; 
 | `eval/labelled.py` | Labelled fields and strings, and the JSON Lines files that hold them. |  |
 | `eval/scoring.py` | Precision, recall and F1 per entity, for field verdicts and for findings in strings. |  |
 | `extras/` | Opt-in detectors and an adjudicator, never built in; those needing a library take an extra. |  |
+| `extras/_jit_warning.py` | Hides torch's `torch.jit.script` deprecation warning while an extra first imports gliner. | `extras/ner/`, `extras/presidio.py` |
 | `extras/kingfisher.py` | Kingfisher's secret rules as a value detector, behind the `kingfisher` extra. |  |
 | `extras/llm.py` | A language model on this machine that settles fields whose evidence disagrees. |  |
 | `extras/ner/` | Person names, street addresses and special categories in free text, found by a local model. |  |
@@ -82,7 +86,7 @@ Every module under `src/shtum/` is listed with the first line of its docstring; 
 | `scanner/` | Run detectors over values and fields: one set of findings per value, one verdict per field. |  |
 | `scanner/_adjudication.py` | An adjudicator's answer put to a field: the pick it names, what it covers, how it is kept. | `scanner/` |
 | `scanner/_assembly.py` | Assemble the detectors, taxonomy and adjudicator a scanner runs: built in, or from a config. | `cli/_setup.py`, `scanner/` |
-| `scanner/_config.py` | Read a `.shtum.toml`: check every key, name each problem, hold its choices as plain data. | `cli/`, `cli/_scanning.py`, `cli/_setup.py`, `cli/_trust.py`, `cli/_trust_command.py`, `scanner/`, `scanner/_assembly.py` |
+| `scanner/_config.py` | Read a `.shtum.toml`: check every key, name each problem, hold its choices as plain data. | `cli/`, `cli/_allow.py`, `cli/_scanning.py`, `cli/_setup.py`, `cli/_trust_command.py`, `scanner/`, `scanner/_assembly.py` |
 | `scanner/_contract.py` | What the scanner holds detectors to: distinct names, declared entities, well-formed results. | `cli/_sarif.py`, `cli/_setup.py`, `scanner/`, `scanner/_assembly.py` |
 | `scanner/_keyed.py` | Values the text attaches to names, read as the fields they name and kept as findings. | `scanner/` |
 | `scanner/_overlaps.py` | Findings overlapping in one text resolved: what another explains, then one finding per span. | `scanner/` |
@@ -101,7 +105,7 @@ Every module under `src/shtum/` is listed with the first line of its docstring; 
 2. `readers` and `scanner`
 3. `classify`, `detectors`, `eval`, `extras` and `frames`
 4. `taxonomy`
-5. `types`
+5. `types` and `_data`
 <!-- /generated:layers -->
 
 A layer may import only the layers below it. Packages named on one line are independent: none of them imports another. The check reads every import, made inside a function or not, and `just lint` fails on one that goes up or sideways. A new package takes its place in the layers in the change that adds it, and `just pages` refuses a top-level module or package the contract leaves out.
@@ -129,9 +133,11 @@ Given a dataframe or a series, `Scanner` may hold the distinct texts in a column
 
 `cli` holds the `shtum` group and its `scan` and `trust` commands, built with rich-click.
 
-A config is settled before any file is read, in two stages. The first, `scanner._config.check`, reads what the file states and imports nothing: keys, types, language codes, pack files and entity parents. The second, `scanner._assembly.assemble`, builds every detector and the adjudicator the file names, importing each `module:Class`, and raises one `ValueError` holding the problems of both stages. `scan` finds the nearest `.shtum.toml` through `cli._trust` and runs the second stage only once the file's resolved path and SHA-256 match the record `shtum trust` wrote under `$XDG_STATE_HOME/shtum/trusted/`, one JSON file per config named by the SHA-256 of its path; a config `--config` names skips the record. `trust` runs the first stage alone, so recording trust runs none of the code it trusts. `Scanner.from_config` runs both stages and reads no record.
+A config is settled before any file is read, in two stages. The first, `scanner._config.check`, reads what the file states and imports nothing: keys, types, language codes, pack files and entity parents. The second, `scanner._assembly.assemble`, builds every detector and the adjudicator the file names, importing each `module:Class`, and raises one `ValueError` holding the problems of both stages. `scan` finds the nearest `.shtum.toml` above the scanned paths through `cli._search`, refusing paths that reach different ones, and runs the second stage only once the file's resolved path and SHA-256 match the record `shtum trust` wrote under `$XDG_STATE_HOME/shtum/trusted/`, one JSON file per config named by the SHA-256 of its path; a config `--config` names skips the record. `trust` runs the first stage alone, so recording trust runs none of the code it trusts. `Scanner.from_config` runs both stages and reads no record.
 
-With more than one worker and more than one file, files are read in a process pool, forked where the platform has `fork` and no config is read, and spawned otherwise, each spawned worker building its own scanner from the config, submitted biggest first and returned in input order; with one of either they are read in the command's own process; a worker returns items and writes nothing. While files are scanned, the parent draws only the progress bar on a terminal's stderr; once every file is scanned it writes the report, then the warnings and problems on stderr, and exits, so the output is the same for every worker count.
+The allow file is settled in the same step, by `cli._allow`: the file `--allow` names, else the config's `allow`, else `.shtum-allow` beside the config, else `.shtum-allow` in the working folder with `--no-config`, else the nearest `.shtum-allow` the scanned paths reach through `cli._search`, refused when they reach different ones. Its globs match an item's report path rewritten relative to the folder of the config or of the `.shtum-allow` found; a file `--allow` names, and `.shtum-allow` read with `--no-config`, match the report path as shown.
+
+Without `--workers`, a run reads as many files at once as there are usable CPUs. A config adding `ner` lowers that to one worker per four CPUs and, where `cli._memory` can read it, to one per 4 GiB of the memory available: `MemAvailable` in `/proc/meminfo`, lowered to the headroom of the process's cgroup v2 and of each cgroup above it that sets `memory.max`. With more than one worker and more than one file, files are read in a process pool, forked where the platform has `fork` and no config is read, and spawned otherwise, each spawned worker building its own scanner from the config, submitted biggest first and returned in input order; with one of either they are read in the command's own process; a worker returns items and writes nothing. While files are scanned, the parent draws only the progress bar on a terminal's stderr; once every file is scanned it writes the report, then the warnings and problems on stderr, and exits, so the output is the same for every worker count.
 
 ## Libraries
 
@@ -157,9 +163,20 @@ Importing `shtum` loads only the standard library and `phonenumbers`: every othe
 
 ## Data files
 
-Data ships by location: the wheel packages `src/shtum` whole, so a data file beside the module that reads it needs no declaration. A module reads its data through `importlib.resources`. On Python 3.11, `files` accepts a package and refuses a module, so a loader that names `__name__` sits in a package's `__init__.py`, and a loader in any other module names its package explicitly.
+Data ships by location: the wheel packages `src/shtum` whole, so a data file beside the module that reads it needs no declaration. Package code reads its data through `shtum._data` alone, the one module that imports `importlib.resources`: `read_text(path, *fields)` and `read_bytes(path, *fields)` return a file's text or bytes, and `names(folder, *fields)` the names of the entries directly in a folder. A path is a string literal relative to the package, and each `{}` in it takes the next field. `_data` raises `ValueError` for an empty field, a field holding `/` or `\`, a field that is `.` or `..`, and a count of fields other than the count of `{}`, so a field names part of one entry and the table can name what a call reads.
 
-The table lists the modules of `shtum` that read each file; the scripts and the tests read and write some of them by path. A module reading a folder's listing with `iterdir` is listed beside every file directly in it. `just pages` refuses what it cannot place, among it: a `files` package named by anything but a literal or `__name__` in an `__init__.py`, a `joinpath` part that is neither a literal nor an f-string, a read that names no data file or folder, a package folder put to any use but `joinpath`, `iterdir` or a name, `pkgutil`, `pkg_resources`, every `importlib.resources` function but `files` and `importlib.resources` imported under another name, a path built from `__file__`, a module that names a data file without reading it through `files`, and a data file that no module reads and the table does not account for.
+The table lists the modules of `shtum` that read each file; the scripts and the tests read and write some of them by path. A module calling `names` on a folder is listed beside every file directly in it, and a module whose path holds `{}` beside every file the path can name. `just pages` refuses, naming the file and line:
+
+- a call of `_data` other than `read_text`, `read_bytes` or `names` with a literal path and then one field for each `{}` in it, `_data` used any other way than that call, `_data` imported any other way than `from <package> import _data`, and anything else imported, defined, bound or taken as a parameter under the name `_data`
+- a path that names no data file or folder, and a data file named in a string literal other than such a path
+- `importlib` used for anything but `import_module`, and `pkgutil`, `pkg_resources`, `importlib_resources`, `importlib_metadata`, `inspect`, `zipimport`, `site`, `sysconfig`, `traceback`, `builtins`, `runpy`, `pyclbr`, `pydoc` and `modulefinder`
+- a string literal naming one of those modules, `importlib`, `sys` or a module `_data`, as in `import_module("pkgutil")`
+- `__file__`, `__path__`, `__spec__`, `__loader__`, `__cached__`, `__builtins__`, `__globals__`, `co_filename` and `_getframe`, the frame attributes `tb_frame`, `gi_frame`, `cr_frame`, `ag_frame`, `f_back`, `f_code`, `f_globals` and `f_locals`, and `findCaller`, as a name, an attribute or a string literal
+- `sys` reached other than as `sys.<name>`, and `sys.path`, `sys.meta_path`, `sys.path_hooks`, `sys.path_importer_cache`, `sys.prefix`, `sys.base_prefix`, `sys.exec_prefix`, `sys.base_exec_prefix` and `sys._current_frames`, also when imported from `sys`
+- `eval`, `exec`, `compile` and `__import__`
+- a data file that no module reads and the table does not account for
+
+The check reads syntax, so what a program builds as it runs stays open: a module or attribute named by a string built at runtime, as in `import_module(name)` or `getattr(module, "__fi" + "le__")`; a value found by a computed key or a scan in `globals()`, `vars()` or a module's `__dict__`; a library call outside the refused modules that reports where a module lives; and a data file named by a string built at runtime. The table names every module that reads through `_data`; the refusals close the direct ways around it, not every way.
 
 <!-- generated:data-files -->
 | File | Read by |

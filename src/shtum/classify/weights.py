@@ -7,9 +7,9 @@ import tomllib
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import cache
-from importlib import resources
 
 from .calibration import calibration_group
+from .. import _data
 from ..taxonomy import Taxonomy
 
 
@@ -68,7 +68,7 @@ class Weights:
 @cache
 def _shipped_weights() -> Weights:
     data = tomllib.loads(
-        resources.files("shtum.classify").joinpath("weights.toml").read_text(encoding="utf-8"),
+        _data.read_text("classify/weights.toml"),
     )
 
     return Weights(

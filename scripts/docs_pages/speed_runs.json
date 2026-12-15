@@ -1,16 +1,16 @@
 {
   "conditions": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "processor": "Intel(R) Core(TM) i9-10980XE CPU @ 3.00GHz",
     "logical_cpus": 36,
-    "usable_cpus": 2,
-    "python": "3.11.18",
-    "shtum": "0.1.0",
+    "usable_cpus": 36,
+    "python": "3.11.13",
+    "shtum": "0.3.0",
     "system": "Linux 5.14.0-687.66.1.el9_8.x86_64",
-    "nice": 19,
+    "nice": 0,
     "gomaxprocs": 8,
-    "rounds": 3,
-    "pause_seconds": 0.0
+    "rounds": 5,
+    "pause_seconds": 60.0
   },
   "corpora": [
     {
@@ -392,433 +392,721 @@
       "corpus": "scikit-learn",
       "configuration": "shtum-1",
       "round": 1,
-      "seconds": 14.652898633852601,
-      "cpu_seconds": 14.57088,
-      "load": 20.19140625
+      "seconds": 18.288803330156952,
+      "cpu_seconds": 17.388221,
+      "load": 37.47
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-1",
       "round": 1,
-      "seconds": 54.75255078729242,
-      "cpu_seconds": 54.531341999999995,
-      "load": 20.5439453125
+      "seconds": 45.9325996930711,
+      "cpu_seconds": 50.05779100000001,
+      "load": 15.36
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-2",
       "round": 1,
-      "seconds": 9.505405734293163,
-      "cpu_seconds": 16.797275000000006,
-      "load": 14.75439453125
+      "seconds": 6.436338756233454,
+      "cpu_seconds": 12.661745999999996,
+      "load": 5.09
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-2",
       "round": 1,
-      "seconds": 29.182230062317103,
-      "cpu_seconds": 57.20963199999999,
-      "load": 14.189453125
+      "seconds": 21.727264763321728,
+      "cpu_seconds": 48.564653,
+      "load": 3.4
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-4",
       "round": 1,
-      "seconds": 9.474256705958396,
-      "cpu_seconds": 18.09576799999999,
-      "load": 13.7900390625
+      "seconds": 3.654245191719383,
+      "cpu_seconds": 13.388250000000006,
+      "load": 3.33
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-4",
       "round": 1,
-      "seconds": 34.11887014191598,
-      "cpu_seconds": 53.94930300000001,
-      "load": 14.04736328125
+      "seconds": 19.525958933867514,
+      "cpu_seconds": 49.292485,
+      "load": 3.19
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-8",
       "round": 1,
-      "seconds": 9.88102830387652,
-      "cpu_seconds": 18.887220000000017,
-      "load": 12.98681640625
+      "seconds": 2.324112511239946,
+      "cpu_seconds": 15.032513999999983,
+      "load": 3.36
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-8",
       "round": 1,
-      "seconds": 35.875337582081556,
-      "cpu_seconds": 54.596419999999995,
-      "load": 13.9052734375
+      "seconds": 19.54386449791491,
+      "cpu_seconds": 49.803875000000005,
+      "load": 3.72
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-16",
       "round": 1,
-      "seconds": 10.78272771416232,
-      "cpu_seconds": 20.54231200000001,
-      "load": 13.14892578125
+      "seconds": 1.5336531340144575,
+      "cpu_seconds": 17.03141299999999,
+      "load": 4.69
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-16",
       "round": 1,
-      "seconds": 36.00794350914657,
-      "cpu_seconds": 54.375553999999994,
-      "load": 15.45703125
+      "seconds": 19.623547438997775,
+      "cpu_seconds": 51.60051200000002,
+      "load": 3.8
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-32",
       "round": 1,
-      "seconds": 10.775998452212662,
-      "cpu_seconds": 20.624200999999985,
-      "load": 14.13134765625
+      "seconds": 1.4216144066303968,
+      "cpu_seconds": 27.91977999999997,
+      "load": 3.71
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-32",
       "round": 1,
-      "seconds": 37.55168578401208,
-      "cpu_seconds": 56.20215900000001,
-      "load": 18.24365234375
+      "seconds": 19.87734402809292,
+      "cpu_seconds": 57.35190399999999,
+      "load": 6.21
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-extra-8",
       "round": 1,
-      "seconds": 10.085341601166874,
-      "cpu_seconds": 19.01006200000002,
-      "load": 17.0107421875
+      "seconds": 2.3112447992898524,
+      "cpu_seconds": 14.306489000000038,
+      "load": 4.59
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-extra-8",
       "round": 1,
-      "seconds": 37.76842153677717,
-      "cpu_seconds": 57.855035999999956,
-      "load": 16.6728515625
+      "seconds": 19.843671528156847,
+      "cpu_seconds": 53.77249500000002,
+      "load": 4.12
     },
     {
       "corpus": "scikit-learn",
       "configuration": "gitleaks",
       "round": 1,
-      "seconds": 2.1119789560325444,
-      "cpu_seconds": 3.3032160000000275,
-      "load": 14.9560546875
+      "seconds": 0.9079344007186592,
+      "cpu_seconds": 3.5473179999999793,
+      "load": 4.27
     },
     {
       "corpus": "vega-datasets",
       "configuration": "gitleaks",
       "round": 1,
-      "seconds": 2.3058466208167374,
-      "cpu_seconds": 3.2448129999999793,
-      "load": 14.9560546875
+      "seconds": 1.3374467501416802,
+      "cpu_seconds": 2.682790000000008,
+      "load": 3.74
     },
     {
       "corpus": "scikit-learn",
       "configuration": "betterleaks",
       "round": 1,
-      "seconds": 1.1536622550338507,
-      "cpu_seconds": 1.8608330000000102,
-      "load": 15.0400390625
+      "seconds": 0.33663975121453404,
+      "cpu_seconds": 1.695462999999961,
+      "load": 3.24
     },
     {
       "corpus": "vega-datasets",
       "configuration": "betterleaks",
       "round": 1,
-      "seconds": 1.3566310997121036,
-      "cpu_seconds": 2.0406190000000137,
-      "load": 15.0400390625
+      "seconds": 0.7373831090517342,
+      "cpu_seconds": 1.8940640000000393,
+      "load": 3.14
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-2",
       "round": 2,
-      "seconds": 8.755340597126633,
-      "cpu_seconds": 16.213295999999964,
-      "load": 15.0400390625
+      "seconds": 6.453533021733165,
+      "cpu_seconds": 12.737469999999984,
+      "load": 3.56
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-2",
       "round": 2,
-      "seconds": 29.626955858897418,
-      "cpu_seconds": 58.14196000000009,
-      "load": 14.1845703125
+      "seconds": 21.881654364988208,
+      "cpu_seconds": 51.61503299999997,
+      "load": 3.23
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-4",
       "round": 2,
-      "seconds": 9.760781611781567,
-      "cpu_seconds": 18.54619599999998,
-      "load": 13.75390625
+      "seconds": 3.6432628449983895,
+      "cpu_seconds": 13.491253000000022,
+      "load": 3.08
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-4",
       "round": 2,
-      "seconds": 35.51384359411895,
-      "cpu_seconds": 56.27169900000002,
-      "load": 13.8525390625
+      "seconds": 19.98879942903295,
+      "cpu_seconds": 53.743687999999956,
+      "load": 3.52
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-8",
       "round": 2,
-      "seconds": 9.814624655991793,
-      "cpu_seconds": 18.71032399999997,
-      "load": 14.6513671875
+      "seconds": 2.2476431280374527,
+      "cpu_seconds": 14.757798000000015,
+      "load": 3.27
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-8",
       "round": 2,
-      "seconds": 34.68067805096507,
-      "cpu_seconds": 55.166545999999926,
-      "load": 15.0732421875
+      "seconds": 19.55093298200518,
+      "cpu_seconds": 54.952911000000036,
+      "load": 3.41
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-16",
       "round": 2,
-      "seconds": 10.013141362927854,
-      "cpu_seconds": 19.18098100000003,
-      "load": 13.68359375
+      "seconds": 1.5569197894074023,
+      "cpu_seconds": 17.185872000000053,
+      "load": 3.16
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-16",
       "round": 2,
-      "seconds": 36.046806507278234,
-      "cpu_seconds": 54.879359000000036,
-      "load": 16.13134765625
+      "seconds": 20.10815840261057,
+      "cpu_seconds": 53.17601899999999,
+      "load": 3.12
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-32",
       "round": 2,
-      "seconds": 10.690635235980153,
-      "cpu_seconds": 20.456036999999938,
-      "load": 16.7666015625
+      "seconds": 1.500820437911898,
+      "cpu_seconds": 28.208060999999994,
+      "load": 3.21
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-32",
       "round": 2,
-      "seconds": 34.67898283386603,
-      "cpu_seconds": 52.65898300000006,
-      "load": 20.57958984375
+      "seconds": 19.30528029613197,
+      "cpu_seconds": 57.071250000000006,
+      "load": 2.77
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-extra-8",
       "round": 2,
-      "seconds": 9.364335634745657,
-      "cpu_seconds": 17.741407999999957,
-      "load": 22.326171875
+      "seconds": 2.2682276517152786,
+      "cpu_seconds": 14.092063999999915,
+      "load": 2.97
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-extra-8",
       "round": 2,
-      "seconds": 34.735104732215405,
-      "cpu_seconds": 53.55111100000001,
-      "load": 21.19287109375
+      "seconds": 19.7171071912162,
+      "cpu_seconds": 51.192702,
+      "load": 3.06
     },
     {
       "corpus": "scikit-learn",
       "configuration": "gitleaks",
       "round": 2,
-      "seconds": 2.4321017269976437,
-      "cpu_seconds": 3.824195999999965,
-      "load": 17.80615234375
+      "seconds": 0.9102504509501159,
+      "cpu_seconds": 3.598732000000055,
+      "load": 4.45
     },
     {
       "corpus": "vega-datasets",
       "configuration": "gitleaks",
       "round": 2,
-      "seconds": 2.5385088929906487,
-      "cpu_seconds": 3.470956000000051,
-      "load": 17.4208984375
+      "seconds": 1.4530221931636333,
+      "cpu_seconds": 2.900356999999943,
+      "load": 8.84
     },
     {
       "corpus": "scikit-learn",
       "configuration": "betterleaks",
       "round": 2,
-      "seconds": 1.3390312297269702,
-      "cpu_seconds": 2.3712089999999506,
-      "load": 17.4208984375
+      "seconds": 0.355498063378036,
+      "cpu_seconds": 1.83118800000004,
+      "load": 7.32
     },
     {
       "corpus": "vega-datasets",
       "configuration": "betterleaks",
       "round": 2,
-      "seconds": 1.4153469600714743,
-      "cpu_seconds": 2.093117000000099,
-      "load": 17.4208984375
+      "seconds": 0.8054721336811781,
+      "cpu_seconds": 2.103640999999996,
+      "load": 6.44
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-1",
       "round": 2,
-      "seconds": 14.717948588076979,
-      "cpu_seconds": 14.640815999999944,
-      "load": 17.46728515625
+      "seconds": 12.530597753357142,
+      "cpu_seconds": 12.475075000000047,
+      "load": 5.57
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-1",
       "round": 2,
-      "seconds": 64.18558356212452,
-      "cpu_seconds": 63.58992199999998,
-      "load": 15.6650390625
+      "seconds": 46.30214596306905,
+      "cpu_seconds": 48.882870999999994,
+      "load": 6.44
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-4",
       "round": 3,
-      "seconds": 9.495838528033346,
-      "cpu_seconds": 18.054687000000058,
-      "load": 18.5859375
+      "seconds": 4.586527667939663,
+      "cpu_seconds": 16.867625999999944,
+      "load": 9.54
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-4",
       "round": 3,
-      "seconds": 33.1009500650689,
-      "cpu_seconds": 55.80420499999999,
-      "load": 17.56640625
+      "seconds": 24.133987467736006,
+      "cpu_seconds": 76.48191000000004,
+      "load": 13.96
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-8",
       "round": 3,
-      "seconds": 10.38135699974373,
-      "cpu_seconds": 19.951672999999893,
-      "load": 16.9423828125
+      "seconds": 2.6188519611023366,
+      "cpu_seconds": 17.152572000000006,
+      "load": 13.44
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-8",
       "round": 3,
-      "seconds": 36.50263424171135,
-      "cpu_seconds": 55.359016000000025,
-      "load": 17.38037109375
+      "seconds": 21.719206287991256,
+      "cpu_seconds": 62.52356399999991,
+      "load": 14.02
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-16",
       "round": 3,
-      "seconds": 10.561548906378448,
-      "cpu_seconds": 20.229411999999968,
-      "load": 15.55712890625
+      "seconds": 1.760348035953939,
+      "cpu_seconds": 20.22003000000008,
+      "load": 12.05
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-16",
       "round": 3,
-      "seconds": 35.32612780109048,
-      "cpu_seconds": 54.377006000000016,
-      "load": 17.310546875
+      "seconds": 20.96663731103763,
+      "cpu_seconds": 62.95489199999987,
+      "load": 26.46
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-32",
       "round": 3,
-      "seconds": 10.990934796631336,
-      "cpu_seconds": 21.02408200000012,
-      "load": 16.3349609375
+      "seconds": 1.6064143008552492,
+      "cpu_seconds": 29.254930000000144,
+      "load": 34.04
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-32",
       "round": 3,
-      "seconds": 36.3622769350186,
-      "cpu_seconds": 58.21575799999986,
-      "load": 20.1279296875
+      "seconds": 22.07141390396282,
+      "cpu_seconds": 65.42743399999995,
+      "load": 38.37
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-extra-8",
       "round": 3,
-      "seconds": 10.036880843807012,
-      "cpu_seconds": 19.193178000000046,
-      "load": 18.46630859375
+      "seconds": 3.1951485332101583,
+      "cpu_seconds": 20.332344999999933,
+      "load": 42.73
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-extra-8",
       "round": 3,
-      "seconds": 41.007067217025906,
-      "cpu_seconds": 60.52248499999995,
-      "load": 20.45068359375
+      "seconds": 19.620973235927522,
+      "cpu_seconds": 47.931471000000144,
+      "load": 24.76
     },
     {
       "corpus": "scikit-learn",
       "configuration": "gitleaks",
       "round": 3,
-      "seconds": 2.126909759826958,
-      "cpu_seconds": 3.3146240000001583,
-      "load": 16.5556640625
+      "seconds": 0.8886541952379048,
+      "cpu_seconds": 3.487183999999843,
+      "load": 9.1
     },
     {
       "corpus": "vega-datasets",
       "configuration": "gitleaks",
       "round": 3,
-      "seconds": 2.4613921903073788,
-      "cpu_seconds": 3.3768619999999885,
-      "load": 16.2705078125
+      "seconds": 1.38986992277205,
+      "cpu_seconds": 2.8343420000001487,
+      "load": 4.78
     },
     {
       "corpus": "scikit-learn",
       "configuration": "betterleaks",
       "round": 3,
-      "seconds": 1.4374151877127588,
-      "cpu_seconds": 2.3084729999999922,
-      "load": 16.2705078125
+      "seconds": 0.33014908200129867,
+      "cpu_seconds": 2.006782999999885,
+      "load": 3.98
     },
     {
       "corpus": "vega-datasets",
       "configuration": "betterleaks",
       "round": 3,
-      "seconds": 1.4521563481539488,
-      "cpu_seconds": 2.190787999999891,
-      "load": 16.2705078125
+      "seconds": 0.7867525797337294,
+      "cpu_seconds": 2.432549000000151,
+      "load": 3.51
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-1",
       "round": 3,
-      "seconds": 14.720656055957079,
-      "cpu_seconds": 14.630500000000147,
-      "load": 16.6494140625
+      "seconds": 12.21124332677573,
+      "cpu_seconds": 12.159491999999787,
+      "load": 2.86
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-1",
       "round": 3,
-      "seconds": 67.26736570522189,
-      "cpu_seconds": 68.03930299999996,
-      "load": 15.24853515625
+      "seconds": 43.13935199799016,
+      "cpu_seconds": 46.221166000000025,
+      "load": 2.88
     },
     {
       "corpus": "scikit-learn",
       "configuration": "shtum-2",
       "round": 3,
-      "seconds": 8.75090351793915,
-      "cpu_seconds": 15.988582000000065,
-      "load": 13.34814453125
+      "seconds": 6.789500611834228,
+      "cpu_seconds": 13.379298999999989,
+      "load": 3.48
     },
     {
       "corpus": "vega-datasets",
       "configuration": "shtum-2",
       "round": 3,
-      "seconds": 28.307479509152472,
-      "cpu_seconds": 55.76463100000001,
-      "load": 12.54443359375
+      "seconds": 21.854781784117222,
+      "cpu_seconds": 47.387625,
+      "load": 3.13
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-8",
+      "round": 4,
+      "seconds": 2.256635616067797,
+      "cpu_seconds": 14.539879000000184,
+      "load": 4.56
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-8",
+      "round": 4,
+      "seconds": 19.543732717633247,
+      "cpu_seconds": 48.71341399999997,
+      "load": 4.34
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-16",
+      "round": 4,
+      "seconds": 1.499000244308263,
+      "cpu_seconds": 16.122168999999957,
+      "load": 3.66
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-16",
+      "round": 4,
+      "seconds": 19.334791728761047,
+      "cpu_seconds": 49.128794999999954,
+      "load": 3.5
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-32",
+      "round": 4,
+      "seconds": 1.5297612310387194,
+      "cpu_seconds": 28.609707000000057,
+      "load": 4.06
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-32",
+      "round": 4,
+      "seconds": 20.014531707856804,
+      "cpu_seconds": 58.43426600000004,
+      "load": 3.61
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-extra-8",
+      "round": 4,
+      "seconds": 2.20842660125345,
+      "cpu_seconds": 14.09688499999993,
+      "load": 3.03
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-extra-8",
+      "round": 4,
+      "seconds": 20.550248506944627,
+      "cpu_seconds": 51.99361599999989,
+      "load": 4.42
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "gitleaks",
+      "round": 4,
+      "seconds": 0.8912562462501228,
+      "cpu_seconds": 3.5193240000002106,
+      "load": 3.6
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "gitleaks",
+      "round": 4,
+      "seconds": 1.3169880392961204,
+      "cpu_seconds": 2.7095579999999586,
+      "load": 3.94
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "betterleaks",
+      "round": 4,
+      "seconds": 0.4044450451619923,
+      "cpu_seconds": 2.4323269999999866,
+      "load": 2.96
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "betterleaks",
+      "round": 4,
+      "seconds": 0.8199058249592781,
+      "cpu_seconds": 2.16822700000003,
+      "load": 3.66
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-1",
+      "round": 4,
+      "seconds": 11.989035229664296,
+      "cpu_seconds": 11.938156999999961,
+      "load": 3.35
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-1",
+      "round": 4,
+      "seconds": 43.51845450885594,
+      "cpu_seconds": 48.45856199999989,
+      "load": 3.81
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-2",
+      "round": 4,
+      "seconds": 6.358066983055323,
+      "cpu_seconds": 12.51617600000003,
+      "load": 3.7
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-2",
+      "round": 4,
+      "seconds": 21.79212561622262,
+      "cpu_seconds": 53.05658100000005,
+      "load": 3.61
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-4",
+      "round": 4,
+      "seconds": 3.7959863641299307,
+      "cpu_seconds": 14.006313999999918,
+      "load": 3.5
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-4",
+      "round": 4,
+      "seconds": 19.615178493782878,
+      "cpu_seconds": 52.730342000000064,
+      "load": 2.72
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-16",
+      "round": 5,
+      "seconds": 1.4793712962418795,
+      "cpu_seconds": 16.24069300000008,
+      "load": 2.91
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-16",
+      "round": 5,
+      "seconds": 20.008488286752254,
+      "cpu_seconds": 52.50757799999994,
+      "load": 3.93
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-32",
+      "round": 5,
+      "seconds": 1.4636785499751568,
+      "cpu_seconds": 28.24792299999993,
+      "load": 4.79
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-32",
+      "round": 5,
+      "seconds": 19.977275896817446,
+      "cpu_seconds": 58.14436300000003,
+      "load": 4.74
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-extra-8",
+      "round": 5,
+      "seconds": 2.3031815816648304,
+      "cpu_seconds": 14.518839000000014,
+      "load": 4.73
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-extra-8",
+      "round": 5,
+      "seconds": 19.423540556337684,
+      "cpu_seconds": 50.838638000000174,
+      "load": 4.43
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "gitleaks",
+      "round": 5,
+      "seconds": 0.9046367001719773,
+      "cpu_seconds": 3.540868999999759,
+      "load": 3.41
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "gitleaks",
+      "round": 5,
+      "seconds": 1.3586801523342729,
+      "cpu_seconds": 2.6661769999999194,
+      "load": 3.27
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "betterleaks",
+      "round": 5,
+      "seconds": 0.30998003389686346,
+      "cpu_seconds": 1.6986340000001974,
+      "load": 3.12
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "betterleaks",
+      "round": 5,
+      "seconds": 0.7874220828525722,
+      "cpu_seconds": 2.1161229999999307,
+      "load": 3.58
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-1",
+      "round": 5,
+      "seconds": 12.93850271916017,
+      "cpu_seconds": 12.876141000000018,
+      "load": 7.41
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-1",
+      "round": 5,
+      "seconds": 46.572749108076096,
+      "cpu_seconds": 57.11604499999984,
+      "load": 6.36
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-2",
+      "round": 5,
+      "seconds": 6.9035888109356165,
+      "cpu_seconds": 13.58529800000042,
+      "load": 6.0
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-2",
+      "round": 5,
+      "seconds": 22.94429164333269,
+      "cpu_seconds": 57.29735599999961,
+      "load": 5.95
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-4",
+      "round": 5,
+      "seconds": 4.199256393127143,
+      "cpu_seconds": 15.59921200000025,
+      "load": 11.41
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-4",
+      "round": 5,
+      "seconds": 22.82878933241591,
+      "cpu_seconds": 67.77853299999995,
+      "load": 11.12
+    },
+    {
+      "corpus": "scikit-learn",
+      "configuration": "shtum-8",
+      "round": 5,
+      "seconds": 2.761719300877303,
+      "cpu_seconds": 18.560531999999768,
+      "load": 14.16
+    },
+    {
+      "corpus": "vega-datasets",
+      "configuration": "shtum-8",
+      "round": 5,
+      "seconds": 22.6058106161654,
+      "cpu_seconds": 73.80213400000031,
+      "load": 13.55
     }
   ]
 }

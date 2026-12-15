@@ -7,10 +7,10 @@ import math
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from functools import cache
-from importlib import resources
 from typing import Any
 
 from .._tokenizer import token_count
+from ... import _data
 
 
 __all__ = ["FUNCTIONS"]
@@ -78,7 +78,7 @@ def _holds_word(text: str, shortest: int) -> bool:
 
 @cache
 def _words() -> tuple[frozenset[str], int]:
-    data = resources.files("shtum.detectors.rules").joinpath("corpus", "words.txt.gz").read_bytes()
+    data = _data.read_bytes("detectors/rules/corpus/words.txt.gz")
     words = frozenset(filter(None, gzip.decompress(data).decode("utf-8").split("\n")))
 
     return words, max(map(len, words))

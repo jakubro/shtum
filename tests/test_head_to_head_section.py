@@ -6,9 +6,10 @@ from xml.etree import ElementTree
 
 import pytest
 
+from scripts.head_to_head.figures import record
 from scripts.head_to_head.paired import paired_tests
 from scripts.head_to_head.rows import COMPARED, SHTUM, STRUCTURED
-from scripts.head_to_head.section import charts, record, section
+from scripts.head_to_head.section import charts, section
 
 
 COUNTS = {

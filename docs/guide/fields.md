@@ -187,4 +187,4 @@ That is the form for a schema read from a catalog, where the values are not avai
 
 ## Disputed fields
 
-When a field's name and its values name unrelated entities, or two unrelated candidates score within 0.1 of each other, an adjudicator can settle it. A scanner built without one returns the deterministic verdict. [Installing and using the extras](extras.md) covers `LocalModel`, the adjudicator that asks a model on the same machine.
+When a field's name, with a signal of at least 0.4, and its values, with evidence of at least 0.3, name unrelated entities, or its top candidate and the next unrelated one score within 0.1 of each other, the lower at least 0.3, an adjudicator can settle it. A scanner built without one returns the deterministic verdict. [Installing and using the extras](extras.md) covers `LocalModel`, the adjudicator that asks a model on the same machine.

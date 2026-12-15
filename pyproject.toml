@@ -26,7 +26,7 @@ shtum = "shtum.cli:main"
 
 [project.optional-dependencies]
 presidio = ["presidio-analyzer>=2.2.364", "tldextract>=5.4.0"]
-kingfisher = ["kingfisher-secret-scanner>=1.5.0"]
+kingfisher = ["kingfisher-secret-scanner>=1.7.2"]
 frames = ["narwhals>=2.27.1"]
 ner = ["gliner>=0.2.29"]
 parquet = ["narwhals>=2.27.1", "pyarrow>=26.0.0"]
@@ -36,17 +36,17 @@ speed = ["tiktoken>=0.14.0"]
 all = ["shtum[presidio,kingfisher,frames,ner,parquet,yaml,xlsx,speed]"]
 dev = [
   "shtum[all]",
-  "pytest>=9.1.1",
+  "pytest>=9.2.0",
   "pytest-cov>=7.1.0",
-  "ruff>=0.17.3",
-  "ty>=0.0.105",
+  "ruff>=0.17.7",
+  "ty>=1.4.0",
   "deptry>=0.25.1",
   "pyarrow>=26.0.0",
   "pandas>=3.1.0",
   "polars>=2.0.0",
-  "import-linter>=2.15",
-  "hypothesis>=6.170.5",
-  "mutmut>=3.8.0",
+  "import-linter>=2.17",
+  "hypothesis>=6.173.3",
+  "mutmut>=3.10.0",
   "pytest-xdist>=3.8.0",
   "torch>=2.0.0",
   "vulture>=2.16",
@@ -114,7 +114,7 @@ layers = [
   "readers | scanner",
   "classify | detectors | eval | extras | frames",
   "taxonomy",
-  "types",
+  "types | _data",
 ]
 
 [tool.coverage.run]
@@ -148,6 +148,7 @@ ignore_names = [
   "CharacterDataHandler",
   # read by pytest
   "pytestmark",
+  "pytest_configure",
   # a rich-click setting, read by rich-click
   "TEXT_MARKUP",
   # http.server dispatches on these names

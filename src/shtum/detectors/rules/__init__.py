@@ -10,7 +10,6 @@ from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache, cached_property
-from importlib import resources
 from itertools import accumulate
 from pathlib import Path
 from typing import Any, TypeAlias
@@ -20,6 +19,7 @@ from ._filters import Context, Program, parse
 from .._engines import Column
 from .._syntax import openings
 from .._tokenizer import token_ratio
+from ... import _data
 from ...taxonomy import Taxonomy
 from ...types import Finding
 
@@ -298,7 +298,7 @@ class Rules:
 def _vendored() -> _Corpus:
     # The vendored rules are known to compile, so each compiles when a text first holds a keyword.
     return _load(
-        resources.files(__name__).joinpath("corpus", "rules.toml").read_text(encoding="utf-8"),
+        _data.read_text("detectors/rules/corpus/rules.toml"),
         checked=True,
     )
 

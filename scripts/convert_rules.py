@@ -46,6 +46,7 @@ CORPUS = Path(__file__).resolve().parents[1] / "src" / "shtum" / "detectors" / "
 SCORES = CONFIDENCE
 NOT_A_SECRET = "identifies an account, an app or an endpoint, or is public by design; not a secret"
 _FAMILY_RE = re.compile(r"\.\d+$")
+_LITERAL_RE = re.compile(r"[A-Za-z0-9_-]+")
 _IDENTIFIER_RE = re.compile(r"-(?:ids?|username|name|host|domain|url|address)$|(?:^|-)pub(?:lic)?-")
 
 
@@ -139,7 +140,9 @@ def convert(
             min_entropy=checks.min_entropy,
             min_entropy_exclusive=checks.min_entropy_exclusive,
             max_token_ratio=checks.max_token_ratio,
-            stop_patterns=checks.stop_patterns,
+            stop_patterns=[
+                _without_key_shape(pattern, spec["regex"]) for pattern in checks.stop_patterns
+            ],
             stop_words=checks.stop_words,
             require_patterns=checks.require_patterns,
             require_words=checks.require_words,
@@ -369,6 +372,13 @@ def _parent(family: str) -> str:
         return "access_token"
 
     return "api_key"
+
+
+def _without_key_shape(pattern: str, regex: str) -> str:
+    if _LITERAL_RE.fullmatch(pattern) and compile_pattern(regex).search(pattern):
+        return f"\\x{ord(pattern[0]):02x}{pattern[1:]}"
+
+    return pattern
 
 
 def _toml(value: object) -> str:

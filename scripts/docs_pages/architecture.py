@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import ast
-import fnmatch
 import re
 import sys
 import tomllib
 from collections.abc import Iterator
 from pathlib import Path
-from typing import NamedTuple
 
+from .data_reads import Source, readers
 from .tables import table
 
 
@@ -23,7 +22,6 @@ UNREAD = {
     "py.typed": "The marker that the package ships type hints; no module reads it",
 }
 CONTEXTS = ("module", "function", "types")
-_OTHER_READERS = {"pkgutil", "pkg_resources", "importlib_resources"}
 CODE_SPAN_RE = re.compile(r"(`[^`]*`)")
 
 
@@ -129,10 +127,9 @@ def libraries(package: Path = PACKAGE) -> str:
 def data_files(package: Path = PACKAGE) -> str:
     """Return each data file of `package` with the modules that read it.
 
-    Raises `SystemExit` for a read it cannot place on a data file or a package folder, a package
-    folder put to any use but `joinpath`, `iterdir` or a name, a data-reading call other than
-    `importlib.resources.files`, a path built from `__file__`, a module naming a data file it does
-    not read through `files`, and a data file nothing reads that `UNREAD` does not excuse.
+    Raises `SystemExit` for a way to read package data other than `_data`, a read naming no data
+    file or folder, a module naming a data file it does not read through `_data`, and a data file
+    nothing reads that `UNREAD` does not excuse.
     """
 
     files = sorted(
@@ -140,11 +137,22 @@ def data_files(package: Path = PACKAGE) -> str:
         for path in package.rglob("*")
         if path.is_file() and path.suffix not in {".py", ".pyc"} and "__pycache__" not in path.parts
     )
-    readers = _readers(package, files)
+    held_by = readers(
+        files,
+        (
+            Source(
+                _shown(package, path),
+                path,
+                _parse(path),
+                _own_package(_dotted(package, path), path),
+            )
+            for path in _sources(package)
+        ),
+    )
     rows = []
 
     for name in files:
-        held = ", ".join(f"`{reader}`" for reader in sorted(readers[name]))
+        held = ", ".join(f"`{reader}`" for reader in sorted(held_by[name]))
 
         if not held:
             if Path(name).name not in UNREAD:
@@ -176,14 +184,6 @@ def scripts(root: Path = SCRIPTS) -> str:
         )
 
     return table(["Script", "Does", "Helper packages"], rows)
-
-
-class _Scope(NamedTuple):
-    package: Path
-    dotted: tuple[str, ...]
-    initial: bool
-    assigned: dict[str, list[ast.expr]]
-    where: str
 
 
 def _modules(package: Path) -> dict[tuple[str, ...], Path]:
@@ -282,207 +282,3 @@ def _imported(node: ast.Import | ast.ImportFrom, own: tuple[str, ...]) -> list[t
         base = (*own[: len(own) - node.level + 1], *base)
 
     return [base, *((*base, alias.name) for alias in node.names)]
-
-
-def _readers(package: Path, files: list[str]) -> dict[str, set[str]]:
-    readers: dict[str, set[str]] = {name: set() for name in files}
-    basenames = {Path(name).name for name in files}
-    folders = {
-        "/".join(name.split("/")[:end]) for name in files for end in range(name.count("/") + 1)
-    }
-
-    for path in _sources(package):
-        tree = _parse(path)
-        parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
-        assigned: dict[str, list[ast.expr]] = {}
-
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Assign):
-                for target in node.targets:
-                    if isinstance(target, ast.Name):
-                        assigned.setdefault(target.id, []).append(node.value)
-            elif (
-                isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value
-            ):
-                assigned.setdefault(node.target.id, []).append(node.value)
-
-        read: set[str] = set()
-
-        for node in ast.walk(tree):
-            where = f"{path}:{getattr(node, 'lineno', 0)}"
-            _refuse_other_reads(node, where)
-            scope = _Scope(
-                package,
-                _dotted(package, path),
-                path.name == "__init__.py",
-                assigned,
-                where,
-            )
-            place = _place(node, scope, ())
-
-            if place is None:
-                continue
-
-            pattern = "/".join(place)
-            use = _use(node, parents)
-
-            if matched := fnmatch.filter(files, pattern):
-                pass
-            elif not any(fnmatch.fnmatchcase(folder, pattern) for folder in folders):
-                raise SystemExit(
-                    f"{where}: reads {pattern or '.'}, which is no data file or folder",
-                )
-            elif use == "iterdir":
-                depth = pattern.count("/") + 1 if pattern else 0
-                matched = [
-                    name
-                    for name in fnmatch.filter(files, f"{pattern}/*" if pattern else "*")
-                    if name.count("/") == depth
-                ]
-            elif use not in {"joinpath", "bound"}:
-                raise SystemExit(
-                    f"{where}: the package folder {pattern or '.'} is put to a use the data-file "
-                    "table cannot follow; read a file through files(...).joinpath(...)",
-                )
-
-            for name in matched:
-                readers[name].add(_shown(package, path))
-                read.add(Path(name).name)
-
-        for node in ast.walk(tree):
-            if (
-                isinstance(node, ast.Constant)
-                and isinstance(node.value, str)
-                and node.value in basenames
-                and node.value not in read
-            ):
-                raise SystemExit(
-                    f"{path}:{node.lineno}: names data file {node.value} "
-                    "without reading it through importlib.resources",
-                )
-
-    return readers
-
-
-def _refuse_other_reads(node: ast.AST, where: str) -> None:
-    if isinstance(node, ast.Name) and node.id == "__file__":
-        raise SystemExit(f"{where}: a path built from __file__; read data through files()")
-
-    if isinstance(node, ast.Import | ast.ImportFrom):
-        modules = [alias.name for alias in node.names] if isinstance(node, ast.Import) else []
-        module = node.module if isinstance(node, ast.ImportFrom) else None
-        names = {alias.name for alias in node.names} if module else set()
-
-        renamed = any(
-            alias.asname
-            and (
-                alias.name == "importlib.resources"
-                or (module, alias.name) == ("importlib", "resources")
-            )
-            for alias in node.names
-        )
-
-        if (
-            renamed
-            or any(name.split(".")[0] in _OTHER_READERS for name in [*modules, module or ""])
-            or (module == "importlib.resources" and names - {"files"})
-        ):
-            raise SystemExit(f"{where}: reads data other than through importlib.resources.files")
-
-    if (
-        isinstance(node, ast.Attribute)
-        and _is_resources(node.value)
-        and node.attr not in {"files", "abc"}
-    ):
-        raise SystemExit(f"{where}: resources.{node.attr}; read data through files()")
-
-
-def _use(node: ast.AST, parents: dict[ast.AST, ast.AST]) -> str:
-    parent = parents.get(node)
-
-    if isinstance(parent, ast.Attribute):
-        call = parents.get(parent)
-
-        return parent.attr if isinstance(call, ast.Call) and call.func is parent else "other"
-
-    if (
-        isinstance(parent, ast.Assign)
-        and parent.value is node
-        and all(isinstance(target, ast.Name) for target in parent.targets)
-    ) or (isinstance(parent, ast.AnnAssign) and parent.value is node):
-        return "bound"
-
-    return "other"
-
-
-def _is_files(func: ast.expr) -> bool:
-    return (isinstance(func, ast.Name) and func.id == "files") or (
-        isinstance(func, ast.Attribute) and func.attr == "files" and _is_resources(func.value)
-    )
-
-
-def _is_resources(node: ast.expr) -> bool:
-    return (isinstance(node, ast.Name) and node.id == "resources") or (
-        isinstance(node, ast.Attribute) and node.attr == "resources"
-    )
-
-
-def _place(node: ast.AST, scope: _Scope, seen: tuple[str, ...]) -> tuple[str, ...] | None:
-    if isinstance(node, ast.Call) and _is_files(node.func):
-        return _anchor(node, scope)
-
-    if (
-        isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Attribute)
-        and node.func.attr == "joinpath"
-    ):
-        base = _place(node.func.value, scope, seen)
-
-        return None if base is None else (*base, *(_part(arg, scope) for arg in node.args))
-
-    if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id not in seen:
-        places = {
-            place
-            for value in scope.assigned.get(node.id, [])
-            if (place := _place(value, scope, (*seen, node.id))) is not None
-        }
-
-        if len(places) > 1:
-            raise SystemExit(
-                f"{scope.where}: {node.id} names more than one place: {sorted(places)}",
-            )
-
-        return next(iter(places), None)
-
-    return None
-
-
-def _anchor(node: ast.Call, scope: _Scope) -> tuple[str, ...]:
-    argument = node.args[0]
-
-    if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
-        named = tuple(argument.value.split("."))
-    elif isinstance(argument, ast.Name) and argument.id == "__name__" and scope.initial:
-        named = scope.dotted
-    else:
-        raise SystemExit(
-            f"{scope.where}: files() takes a package named by a literal, or __name__ in an __init__.py",
-        )
-
-    if named[0] != scope.package.name:
-        raise SystemExit(f"{scope.where}: files() names {'.'.join(named)}, outside the package")
-
-    return named[1:]
-
-
-def _part(argument: ast.expr, scope: _Scope) -> str:
-    if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
-        return argument.value
-
-    if isinstance(argument, ast.JoinedStr):
-        return "".join(
-            "*" if isinstance(piece, ast.FormattedValue) else str(getattr(piece, "value", ""))
-            for piece in argument.values
-        )
-
-    raise SystemExit(f"{scope.where}: joinpath takes a literal or an f-string")

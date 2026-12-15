@@ -3,23 +3,28 @@
 from __future__ import annotations
 
 import os
+import shlex
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal, NamedTuple
 
 from ._counting import Counted
+from ._files import Target
 from ._paths import nearby
-from ._trust import discover, standing
+from ._search import only
+from ._trust import standing
 from ..scanner import Scanner
 from ..scanner._assembly import assemble
-from ..scanner._config import Config, check
+from ..scanner._config import CONFIG_FILE, Config, check
 from ..scanner._contract import Detector
 
 
 __all__ = ["Built", "Setup", "build", "default_workers", "footnotes", "prepare"]
 
 _TRUSTED, _NAMED = "trusted", "named"
+_WAYS = "pass --config FILE or --no-config, or run shtum once for each config"
 _NER_THREADS = 4
+_NER_WORKER_MEMORY = 4 * 2**30
 
 
 class Built(NamedTuple):
@@ -38,17 +43,18 @@ class Setup(NamedTuple):
     built: Built
 
 
-def prepare(config_file: Path | None, no_config: bool) -> Setup:
-    """Return the setup of a run: a config named, else the one discovered when trusted, else none.
+def prepare(config_file: Path | None, no_config: bool, targets: Sequence[Target]) -> Setup:
+    """Return the setup of a run: the config named, else the trusted one the paths reach, else none.
 
-    Raises `ValueError` for a discovered config that is not trusted or changed since, for one that
-    cannot be read, and for one that is invalid, listing every problem.
+    Raises `ValueError` for targets that reach different configs, for a config found that is not
+    trusted or changed since, for one that cannot be read, and for one that is invalid, listing
+    every problem.
     """
 
     if no_config:
         return Setup(None, None, build(None))
 
-    path = config_file if config_file is not None else discover()
+    path = config_file if config_file is not None else only(CONFIG_FILE, targets, "config", _WAYS)
 
     if path is None:
         return Setup(None, None, build(None))
@@ -94,13 +100,22 @@ def build(config: Config | None, problems: Sequence[str] = ()) -> Built:
     )
 
 
-def default_workers(config: Config | None, cpus: int) -> int:
+def default_workers(config: Config | None, cpus: int, memory: int | None) -> int:
     """Return how many files are read at once when `--workers` is not given.
 
-    One per usable CPU, and with `ner` one per four, each worker's model running four threads.
+    One per usable CPU. With `ner`, one per four, each worker's model running four threads, and no
+    more than `memory` bytes hold models; a `memory` of None sets no such bound.
     """
 
-    return cpus if config is None or not _runs_ner(config) else max(1, cpus // _NER_THREADS)
+    if config is None or not _runs_ner(config):
+        return cpus
+
+    workers = cpus // _NER_THREADS
+
+    if memory is not None:
+        workers = min(workers, memory // _NER_WORKER_MEMORY)
+
+    return max(1, workers)
 
 
 def footnotes(setup: Setup, asked: int, unanswered: int) -> list[str]:
@@ -129,6 +144,7 @@ def _require_trusted(shown: str, state: str) -> None:
         return
 
     reason = "changed since it was trusted" if state == "changed" else "is not trusted"
-    remedy = "run `shtum trust` again" if state == "changed" else "run `shtum trust`"
+    command = f"`shtum trust {shlex.quote(shown)}`"
+    remedy = f"run {command} again" if state == "changed" else f"run {command}"
 
     raise ValueError(f"{shown} {reason}; review it, then {remedy}, or pass --config or --no-config")

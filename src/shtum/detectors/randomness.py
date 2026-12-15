@@ -41,6 +41,7 @@ _YEAR = 365 * 24 * 3600
 
 _CANDIDATE_RE = re.compile(r"(?<![\w+/-])[\w+/-]{16,}={0,2}(?![\w+=-])", re.ASCII)
 _CANDIDATE_CHARS = string.ascii_letters + string.digits + "_+/-"
+_URL_SAFE = str.maketrans("-_", "+/")
 _PREFIX_RE = re.compile(r"[A-Za-z]{2,12}[_-]")
 _SUFFIX_RE = re.compile(r"[_-][A-Za-z]{2,12}$")
 _WORD_RE = re.compile(
@@ -173,9 +174,9 @@ def _declared(before: str, candidate: str) -> bool:
 def _decoded(candidate: str) -> bytes | None:
     padded = candidate + "=" * (-len(candidate) % 4)
 
-    for alphabet in (None, b"-_"):
+    for spelling in (padded, padded.translate(_URL_SAFE)):
         try:
-            return base64.b64decode(padded.encode(), altchars=alphabet, validate=True)
+            return base64.b64decode(spelling.encode(), validate=True)
         except binascii.Error:
             continue
 

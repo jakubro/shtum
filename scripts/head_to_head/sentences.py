@@ -11,7 +11,7 @@ from scripts import progress
 from scripts.datasets.piimb import TASKS
 from tests.eval._masking import masking_counts
 from .rows import NER_CHARACTERS, Counts
-from .section import BASELINE
+from .stamped import BASELINE
 from .tools import default_findings, ner_sentences
 from .work import parallel
 

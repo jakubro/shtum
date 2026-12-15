@@ -6,18 +6,12 @@ import copy
 import tomllib
 from collections.abc import Mapping, Sequence
 from functools import cache
-from importlib import resources
 from types import MappingProxyType
+
+from .. import _data
 
 
 __all__ = ["Taxonomy"]
-
-_PROVIDER_ENTITIES = resources.files("shtum").joinpath(
-    "detectors",
-    "rules",
-    "corpus",
-    "entities.toml",
-)
 
 
 class Taxonomy:
@@ -94,8 +88,11 @@ class Taxonomy:
 def _default_parents() -> Mapping[str, tuple[str, ...]]:
     parents = {
         entity: tuple(spec["parents"])
-        for source in (resources.files(__name__).joinpath("entities.toml"), _PROVIDER_ENTITIES)
-        for entity, spec in tomllib.loads(source.read_text(encoding="utf-8")).items()
+        for source in (
+            _data.read_text("taxonomy/entities.toml"),
+            _data.read_text("detectors/rules/corpus/entities.toml"),
+        )
+        for entity, spec in tomllib.loads(source).items()
     }
     _validate(parents)
 

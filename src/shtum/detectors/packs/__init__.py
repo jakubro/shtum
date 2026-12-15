@@ -11,12 +11,11 @@ import os
 import re
 from collections.abc import Sequence
 from functools import cache
-from importlib import resources
-from importlib.resources.abc import Traversable
 from pathlib import Path
 
 from ._pack import Addresses, Folding, Listed, Pack, Range, Rule
 from ._parse import parse
+from ... import _data
 
 
 __all__ = [
@@ -81,20 +80,21 @@ def shipped() -> list[str]:
     """The language codes of the packs shipped with the package, sorted."""
 
     return sorted(
-        p.name.removesuffix(".toml")
-        for p in resources.files(__name__).iterdir()
-        if p.name.endswith(".toml")
+        name.removesuffix(".toml")
+        for name in _data.names("detectors/packs")
+        if name.endswith(".toml")
     )
 
 
 @cache
 def _shipped_pack(language: str) -> Pack:
-    found: Traversable = resources.files(__name__).joinpath(f"{language}.toml")
-
-    if not _LANGUAGE_RE.fullmatch(language) or not found.is_file():
+    if not _LANGUAGE_RE.fullmatch(language) or language not in shipped():
         raise ValueError(
             f"no shipped field-name pack for {language!r}; shipped: {shipped()}; "
             "pass a pathlib.Path to load a pack file",
         )
 
-    return parse(found.read_text(encoding="utf-8"), str(found))
+    return parse(
+        _data.read_text("detectors/packs/{}.toml", language),
+        f"shtum/detectors/packs/{language}.toml",
+    )

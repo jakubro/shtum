@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import tomllib
 from collections.abc import Sequence
-from importlib import resources
 from typing import TYPE_CHECKING
 
+from ._jit_warning import without_jit_script_warning
+from .. import _data
 from ..types import Finding
 
 
@@ -16,9 +17,7 @@ if TYPE_CHECKING:
 
 __all__ = ["Presidio"]
 
-_MAPPING = tomllib.loads(
-    resources.files("shtum.extras").joinpath("presidio.toml").read_text(encoding="utf-8"),
-)
+_MAPPING = tomllib.loads(_data.read_text("extras/presidio.toml"))
 _ENTITIES: dict[str, str] = _MAPPING["entities"]
 _DROPPED = frozenset(_MAPPING["dropped"]["types"])
 _FALLBACK = "personal"
@@ -80,10 +79,12 @@ class Presidio:
 def _default_analyzer(language: str) -> AnalyzerEngine:
     try:
         import tldextract
-        from presidio_analyzer import AnalyzerEngine
-        from presidio_analyzer.nlp_engine import NoOpNlpEngine
-        from presidio_analyzer.predefined_recognizers import EmailRecognizer
-        from presidio_analyzer.recognizer_registry import RecognizerRegistryProvider
+
+        with without_jit_script_warning():
+            from presidio_analyzer import AnalyzerEngine
+            from presidio_analyzer.nlp_engine import NoOpNlpEngine
+            from presidio_analyzer.predefined_recognizers import EmailRecognizer
+            from presidio_analyzer.recognizer_registry import RecognizerRegistryProvider
     except ImportError as error:
         raise ImportError(
             "the Presidio adapter needs its extra: pip install shtum[presidio]",

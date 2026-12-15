@@ -6,9 +6,9 @@ import math
 import tomllib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from importlib import resources
 from itertools import pairwise
 
+from .. import _data
 from ..taxonomy import Taxonomy
 
 
@@ -62,11 +62,7 @@ class Calibration:
     def shipped(cls) -> Calibration:
         """The calibration fitted on the evaluation data and shipped with the package."""
 
-        data = tomllib.loads(
-            resources.files("shtum.classify")
-            .joinpath("calibration.toml")
-            .read_text(encoding="utf-8"),
-        )
+        data = tomllib.loads(_data.read_text("classify/calibration.toml"))
 
         return cls(
             entities={key: _points(points) for key, points in data["entities"].items()},

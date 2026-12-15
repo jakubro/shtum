@@ -10,8 +10,10 @@ import re
 import string
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
+from gliner import GLiNER
 
 from shtum.cli import main
 from tests.test_llm import Stub, emails, phones
@@ -57,7 +59,9 @@ class GoldCards(LoyaltyCards):
 ENTITY = '[entities]\nloyalty_number = ["personal"]\n'
 OWN = ENTITY + '[[detectors]]\nuse = "loyalty_probe:LoyaltyCards"\nprefix = "LC"\n'
 CARD = "Card LC123456 on file.\n"
-PROVIDER_KEY = "S" + "K" + "".join(random.Random(5).choices(string.hexdigits.lower()[:16], k=32))
+PROVIDER_KEY = (
+    "f" + "w_" + "".join(random.Random(5).choices(string.ascii_letters + string.digits, k=24))
+)
 
 
 def run(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:
@@ -234,7 +238,7 @@ class TestWhatItRuns:
             ("people", "Sent to Bram Okafor yesterday.", "person_name"),
             ("presidio", "NHS number 943 476 5919 on the form.", "health_insurance_number"),
             ("ner", "Patient Bram Okafor was diagnosed with diabetes last week.", "health"),
-            ("kingfisher", "key=" + PROVIDER_KEY, r"\w+_api_key"),
+            ("kingfisher", PROVIDER_KEY, "credential"),
         ],
     )
     def test_each_opt_in_detector_adds_what_the_built_in_set_misses(
@@ -344,7 +348,7 @@ class TestWhatItRuns:
     @pytest.mark.parametrize(
         ("config_allow", "beside", "flag", "status"),
         [
-            (None, "card.txt\n", None, "accepted"),
+            (None, "sub/card.txt\n", None, "accepted"),
             ("ci/allow.txt", "", None, "accepted"),
             ("ci/allow.txt", "", "empty.txt", "counted"),
         ],
@@ -362,7 +366,7 @@ class TestWhatItRuns:
         (repo / "sub" / "card.txt").write_text(CARD, encoding="utf-8")
         (repo / "sub" / "empty.txt").write_text("", encoding="utf-8")
         (repo / "ci").mkdir()
-        (repo / "ci" / "allow.txt").write_text("card.txt\n", encoding="utf-8")
+        (repo / "ci" / "allow.txt").write_text("sub/card.txt\n", encoding="utf-8")
         (repo / ".shtum-allow").write_text(beside, encoding="utf-8")
         allow = "" if config_allow is None else f'allow = "{config_allow}"\n'
         (repo / "c.toml").write_text(allow + OWN, encoding="utf-8")
@@ -459,3 +463,285 @@ class TestWorkers:
         assert len(json.loads(alone[1])["runs"][0]["results"]) == 8
         assert forked == alone
         assert spawned == alone
+
+    @pytest.mark.parametrize(
+        ("workers", "text", "code", "loads"),
+        [
+            ("2", "ref 1001", 0, 0),
+            ("1", "Maria Lopez moved to Elm Street last spring.", 1, 1),
+        ],
+    )
+    def test_the_command_reads_the_ner_model_only_when_it_scans_a_text_that_reaches_it(
+        self,
+        repo: Path,
+        capsys: pytest.CaptureFixture[str],
+        monkeypatch: pytest.MonkeyPatch,
+        workers: str,
+        text: str,
+        code: int,
+        loads: int,
+    ) -> None:
+        (repo / "c.toml").write_text('[[detectors]]\nuse = "ner"\n', encoding="utf-8")
+
+        for name in ("one.txt", "two.txt"):
+            (repo / "sub" / name).write_text(text + "\n", encoding="utf-8")
+
+        read: list[str] = []
+        original = GLiNER.from_pretrained
+
+        def spy(path: str, **kwargs: Any) -> object:
+            read.append("read")
+
+            return original(path, **kwargs)
+
+        monkeypatch.setattr(GLiNER, "from_pretrained", spy)
+
+        result = run(capsys, "scan", ".", "--config", "../c.toml", "--workers", workers)
+
+        assert (result[0], len(read)) == (code, loads)
+
+
+SSN = "ssn 536-90-4417\n"
+
+
+@pytest.fixture
+def work(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A working folder holding `api` with a config, `web` and `plain` with none, and a link to `api`."""
+
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))
+    folder = tmp_path / "work"
+
+    for name in ("api/src", "api/tests/fixtures", "web", "plain/src/fixtures", "repo1", "repo2"):
+        (folder / name).mkdir(parents=True)
+
+    (folder / "api" / ".shtum.toml").write_text(OWN, encoding="utf-8")
+    (folder / "api" / ".shtum-allow").write_text("# nothing accepted\n", encoding="utf-8")
+
+    for name in ("api/card.txt", "api/src/card.txt", "api/tests/fixtures/card.txt"):
+        (folder / name).write_text(CARD, encoding="utf-8")
+
+    for name in ("web/ssn.txt", "plain/src/fixtures/ssn.txt", "repo1/ssn.txt", "repo2/ssn.txt"):
+        (folder / name).write_text(SSN, encoding="utf-8")
+
+    (folder / "apilink").symlink_to("api")
+    monkeypatch.chdir(folder)
+
+    return folder
+
+
+@pytest.fixture
+def trusted(work: Path, capsys: pytest.CaptureFixture[str]) -> Path:
+    """`work` with the config of `api` trusted."""
+
+    assert run(capsys, "trust", "api/.shtum.toml")[0] == 0
+
+    return work
+
+
+def statuses(out: str) -> dict[str, str]:
+    """The status of each row of the report, by location."""
+
+    return {row[0]: row[-1] for row in rows(out)}
+
+
+class TestSearchFromThePathsScanned:
+    pytestmark = pytest.mark.usefixtures("loyalty")
+
+    @pytest.mark.parametrize(
+        ("cwd", "argv", "config_applies"),
+        [
+            (".", ["api"], True),
+            (".", ["api/card.txt"], True),
+            (".", ["api/src"], True),
+            (".", ["api/src", "api/tests"], True),
+            (".", ["web"], False),
+            ("api", ["../web"], False),
+            ("web", ["../api"], True),
+        ],
+    )
+    def test_the_config_is_the_nearest_above_the_paths_scanned_whatever_the_working_folder(
+        self,
+        trusted: Path,
+        capsys: pytest.CaptureFixture[str],
+        monkeypatch: pytest.MonkeyPatch,
+        cwd: str,
+        argv: list[str],
+        config_applies: bool,
+    ) -> None:
+        monkeypatch.chdir(trusted / cwd)
+
+        code, out, _ = run(capsys, "scan", *argv)
+
+        assert code == 1
+        assert ("loyalty_number" in entities(out)) == config_applies
+
+    def test_a_scan_from_elsewhere_reports_what_a_scan_from_inside_reports(
+        self,
+        trusted: Path,
+        capsys: pytest.CaptureFixture[str],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        outside = run(capsys, "scan", "api")
+        monkeypatch.chdir(trusted / "api")
+        inside = run(capsys, "scan", ".")
+
+        assert outside[0] == inside[0] == 1
+        assert [row[1:] for row in rows(outside[1])] == [row[1:] for row in rows(inside[1])]
+        assert outside[1].splitlines()[-1].endswith("; config api/.shtum.toml (trusted)")
+
+    def test_a_linked_folder_applies_the_config_of_its_target_and_reports_the_link_path(
+        self,
+        trusted: Path,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        code, out, _ = run(capsys, "scan", "apilink")
+
+        assert code == 1
+        assert statuses(out) == {
+            "apilink/card.txt:1:6": "counted",
+            "apilink/src/card.txt:1:6": "counted",
+            "apilink/tests/fixtures/card.txt:1:6": "counted",
+        }
+
+    def test_a_config_found_from_elsewhere_that_is_not_trusted_is_named_in_the_command_it_suggests(
+        self,
+        work: Path,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        code, out, err = run(capsys, "scan", "api")
+
+        assert (code, out) == (2, "")
+        assert "shtum trust api/.shtum.toml" in err
+
+    def test_a_missing_path_is_reported_after_the_others_are_scanned_with_the_config_they_reach(
+        self,
+        trusted: Path,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        code, out, err = run(capsys, "scan", "api", "missing.txt")
+
+        assert code == 2
+        assert "loyalty_number" in entities(out)
+        assert "missing.txt" in err
+
+
+class TestPathsReachingDifferentFiles:
+    pytestmark = pytest.mark.usefixtures("loyalty")
+
+    @pytest.mark.parametrize(
+        ("argv", "code"),
+        [
+            (["api", "web"], 2),
+            (["api/src/card.txt", "web/ssn.txt"], 2),
+            (["api", "web", "--config", "api/.shtum.toml"], 1),
+            (["api", "web", "--no-config"], 1),
+        ],
+    )
+    def test_paths_reaching_different_configs_are_refused_unless_a_flag_settles_it(
+        self,
+        trusted: Path,
+        capsys: pytest.CaptureFixture[str],
+        argv: list[str],
+        code: int,
+    ) -> None:
+        got, out, err = run(capsys, "scan", *argv)
+
+        assert got == code
+        assert (out == "") == (code == 2)
+
+        if code == 2:
+            lines = err.splitlines()
+            configured = [line for line in lines if "api/.shtum.toml" in line]
+            bare = [line for line in lines if line.endswith(argv[1])]
+
+            assert configured[-1].endswith(argv[0])
+            assert ".shtum.toml" not in bare[-1]
+            assert "--config" in err
+            assert "--no-config" in err
+
+    @pytest.mark.parametrize(
+        ("argv", "code"),
+        [
+            (["repo1", "repo2"], 2),
+            (["repo1", "repo2", "--allow", "none"], 1),
+        ],
+    )
+    def test_with_no_config_paths_reaching_different_allow_files_are_refused_unless_one_is_named(
+        self,
+        work: Path,
+        capsys: pytest.CaptureFixture[str],
+        argv: list[str],
+        code: int,
+    ) -> None:
+        (work / "repo1" / ".shtum-allow").write_text("elsewhere\n", encoding="utf-8")
+        (work / "repo2" / ".shtum-allow").write_text("elsewhere\n", encoding="utf-8")
+        (work / "none").write_text("", encoding="utf-8")
+
+        got, out, err = run(capsys, "scan", *argv)
+
+        assert got == code
+        assert (out == "") == (code == 2)
+
+        if code == 2:
+            assert "repo1/.shtum-allow" in err
+            assert "repo2/.shtum-allow" in err
+
+
+class TestAllowGlobBase:
+    pytestmark = pytest.mark.usefixtures("loyalty")
+
+    @pytest.mark.parametrize("key", [False, True])
+    def test_an_allow_file_of_a_config_matches_paths_relative_to_the_configs_folder(
+        self,
+        trusted: Path,
+        capsys: pytest.CaptureFixture[str],
+        key: bool,
+    ) -> None:
+        if key:
+            (trusted / "api" / "ci").mkdir()
+            (trusted / "api" / "ci" / "allow.txt").write_text(
+                "tests/fixtures/*\n",
+                encoding="utf-8",
+            )
+            (trusted / "api" / ".shtum.toml").write_text(
+                'allow = "ci/allow.txt"\n' + OWN,
+                encoding="utf-8",
+            )
+            assert run(capsys, "trust", "api/.shtum.toml")[0] == 0
+        else:
+            (trusted / "api" / ".shtum-allow").write_text("tests/fixtures/*\n", encoding="utf-8")
+
+        code, out, _ = run(capsys, "scan", "api")
+
+        assert code == 1
+        assert statuses(out) == {
+            "api/card.txt:1:6": "counted",
+            "api/src/card.txt:1:6": "counted",
+            "api/tests/fixtures/card.txt:1:6": "accepted",
+        }
+
+    def test_the_allow_file_found_without_a_config_matches_paths_relative_to_its_folder(
+        self,
+        work: Path,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        (work / "plain" / ".shtum-allow").write_text("src/fixtures/*\n", encoding="utf-8")
+
+        code, out, _ = run(capsys, "scan", "plain/src")
+
+        assert code == 0
+        assert statuses(out) == {"plain/src/fixtures/ssn.txt:1:5": "accepted"}
+
+    def test_an_allow_file_named_matches_paths_relative_to_the_working_folder(
+        self,
+        trusted: Path,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        (trusted / "ci").mkdir()
+        (trusted / "ci" / "allow.txt").write_text("api/tests/fixtures/*\n", encoding="utf-8")
+
+        code, out, _ = run(capsys, "scan", "api", "--allow", "ci/allow.txt")
+
+        assert code == 1
+        assert statuses(out)["api/tests/fixtures/card.txt:1:6"] == "accepted"

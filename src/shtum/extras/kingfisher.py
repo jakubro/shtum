@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 import tomllib
 from collections.abc import Sequence
-from importlib import resources
 from typing import TYPE_CHECKING
 
+from .. import _data
 from ..types import Finding
 
 
@@ -17,10 +17,9 @@ if TYPE_CHECKING:
 
 __all__ = ["Kingfisher"]
 
-_CORPUS = resources.files("shtum").joinpath("detectors", "rules", "corpus")
-_CONVERTED = tomllib.loads(_CORPUS.joinpath("rules.toml").read_text(encoding="utf-8"))
+_CONVERTED = tomllib.loads(_data.read_text("detectors/rules/corpus/rules.toml"))
 _RULES = _CONVERTED["rules"]
-_OVERRIDES = tomllib.loads(_CORPUS.joinpath("overrides.toml").read_text(encoding="utf-8"))
+_OVERRIDES = tomllib.loads(_data.read_text("detectors/rules/corpus/overrides.toml"))
 _BETTERLEAKS = {
     **{f"betterleaks.{spec['id']}": spec["entity"] for spec in _RULES},
     **{

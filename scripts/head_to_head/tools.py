@@ -48,7 +48,8 @@ def presidio_findings(texts: list[str], characters: int) -> list[list[Any]]:
     """Return the findings of each text from Presidio run as a detector.
 
     Presidio's own results are kept keyed by its pins and the texts, in chunks of at most
-    `characters`, and read through shtum's adapter afresh.
+    `characters`, and read through shtum's adapter afresh; a text the scanner decodes out of one is
+    analyzed afresh.
     """
 
     from shtum import Scanner
@@ -189,7 +190,10 @@ class _Replayed:
     def analyze(self, text: str, language: str) -> list[Any]:
         from presidio_analyzer import RecognizerResult
 
-        return [RecognizerResult(*result) for result in self._results[text]]
+        if text in self._results:
+            return [RecognizerResult(*result) for result in self._results[text]]
+        else:
+            return _analyzer().analyze(text, language=language)
 
 
 @cache

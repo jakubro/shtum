@@ -31,6 +31,8 @@ def package(root: Path, files: dict[str, str]) -> Path:
         ("_PAIRS = [[i, 2 * i] for i in range(10)]\n", {("m.py", "_PAIRS")}),
         ("try:\n    LIMIT = 7\nexcept ImportError:\n    LIMIT = 8\n", {("m.py", "LIMIT")}),
         ("if FLAG:\n    WIDTH = 3\n", {("m.py", "WIDTH")}),
+        ("match FLAG:\n    case _:\n        WIDTH = 3\n", {("m.py", "WIDTH")}),
+        ("LOW, high = 3, 4\n", {("m.py", "LOW")}),
         ("SECOND = ROWS[2]\n", {("m.py", "SECOND")}),
         (
             "LIMIT = 'seven'\nroot = 5\nPARENT = path.parents[1]\nPATTERN = re.compile(r'a{7}')\n",
@@ -55,6 +57,14 @@ def test_a_module_constant_counts_when_its_value_is_written_with_a_number(
         ("def f(x=77):\n    return x\n", {("m.py", "<module>"): (77,)}),
         ("@cache(maxsize=555)\ndef f(x):\n    return x\n", {("m.py", "<module>"): (555,)}),
         ("class C:\n    LIMIT = 99\n", {("m.py", "C"): (99,)}),
+        (
+            "def f(x: Annotated[int, 5]) -> Literal[6]:\n    return x\n",
+            {("m.py", "<module>"): (5, 6)},
+        ),
+        ("class C(Base, width=8):\n    pass\n", {("m.py", "<module>"): (8,)}),
+        ("LIMIT: Literal[9] = 7\n", {("m.py", "<module>"): (9,)}),
+        ("LOW, high = 3, 4\n", {("m.py", "<module>"): (3, 4)}),
+        ("match FLAG:\n    case _:\n        width = 3\n", {("m.py", "<module>"): (3,)}),
         ("class C:\n    def g(self):\n        return -2.5 + 8\n", {("m.py", "C.g"): (-2.5, 8)}),
         ("def f(x):\n    return x[3:5] + x[0] + x + 1 - 1\n", {("m.py", "f"): (3, 5)}),
         ("def f(x):\n    return x[:12] == x[12:] * 12\n", {("m.py", "f"): (12, 12, 12)}),

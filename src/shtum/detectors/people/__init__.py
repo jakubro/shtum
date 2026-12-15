@@ -9,10 +9,10 @@ import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache
-from importlib import resources
 from itertools import pairwise
 
 from .._tiers import PATTERN
+from ... import _data
 from ...types import Finding
 
 
@@ -255,20 +255,19 @@ def _words(pattern: re.Pattern[str], text: str, start: int, end: int) -> list[_W
 
 @cache
 def _lists() -> _Lists:
-    folder = resources.files(__name__)
     given: dict[str, int] = {}
 
-    for line in _lines(folder.joinpath("given.tsv.gz").read_bytes()):
+    for line in _lines(_data.read_bytes("detectors/people/given.tsv.gz")):
         name, count = line.split("\t")
         given[name] = int(count)
 
-    family = set(_lines(folder.joinpath("family.txt.gz").read_bytes()))
+    family = set(_lines(_data.read_bytes("detectors/people/family.txt.gz")))
 
     for name, count in list(given.items()):
         given.setdefault(_stripped(name), count)
 
     family |= {_stripped(name) for name in family}
-    vetoes = tomllib.loads(folder.joinpath("vetoes.toml").read_text(encoding="utf-8"))
+    vetoes = tomllib.loads(_data.read_text("detectors/people/vetoes.toml"))
 
     return _Lists(
         given=given,

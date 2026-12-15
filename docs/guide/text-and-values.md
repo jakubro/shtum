@@ -135,4 +135,4 @@ A finding found inside base64 or hex is reported over the whole encoded run, sin
 
 ## Where findings overlap
 
-Where findings outside an encoded run overlap, each code point goes to the entity with the longest chain of groups above it in the taxonomy, then the higher score, the lower entity id and the lower detector name; overlapping findings of one entity become one. Findings decoded from an encoded run are not merged with the others; findings of one entity on the same span become one, a finding that is not special-use outranking one that is, then the higher score. A `secret` finding, random-looking text no more specific entity explains, is dropped wherever a finding of another entity overlaps it.
+Where findings overlap, each code point goes to the more specific entity, then the higher score, and a `secret` finding gives way to a finding of any other entity; findings decoded from an encoded run are kept apart from the others. [From a value to a finding](../how-it-works/flow.md#from-a-value-to-a-finding) gives the full order.

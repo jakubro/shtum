@@ -6,14 +6,17 @@ import os
 import re
 import shlex
 from collections.abc import Sequence
+from functools import cached_property
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ._model import COMMAND, FILES, LABELS, MODEL, default_directory
+from .._jit_warning import without_jit_script_warning
 from ...types import Finding
 
 
 if TYPE_CHECKING:
+    from gliner import GLiNER
     from gliner.model import BaseEncoderGLiNER
 
 
@@ -38,7 +41,8 @@ class NER:
     from `shtum/models/gliner-pii` under `$XDG_CACHE_HOME`, or `~/.cache` when it is unset; a path
     reads the model in that directory. Nothing is ever downloaded here: `python -m shtum.extras.ner`
     fetches the default model's pinned files, checking each one's SHA-256, and `--to DIR` writes
-    them elsewhere. Only a value holding two words of letters in a row reaches the model, in windows
+    them elsewhere. The model is read at the first text that reaches it, not when the detector is
+    built. Only a value holding two words of letters in a row reaches the model, in windows
     of 300 words and punctuation marks, `batch_size` windows at a time. A finding scores the model's
     confidence, at least 0.5; parts of a name separated only by spaces become one name, and
     findings of one entity that overlap where two windows meet become one. Raises `ImportError`
@@ -56,7 +60,8 @@ class NER:
             raise ValueError(f"batch_size must be at least 1, not {batch_size!r}")
 
         try:
-            from gliner import GLiNER
+            with without_jit_script_warning():
+                from gliner import GLiNER
         except ImportError as error:
             raise ImportError("the NER detector needs its extra: pip install shtum[ner]") from error
 
@@ -70,10 +75,8 @@ class NER:
                 f"fetch it with: {fetch}",
             )
 
-        self._model: BaseEncoderGLiNER = GLiNER.from_pretrained(
-            str(directory),
-            local_files_only=True,
-        )
+        self._gliner: type[GLiNER] = GLiNER
+        self._directory = directory
         self._batch_size = batch_size
 
     @property
@@ -116,6 +119,10 @@ class NER:
                         best[index][key] = max(best[index].get(key, 0.0), item["score"])
 
         return [_joined(text, spans) for text, spans in zip(texts, best, strict=True)]
+
+    @cached_property
+    def _model(self) -> BaseEncoderGLiNER:
+        return self._gliner.from_pretrained(str(self._directory), local_files_only=True)
 
 
 def _windows(text: str) -> list[tuple[int, int]]:

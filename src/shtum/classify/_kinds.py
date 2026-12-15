@@ -10,8 +10,8 @@ import uuid
 from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cache
-from importlib import resources
 
+from .. import _data
 from ..taxonomy import Taxonomy
 from ..types import Field
 
@@ -113,7 +113,7 @@ class _Kinds:
 @cache
 def _kinds() -> _Kinds:
     data = tomllib.loads(
-        resources.files("shtum.classify").joinpath("kinds.toml").read_text(encoding="utf-8"),
+        _data.read_text("classify/kinds.toml"),
     )
 
     return _Kinds(

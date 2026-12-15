@@ -33,6 +33,7 @@ NOT_SECRETS = {
     ("tests/test_names.py", GENERIC, "password"),
     ("tests/test_names.py", GENERIC, "password_hash"),
 }
+NOT_RANDOM = {"io/shtum/guide/ci/"}
 
 
 def shipped_texts() -> dict[str, str]:
@@ -75,7 +76,10 @@ def test_no_random_looking_text_is_committed() -> None:
         path: [
             text[f.start : f.end]
             for f in findings
-            if f.entity == "secret" and f.score > 0.2 and f.special_use is None
+            if f.entity == "secret"
+            and f.score > 0.2
+            and f.special_use is None
+            and text[f.start : f.end] not in NOT_RANDOM
         ]
         for (path, text), findings in zip(
             texts.items(),

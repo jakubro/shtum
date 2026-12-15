@@ -114,11 +114,11 @@ url = "http://127.0.0.1:8080/v1"
 model = "qwen3-4b"
 ```
 
-With `ner`, `shtum scan` reads as many files at once as a quarter of the usable CPUs, since each worker holds the model, about 4 GB, and runs 4 threads; the command's own process holds one more copy, so a scan with 4 workers holds five copies, about 20 GB. `shtum trust` records the file, or `--config .shtum.toml` reads it as named. A missing extra, or an NER model that was not fetched, ends the run with exit code `2` and the one-line fix the detector names.
+With `ner`, each worker holds the model, about 4 GB, so `--workers` defaults to fewer workers than without it; [Workers](../reference/cli.md#workers) gives the count. `shtum trust` records the file, or `--config .shtum.toml` reads it as named. A missing extra, or an NER model that was not fetched, ends the run with exit code `2` and the one-line fix the detector names.
 
 ## A local model as adjudicator
 
-`LocalModel` needs no extra. It settles a field whose evidence points two ways: its name and its values naming unrelated entities, or two unrelated candidates scoring within 0.1 of each other. It asks a model served on this machine over the OpenAI-compatible chat completions API, such as llama.cpp's server or Ollama:
+`LocalModel` needs no extra. It settles a field whose evidence points two ways: its name, with a signal of at least 0.4, and its values, with evidence of at least 0.3, naming unrelated entities, or its top candidate and the next unrelated one scoring within 0.1 of each other, the lower at least 0.3. It asks a model served on this machine over the OpenAI-compatible chat completions API, such as llama.cpp's server or Ollama:
 
 ```python
 from shtum import Scanner

@@ -1,33 +1,17 @@
-"""Which config a run reads, and whether it is trusted: discovery, fingerprint, trust record."""
+"""Whether a config is trusted: its fingerprint and the trust record kept under the state folder."""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import os
-import stat
 from pathlib import Path
 from typing import Literal
 
-from ._paths import path_mode
-from ..scanner._config import CONFIG_FILE
 
-
-__all__ = ["Standing", "discover", "revoke", "standing", "state_directory", "trust"]
+__all__ = ["Standing", "revoke", "standing", "state_directory", "trust"]
 
 Standing = Literal["trusted", "changed", "untrusted"]
-
-
-def discover() -> Path | None:
-    """Return the nearest `.shtum.toml` in the working folder or above it, else None."""
-
-    here = Path.cwd()
-
-    for folder in (here, *here.parents):
-        if stat.S_ISREG(path_mode(folder / CONFIG_FILE)):
-            return folder / CONFIG_FILE
-
-    return None
 
 
 def standing(path: Path, data: bytes) -> Standing:

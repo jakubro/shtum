@@ -16,8 +16,9 @@ from functools import cache, partial
 from pathlib import Path
 from typing import Any, TypeVar
 
-from scripts import progress
+from scripts import locked, progress
 from .pins import PINS
+from .stamped import unversioned
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -75,7 +76,8 @@ def parallel(
     """Return `work` applied to every item, in chunks the workers run, keep and retry.
 
     Chunks of texts, bounded by `characters`, run on at most half the workers at once. A `pinned`
-    result is keyed by the compared tools' pins and its items, not by shtum's code.
+    result is keyed by the compared tools' pins, the interpreter, the installed packages uv.lock
+    resolves shtum to and its items, not by shtum's code.
     """
 
     chunks = [list(items[start : start + _CHUNK]) for start in range(0, len(items), _CHUNK)]
@@ -118,7 +120,8 @@ def offloaded(work: Callable[..., _Result], *arguments: Any) -> _Result:
 def saved(name: str, inputs: object, compute: Callable[[], Any], *, pinned: bool = False) -> Any:
     """Return the result kept for `name` and `inputs`, made and kept first when there is none.
 
-    A `pinned` result is keyed by the compared tools' pins and `inputs`, not by shtum's code.
+    A `pinned` result is keyed by the compared tools' pins, the interpreter, the installed packages
+    uv.lock resolves shtum to and `inputs`, not by shtum's code.
     """
 
     path = _saved_path(name, inputs, pinned=pinned)
@@ -150,11 +153,14 @@ def _run(
 
         try:
             future = pool.submit(_kept, work, path, chunk)
-        except BrokenProcessPool:
+        except RuntimeError as error:
             if slots is not None:
                 slots.release()
 
-            break
+            if isinstance(error, BrokenProcessPool):
+                break
+
+            raise
 
         if slots is not None:
             future.add_done_callback(lambda _: slots.release())
@@ -200,12 +206,24 @@ def _renew(broken: ProcessPoolExecutor) -> None:
 
 
 def _new_pool() -> ProcessPoolExecutor:
-    return ProcessPoolExecutor(
+    return _Pool(
         WORKERS,
         mp_context=multiprocessing.get_context("spawn"),
         initializer=_started,
         max_tasks_per_child=_CHUNKS_PER_WORKER,
     )
+
+
+class _Pool(ProcessPoolExecutor):
+    """Replace every retired worker, which CPython before 3.13 can skip (gh-115634)."""
+
+    # Inherited private members typeshed does not declare
+    _max_workers: int
+    _spawn_process: Callable[[], None]
+
+    def _adjust_process_count(self) -> None:
+        if self._processes is not None and len(self._processes) < self._max_workers:
+            self._spawn_process()
 
 
 def _bounded(texts: list[str], characters: int) -> list[list[str]]:
@@ -236,18 +254,34 @@ def _keep(path: Path, result: object) -> None:
 
 @cache
 def _environment() -> str:
+    from shtum.extras.ner._model import default_directory
+
     digest = hashlib.sha256(_pinned().encode())
     files = (path for root in _INPUTS for path in ([root] if root.is_file() else root.rglob("*")))
 
     for path in sorted(p for p in files if p.is_file() and "__pycache__" not in p.parts):
-        digest.update(str(path.relative_to(REPO_ROOT)).encode() + path.read_bytes())
+        digest.update(str(path.relative_to(REPO_ROOT)).encode() + unversioned(path))
+
+    model = default_directory()
+
+    for path in sorted(p for p in model.rglob("*") if p.is_file()):
+        with path.open("rb") as handle:
+            content = hashlib.file_digest(handle, "sha256").hexdigest()
+
+        digest.update(f"model\0{path.relative_to(model)}\0{content}\n".encode())
 
     return digest.hexdigest()
 
 
 @cache
 def _pinned() -> str:
-    return hashlib.sha256(f"{MEASURED}".encode() + PINS.read_bytes()).hexdigest()
+    versions = locked.installed()
+    resolved = sorted(locked.packages(REPO_ROOT / "uv.lock") & set(versions))
+    environment = "".join(f"{name}=={versions[name]}\n" for name in resolved)
+
+    return hashlib.sha256(
+        f"{MEASURED}\n{sys.version}\n{environment}".encode() + PINS.read_bytes(),
+    ).hexdigest()
 
 
 @cache

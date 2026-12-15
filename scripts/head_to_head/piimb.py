@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
-import json
 import re
 from collections.abc import Mapping, Sequence
 from typing import Any
@@ -12,10 +10,11 @@ from scripts.accuracy_report.document import PIIMB, kept_section, with_kept_sect
 from scripts.datasets.piimb import ENGLISH_TASKS, MAPA, TASKS
 from scripts.docs_pages import compare_charts
 from scripts.docs_pages.folded import CHART_FOLDER, fold
+from . import stamped
 from .bootstrap import AVERAGE, METRICS
 from .recorded import PIIMB as RECORDED
 from .recorded import load
-from .section import BASELINE, COMPUTING, NER_EXTRA, TARGET
+from .section import TARGET
 from .sentences import CONFIGURATIONS
 
 
@@ -31,21 +30,13 @@ CHARTS = (
 
 
 def stamp() -> str:
-    """The sha256 of the PIIMB counts the section repeats, the NER extra and the code measuring."""
+    """The sha256 of the PIIMB counts the section repeats and of every file the comparison imports or reads."""
 
-    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
-    digest = hashlib.sha256(
-        json.dumps({name: baseline[name] for name in _SETS}, sort_keys=True).encode(),
-    )
-
-    for path in (*NER_EXTRA, *COMPUTING):
-        digest.update(path.read_bytes())
-
-    return digest.hexdigest()
+    return stamped.stamp(_SETS)
 
 
 def check() -> int:
-    """0 when the section was measured against the committed PIIMB counts and NER extra, else 1."""
+    """0 when the section was measured against the committed PIIMB counts and the comparison's files, else 1."""
 
     text = TARGET.read_text(encoding="utf-8")
     recorded = re.search(r"<!-- piimb: ([0-9a-f]{64}) -->", text)
@@ -57,8 +48,8 @@ def check() -> int:
 
     if recorded.group(1) != stamp():
         print(
-            f"{TARGET.name}'s PIIMB section was measured against other shtum counts, another "
-            "NER extra or other measuring code; run `python scripts/compare.py run` again",
+            f"{TARGET.name}'s PIIMB section was measured against other shtum counts or other "
+            "files the comparison runs; run `python scripts/compare.py run` again",
         )
 
         return 1

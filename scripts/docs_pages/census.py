@@ -20,8 +20,8 @@ def constants(root: Path = ROOT) -> set[tuple[str, str]]:
     """Return each module-level upper-case constant written with a number, by place.
 
     A place is the module's path under the package and the constant's name. An assignment inside a
-    module-level `if`, `try`, `with` or loop counts as the module's own. A 0, 1 or -1 used as an
-    index, as in `parents[1]`, does not count.
+    module-level `if`, `try`, `with`, `match` or loop counts as the module's own. A 0 or 1 used as
+    an index, as in `parents[1]`, does not count.
     """
 
     found = set()
@@ -40,8 +40,11 @@ def inline(root: Path = ROOT) -> dict[tuple[str, str], tuple[float, ...]]:
     """Return the numbers written inside code but outside a named constant, by place.
 
     The key is the module's path under the package and the qualified name of the innermost function
-    or class holding them, `<module>` for a module's own statements; the value holds each number as
-    often as it is written. 0, 1 and -1 are not counted.
+    or class holding them, `<module>` for a module's own statements and for what a function or class
+    writes outside its body, such as an annotation, a default or a decorator; the value holds each
+    number as often as it is written. 0, 1 and -1 are not counted. An assignment binding any name
+    that is not an upper-case constant, as in `LOW, high = 3, 4`, counts here as well as in
+    `constants`, and so does a constant's annotation.
     """
 
     found: dict[tuple[str, str], list[float]] = {}
@@ -127,6 +130,10 @@ def _statements(body: list[ast.stmt]) -> list[ast.stmt]:
             for handler in getattr(node, "handlers", []):
                 found += _statements(handler.body)
 
+        if isinstance(node, ast.Match):
+            for case in node.cases:
+                found += _statements(case.body)
+
     return found
 
 
@@ -145,6 +152,10 @@ def _assigned(node: ast.stmt) -> ast.expr | None:
 
 
 def _names(node: ast.stmt) -> list[str]:
+    return [e.id for e in _targets(node) if isinstance(e, ast.Name) and e.id.isupper()]
+
+
+def _targets(node: ast.stmt) -> list[ast.expr]:
     if isinstance(node, ast.Assign):
         targets = node.targets
     elif isinstance(node, ast.AnnAssign):
@@ -152,13 +163,15 @@ def _names(node: ast.stmt) -> list[str]:
     else:
         return []
 
-    elements = [
+    return [
         element
         for target in targets
         for element in (target.elts if isinstance(target, ast.Tuple) else [target])
     ]
 
-    return [e.id for e in elements if isinstance(e, ast.Name) and e.id.isupper()]
+
+def _binds_only_constants(node: ast.stmt) -> bool:
+    return bool(_targets(node)) and len(_names(node)) == len(_targets(node))
 
 
 def _has_number(node: ast.expr) -> bool:
@@ -188,7 +201,14 @@ def _collect(
     owner: str,
     found: dict[tuple[str, str], list[float]],
 ) -> None:
-    if isinstance(node, ast.Assign | ast.AnnAssign) and owner == "<module>" and _names(node):
+    if (
+        isinstance(node, ast.Assign | ast.AnnAssign)
+        and owner == "<module>"
+        and _binds_only_constants(node)
+    ):
+        if isinstance(node, ast.AnnAssign):
+            _collect(node.annotation, path, owner, found)
+
         return
 
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
@@ -204,26 +224,12 @@ def _collect(
     if value is not None:
         _record(value, path, owner, found)
 
-    if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+    if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
         inner = node.name if owner == "<module>" else f"{owner}.{node.name}"
+        body = {id(statement) for statement in node.body}
 
-        for outer in (*node.decorator_list, *node.args.defaults, *node.args.kw_defaults):
-            if outer is not None:
-                _collect(outer, path, owner, found)
-
-        for statement in node.body:
-            _collect(statement, path, inner, found)
-
-        return
-
-    if isinstance(node, ast.ClassDef):
-        inner = node.name if owner == "<module>" else f"{owner}.{node.name}"
-
-        for outer in (*node.decorator_list, *node.bases):
-            _collect(outer, path, owner, found)
-
-        for statement in node.body:
-            _collect(statement, path, inner, found)
+        for child in ast.iter_child_nodes(node):
+            _collect(child, path, inner if id(child) in body else owner, found)
 
         return
 

@@ -298,7 +298,18 @@ class TestFiles:
         (folder / "notes.txt").write_text("other\n", encoding="utf-8")
         git("commit", "-qam", "main")
         merged = subprocess.run(
-            ["git", "-C", str(folder), "merge", "-q", "side"],
+            [
+                "git",
+                "-C",
+                str(folder),
+                "-c",
+                "user.name=t",
+                "-c",
+                "user.email=t@example.org",
+                "merge",
+                "-q",
+                "side",
+            ],
             check=False,
             capture_output=True,
         )

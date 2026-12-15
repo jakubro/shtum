@@ -4,7 +4,7 @@ The base install runs the whole path in [from a value to a finding, from a field
 
 | Extra | Stage it joins | Installs | Model or data | Licence |
 |---|---|---|---|---|
-| none (the base install) | Everything | `phonenumbers`, `rich-click`, with `click`, `rich`, `markdown-it-py`, `mdurl` and `Pygments` | The Betterleaks rule corpus, the Presidio patterns it ports, Wikidata name lists, the `cl100k_base` ranks | `phonenumbers` Apache-2.0, `rich-click` MIT, `click` BSD-3-Clause, `rich` MIT, `markdown-it-py` MIT, `mdurl` MIT, `Pygments` BSD-2-Clause; shipped data in `NOTICE` |
+| none (the base install) | Everything | `phonenumbers`, `rich-click`, with `click`, `rich`, `markdown-it-py`, `mdurl` and `Pygments`, and `colorama` on Windows | The Betterleaks rule corpus, the Presidio patterns it ports, Wikidata name lists, the `cl100k_base` ranks | `phonenumbers` Apache-2.0, `rich-click` MIT, `click` BSD-3-Clause, `rich` MIT, `markdown-it-py` MIT, `mdurl` MIT, `Pygments` BSD-2-Clause, `colorama` BSD-3-Clause; shipped data in `NOTICE` |
 | `frames` | Inputs and outputs of both paths | `narwhals` | None | MIT |
 | `parquet` | Reading files | `pyarrow`, `narwhals` | None | Apache-2.0, MIT |
 | `yaml` | Reading files | `ruamel.yaml` | None | MIT |

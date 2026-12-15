@@ -22,6 +22,25 @@ def number(value: float) -> str:
     return str(value) if isinstance(value, int) else f"{value:g}"
 
 
+def exact(value: float) -> str:
+    """Return a number the page lists as the shortest text that reads back as the same value."""
+
+    shown = number(value)
+
+    return shown if isinstance(value, int) or repr(float(shown)) == repr(value) else repr(value)
+
+
+def span(held: range) -> str:
+    """Return a range as its first and last value, with its step when the step is not 1."""
+
+    if not held:
+        return repr(held)
+
+    step = "" if held.step == 1 else f", step {held.step}"
+
+    return f"{held[0]} to {held[-1]}{step}"
+
+
 def code(names: Iterable[str]) -> str:
     """Return `names` as code spans separated by commas."""
 

@@ -12,7 +12,7 @@ from shtum.classify import KINDS, Calibration
 from shtum.classify.calibration import calibration_group
 from . import census, curve_charts, weights_chart
 from .fixed import constant
-from .tables import code, figure, number, table
+from .tables import code, exact, figure, span, table
 
 
 FIT_SETTINGS = {
@@ -48,53 +48,65 @@ def fit_settings() -> str:
         (
             "Weights",
             "pairs drawing a weight towards the wider fit",
-            number(fit_weights.SHRINK),
+            exact(fit_weights.SHRINK),
             "Each weight is drawn towards the fit one level wider as strongly as this many pairs would draw it",
         ),
         (
             "Weights",
             "pairs for an entity of its own",
-            number(fit_weights.MIN_PAIRS),
+            exact(fit_weights.MIN_PAIRS),
             (
                 "An entity or group gets weights of its own only from this many pairs, and from "
-                f"{number(fit_weights.MIN_POSITIVE)} of them labelled correct"
+                f"{exact(fit_weights.MIN_POSITIVE)} of them labelled correct"
             ),
         ),
         (
             "Weights",
             "rounds",
-            number(fit_weights.ROUNDS),
+            exact(fit_weights.ROUNDS),
             "The most rounds of coordinate descent a fit runs",
         ),
         (
             "Weights",
             "tolerance",
-            number(fit_weights.TOLERANCE),
+            exact(fit_weights.TOLERANCE),
             "The fit stops before its last round once no weight moves by as much as this in a round",
         ),
         (
             "Calibration",
             "pairs for a curve of its own",
-            number(calibrate.MIN_PAIRS),
+            exact(calibrate.MIN_PAIRS),
             "An entity or group gets a curve of its own only from this many pairs; with fewer it reads the wider curve",
         ),
         (
             "Calibration",
             "seeds of the generated tables",
-            number(len(calibrate.SYNTHETIC_SEEDS)),
-            "The generated tables of the synthetic training set come from this many seeds",
+            span(calibrate.SYNTHETIC_SEEDS),
+            "The synthetic training set holds the generated tables of each seed in this range",
         ),
         (
             "Weights",
             "file version",
-            number(fit_weights.VERSION),
+            exact(fit_weights.VERSION),
             "The version the fit writes into the weights file it rewrites; it moves no verdict",
+        ),
+        (
+            "Weights",
+            "version in the shipped file",
+            exact(_read("weights.toml")["version"]),
+            "The version `weights.toml` carries; it moves no verdict",
         ),
         (
             "Calibration",
             "file version",
-            number(calibrate.VERSION),
+            exact(calibrate.VERSION),
             "The version the fit writes into the calibration file it rewrites; it moves no verdict",
+        ),
+        (
+            "Calibration",
+            "version in the shipped file",
+            exact(_read("calibration.toml")["version"]),
+            "The version `calibration.toml` carries; it moves no verdict",
         ),
     ]
 
@@ -154,8 +166,8 @@ def curves() -> str:
             level,
             name,
             str(len(points)),
-            f"{number(points[0][0])} to {number(points[-1][0])}",
-            f"{number(min(p for _, p in points))} to {number(max(p for _, p in points))}",
+            f"{exact(points[0][0])} to {exact(points[-1][0])}",
+            f"{exact(min(p for _, p in points))} to {exact(max(p for _, p in points))}",
             code(held),
         )
         for verdicts, level, name, points, held in _curves(_read("calibration.toml"))
@@ -212,7 +224,7 @@ def knots() -> str:
             verdicts,
             level,
             name,
-            ", ".join(f"{number(raw)} -> {number(fitted)}" for raw, fitted in points),
+            ", ".join(f"{exact(raw)} -> {exact(fitted)}" for raw, fitted in points),
         )
         for verdicts, level, name, points, _ in _curves(_read("calibration.toml"))
     ]
@@ -247,7 +259,7 @@ def kinds() -> str:
             table(["Kind", "Type names that give it", "Entities and groups it may hold"], rows),
             (
                 "A boolean field, or an integer field of at most "
-                f"{number(categories['codes'])} distinct values, may also hold "
+                f"{exact(categories['codes'])} distinct values, may also hold "
                 f"{code(categories['entities'])}."
             ),
         ],
@@ -287,7 +299,7 @@ def _panel_title(level: str, key: str) -> str:
 
 
 def _weights(weighs: Mapping[str, float]) -> list[str]:
-    return [number(weighs[kind]) for kind in KINDS]
+    return [exact(weighs[kind]) for kind in KINDS]
 
 
 def _curves(

@@ -125,7 +125,7 @@ NER(model=None, *, batch_size=16)
 
 Finds person names, street addresses and the special categories (health, religion, political opinion, sexual orientation, ethnicity and biometric data) in free text with a local model. `model=None` reads the default model, [nvidia/gliner-PII](https://huggingface.co/nvidia/gliner-PII) under the NVIDIA Open Model License, from `shtum/models/gliner-pii` under `$XDG_CACHE_HOME`, or `~/.cache` when it is unset; a path reads the model in that directory. Nothing is downloaded here: `python -m shtum.extras.ner` fetches the default model's pinned files.
 
-Only a value holding two words of letters in a row reaches the model, in windows of 300 words and punctuation marks, `batch_size` windows at a time. A finding scores the model's confidence, at least 0.5; parts of a name separated only by spaces become one name. Raises `ImportError` naming the extra when it is not installed, `FileNotFoundError` naming the command that fetches the model when the directory lacks one, and `ValueError` for a batch size under 1.
+The model is read at the first text that reaches it, not when the detector is built. Only a value holding two words of letters in a row reaches the model, in windows of 300 words and punctuation marks, `batch_size` windows at a time. A finding scores the model's confidence, at least 0.5; parts of a name separated only by spaces become one name. Raises `ImportError` naming the extra when it is not installed, `FileNotFoundError` naming the command that fetches the model when the directory lacks one, and `ValueError` for a batch size under 1.
 
 ## Presidio
 

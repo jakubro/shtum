@@ -8,9 +8,9 @@ import json
 import tomllib
 import urllib.request
 from collections.abc import Sequence
-from importlib import resources
 from urllib.parse import urlsplit
 
+from .. import _data
 from ..taxonomy import Taxonomy
 from ..types import Field
 
@@ -28,9 +28,7 @@ _TIMEOUT = 60.0
 _MAX_TOKENS = 32
 _DESCRIPTIONS = {
     entity: spec["description"]
-    for entity, spec in tomllib.loads(
-        resources.files("shtum.taxonomy").joinpath("entities.toml").read_text(encoding="utf-8"),
-    ).items()
+    for entity, spec in tomllib.loads(_data.read_text("taxonomy/entities.toml")).items()
 }
 _INSTRUCTION = (
     "You classify one field of a dataset by what its values are. Read the sample values first; the "

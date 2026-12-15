@@ -6,20 +6,17 @@ import hashlib
 import multiprocessing
 import os
 import pickle
-import re
 import sys
 import tempfile
 import time
-import tomllib
 from collections.abc import Callable, Generator, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import contextmanager
 from functools import cache
-from importlib.metadata import distributions
 from pathlib import Path
 from typing import Any
 
-from scripts import progress
+from scripts import locked, progress
 from .precision import Counts
 
 
@@ -32,7 +29,7 @@ MODULES = (
     "accuracy_report/precision.py",
     "progress/__init__.py",
 )
-PACKAGES = ("datasets",)
+PACKAGES = ("datasets", "locked")
 _NER_ON_TAB = "tab with the NER extra"
 
 
@@ -58,11 +55,7 @@ def measurement_key(
     data = fetch_script().cache_root() if data is None else data
     model = default_directory() if model is None else model
     python = sys.version if python is None else python
-    installed = (
-        {_normalized(d.metadata["Name"]): d.version for d in distributions()}
-        if packages is None
-        else packages
-    )
+    installed = locked.installed() if packages is None else packages
     evaluation = (
         path
         for path in (root / "tests" / "eval").rglob("*")
@@ -96,7 +89,7 @@ def measurement_key(
 
     digest.update(f"python\0{python}\n".encode())
 
-    for name in sorted(_runtime(root / "uv.lock") & set(installed)):
+    for name in sorted(locked.packages(root / "uv.lock") & set(installed)):
         digest.update(f"package\0{name}=={installed[name]}\n".encode())
 
     return digest.hexdigest()
@@ -426,36 +419,3 @@ def _workers(*, text: bool) -> int:
     workers = max(1, (os.cpu_count() or 1) // int(os.environ["OMP_NUM_THREADS"]))
 
     return max(1, workers // 2) if text else workers
-
-
-def _runtime(lock: Path) -> set[str]:
-    entries: dict[str, list[dict[str, Any]]] = {}
-
-    for entry in tomllib.loads(lock.read_text(encoding="utf-8"))["package"]:
-        entries.setdefault(entry["name"], []).append(entry)
-
-    seen: set[tuple[str, str]] = set()
-    todo = [("shtum", ""), ("shtum", "all")]
-
-    while todo:
-        name, extra = todo.pop()
-
-        if (name, extra) in seen:
-            continue
-
-        seen.add((name, extra))
-
-        for entry in entries[name]:
-            needs = (
-                entry.get("optional-dependencies", {}).get(extra, [])
-                if extra
-                else entry.get("dependencies", [])
-            )
-            todo += [(need["name"], "") for need in needs]
-            todo += [(need["name"], wanted) for need in needs for wanted in need.get("extra", [])]
-
-    return {name for name, _ in seen}
-
-
-def _normalized(name: str) -> str:
-    return re.sub(r"[-_.]+", "-", name).lower()

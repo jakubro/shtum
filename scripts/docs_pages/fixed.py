@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import re
 import tomllib
 from collections import Counter
 from collections.abc import Iterable
@@ -11,13 +12,14 @@ from pathlib import Path
 from typing import Any
 
 from . import census
-from .tables import number, table
+from .tables import exact, span, table
 
 
 SET = {
     "hand": "set by hand",
     "sweep": "chosen from the adjudication sweep over the training splits and typed in",
     "file": "hand-kept file",
+    "licence": "written in the licence by its licensor",
     "corpus": "taken from the vendored rule file",
     "fetched": "written by the script that fetched the file",
     "format": "as the format, standard or issuer defines it",
@@ -27,6 +29,7 @@ SET = {
 SPEC = tomllib.loads(Path(__file__).with_name("fixed.toml").read_text(encoding="utf-8"))
 CONTAINERS = dict | tuple | list | set | frozenset | bytes | range
 BYTE_VALUES = 256
+DIGIT_RUN_RE = re.compile(rb"\d+(?:\.\d+)?")
 
 
 def constant(module: str, name: str) -> Any:
@@ -49,7 +52,7 @@ def fixed() -> str:
         held = constant(row["module"], row["constant"])
         value = held[row["key"]] if "key" in row else held
         where = _where(row["module"], row["constant"])
-        rows.append((row["label"], f"`{number(value)}`", SET[row["set"]], where, row["meaning"]))
+        rows.append((row["label"], f"`{exact(value)}`", SET[row["set"]], where, row["meaning"]))
 
     return table(["Number", "Value", "How it was set", "Where", "What it does"], rows)
 
@@ -63,11 +66,11 @@ def bounds() -> str:
         held = constant(row["module"], row["constant"])
 
         if isinstance(held, range):
-            value = f"{held.start} to {held.stop - 1}"
+            value = span(held)
         elif isinstance(held, CONTAINERS):
             value = f"{len(held)} entries"
         else:
-            value = number(held)
+            value = exact(held)
 
         rows.append(
             (
@@ -160,29 +163,34 @@ def _tally(values: Iterable[float]) -> str:
     counts = Counter(values)
 
     return ", ".join(
-        number(value) if count == 1 else f"{number(value)} x{count}"
+        exact(value) if count == 1 else f"{exact(value)} x{count}"
         for value, count in sorted(counts.items())
     )
 
 
 def _held(row: dict[str, Any]) -> str:
-    if row["set"] == "none":
-        return "none"
+    path = str(row["path"])
+    raw = (census.ROOT / path).read_bytes()
+    data = gzip.decompress(raw) if path.endswith(".gz") else raw
 
-    data = gzip.decompress((census.ROOT / row["path"]).read_bytes())
-
-    if "column" in row:
-        numbers = [
-            int(line.split("\t")[row["column"] - 1]) for line in data.decode("utf-8").splitlines()
-        ]
-    else:
+    if path.endswith(".bin.gz"):
         numbers, offset = [], 0
 
         while offset < len(data):
             numbers.append(data[offset])
             offset += 1 + data[offset]
+    else:
+        numbers = [float(run) if b"." in run else int(run) for run in DIGIT_RUN_RE.findall(data)]
 
-    return f"`{len(numbers)} values, {number(min(numbers))} to {number(max(numbers))}`"
+    if not numbers:
+        return "none"
+
+    low, high = exact(min(numbers)), exact(max(numbers))
+
+    if len(numbers) == 1:
+        return f"`1 value, {low}`"
+
+    return f"`{len(numbers)} values, {low} to {high}`"
 
 
 def _written(value: object) -> str:
@@ -201,12 +209,15 @@ def _written(value: object) -> str:
         return "(" + ", ".join(map(_written, value)) + ("," if len(value) == 1 else "") + ")"
 
     if isinstance(value, range):
-        return f"{value.start} to {value.stop - 1}"
+        return span(value)
 
     if isinstance(value, int | float) and not isinstance(value, bool):
-        return number(value)
+        return exact(value)
 
-    return repr(value)
+    if isinstance(value, str | bytes | bool | None):
+        return repr(value)
+
+    raise SystemExit(f"the numbers page cannot show a value of type {type(value).__name__}")
 
 
 def _cell(text: str) -> str:
